@@ -1,0 +1,109 @@
+<div class="vital-header-card">
+  <div class="vital-header-left">
+    <div class="vital-field">
+      <div class="vital-label" translate>Common.SelectPatient</div>
+      <div class="vital-value">{{ patientName || '-' }}</div>
+    </div>
+
+    <div class="vital-field">
+      <div class="vital-label" translate>PatientRegistration.AgeGender</div>
+      <div class="vital-value">{{ ageGender || '-' }}</div>
+    </div>
+
+    <div class="vital-field">
+      <div class="vital-label" translate>PatientRegistration.BedWard</div>
+      <div class="vital-value">{{ bedWard || '-' }}</div>
+    </div>
+
+    <div class="vital-field">
+      <div class="vital-label" translate>Clientname.AdmissionNo</div>
+      <div class="vital-value">{{ ipdNo || '-' }}</div>
+    </div>
+
+    <div class="vital-field">
+      <div class="vital-label" translate>Clientname.AdmissionDate</div>
+      <div class="vital-value">{{ admissionDate || '-' }}</div>
+    </div>
+
+    <div class="vital-field">
+      <div class="vital-label" translate>Receiptlist.Consultant</div>
+      <div class="vital-value">{{ doctorName || '-' }}</div>
+    </div>
+
+    <div class="vital-field">
+      <div class="vital-label" translate>PatientRegistration.AccReffDetail</div>
+      <div class="vital-value">{{ referalName || '-' }}</div>
+    </div>
+  </div>
+
+  <div class="vital-header-right">
+    <div class="vital-date">
+      <label class="vital-label mr-2" translate>OperationTheatre.Date</label>
+      <input type="date" id="vitalSheetDate" class="form-control vital-date-input"
+        [formControl]="vitalDetailForm.controls['selectedDate']" [min]="minDateString" name="selectedDate" />
+    </div>
+
+    <button class="btn btn-add professional-btn ml-2" type="button" (click)="onOpenGraph()">
+      <mat-icon class="btn-icon mr-1">show_chart</mat-icon>
+      <span translate>Biometrics.Graph</span>
+    </button>
+
+    <button class="btn btn-add professional-btn ml-2" (click)="onOpenSettings()">
+      <mat-icon class="btn-icon mr-1">settings</mat-icon>
+      <span translate>Menu.ApplicationSecurity</span>
+    </button>
+
+    <button class="btn btn-add professional-btn ml-2" (click)="onClose()">
+      <mat-icon class="btn-icon mr-1">close</mat-icon>
+      <span translate>Common.Close</span>
+    </button>
+  </div>
+</div>
+
+<!-- Option A: scrollable vital sheet table -->
+<div class="vital-sheet-table-card" *ngIf="rowsArray.length > 0">
+  <div class="vital-sheet-table-wrapper">
+    <table class="vital-sheet-table table table-bordered">
+      <thead>
+        <tr>
+          <th class="vital-sheet-th vital-sheet-col-time" translate>VitalDataSheet.TimeSlot</th>
+          <th *ngFor="let col of vitalColumns" class="vital-sheet-th">
+            <span>{{ col.displayLabel }}</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let slot of timeSlots; let i = index" class="vital-sheet-row">
+          <td class="vital-sheet-td vital-sheet-col-time">
+            <div class="d-flex align-items-center vital-time-slot-cell">
+              <span class="vital-time-slot-label">{{ slot }}</span>
+              <button *ngIf="i > 0 && rowHasVitalData(i - 1)" type="button"
+                class="btn btn-link btn-sm vital-copy-from-above p-0 ml-2" (click)="copyFromRowAbove(i, $event)"
+                [attr.title]="'VitalDataSheet.CopyFromAbove'" [attr.aria-label]="'VitalDataSheet.CopyFromAbove'">
+                <mat-icon class="vital-copy-icon">content_copy</mat-icon>
+              </button>
+            </div>
+          </td>
+          <td *ngFor="let col of vitalColumns" class="vital-sheet-td vital-sheet-cell">
+            <input type="text" class="form-control form-control-sm vital-sheet-input"
+              [formControl]="rowsArray.at(i).get(col.key)"
+              [ngClass]="{ 'invalid-vital-value': isValueOutOfRange(col.key, rowsArray.at(i).get(col.key)?.value) }"
+              (blur)="onVitalValueBlur(i)" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 d-flex justify-content-end">
+  <button class="btn btn-add professional-btn mr-2" type="button" (click)="onSave()">
+    <span translate>VitalDataSheet.Save</span>
+  </button>
+  <button class="btn btn-add professional-btn" type="button" (click)="onPrintAll()">
+    <span translate>VitalDataSheet.PrintAll</span>
+  </button>
+  <button type="button" class="btn btn-add professional-btn ml-2" (click)="onSaveAndPrint()">
+    <span translate>VitalDataSheet.SaveAndPrint</span>
+  </button>
+</div>

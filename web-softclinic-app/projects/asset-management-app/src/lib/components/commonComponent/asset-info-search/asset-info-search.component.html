@@ -1,0 +1,32 @@
+<div class="form-row" id="patientInfoSearch">
+  <div class="col-md-12">
+    <div class="form-row height50">
+      <div class="form-block">
+        <div class="form-serch">
+          <ng-template #rt1 let-r="result" let-t="t">
+            <ngb-highlight [result]="r.code" [term]="t"></ngb-highlight>,&nbsp;
+            <ngb-highlight [result]="r.displayName" [term]="t"></ngb-highlight>
+          </ng-template>
+          <input #searchInput #searchinstance="ngbTypeahead" type="search" class="form-control"
+            placeholder="Double Click To Open Asset" [(ngModel)]="assetDTO.name" [inputFormatter]="formatter"
+            (keyup)="keyupFunc($event)" (selectItem)="onSearchSelection($event)" (dblclick)="assetOnclick(assetDetail)"
+            [ngbTypeahead]="filtersearch" (focus)="focus$.next($event.target.value)"
+            (click)="click$.next($event.target.value)" name="assetId" [resultTemplate]="rt1"
+            (input)="InputData($event.target.value)" (touchstart)="handleTouchStart($event, assetDetail)"
+            [disabled]="isDisabled" />
+          <button type="submit"><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #assetDetail let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <label class="modal-title" translate>assetManagement.assetList</label>
+      <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <asset-list (onAssetSelect)="onAssetSelect($event)"></asset-list>
+    </div>
+  </ng-template>

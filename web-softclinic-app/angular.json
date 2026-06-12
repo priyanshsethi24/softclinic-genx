@@ -1,0 +1,1199 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": "2aafb591-421a-4bde-a3c5-4b8efd452811"
+  },
+  "version": 1,
+  "newProjectRoot": "projects",
+  "defaultProject": "web-softclinic-app",
+  "projects": {
+    "web-softclinic-app": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "sass"
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/web-softclinic-app",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "src/tsconfig.app.json",
+            "aot": true,
+            "assets": [
+              "src/favicon.ico",
+              {
+                "glob": "all.css.map",
+                "input": "src/assets",
+                "output": "/"
+              },
+              "src/assets/images",
+              "src/assets/locales",
+              "src/assets/vendor",
+              "src/environments/env.js",
+              "src/web.config",
+              "src/firebase-messaging-sw.js",
+              "src/manifest.json",
+              "src/header.html",
+              "src/footer.html",
+              {
+                "glob": "pdf*.js",
+                "input": "./node_modules/pdfjs-dist/build",
+                "output": "./assets/pdfjs/"
+              }
+            ],
+            "styles": [
+              "src/styles.scss",
+              "./node_modules/font-awesome/scss/font-awesome.scss",
+              "./node_modules/@flaticon/flaticon-uicons/css/all/all.css",
+              "./node_modules/material-design-icons-iconfont/dist/material-design-icons.css"
+            ],
+            "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js",
+              "./node_modules/popper.js/dist/umd/popper.min.js",
+              "./node_modules/bootstrap/dist/js/bootstrap.min.js",
+              "./node_modules/slick-carousel/slick/slick.min.js",
+              "./node_modules/mammoth/mammoth.browser.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                },
+                {
+                  "replace": "src/environments/env.js",
+                  "with": "src/environments/env.prod.js"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": true,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": true,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "100mb",
+                  "maximumError": "100mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ]
+            },
+            "staging": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                },
+                {
+                  "replace": "src/environments/env.js",
+                  "with": "src/environments/env-staging.js"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": true,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": true,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "20mb",
+                  "maximumError": "20mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ]
+            },
+            "fastdev": {
+              "tsConfig": "src/tsconfig-fastdev.app.json"
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "web-softclinic-app:build",
+            "port": 8000,
+            "proxyConfig": "proxy.config.json",
+            "poll": 2000,
+            "watch": true
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "web-softclinic-app:build:production"
+            },
+            "staging": {
+              "browserTarget": "web-softclinic-app:build:staging"
+            },
+            "fastdev": {
+              "browserTarget": "web-softclinic-app:build:fastdev"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "web-softclinic-app:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "src/tsconfig.spec.json",
+            "karmaConfig": "src/karma.conf.js",
+            "styles": [
+              "./node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "./node_modules/ngx-bootstrap/datepicker/bs-datepicker.css",
+              "./node_modules/@flaticon/flaticon-uicons/css/all/all.css",
+              "src/styles.sass"
+            ],
+            "scripts": {
+              "fix-memory-limit": "cross-env LIMIT=2048 increase-memory-limit"
+            },
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              "web.config"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "src/tsconfig.app.json",
+              "src/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "web-softclinic-app-e2e": {
+      "root": "e2e/",
+      "projectType": "application",
+      "prefix": "",
+      "architect": {
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "e2e/protractor.conf.js",
+            "devServerTarget": "web-softclinic-app:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "web-softclinic-app:serve:production"
+            }
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": "e2e/tsconfig.e2e.json",
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "common-service-app": {
+      "projectType": "library",
+      "root": "projects/common-service-app",
+      "sourceRoot": "projects/common-service-app/src",
+      "prefix": "cmn",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/common-service-app/tsconfig.lib.json",
+            "project": "projects/common-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/common-service-app/src/test.ts",
+            "tsConfig": "projects/common-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/common-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/common-service-app/tsconfig.lib.json",
+              "projects/common-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "opd-service-app": {
+      "projectType": "library",
+      "root": "projects/opd-service-app",
+      "sourceRoot": "projects/opd-service-app/src",
+      "prefix": "opd",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/opd-service-app/tsconfig.lib.json",
+            "project": "projects/opd-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/opd-service-app/src/test.ts",
+            "tsConfig": "projects/opd-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/opd-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/opd-service-app/tsconfig.lib.json",
+              "projects/opd-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "dashboard-app": {
+      "projectType": "library",
+      "root": "projects/dashboard-app",
+      "sourceRoot": "projects/dashboard-app/src",
+      "prefix": "widget",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/dashboard-app/tsconfig.lib.json",
+            "project": "projects/dashboard-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/dashboard-app/src/test.ts",
+            "tsConfig": "projects/dashboard-app/tsconfig.spec.json",
+            "karmaConfig": "projects/dashboard-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/dashboard-app/tsconfig.lib.json",
+              "projects/dashboard-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "patient-service-app": {
+      "projectType": "library",
+      "root": "projects/patient-service-app",
+      "sourceRoot": "projects/patient-service-app/src",
+      "prefix": "psa",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/patient-service-app/tsconfig.lib.json",
+            "project": "projects/patient-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/patient-service-app/src/test.ts",
+            "tsConfig": "projects/patient-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/patient-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/patient-service-app/tsconfig.lib.json",
+              "projects/patient-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "patient-relationship-management-app": {
+      "projectType": "library",
+      "root": "projects/patient-relationship-management-app",
+      "sourceRoot": "projects/patient-relationship-management-app/src",
+      "prefix": "prm",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/patient-relationship-management-app/tsconfig.lib.json",
+            "project": "projects/patient-relationship-management-app/ng-package.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/patient-relationship-management-app/tsconfig.lib.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "user-service-app": {
+      "projectType": "library",
+      "root": "projects/user-service-app",
+      "sourceRoot": "projects/user-service-app/src",
+      "prefix": "user",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/user-service-app/tsconfig.lib.json",
+            "project": "projects/user-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/user-service-app/src/test.ts",
+            "tsConfig": "projects/user-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/user-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/user-service-app/tsconfig.lib.json",
+              "projects/user-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "hr-service-app": {
+      "projectType": "library",
+      "root": "projects/hr-service-app",
+      "sourceRoot": "projects/hr-service-app/src",
+      "prefix": "hr",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/hr-service-app/tsconfig.lib.json",
+            "project": "projects/hr-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/hr-service-app/src/test.ts",
+            "tsConfig": "projects/hr-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/hr-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/hr-service-app/tsconfig.lib.json",
+              "projects/hr-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "pharmacy-service-app": {
+      "projectType": "library",
+      "root": "projects/pharmacy-service-app",
+      "sourceRoot": "projects/pharmacy-service-app/src",
+      "prefix": "pharmacy",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/pharmacy-service-app/tsconfig.lib.json",
+            "project": "projects/pharmacy-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/pharmacy-service-app/src/test.ts",
+            "tsConfig": "projects/pharmacy-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/pharmacy-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/pharmacy-service-app/tsconfig.lib.json",
+              "projects/pharmacy-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "lab-service-app": {
+      "projectType": "library",
+      "root": "projects/lab-service-app",
+      "sourceRoot": "projects/lab-service-app/src",
+      "prefix": "lab",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/lab-service-app/tsconfig.lib.json",
+            "project": "projects/lab-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/lab-service-app/src/test.ts",
+            "tsConfig": "projects/lab-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/lab-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/lab-service-app/tsconfig.lib.json",
+              "projects/lab-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "inventory-service-app": {
+      "projectType": "library",
+      "root": "projects/inventory-service-app",
+      "sourceRoot": "projects/inventory-service-app/src",
+      "prefix": "invt",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/inventory-service-app/tsconfig.lib.json",
+            "project": "projects/inventory-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/inventory-service-app/src/test.ts",
+            "tsConfig": "projects/inventory-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/inventory-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/inventory-service-app/tsconfig.lib.json",
+              "projects/inventory-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "cpoe-service-app": {
+      "projectType": "library",
+      "root": "projects/cpoe-service-app",
+      "sourceRoot": "projects/cpoe-service-app/src",
+      "prefix": "cpoe",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/cpoe-service-app/tsconfig.lib.json",
+            "project": "projects/cpoe-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/cpoe-service-app/src/test.ts",
+            "tsConfig": "projects/cpoe-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/cpoe-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/cpoe-service-app/tsconfig.lib.json",
+              "projects/cpoe-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "accounting-billing-service-app": {
+      "projectType": "library",
+      "root": "projects/accounting-billing-service-app",
+      "sourceRoot": "projects/accounting-billing-service-app/src",
+      "prefix": "acc",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/accounting-billing-service-app/tsconfig.lib.json",
+            "project": "projects/accounting-billing-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/accounting-billing-service-app/src/test.ts",
+            "tsConfig": "projects/accounting-billing-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/accounting-billing-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/accounting-billing-service-app/tsconfig.lib.json",
+              "projects/accounting-billing-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "notification-service-app": {
+      "projectType": "library",
+      "root": "projects/notification-service-app",
+      "sourceRoot": "projects/notification-service-app/src",
+      "prefix": "noti",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/notification-service-app/tsconfig.lib.json",
+            "project": "projects/notification-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/notification-service-app/src/test.ts",
+            "tsConfig": "projects/notification-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/notification-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/notification-service-app/tsconfig.lib.json",
+              "projects/notification-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "BusinessAccount-Service-app": {
+      "projectType": "library",
+      "root": "projects/business-account-service-app",
+      "sourceRoot": "projects/business-account-service-app/src",
+      "prefix": "bsa",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/business-account-service-app/tsconfig.lib.json",
+            "project": "projects/business-account-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/business-account-service-app/src/test.ts",
+            "tsConfig": "projects/business-account-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/business-account-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/business-account-service-app/tsconfig.lib.json",
+              "projects/business-account-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "pck-calendarview-app": {
+      "projectType": "library",
+      "root": "projects/pck-calendarview-app",
+      "sourceRoot": "projects/pck-calendarview-app/src",
+      "prefix": "calendar",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/pck-calendarview-app/tsconfig.lib.json",
+            "project": "projects/pck-calendarview-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/pck-calendarview-app/src/test.ts",
+            "tsConfig": "projects/pck-calendarview-app/tsconfig.spec.json",
+            "karmaConfig": "projects/pck-calendarview-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/pck-calendarview-app/tsconfig.lib.json",
+              "projects/pck-calendarview-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "utility-service-app": {
+      "projectType": "library",
+      "root": "projects/utility-service-app",
+      "sourceRoot": "projects/utility-service-app/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/utility-service-app/tsconfig.lib.json",
+            "project": "projects/utility-service-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/utility-service-app/src/test.ts",
+            "tsConfig": "projects/utility-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/utility-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/utility-service-app/tsconfig.lib.json",
+              "projects/utility-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "labintegration-app": {
+      "projectType": "library",
+      "root": "projects/labintegration-app",
+      "sourceRoot": "projects/labintegration-app/src",
+      "prefix": "lab",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/labintegration-app/tsconfig.lib.json",
+            "project": "projects/labintegration-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/labintegration-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/labintegration-app/src/test.ts",
+            "tsConfig": "projects/labintegration-app/tsconfig.spec.json",
+            "karmaConfig": "projects/labintegration-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/labintegration-app/tsconfig.lib.json",
+              "projects/labintegration-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "ipdservice-app": {
+      "projectType": "library",
+      "root": "projects/ipdservice-app",
+      "sourceRoot": "projects/ipdservice-app/src",
+      "prefix": "ipd",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/ipdservice-app/tsconfig.lib.json",
+            "project": "projects/ipdservice-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ipdservice-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/ipdservice-app/src/test.ts",
+            "tsConfig": "projects/ipdservice-app/tsconfig.spec.json",
+            "karmaConfig": "projects/ipdservice-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/ipdservice-app/tsconfig.lib.json",
+              "projects/ipdservice-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "reportviewer-app": {
+      "projectType": "library",
+      "root": "projects/reportviewer-app",
+      "sourceRoot": "projects/reportviewer-app/src",
+      "prefix": "rpv",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/reportviewer-app/tsconfig.lib.json",
+            "project": "projects/reportviewer-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/reportviewer-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/reportviewer-app/src/test.ts",
+            "tsConfig": "projects/reportviewer-app/tsconfig.spec.json",
+            "karmaConfig": "projects/reportviewer-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/reportviewer-app/tsconfig.lib.json",
+              "projects/reportviewer-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "softcath-nic-app": {
+      "projectType": "library",
+      "root": "projects/softcath-nic-app",
+      "sourceRoot": "projects/softcath-nic-app/src",
+      "prefix": "nic",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/softcath-nic-app/tsconfig.lib.json",
+            "project": "projects/softcath-nic-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/softcath-nic-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/softcath-nic-app/src/test.ts",
+            "tsConfig": "projects/softcath-nic-app/tsconfig.spec.json",
+            "karmaConfig": "projects/softcath-nic-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/softcath-nic-app/tsconfig.lib.json",
+              "projects/softcath-nic-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "insurance-service-app": {
+      "projectType": "library",
+      "root": "projects/insurance-service-app",
+      "sourceRoot": "projects/insurance-service-app/src",
+      "prefix": "ins",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/insurance-service-app/tsconfig.lib.json",
+            "project": "projects/insurance-service-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/insurance-service-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/insurance-service-app/src/test.ts",
+            "tsConfig": "projects/insurance-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/insurance-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/insurance-service-app/tsconfig.lib.json",
+              "projects/insurance-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "asset-management-app": {
+      "projectType": "library",
+      "root": "projects/asset-management-app",
+      "sourceRoot": "projects/asset-management-app/src",
+      "prefix": "asset",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/asset-management-app/tsconfig.lib.json",
+            "project": "projects/asset-management-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/asset-management-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/asset-management-app/src/test.ts",
+            "tsConfig": "projects/asset-management-app/tsconfig.spec.json",
+            "karmaConfig": "projects/asset-management-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/asset-management-app/tsconfig.lib.json",
+              "projects/asset-management-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "common-module-service-app": {
+      "projectType": "library",
+      "root": "projects/common-module-service-app",
+      "sourceRoot": "projects/common-module-service-app/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/common-module-service-app/tsconfig.lib.json",
+            "project": "projects/common-module-service-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/common-module-service-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/common-module-service-app/src/test.ts",
+            "tsConfig": "projects/common-module-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/common-module-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/common-module-service-app/tsconfig.lib.json",
+              "projects/common-module-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "maintenance-management-service-app": {
+      "projectType": "library",
+      "root": "projects/maintenance-management-service-app",
+      "sourceRoot": "projects/maintenance-management-service-app/src",
+      "prefix": "maintenance",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/maintenance-management-service-app/tsconfig.lib.json",
+            "project": "projects/maintenance-management-service-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/maintenance-management-service-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/maintenance-management-service-app/src/test.ts",
+            "tsConfig": "projects/maintenance-management-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/maintenance-management-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/maintenance-management-service-app/tsconfig.lib.json",
+              "projects/maintenance-management-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "complaint-service-app": {
+      "projectType": "library",
+      "root": "projects/complaint-service-app",
+      "sourceRoot": "projects/complaint-service-app/src",
+      "prefix": "complaint",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/complaint-service-app/tsconfig.lib.json",
+            "project": "projects/complaint-service-app/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/complaint-service-app/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/complaint-service-app/src/test.ts",
+            "tsConfig": "projects/complaint-service-app/tsconfig.spec.json",
+            "karmaConfig": "projects/complaint-service-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/complaint-service-app/tsconfig.lib.json",
+              "projects/complaint-service-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "overall-dashboard-app": {
+      "projectType": "library",
+      "root": "projects/overall-dashboard-app",
+      "sourceRoot": "projects/overall-dashboard-app/src",
+      "prefix": "overall",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/overall-dashboard-app/tsconfig.lib.json",
+            "project": "projects/overall-dashboard-app/ng-package.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/overall-dashboard-app/tsconfig.lib.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    },
+    "queue-management-app": {
+      "projectType": "library",
+      "root": "projects/queue-management-app",
+      "sourceRoot": "projects/queue-management-app/src",
+      "prefix": "qm",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/queue-management-app/tsconfig.lib.json",
+            "project": "projects/queue-management-app/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/queue-management-app/src/test.ts",
+            "tsConfig": "projects/queue-management-app/tsconfig.spec.json",
+            "karmaConfig": "projects/queue-management-app/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/queue-management-app/tsconfig.lib.json",
+              "projects/queue-management-app/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

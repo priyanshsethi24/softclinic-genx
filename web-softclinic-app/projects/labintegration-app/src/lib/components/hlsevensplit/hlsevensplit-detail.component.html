@@ -1,0 +1,271 @@
+<general-page-title heading="AdditiveFixative.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [formGroup]="formGroup" serviceName="labintegrationserviceUrl"
+                                    [module]="module" [code]="item.code" [submitted]="submitted"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" [formGroup]="formGroup" [selected]="item.status"
+                                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #MachineTypeDDL value="id" title="name" [selected]="item.machineTypeId"
+                                    (selectionChange)="onNameSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Name']" [lableinputmask]="'hlsevensplit.Name'"
+                                    name="hlsevensplit_Name" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #MachineTypeListData value="id" title="name" [dataSource]="deviceType"
+                                    [selected]="item.interfaceType" (selectionChange)="onMachineTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['MachineType']"
+                                    [lableinputmask]="'hlsevensplit.machineType'" name="hlsevensplit_machineType"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <mat-radio-group #radioGroup="matRadioGroup" formControlName="radio"
+                                    [(ngModel)]="framSelected" (change)="onFrameChange($event)">
+                                    <mat-radio-button value="Format1" [checked]="true">
+                                        <label for="Formatone" translate>hlsevensplit.Frame1</label>
+                                    </mat-radio-button>
+                                    &nbsp;
+                                    <mat-radio-button value="Format2">
+                                        <label for="Formattwo" translate>hlsevensplit.Frame2</label>
+                                    </mat-radio-button>&nbsp;
+
+                                    <mat-radio-button value="Other">
+                                        <label for="Formatthree" translate>hlsevensplit.Format</label>
+                                    </mat-radio-button>&nbsp;
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="framSelected=='Format1'">
+                        <div class=" col-md-6">
+                            <div class="main-card mb-3 card">
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <div class="position-relative form-group hissevenspit">
+
+                                                <gc-mat-textarea [fControl]="formGroup.controls['formateone']"
+                                                    [fieldText]="'forma1'" [fieldValue]="item.forma1"
+                                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                                    [lableinputmask]="'hlsevensplit.Frame1'" name="hlsevensplit_Frame1"
+                                                    [maxLength]="2000" [isRequired]="true">
+                                                </gc-mat-textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="framSelected=='Format2'">
+                        <div class=" col-md-6">
+                            <div class="main-card mb-3 card">
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <div class="position-relative form-group hissevenspit">
+
+                                                <gc-mat-textarea [fControl]="formGroup.controls['formatetwo']"
+                                                    [fieldText]="'forma2'" [fieldValue]="item.forma2"
+                                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                                    [lableinputmask]="'hlsevensplit.Frame2'" name="hlsevensplit_Frame2"
+                                                    [maxLength]="2000" [isRequired]="true">
+                                                </gc-mat-textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="framSelected=='Other'">
+                        <div class=" col-md-12">
+                            <div class="main-card mb-3 card">
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['SampleNoPosition']"
+                                                    [fieldText]="'sampleNoPosition'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.sampleNoPosition"
+                                                    [lableinputmask]="'hlsevensplit.SampleNoPosition'"
+                                                    name="hlsevensplit_SampleNoPosition" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TestSplit']"
+                                                    [fieldText]="'testSplit'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.testSplit"
+                                                    [lableinputmask]="'hlsevensplit.testSplit'"
+                                                    name="hlsevensplit_testSplit" [maxLength]="50" [inputType]="'text'"
+                                                    [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TestNoPosition']"
+                                                    [fieldText]="'testNoPosition'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.testNoPosition"
+                                                    [lableinputmask]="'hlsevensplit.testNoPosition'"
+                                                    name="hlsevensplit_testNoPosition" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TestNoSplitPosition']"
+                                                    [fieldText]="'testNoSplitPosition'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.testNoSplitPosition"
+                                                    [lableinputmask]="'hlsevensplit.testNoSplitPosition'"
+                                                    name="hlsevensplit_testNoSplitPosition" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['ResultNoPosition']"
+                                                    [fieldText]="'resultNoPosition'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.resultNoPosition"
+                                                    [lableinputmask]="'hlsevensplit.ResultNoPosition'"
+                                                    name="hlsevensplit_ResultNoPosition" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TestNameSplitPosition']"
+                                                    [fieldText]="'testNameSplitPosition'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.testNameSplitPosition"
+                                                    [lableinputmask]="'hlsevensplit.TestNameSplitPosition'"
+                                                    name="hlsevensplit_TestNameSplitPosition" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['MaxResultLength']"
+                                                    [fieldText]="'maxResultLength'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.maxResultLength"
+                                                    [lableinputmask]="'hlsevensplit.MaxResultLength'"
+                                                    name="hlsevensplit_MaxResultLength" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TestNameSplit']"
+                                                    [fieldText]="'testNameSplit'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.testNameSplit"
+                                                    [lableinputmask]="'hlsevensplit.testNameSplit'"
+                                                    name="hlsevensplit_testNameSplit" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-4">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['SampleSplit']"
+                                                    [fieldText]="'samplesplit'"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [fieldValue]="HL7Result.samplesplit"
+                                                    [lableinputmask]="'hlsevensplit.sampleSplit'"
+                                                    name="hlsevensplit_sampleSplit" [maxLength]="50"
+                                                    [inputType]="'text'" [isRequired]="false">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

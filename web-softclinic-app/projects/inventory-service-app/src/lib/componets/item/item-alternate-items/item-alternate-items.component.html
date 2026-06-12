@@ -1,0 +1,79 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-8">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <gc-mat-inline-editable-table #AlternateTable [createButton]="true"
+                            (onCreateClick)="addAlternateitem()">
+                            <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno"
+                                orderBy="srNo" [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+                            </gc-mat-inline-editable-table-text-column> -->
+                            <gc-mat-inline-editable-table-custom-column column-title="AccAlternateItems.ItemName"
+                                bind="alternateItemCode" [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                    <span *ngIf="!editMode">{{getAlternateItemName(row.alternateItemCode)}} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.alternateItemCode" name="row_alternateItemCode">
+                                            <mat-option *ngFor="let data of AlternateItemData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <form [formGroup]="itemalternateitemformGroup" class="needs-validation">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="row mb-20">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #storageCondtionCodeDDL [selected]="item.storageCondtionCode"
+                                            value="id" title="name"
+                                            (selectionChange)="onstorageCondtionCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemalternateitemformGroup.controls['StorageCondtionCode']"
+                                            [showError]="submitted"
+                                            [lableinputmask]="'StockingParameter.StorageCondition'"
+                                            name="StockingParameter_StorageCondition" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textarea
+                                            [fControl]="itemalternateitemformGroup.controls['StorageCondtionDiscription']"
+                                            [fieldText]="'storageCondtionDiscription'"
+                                            [fieldValue]="item.storageCondtionDiscription"
+                                            (onTextValueChange)="onTextAreaValueChange($event)"
+                                            [patternValidationMsg]="'Common.OnlyAlphaNumeric'"
+                                            [MaxLengthValidationMsg]="'Common.MaxLengthValidation300'"
+                                            [lableinputmask]="'StockingParameter.SpecialInsrtuction'"
+                                            name="StockingParameter_SpecialInsrtuction" [isRequired]="false"
+                                            [maxLength]="300">
+                                        </gc-mat-textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

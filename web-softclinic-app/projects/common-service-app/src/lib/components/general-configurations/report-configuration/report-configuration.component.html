@@ -1,0 +1,58 @@
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="false" [listName]="tableListName">
+    <gc-text-column column-title="Common.Name" bind="name" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.reportCss" bind="reportCss" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.templateFormate" bind="templateFormate" [visible]=true
+        [columnWidth]="common.maxWidth"> </gc-text-column>
+</gc-mat-table>
+
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+        <form [formGroup]="PaperSettingformgroup" class="needs-validation">
+            <div class="row mb-20">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="itemPaper.name" [inputType]="'text'" [lableinputmask]="'Common.Name'"
+                                    name="name" [isRequired]="false" [canDisable]="itemPaper.id">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <gc-mat-textarea class="col-md-12" [fControl]="PaperSettingformgroup.controls['reportCss']"
+                            [fieldText]="'reportCss'" [fieldValue]="itemPaper.reportCss"
+                            (onTextValueChange)="onTextAreaValueChange($event)" [lableinputmask]="'Common.reportCss'"
+                            name="cssBody" [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="position-relative form-group">
+                                <label for="htmlBody" translate>Common.templateFormate</label>
+                                <angular-editor [ngModelOptions]="{standalone: true}"
+                                    [(ngModel)]="itemPaper.templateFormate" name="htmlBody" [config]="config">
+                                </angular-editor>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal-footer-fixed" style="padding-bottom:1.5em;">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="OnPrintSave($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="OnPrintCancel()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

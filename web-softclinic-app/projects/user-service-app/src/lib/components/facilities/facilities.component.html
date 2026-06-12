@@ -1,0 +1,140 @@
+<div class="table-responsive">
+    <gc-mat-inline-editable-table #stateTable [deleteButton]="false" [editButton]="false" [showActionColumn]="false"
+        (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+
+        <gc-mat-inline-editable-table-custom-column column-title="Feature.FacilityName" bind="displayName"
+            [isEditable]=false>
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode" style="font-size: 13px;">{{row.name}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="UserRole.RoleName" bind="assignRole">
+            <ng-template let-row="row">
+                <div class="role-display-container">
+                    <div class="role-chips-wrapper" *ngIf="row.assignRole && row.assignRole.length > 0">
+                        <span class="role-chip" *ngFor="let role of row.assignRole.slice(0, 2)">
+                            {{role.item_text}}
+                            <mat-icon class="remove-icon" (click)="removeRole(row, role)">close</mat-icon>
+                        </span>
+                        <span class="role-chip more-chip" *ngIf="row.assignRole.length > 2" (click)="viewAllRoles(row)">
+                            +{{row.assignRole.length - 2}}
+                        </span>
+                    </div>
+                    <button mat-button class="manage-roles-btn" (click)="openRoleSelector(row)">
+                        <mat-icon>{{row.assignRole?.length > 0 ? 'edit' : 'add'}}</mat-icon>
+                        {{row.assignRole?.length > 0 ? 'Manage Roles' : 'Add Roles'}}
+                    </button>
+                </div>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="Feature.SelectAll" bind="selectAll"
+            [enableCheckBox]="true">
+            <ng-template let-row="row">
+                <mat-checkbox [checked]="row.selectAll" (change)="selectClick(row)" color="primary">
+                </mat-checkbox>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="Common.Edit" bind="edit">
+            <ng-template let-row="row">
+                <button class="btn btn-primary" translate (click)="editUserRole(row)" [disabled]="editButtonEnable">
+                    Common.Edit
+                </button>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+    </gc-mat-inline-editable-table>
+</div>
+
+<!-- Role Selection Modal -->
+<ng-template #roleModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">
+            <mat-icon style="vertical-align: middle; margin-right: 8px;">assignment</mat-icon>
+            <span>Select Roles</span>
+        </h5>
+        <button type="button" class="close" (click)="modal.dismiss()">
+            <span>&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="select-all-container" style="padding: 10px; border-bottom: 1px solid #ddd;">
+            <mat-checkbox [checked]="isAllSelected()" (change)="selectAllRoles($event)" color="primary">
+                <strong>Select All</strong>
+            </mat-checkbox>
+        </div>
+        <div class="role-selection-list">
+            <mat-selection-list [(ngModel)]="selectedRoles" [compareWith]="compareRoleById">
+                <mat-list-option *ngFor="let role of roleData" [value]="role"
+                    checkboxPosition="before">
+                    {{role.item_text}}
+                </mat-list-option>
+            </mat-selection-list>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">
+            <span translate>Common.Cancel</span>
+        </button>
+        <button type="button" class="btn btn-primary" (click)="saveRoles()">
+            <span translate>Common.Save</span>
+        </button>
+    </div>
+</ng-template>
+
+<!-- View All Roles Modal -->
+<ng-template #viewRolesModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">
+            <mat-icon style="vertical-align: middle; margin-right: 8px;">visibility</mat-icon>
+            <span>All Selected Roles</span>
+        </h5>
+        <button type="button" class="close" (click)="modal.dismiss()">
+            <span>&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="view-roles-list">
+            <div class="view-role-item" *ngFor="let role of viewRolesList">
+                <mat-icon class="role-icon">check_circle</mat-icon>
+                <span>{{role.item_text}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="modal.close()">
+            <span translate>Common.Close</span>
+        </button>
+    </div>
+</ng-template>
+
+<!-- <ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Common.ViewMember</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-60">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <user-user-role-edit></user-user-role-edit>
+                </div>
+            </div>
+        </perfect-scrollbar>
+        <div class="card-footer">
+            <div class="form-row">
+                <div class="col-md-12 align-right">
+                    <button class="btn btn-add  professional-btn mr-2" type="button">
+                        <label translate> Common.Cancel</label>
+                    </button>
+                     <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="cancel()">
+            </gc-general-cancel-button>
+</div>
+</div>
+</div>
+</div>
+</ng-template> -->

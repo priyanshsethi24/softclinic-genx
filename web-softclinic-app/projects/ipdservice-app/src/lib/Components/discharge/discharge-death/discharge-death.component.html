@@ -1,0 +1,108 @@
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf='item'>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="declarationDate" [inputvalue]="item.declarationDate"
+                            [fControl]="formGroup.controls['declarationDate']"
+                            (onDateValueChange)="onDateChange($event,'declarationDate')"
+                            [lableinputmask]="'PatientDischarge.DeclarationDate'"
+                            name="PatientDischarge_DeclarationDate" [isRequired]="isExpiredDeath">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-time id="declarationTime" [fieldText]="'declarationTime'"
+                            [fControl]="formGroup.controls['declarationTime']" [fieldValue]="item.declarationTime"
+                            (onTimeValueChange)="onTimeValueChange($event)"
+                            [lableinputmask]="'PatientDischarge.DeclarationTime'" [isRequired]="isExpiredDeath">
+                        </gc-mat-time>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #doctorData cssClass="form-control" [selected]="item.declaredBy"
+                            [fControl]="formGroup.controls['declaredBy']"
+                            (selectionChange)="onDeclaredbySelectedChange($event)" value="id" title="name"
+                            [isRequired]="isExpiredDeath" [showSelectOption]=true
+                            [lableinputmask]="'PatientDischarge.DeclaredBy'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group d-inline-flex mt-4">
+                        <label class="Deathcertificate-lable" for="deathCertificate"
+                            translate>PatientDischarge.DeathCertificate</label>: &nbsp;&nbsp;
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="isDeathCertificateIssued" class="custom-control-input"
+                                (change)="isroutinevisitChanged(item)"
+                                [checked]="item.isDeathCertificateIssued" /><label for="isDeathCertificateIssued"
+                                class="custom-control-label form-check-label" translate>PatientDischarge.Issued</label>
+                        </div>
+                        <div *ngIf="formGroup.get('isDeathCertificateIssued')?.errors?.required && formGroup.get('isDeathCertificateIssued')?.touched"
+                            class="invalid-feedback d-block">
+                            <small class="text-danger" translate>Common.Required</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <label for="SentTo" translate>PatientDischarge.SentToMortuary</label>: &nbsp;&nbsp;
+                    <mat-radio-group [(ngModel)]="item.isMortuary" #radioGroup="matRadioGroup"
+                        name="item_sentToMortuary" [ngModelOptions]="{ standalone: true }">
+                        <mat-radio-button value="Yes" (change)="onreferredtoChange($event)">
+                            <label translate>Common.Yes</label>
+                        </mat-radio-button>
+                        &nbsp;
+                        <mat-radio-button value="No" (change)="onreferredtoChange($event)">
+                            <label translate>Common.No</label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <!--<div class="col-md-6 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <div style="padding: 10px;">
+                            <gc-mask-date-input [fControl]="formGroup.controls['DeclarationDate']"
+                                (onDateValueChange)="onDeclarationDateChange($event,'eclarationDate')">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <label for="ReasonForDeath" class="greybox" translate>PatientDischarge.ReasonForDeath</label>
+                    <div class="main-card mb-3 card">
+                        <div class="position-relative form-group">
+                            <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="10"
+                                [ngModelOptions]="{standalone: true}" [formGroup]="formGroup" maxlength="500"
+                                type="text" class="form-control border-top-1 referral-border-top-1" id="ReasonForDeath"
+                                [(ngModel)]="item.reasonForDeath"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <label for="remarks" class="greybox" translate>Cancellation.Remarks</label>
+                    <div class="main-card mb-3 card">
+                        <div class="position-relative form-group">
+                            <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="10"
+                                [ngModelOptions]="{standalone: true}" [formGroup]="formGroup" maxlength="500"
+                                type="text" class="form-control border-top-1 referral-border-top-1" id="Remarks"
+                                [(ngModel)]="item.remarks"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>

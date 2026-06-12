@@ -1,0 +1,31 @@
+<general-page-title class="mobile-title-head" heading="Location.Title" [createButton]="false"
+  (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+  <button type="button" class="btn btn-add professional-btn" (click)="create()">
+    <mat-icon class="btn-icon">add</mat-icon>
+    <span class="font-weight-bold" translate>Common.AddNew</span>
+  </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [listName]="tableListName">
+  <gc-text-column column-title="Location.LocationCode" bind="code" orderBy="code" serviceName="commonserviceodataurl"
+    controllerRoute="/locations" [isDefaultColumn]=true [visible]=true></gc-text-column>
+  <gc-text-column column-title="Common.Name" bind="displayName" orderBy="displayName"
+    serviceName="commonserviceodataurl" controllerRoute="/locations" [isDefaultColumn]=true [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="Location.LocationType" bind="locationTypeId" orderBy="locationTypeId"
+    serviceName="commonserviceurl" controllerRoute="/general/enumsbytype/LocationType" [isDefaultColumn]=true
+    [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="Location.ParentLocation" bind="parentName" [isDefaultColumn]=false [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+    [visible]=true></gc-text-column>
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+  <cmn-locations-detail [item]="item" (closeModal)="OnModalContentClose()"></cmn-locations-detail>
+</ng-template>

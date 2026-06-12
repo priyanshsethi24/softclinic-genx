@@ -1,0 +1,168 @@
+<general-page-title [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card client-name-section">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ClientId']" [fieldText]="'ClientId'"
+                                    (onTextValueChange)="onTextValueChange($event)" [fieldValue]="item.ClientId"
+                                    [lableinputmask]="'Clientname.Clientid'" name="Clientname_Clientid"
+                                    [canDisable]="true" [maxLength]="50" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="religion" translate>EmployeeMoreInfo.Religion</label> -->
+                                <gc-mat-select #AllowedGrantTypes value="id" title="name"
+                                    [selected]="item.AllowedGrantTypes"
+                                    [fControl]="formGroup.controls['AllowedGrantTypes']"
+                                    (selectionChange)="onAllowedGrantTypesSelection($event)" cssClass="form-control"
+                                    [lableinputmask]="'Clientname.AllowedGrantTypes'"
+                                    name="Clientname_AllowedGrantTypes" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ClientSecrets']"
+                                    [fieldText]="'ClientSecrets'" (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.ClientSecrets" [lableinputmask]="'Clientname.ClientSecrets'"
+                                    name="Clientname_ClientSecrets" [maxLength]="50" [isRequired]="true"
+                                    [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="religion" translate>EmployeeMoreInfo.Religion</label> -->
+                                <gc-mat-select #scopes value="id" title="name"
+                                    [fControl]="formGroup.controls['AllowedScopes']" [selected]="item.AllowedScopes"
+                                    (selectionChange)="onAllowedScopesSelection($event)" cssClass="form-control"
+                                    [lableinputmask]="'Clientname.AllowedScopes'" name="Clientname_AllowedScopes"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #RefreshTokenUsage value="id" title="name"
+                                    [fControl]="formGroup.controls['RefreshTokenUsage']"
+                                    [selected]="item.RefreshTokenUsage"
+                                    (selectionChange)="onRefreshTokenUsageSelection($event)" cssClass="form-control"
+                                    [lableinputmask]="'Clientname.RefreshTokenUsage '"
+                                    name="Clientname_RefreshTokenUsage " [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['AccessTokenLifetime']"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.AccessTokenLifetime" [fieldText]="'AccessTokenLifetime'"
+                                    [lableinputmask]="'Clientname.AccessTokenLifetime'"
+                                    name="Clientname_AccessTokenLifetime" [maxLength]="50" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #RefreshTokenExpiration value="id" title="name"
+                                    [fControl]="formGroup.controls['RefreshTokenExpiration']"
+                                    (selectionChange)="onRefreshTokenExpirationSelection($event)"
+                                    [selected]="item.RefreshTokenExpiration" cssClass="form-control"
+                                    [lableinputmask]="'Clientname.RefreshTokenExpiration '"
+                                    name="Clientname_RefreshTokenExpiration " [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['AbsoluteRefreshTokenLifetime']"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.AbsoluteRefreshTokenLifetime"
+                                    [fieldText]="'AbsoluteRefreshTokenLifetime'"
+                                    [lableinputmask]="'Clientname.AbsoluteRefreshTokenLifetime'"
+                                    name="Clientname_AbsoluteRefreshTokenLifetime" [maxLength]="50" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row" *ngIf="nameHide">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="position-relative form-group">
+                                    <label for="chiefComplaints" [ngClass]="{
+                                        'asterisk_input': nameHide
+                                      }" translate>SoapNoteChiefComplaints.Roll</label>
+                                    <input #instance="ngbTypeahead" formControlName="Roll" placeholder="{{
+                        translationService.translate('SoapNoteChiefComplaints.chiefComplaint')
+                      }}" [ngClass]="{'is-invalid': submitted && f.Roll.errors }"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="rollName" [ngbTypeahead]="search" [(ngModel)]="item.selectedrollName"
+                                        name="item_selectedrollName" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                        (selectItem)="onClientchange($event)" (blur)="onClientBlur($event)"
+                                        (dblclick)="onCenclients($event)" />
+
+
+                                    <div *ngIf="submitted && f.Roll.errors" class="invalid-feedback">
+                                        <div *ngIf="f.Roll.errors.required">
+                                            <label translate>Clientname.Name</label>
+                                        </div>
+                                        <div *ngIf="f.Roll.errors.incorrect">
+                                            <label translate>Clientname.NameisInvalid</label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-row">
+                        <div class="col-md-3">
+                            <div class="position-relative form-group">
+                                <label for="AllowOfflineAccess" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="AllowOfflineAccess" class="custom-control-input"
+                                        (change)="onAllowOfflineAccessStatusChange(item)"
+                                        [checked]="item.AllowOfflineAccess" /><label for="AllowOfflineAccess"
+                                        class="custom-control-label form-check-label"
+                                        translate>Clientname.AllowOfflineAccess</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

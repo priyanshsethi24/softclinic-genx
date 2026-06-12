@@ -1,0 +1,102 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <div class="card-body">
+        <mat-tab-group class="multiline">
+          <mat-tab label="{{systemSetting}}">
+            <div class="row mx-auto">
+              <div class="col-md-12">
+                <mat-selection-list #list>
+                  <mat-list-option *ngFor="let item of settinglist" [value]="item.value" [selected]="item.selected"
+                    (click)="onAreaListControlChanged(list)">
+                    {{ item.name }}
+                  </mat-list-option>
+                </mat-selection-list>
+
+                <br />
+                <div class="card-footer">
+                  <div class="form-row">
+                    <div class="col-md-12 align-right">
+                      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="saveServiceSettings()">
+                        <label translate> Common.Save</label>
+                      </button>
+                      <button *ngIf="false" [attr.disabled]="isDisabled ? '' : null"
+                        class="btn btn-add professional-btn mr-2" type="submit" (click)="resetTenantData()">
+                        <label translate> Common.ResetTenantData</label>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+          <mat-tab label="{{ipSetting}}">
+            <form [formGroup]="formGroup">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+
+                  <div class="col-md-12 col-md-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <mat-radio-group [(ngModel)]="ipMainitem.status" #radioGroup="matRadioGroup"
+                        name="settlementItem.settlementDetail_settlementType" [ngModelOptions]="{ standalone: true }">
+                        <mat-radio-button value="Active" [checked]="true" (change)="radioChange('Active')">
+                          <label>Active</label>
+                        </mat-radio-button>
+                        &nbsp; &nbsp;<mat-radio-button value="Inactive" (change)="radioChange('Inactive')">
+                          <label>Inactive</label>
+                        </mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div clss="row">
+                <div class="col-md-6">
+                  <span class="mtextbox">{{translationService.translate("Common.ListOfIps")}}</span>
+                  <div class="w-100 patientregistration-wrpaer">
+                    <gc-mat-inline-editable-table #ipTable [createButton]="true" (onCreateClick)="additem()">
+
+                      <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                        [isEditable]=false [columnWidth]="commonMethod.inlineLargeWidth">
+                      </gc-mat-inline-editable-table-text-column>
+
+                      <gc-mat-inline-editable-table-custom-column column-title="Common.IPNumber" bind="ipAddress"
+                        [fControl]="IpList.controls['ipAddress']" [columnWidth]="commonMethod.inlineMaxWidth">
+                        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                          let-fControl="fControl">
+
+                          <span *ngIf="!editMode">{{ row.ipAddress }} </span>
+                          <div *ngIf="editMode" class="patientregistration-1">
+                            <mat-form-field appearance="outline">
+                              <input matInput name="ipAddress" [(ngModel)]="row.ipAddress" name="ipAddress"
+                                (change)="row.ipAddress=row.ipAddress.trim()" [formControl]="fControl">
+                            </mat-form-field>
+                            <div *ngIf="IpList.controls['ipAddress'].errors?.required"
+                              class="invalid-feedback showerror">
+                              <label translate> Common.Required </label>
+                            </div>
+                          </div>
+                          <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'ipAddress')}}</span>
+                        </ng-template>
+                      </gc-mat-inline-editable-table-custom-column>
+                    </gc-mat-inline-editable-table>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer" style="margin-bottom:20px">
+                <div class="form-row">
+                  <div class="col-md-12 align-right">
+                    <button class="btn btn-add professional-btn mr-2" type="submit" (click)="finalSave($event)">
+                      <label translate> Common.Save</label>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </mat-tab>
+        </mat-tab-group>
+      </div>
+    </div>
+  </div>
+</div>

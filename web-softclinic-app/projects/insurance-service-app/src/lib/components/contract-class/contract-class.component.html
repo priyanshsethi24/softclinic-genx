@@ -1,0 +1,27 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="d-flex justify-content-end mb-3">
+        <button id="import" class="btn btn-add professional-btn mr-2" type="submit">
+            <label translate> Common.Import</label>
+        </button>
+        <button id="new" class="btn btn-add professional-btn" type="submit" (click)="AddGroup()">
+            <label translate> Common.New</label>
+        </button>
+    </div>
+    <div class="row">
+        <gc-mat-table #listTable [actionColumnsList]="actionColumns" class="col-md-12"
+            (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+            <gc-text-column column-title="Insurance.ClassCode" bind="code" orderBy="code"
+                serviceName="insuranceserviceodataurl" controllerRoute="/contractclass" [isDefaultColumn]=true
+                [visible]=true></gc-text-column>
+            <gc-text-column column-title="Insurance.ClassName" bind="name" serviceName="insuranceserviceodataurl"
+                controllerRoute="/contractclass" orderBy="name" [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+                [visible]=true>
+            </gc-text-column>
+        </gc-mat-table>
+    </div>
+    <ng-template #ModelOpen let-close="close">
+        <ins-contract-class-details [item]="item" (closeModal)="OnModalContentClose()"></ins-contract-class-details>
+    </ng-template>
+</form>

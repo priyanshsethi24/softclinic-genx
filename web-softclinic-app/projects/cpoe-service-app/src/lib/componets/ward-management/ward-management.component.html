@@ -1,0 +1,449 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <div class="position-relative form-group">
+                    <label for="name" translate>BedMaster.BedNumber</label>
+                    <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead" formControlName="Name"
+                        placeholder="{{translationService.translate('BedMaster.BedNumber')}}"
+                        (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                        type="text" class=" form-control" id="bedName" [ngbTypeahead]="search"
+                        [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                        (selectItem)="onBedNumberchange($event)" />
+                    <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                        <div *ngIf="f.Name.errors.required">
+                            <label translate> BedMaster.bedNumberRequired </label>
+                        </div>
+                        <div *ngIf="f.Name.errors.mustMatch">
+                            <label translate> BedMaster.ValidBedNumber </label>
+                        </div>
+                    </div>
+                    <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="col-md-12 col-sm-12 col-xl-3 mt-4">
+                <div class="position-relative form-group">
+                    <button class="btn btn-secondary" type="submit" (click)="searchBed()">
+                        <label translate>Common.Search</label>
+                    </button>
+                </div>
+            </div> -->
+        </div>
+    </div>
+    <mat-card class="mb-3 mt-2">
+        <mat-card-content>
+            <div class="form-row mt-2">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #hospital [selected]="itemSearch.facilityId" value="id" title="name"
+                            [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                            [showSelectOption]="false" (selectionChange)="onFacilitySelection($event)"
+                            cssClass="form-control" [fControl]="formGroup.controls['facilityId']" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #ward cssClass="form-control" id="wardId"
+                            [fControl]="formGroup.controls['wardId']" [selected]="itemSearch.wardId"
+                            (selectionChange)="onWardSelection($event)" [dataSource]="wardData" value="id" title="name"
+                            name="wardId" [showSelectOption]=true [lableinputmask]="'AdmissionList.Ward'"
+                            name="AdmissionList_Ward" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #room cssClass="form-control" id="roomId"
+                            [fControl]="formGroup.controls['roomId']" [selected]="itemSearch.roomId"
+                            (selectionChange)="onRoomSelection($event)" value="id" title="name" name="roomId"
+                            [showSelectOption]=true [lableinputmask]="'AdmissionList.Room'" [dataSource]="roomData"
+                            name="AdmissionList_Room" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-1 mt-2">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-add professional-btn" type="submit" (click)="searchRoom($event)">
+                            <mat-icon class="btn-icon">search</mat-icon>
+                            <span translate>Common.Search</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="form-row">
+                        <div class="mr-3 mt-1 Patient-input-visibil">
+                            <img src="assets/images/avatars/reserved.png" style="width:30px; height: 30px; " />
+                        </div>
+                        <div class="mr-3 mt-1 Patient-input-visibil">
+                            <img src="assets/images/avatars/bar-graph.png" style="width:30px; height: 30px; " />
+                        </div>
+                        <div class="mr-3 mt-1 Patient-input-visibil">
+                            <img src="assets/images/avatars/pie-chart.png" style="width:30px; height: 30px; " />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="button" (click)="getBedData('All')">
+                    <label translate>Billing.AllPay</label> - {{allcount}}
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" (click)="getBedData('VACANT')">
+                    <label translate>WardManagement.Vacant</label> - {{vacantcount}}
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" (click)="getBedData('OCCUPIED')">
+                    <label translate>WardManagement.Occupied</label> - {{occupiedcount}}
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" disabled>
+                    <label translate>WardManagement.Reserved</label>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" disabled>
+                    <label translate>WardManagement.Retained</label>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" disabled>
+                    <label translate>WardManagement.Maintenance</label>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" disabled>
+                    <label translate>WardManagement.Admitted</label>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-style" type="submit" (click)="getPatientTransData('OCCUPIED')">
+                    <label translate>WardManagement.TransferReq</label> - {{transfercount}}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="main-section pt-2">
+        <div class="col-sm-12 col-md-12 col-xl-12">
+            <div class="main-card mb-3 card">
+                <perfect-scrollbar class="h-55vh">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-xl-4" *ngFor="let bedinfo of AllbedData">
+                            <div class="patient-card">
+                                <div class="card-header-custom">
+                                    <div class="bed-info">
+                                        <h3 class="bed-number">{{bedinfo.name}}</h3>
+                                        <span class="bed-class" *ngIf="bedinfo.bedClass">{{bedinfo.bedClass}}</span>
+                                    </div>
+                                    <div class="menu-actions">
+                                        <button *ngIf="bedinfo.admissionId" mat-icon-button [matMenuTriggerFor]="menu"
+                                            class="menu-btn">
+                                            <mat-icon>more_vert</mat-icon>
+                                        </button>
+                                        <mat-menu #menu="matMenu">
+                                            <button mat-menu-item value="bedtransfer">
+                                                <label class="disclick" (click)="bedTransfer(bedinfo.admissionId)"
+                                                    translate>BedTransfer.BedTransferPatient</label>
+                                            </button>
+                                            <button mat-menu-item *ngIf="bedinfo.requestBtn">
+                                                <label class="disclick"
+                                                    (click)="transferRequest(bedinfo.admissionId,'CONFIRMED')"
+                                                    translate>WardManagement.ConfirmTransfer</label>
+                                            </button>
+                                            <button mat-menu-item *ngIf="bedinfo.requestBtn">
+                                                <label class="disclick"
+                                                    (click)="transferRequest(bedinfo.admissionId,'DECLINE')"
+                                                    translate>WardManagement.DeclineTransfer</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" (click)="dischargeClick(bedinfo.admissionId)"
+                                                    translate>WardManagement.MarkDischarge</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" (click)="dischargeClick(bedinfo.admissionId)"
+                                                    translate>WardManagement.PhysicalDischarge</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" (click)="drugIssue(bedinfo.admissionId)"
+                                                    translate>WardManagement.DrugsIssue</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="medications"
+                                                    (click)="medicationOrder(bedinfo.admissionId, 'medications')"
+                                                    translate>FilterSearchDetails.MedicationOrders</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="otherOrders"
+                                                    (click)="medicationOrder(bedinfo.admissionId, 'otherOrders')"
+                                                    translate>WardManagement.TestOrders</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="CPOE"
+                                                    (click)="CpoeOrder(bedinfo, 'CPOE')" translate>Common.CPOE</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="medications"
+                                                    (click)="dischargeSummary(bedinfo.admissionId, 'dischargeSummary')"
+                                                    translate>FilterSearchDetails.DischargeSummary</label>
+                                            </button>
+                                            <!-- <button mat-menu-item>
+                                                <label class="disclick" value="vitalsignsreviewandrecording"
+                                                    (click)="openVitalSign(bedinfo.admissionId, 'vitalsignsreviewandrecording')"
+                                                    translate>calendarview.Vital</label>
+                                            </button> -->
+                                            <button mat-menu-item>
+                                                <label class="disclick" (click)="openVitalDetailData(bedinfo)"
+                                                    translate>
+                                                    calendarview.Vital
+                                                </label>
+                                            </button>
+                                            <button mat-menu-item [matMenuTriggerFor]="vitalsMenu">
+                                                <label class="disclick">SoapNote Types</label>
+                                            </button>
+                                            <button mat-menu-item *ngFor="let button of buttonConfigs"
+                                                (click)="button.action(bedinfo.admissionId)">
+                                                <label class="disclick">{{ button.name }}</label>
+                                            </button>
+                                        </mat-menu>
+                                        <mat-menu #vitalsMenu="matMenu">
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="RoundNotes"
+                                                    (click)="openRoundNotes(bedinfo.admissionId, 'RoundNotes')"
+                                                    translate>calendarview.RoundNotes</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="OTNotes"
+                                                    (click)="openOtNotes(bedinfo.admissionId, 'OTNotes')"
+                                                    translate>calendarview.OTNotes</label>
+                                            </button>
+                                            <button mat-menu-item>
+                                                <label class="disclick" value="General"
+                                                    (click)="openGeneral(bedinfo.admissionId, 'General')"
+                                                    translate>calendarview.General</label>
+                                            </button>
+                                        </mat-menu>
+                                    </div>
+                                </div>
+
+                                <div class="card-body-custom">
+                                    <div class="patient-info-section">
+                                        <div class="avatar-section">
+                                            <img [src]="bedinfo.imgPath" class="patient-avatar"
+                                                [class.vacant-avatar]="bedinfo.bedStatus == 'Vacant'" />
+                                        </div>
+
+                                        <div class="patient-details" *ngIf="bedinfo.bedStatus != 'Vacant'">
+                                            <h4 class="patient-name">{{bedinfo.patientName}}</h4>
+                                            <p class="patient-age">{{bedinfo.patientage}}</p>
+                                            <p class="patient-id" *ngIf="bedinfo.crnumber">
+                                                {{bedinfo.crnumber}}/{{bedinfo.admissionNo}}
+                                            </p>
+                                        </div>
+
+                                        <div class="vacant-label" *ngIf="bedinfo.bedStatus == 'Vacant'">
+                                            <h4>Available</h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="contact-info" *ngIf="bedinfo.patContactNo">
+                                        <mat-icon class="info-icon">phone</mat-icon>
+                                        <span>{{bedinfo.patContactNo}}</span>
+                                        <span class="visit-type" *ngIf="bedinfo.admissionVisitType">|
+                                            {{bedinfo.admissionVisitType}}</span>
+                                    </div>
+
+                                    <div class="admission-info" *ngIf="bedinfo.admissionDate">
+                                        <mat-icon class="info-icon">event</mat-icon>
+                                        <span>{{bedinfo.admissionDate}}</span>
+                                        <span class="los-badge">LOS: {{bedinfo.admissionTerm}} Days</span>
+                                    </div>
+
+                                    <div class="status-icons" *ngIf="show">
+                                        <img src="assets/images/avatars/bed-down.png" title="Admitted" />
+                                        <img src="assets/images/avatars/insufficientMoney.png"
+                                            title="Insufficient Deposit" />
+                                        <img src="assets/images/avatars/pendingInvestigation.png"
+                                            title="Pending Investigation" />
+                                        <img src="assets/images/avatars/medications.png" title="Medications" />
+                                        <img src="assets/images/avatars/dischargeInitiated.png"
+                                            title="Discharge Initiated" />
+                                        <img src="assets/images/avatars/bed-transfer.png" title="Bed Transfer" />
+                                    </div>
+
+                                    <div class="organization-info" *ngIf="bedinfo.organisation">
+                                        <mat-icon class="info-icon">business</mat-icon>
+                                        <span>{{bedinfo.organisation}}</span>
+                                    </div>
+
+                                    <div class="doctor-info">
+                                        <div class="doctor-item" *ngIf="bedinfo.consultantName">
+                                            <mat-icon class="info-icon">person</mat-icon>
+                                            <div class="doctor-details">
+                                                <span class="doctor-name"
+                                                    [title]="bedinfo.cunsultantMobileNumber">{{bedinfo.consultantName}}</span>
+                                                <span class="speciality"
+                                                    *ngIf="bedinfo.speciality">{{bedinfo.speciality}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="doctor-item"
+                                            *ngIf="bedinfo.treatingName && bedinfo.consultantName != bedinfo.treatingName">
+                                            <mat-icon class="info-icon">person_outline</mat-icon>
+                                            <div class="doctor-details">
+                                                <span class="doctor-name"
+                                                    [title]="bedinfo.doctorMobileNumber">{{bedinfo.treatingName}}</span>
+                                                <span class="speciality"
+                                                    *ngIf="bedinfo.Treatingspeciality">{{bedinfo.Treatingspeciality}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="show">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <mat-accordion class="example-headers-align" [multi]="true">
+                <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                    <mat-expansion-panel-header header style="background: whitesmoke;">
+                        <mat-panel-title translate>
+                            WardManagement.IconSelection
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="col-md-12">
+                        <div class="form-row mt-1">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="beddown" />
+                                <img src="assets/images/avatars/bed-down.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.Admitted</label> - {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="money" />
+                                <img src="assets/images/avatars/money.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.SufficientDeposit</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="insufficientMoney" />
+                                <img src="assets/images/avatars/insufficientMoney.png"
+                                    style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.InSufficientDeposit</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="pendingInvestigation" />
+                                <img src="assets/images/avatars/pendingInvestigation.png"
+                                    style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.PendingInvestigation</label> -
+                                {{notOccupied}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-row mt-1">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="medications" />
+                                <img src="assets/images/avatars/medications.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>FilterSearchDetails.Medications</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="dischargeInitiated" />
+                                <img src="assets/images/avatars/dischargeInitiated.png"
+                                    style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.DischargeInitiated</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="bedtransfer" />
+                                <img src="assets/images/avatars/bed-transfer.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>BedTransfer.BedTransferPatient</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="bessinent" />
+                                <img src="assets/images/avatars/bessinent.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.Bessinet</label> -
+                                {{notOccupied}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-row mt-1">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="markForSurgery" />
+                                <img src="assets/images/avatars/markForSurgery.png"
+                                    style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.MarkForSurgery</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="monitor" />
+                                <img src="assets/images/avatars/monitor.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.MonitoringAbility</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="ventilator" />
+                                <img src="assets/images/avatars/ventilator.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.Ventilator</label> -
+                                {{notOccupied}}
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="housekeeping" />
+                                <img src="assets/images/avatars/housekeeping.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.HouseKeeping</label> -
+                                {{notOccupied}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-row mt-1">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <input class="mr-2 mt-1" type="checkbox" id="reserved" />
+                                <img src="assets/images/avatars/reserved.png" style="width:15px; height: 15px; " />
+                                <label class="ml-2" translate>WardManagement.Reserved</label> -
+                                {{notOccupied}}
+                            </div>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+
+</form>
+
+<ng-template #modalContent let-close="close">
+    <ipd-bed-transfer-detail [item]="bedtransferitem" (closeModal)="OnModalContentClose()">
+    </ipd-bed-transfer-detail>
+</ng-template>

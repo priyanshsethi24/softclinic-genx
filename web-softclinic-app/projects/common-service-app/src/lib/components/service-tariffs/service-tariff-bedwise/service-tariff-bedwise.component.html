@@ -1,0 +1,24 @@
+<gc-mat-inline-editable-table #BedWiseTarrifDetail HeaderText="ServiceTariff.BedWiseTarrif"
+    [createButton]="showBedWiseTarriffCreateButton" (onCreateClick)="addBedWiseTarrifitem()">
+    <gc-mat-inline-editable-table-custom-column column-title="BedMaster.BedMasterName" bind="bedId">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getBedName(row.bedId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.bedId" [ngModelOptions]="{standalone: true}" name="row_bedId">
+                    <mat-option *ngFor="let data of bedData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="Common.TariffAmount" bind="tariffAmount"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.tariffAmount}} </span>
+            <div appearance="outline" *ngIf="editMode">
+                <input class="form-control" *ngIf="editMode" [ngModelOptions]="{standalone: true}" name="tariffAmount"
+                    [(ngModel)]="row.tariffAmount" type="number" name="row_tariffAmount">
+            </div>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

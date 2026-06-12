@@ -1,0 +1,101 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="position-relative form-group d-flex justify-content-between">
+      <div class="pl-2">
+        <asset-info-search [assetDTO]="assetDTO" (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+        </asset-info-search>
+      </div>
+      <div class="align-content-center d-flex">
+        <button type="button" class="btn btn-add professional-btn mr-1" (click)="AddGroup()">
+          <mat-icon class="btn-icon">add</mat-icon>
+          <span translate>Common.AddNew</span>
+        </button>
+        <button class="btn btn-add professional-btn mr-1" type="button" (click)="clearForm()">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span translate>Common.Clear</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="ExportCSV()">
+          <mat-icon class="btn-icon">file_download</mat-icon>
+          <span translate>Common.ExportToCSV</span>
+        </button>
+        <general-page-title class="mobile-title-head import-btn-inline" heading="AssetRegistration.Title"
+          [createButton]="false" [exportButton]="false" [ImportHeading]="'AssetMaster'" [importButton]="true">
+        </general-page-title>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form [formGroup]="formGroup" class="needs-validation">
+  <div class="col-md-12 col-sm-12 col-xl-12">
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+      [showPagination]="true" [showActionFilter]="false" [showActionColumn]="true" tableMaxHeight="calc(100vh - 210px)"
+      [listName]="tableListName">
+      <gc-text-column isFilterAllowed="false" column-title="Common.Code" bind="code" [visible]=true
+        [isDefaultColumn]="false" orderBy="code" columnWidth="100px">
+      </gc-text-column>
+
+      <gc-text-column column-title="AssetRegistration.assetName" bind="assetName" orderBy="assetName"
+        isFilterAllowed="false" [isDefaultColumn]="true" columnWidth="200px">
+      </gc-text-column>
+      <gc-text-column column-title="AssetRegistration.assetTypeId" bind="assetTypeId" [visible]=true
+        [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="150px">
+      </gc-text-column>
+      <gc-text-column column-title="AssetRegistration.locationId" bind="locationId" [visible]=true
+        [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="180px">
+      </gc-text-column>
+      <!-- <gc-text-column column-title="AssetRegistration.classId" bind="classId" [visible]=true
+                [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="150px">
+            </gc-text-column> -->
+      <gc-text-column column-title="AssetRegistration.commissionDate" bind="commissionDate" [visible]=true
+        [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="150px">
+      </gc-text-column>
+
+      <gc-text-column column-title="Common.Status" bind="status" [visible]=true [isDefaultColumn]="true"
+        isFilterAllowed="false" columnWidth="100px">
+      </gc-text-column>
+      <!-- <gc-text-column column-title="AssetRegistration.AMCType" bind="AMCType" [visible]=true
+                [isDefaultColumn]="true" orderBy="AMCType" isFilterAllowed="false" columnWidth="150px">
+            </gc-text-column>
+            <gc-text-column column-title="AssetRegistration.make" bind="make" [visible]=true
+                [isDefaultColumn]="true" orderBy="make" isFilterAllowed="false" columnWidth="150px">
+            </gc-text-column>
+            <gc-text-column column-title="AssetRegistration.model" bind="model" [visible]=true
+                [isDefaultColumn]="true" orderBy="model" isFilterAllowed="false">
+            </gc-text-column>
+            <gc-text-column column-title="AssetRegistration.serialOrEngineNo" bind="serialOrEngineNo"
+                [visible]=true [isDefaultColumn]="true" orderBy="serialOrEngineNo" isFilterAllowed="false">
+            </gc-text-column> -->
+    </gc-mat-table>
+  </div>
+</form>
+
+
+<!-- QR Code Modal -->
+<ng-template #qrModal>
+  <div class="modal-header">
+    <h5 class="modal-title">Print QR Code</h5>
+    <button type="button" class="close" (click)="modalService.dismissAll()">
+      <span>&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div id="qrCode-container">
+      <lable>Asset Name: {{assetDetail?.assetName}}</lable> <br>
+      <lable>Asset Id: {{assetDetail?.code}}</lable>
+      <qrcode [qrdata]="qrValue" [width]="150" [errorCorrectionLevel]="'M'">
+      </qrcode>
+    </div>
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-primary d-flex align-items-center mr-2 professional-btn btn-sm mb-3 ms-2"
+        (click)="printQRCode()">
+        <mat-icon class="btn-icon">print</mat-icon>
+        <span translate>Common.Print</span>
+      </button>
+      <button type="button" class="btn btn-secondary professional-btn btn-sm mb-3 ms-2"
+        (click)="modalService.dismissAll()">
+        Cancel
+      </button>
+    </div>
+  </div>
+</ng-template>

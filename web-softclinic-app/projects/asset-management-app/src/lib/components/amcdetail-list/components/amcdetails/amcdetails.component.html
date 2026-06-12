@@ -1,0 +1,199 @@
+<div class="modal-body pb-0 mb-5">
+  <div class="form-row">
+    <div class="col-md-12">
+      <div class="position-relative form-group d-flex justify-content-between">
+        <div class="pl-2">
+          <asset-info-search [assetDTO]="assetDTO" [assetId]="assetId"
+            (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+          </asset-info-search>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <asset-info-card class="w-100" [assetId]="assetDTO?.id"></asset-info-card>
+  </div>
+  <div class="row">
+    <div class="col-md-12 mt-0">
+      <form [formGroup]="AMCDetailsForm" class="needs-validation">
+        <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start">
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="AMCDetailsForm.controls['amcContractNo']" [fieldText]="'amcContractNo'"
+                [lableinputmask]="'AMCDetails.amcContractNo'" name="amcContractNo" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="amcContractDate" [fControl]="AMCDetailsForm.controls['amcContractDate']"
+                [lableinputmask]="'AMCDetails.amcContractDate'" name="amcContractDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="AMCDetailsForm.controls['serviceAgentId']"
+                [dataSource]="serviceAgentList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AMCDetails.serviceAgentId'" [lableinputmask]="'AMCDetails.serviceAgentId'"
+                (selectionChange)="onSelectionChange($event, 'serviceAgentId')">
+              </asset-searchable-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-status *ngIf="AMCDetailsForm && AMCDetailsForm.get('Status')" name="status"
+                [selected]="AMCDetailsForm.get('Status')?.value" [formGroup]="AMCDetailsForm"
+                (statusChange)="setStatus($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="AMCDetailsForm.controls['amcReference']" [fieldText]="'amcReference'"
+                [lableinputmask]="'AMCDetails.amcReference'" name="amcReference" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="AMCDetailsForm.controls['amcValue']" [fieldText]="'amcValue'"
+                [lableinputmask]="'AMCDetails.amcValue'" name="amcValue" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="AMCDetailsForm.controls['visitCharges']" [fieldText]="'visitCharges'"
+                inputType="number" [lableinputmask]="'AMCDetails.visitCharges'" name="visitCharges" [maxLength]="15">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="AMCDetailsForm.controls['amcTypeId']" [dataSource]="amcTypeList"
+                [label]="'displayName'" [value]="'id'" [placeholder]="'AMCDetails.amcTypeId'"
+                [lableinputmask]="'AMCDetails.amcTypeId'" (selectionChange)="onSelectionChange($event, 'amcTypeId')">
+              </asset-searchable-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="amcStartDate" [fControl]="AMCDetailsForm.controls['amcStartDate']"
+                [lableinputmask]="'AMCDetails.amcStartDate'" name="amcStartDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="amcEndDate" [fControl]="AMCDetailsForm.controls['amcEndDate']"
+                [lableinputmask]="'AMCDetails.amcEndDate'" name="amcEndDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="AMCDetailsForm.controls['yearlyGuaranteedUptimeValue']"
+                [fieldText]="'yearlyGuaranteedUptimeValue'" inputType="number"
+                [lableinputmask]="'AMCDetails.yearlyGuaranteedUptimeValue'" name="yearlyGuaranteedUptimeValue"
+                [maxLength]="15">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <!--  <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="AMCDetailsForm.controls['yearlyGuaranteedUptimeUnitId  ']"
+                [dataSource]="yearlyGuaranteedUptimeUnitList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AMCDetails.yearlyGuaranteedUptimeUnitId  '"
+                [lableinputmask]="'AMCDetails.yearlyGuaranteedUptimeUnitId  '"
+                (selectionChange)="onSelectionChange($event, 'yearlyGuaranteedUptimeUnitId ')">
+              </asset-searchable-select>
+            </div>
+          </div> -->
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="AMCDetailsForm.controls['yearlyMaxDownTimeValue']"
+                [fieldText]="'yearlyMaxDownTimeValue'" inputType="number"
+                [lableinputmask]="'AMCDetails.yearlyMaxDownTimeValue'" name="yearlyMaxDownTimeValue" [maxLength]="15">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <!-- <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="AMCDetailsForm.controls['yearlyMaxDownTimeUnitId']"
+                [dataSource]="yearlyMaxDownTimeUnitList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AMCDetails.yearlyMaxDownTimeUnitId  '"
+                [lableinputmask]="'AMCDetails.yearlyMaxDownTimeUnitId  '"
+                (selectionChange)="onSelectionChange($event, 'yearlyMaxDownTimeUnitId ')">
+              </asset-searchable-select>
+            </div>
+          </div> -->
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="lastMaintenanceDate" [fControl]="AMCDetailsForm.controls['lastMaintenanceDate']"
+                [lableinputmask]="'AMCDetails.lastMaintenanceDate'" name="lastMaintenanceDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="AMCDetailsForm.controls['maintenanceTypeId']"
+                [dataSource]="maintenanceTypeList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AMCDetails.maintenanceTypeId  '" [lableinputmask]="'AMCDetails.maintenanceTypeId  '"
+                (selectionChange)="onSelectionChange($event, 'maintenanceTypeId ')">
+              </asset-searchable-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-6 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textarea [fControl]="AMCDetailsForm.controls['amcNote']" [fieldText]="'amcNote'"
+                [lableinputmask]="'AMCDetails.amcNote'" name="amcNote" [isRequired]="false">
+              </gc-mat-textarea>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-6 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textarea [fControl]="AMCDetailsForm.controls['amcTermsAndConditions']"
+                [fieldText]="'amcTermsAndConditions'" [lableinputmask]="'AMCDetails.amcTermsAndConditions'"
+                name="amcTermsAndConditions" [isRequired]="false">
+              </gc-mat-textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+      <br>
+      <mat-accordion #accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title style="color: rgba(0, 0, 0, 0.87);">
+              AMC History
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div>
+            <amc-details-history [assetId]="assetDTO.id" [amcTypeList]="amcTypeList">
+            </amc-details-history>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer modal-footer-fixed singlepage_footer mr-13">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3" style="line-height:2">
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="clearForm()">
+        <span translate>Common.Clear</span>
+      </button>
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="save()">
+        <span translate>Common.Save</span>
+      </button>
+      <button class="btn btn-secondary professional-btn " type="button" (click)="onBackClick()">
+        <span translate>Common.Cancel</span>
+      </button>
+    </div>
+  </div>
+</div>

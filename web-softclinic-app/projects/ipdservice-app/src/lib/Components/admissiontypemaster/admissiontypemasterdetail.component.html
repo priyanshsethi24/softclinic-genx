@@ -1,0 +1,40 @@
+<general-page-title heading="AdmissionType.Title" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Rejectioncomments.Facility" isFilterAllowed="true" bind="facilityname"
+        orderBy="facilityid" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionType.Code" bind="code" orderBy="code" serviceName="ipdServiceODataUrl"
+        controllerRoute="/admissions" [isDefaultColumn]=true [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="AdmissionType.AdtType" bind="displayName" orderBy="displayName"
+        serviceName="ipdServiceODataUrl" controllerRoute="/admissions" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionType.Adtvisittype" bind="admissionVisitType" orderBy="admissionvisitType"
+        serviceName="ipdServiceODataUrl" controllerRoute="/admissions" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionType.Amount" bind="amount" orderBy="amount" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true serviceName="ipdServiceODataUrl" controllerRoute="/admissions">
+    </gc-text-column>
+</gc-mat-table>
+
+<ng-template #modalContent let-close=" close">
+    <ipd-admissiontypemaster [item]="item" (closeModal)="OnModalContentClose()"></ipd-admissiontypemaster>
+</ng-template>

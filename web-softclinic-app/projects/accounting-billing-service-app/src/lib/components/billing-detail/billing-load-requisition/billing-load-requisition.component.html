@@ -1,0 +1,81 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <gc-mask-date-input id="fromdate" [inputvalue]="fromdate" #dateControlstartDate
+            [fControl]="formGroup.controls['fromdate']" (onDateValueChange)="onDateChange($event , 'FromDate')"
+            [lableinputmask]="'ResourceCalendar.fromDate'" name="patientList_fromdate" [isRequired]="false">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <gc-mask-date-input id="todate" [inputvalue]="todate" #dateControlendDate
+            [fControl]="formGroup.controls['todate']" (onDateValueChange)="onDateChange($event , 'ToDate')"
+            [lableinputmask]="'ResourceCalendar.toDate'" name="patientList_todate" [isRequired]="false">
+        </gc-mask-date-input>
+    </div>
+    <button type="button" class="btn-add professional-btn mt-2" (click)="searchRequisition()">
+        <label translate> Common.Search</label>
+    </button>
+</div>
+<div class="form-row">
+    <perfect-scrollbar class="h-60">
+        <gc-mat-inline-editable-table class="billing-action-table" #InvoicesServiceItem rowHeight="24px"
+            footerRowHeight="26px" headerRowHeight="26px" headerFontColor="#8D8D8D" headerBgColor="#FFFFFF"
+            footerFontColor="#46990F" footerBgColor="#EEFAE6" [editButton]=false [showFooterRow]="false"
+            headerFontSize="10px" [showActionColumn]=false [deleteButton]="false"
+            (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+
+            <gc-mat-inline-editable-table-custom-column column-title="" bind="selectAll" [enableCheckBox]="true">
+                <ng-template let-row="row" columnWidth="20px">
+                    <mat-checkbox [checked]="row.selectAll" (change)="onSelectFilterCheckbox($event,row)">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="Billing.ServiceDate" bind="serviceDate"
+                columnWidth="150px">
+                <ng-template let-row="row" let-editMode="editMode">
+
+                    <mat-form-field appearance="outline">
+                        <input matInput type="date" id="serviceDate" [ngModel]="row.serviceDate | date:'yyyy-MM-dd'"
+                            name="row_serviceDate" disabled />
+                        <!-- <input type="date" value="1990-04-04" />  -->
+                    </mat-form-field>
+
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-text-column column-title="Billing.ServiceGroupName" bind="serviceName"
+                columnWidth="200px">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-text-column column-title="Billing.OrderingConsultantId" columnWidth="'200px'"
+                bind="serviceDoctorName" [isEditable]=false columnWidth="200px">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Billing.Quantity" textAlign="right"
+                bind="quantity" columnWidth="80px">
+                <ng-template let-row="row" let-editMode="editMode">
+
+                    <mat-form-field appearance="outline" style="width:80px !important;">
+                        <input type="number" style="text-align: right !important;" matInput name="row_quantity"
+                            maxlength="2" maxlength="2" [(ngModel)]="row.quantity" disabled>
+                    </mat-form-field>
+
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <!-- <gc-mat-inline-editable-table-text-column column-title="Billing.Amount" textAlign="right"
+                columnWidth="100px" bind="netamonunt" [isEditable]=false columnWidth="200px">
+            </gc-mat-inline-editable-table-text-column> -->
+        </gc-mat-inline-editable-table>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2 addntn" type="submit" (click)="save()"
+                [disabled]="isSaveDisabled">
+                <label translate> Billing.Select</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

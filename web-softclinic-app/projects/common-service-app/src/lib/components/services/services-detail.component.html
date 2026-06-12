@@ -1,0 +1,214 @@
+<div class="modal-header">
+  <div class="modal-title">
+    <label>{{translationService.translate("Service.Title")}}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!--<general-page-title heading="Service.Title" [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>-->
+
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="h-78">
+    <div class="row">
+      <div class="col-sm-12 col-xl-12 detailTopMargin">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+          <mat-tab-group disablePagination="true" class="multiline">
+            <mat-tab label="{{serviceslable}}">
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                      serviceName="commonserviceurl" [lableinputmask]="'Service.ServiceCode'" name="Service_ServiceCode"
+                      (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton">
+                    </gc-maskinput>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                      (statusChange)="onStatusChange($event)" class="emp_status" [disbleForm]="false">
+                    </gc-status>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.get('ServiceName')" [fieldText]="'serviceName'"
+                      [fieldValue]="item.serviceName" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Service.ServiceName'" [maxLength]="500" [inputType]="'text'"
+                      name="'Service_ServiceName'" [canDisable]="serviceNameEnable">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #ServiceGroupList [selected]="item.serviceGroupId" value="id" title="name"
+                      [dataSource]="ServiceGroupdata" (selectionChange)="onserviceGroupIdSelection($event)"
+                      cssClass="form-control" [fControl]="formGroup.controls['ServiceGroupId']" [showError]="submitted"
+                      [lableinputmask]="'Service.ServiceGroup'" [canDisable]="serviceNameEnable"
+                      name="Service_ServiceGroup">
+                    </gc-mat-select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.get('ServiceSynonymName')" [fieldText]="'serviceSynonymName'"
+                      [fieldValue]="item.serviceSynonymName" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Service.ServiceSynonymName'" name="Service_ServiceSynonymName"
+                      [maxLength]="500" [isRequired]="false" [inputType]="'text'">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #ServiceTypeList [selected]="item.serviceTypeId" [dataSource]="ServiceTypedata"
+                      value="id" title="name" (selectionChange)="onserviceTypeIdSelection($event)"
+                      cssClass="form-control" [lableinputmask]="'Service.ServiceType'" name="Service_ServiceType"
+                      [fControl]="formGroup.controls['ServiceTypeId']" [canDisable]="serviceNameEnable"
+                      [showError]="submitted">
+                    </gc-mat-select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row" *ngIf="item.isSectionApplicable">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #sectionMasterList [selected]="item.sectionMasterId" value="id" title="name"
+                      [dataSource]="SectionMasterdatasource" (selectionChange)="onsectionMasterIdSelection($event)"
+                      cssClass="form-control" [fControl]="formGroup.controls['SectionMasterId']" [showError]="submitted"
+                      [lableinputmask]="'SubMenu.SectionMaster'" name="Service_sectionMaster"
+                      [canDisable]="item.isSectionMasterDisabled">
+                    </gc-mat-select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <div class="row">
+                      <div class="col-md-12" style="height: 180px;">
+                        <label for="AccountCode" translate>ManufactureVendor.AccountCode</label>
+                        <ng-select formControlName="accountCategoryCode" [items]="accountCategoryData"
+                          bindLabel="displayName" [(ngModel)]="item.serviceAccountCategoryTenentId"
+                          name="serviceAccountCategoryTenentId" bindValue="id" (change)="onaccountCodeSelection($event)"
+                          [required]="false"
+                          [ngClass]="{'is-invalid': submitted && formGroup.controls['accountCategoryCode'].errors}">
+                        </ng-select>
+                        <!-- <div *ngIf="submitted && formGroup.controls['accountCategoryCode'].errors"
+                                  class="invalid-feedback showerror">
+                                  <div *ngIf="formGroup.controls['accountCategoryCode'].errors.required">
+                                      <label translate>Common.Required</label>
+                                  </div>
+                              </div>
+                              <div *ngIf="formGroup.get('accountCategoryCode').errors?.serverError"
+                                  class="invalid-feedback">
+                                  <label>{{translationService.translate(formGroup.get("accountCategoryCode").errors?.serverError)}}</label>
+                              </div> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.get('SacCode')" [fieldText]="'sacCode'"
+                      [fieldValue]="item.sacCode" (onTextValueChange)="onSacCodeChange($event)"
+                      [lableinputmask]="'Service.SACCode'" name="Service_SACCode" [isRequired]="false"
+                      [inputType]="'text'">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label={{informationlable}} *ngIf="IsVisibleInformation && hideAlltabs">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-services-information-detail *ngIf="item && item.serviceInformation"
+                    [item]="item.serviceInformation" (selectServisesdata)="selectServisesdata($event)"
+                    [itemServiceInformationConfigSetting]="item.serviceInformationConfigSetting"
+                    [ServiceInfoformGroup]="ServiceInfoformGroup" (formGroupUpdate)="formGroupUpdate($event,true)"
+                    [submitted]="submitted">
+                  </cmn-services-information-detail>
+                  <cmn-service-information-settings-detail
+                    [itemServiceInformationSetting]="item.serviceInformationSetting"
+                    [ServiceInfoSettingformGroup]="ServiceInfoSettingformGroup" [submitted]="submitted">
+                  </cmn-service-information-settings-detail>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label={{tarifflable}} *ngIf="IsVisibleTariff && hideAlltabs">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-service-tariffs-detail [item]="item.serviceTariff" [itemDoctor]="item.doctorWiseTarrif"
+                    [data]="item.doctorWiseTarrif" [TariffformGroup]="TariffformGroup" [submitted]="submitted"
+                    [validationmark]="validationmark">
+                  </cmn-service-tariffs-detail>
+                </div>
+              </div>
+            </mat-tab>
+
+            <mat-tab label={{locationslable}} *ngIf="IsVisiblePerforming && hideAlltabs">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-service-performing-locations-detail [data]="item.servicePerformingLocations">
+                  </cmn-service-performing-locations-detail>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label={{requisitionlable}} *ngIf="IsVisibleRequisition && hideAlltabs">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-service-requisition-restrictions-detail [item]="item.serviceRequisitionRestrictions"
+                    [data]="item.serviceRequisitionRestrictions.serviceRequisitionRestrictionDetail">
+                  </cmn-service-requisition-restrictions-detail>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label={{equipmentlable}} *ngIf="IsVisibleEquipmentMandatoryTerminology && hideAlltabs">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-service-equipment-details-detail [data]="item.serviceEquipmentDetails">
+                  </cmn-service-equipment-details-detail>
+                  <cmn-service-terminology-areas-detail [data]="item.serviceTerminologyArea">
+                  </cmn-service-terminology-areas-detail>
+                  <cmn-service-mandatory-questions-detail [data]="item.serviceMandatoryQuestion">
+                  </cmn-service-mandatory-questions-detail>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label={{additionaldocslable}} *ngIf="IsVisibleAddition && hideAlltabs">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-service-additional-documents-detail [item]="item.serviceAdditionalDocuments"
+                    [ServiceAdditionalDocumentformGroup]="ServiceAdditionalDocumentformGroup" [submitted]="submitted">
+                  </cmn-service-additional-documents-detail>
+                </div>
+              </div>
+            </mat-tab>
+
+          </mat-tab-group>
+        </form>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+        <label translate> Common.Save</label>
+      </button>
+      <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

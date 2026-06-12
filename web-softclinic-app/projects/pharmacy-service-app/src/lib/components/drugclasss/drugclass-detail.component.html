@@ -1,0 +1,100 @@
+<general-page-title class="mobile-title-head" heading="DrugClass.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="DrugClass" class="asterisk_input" translate>DrugClass.code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="pharmacyserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'DrugClass.code'" name="DrugClass_code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DrugClassName']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'DrugClass.name'" name="DrugClass_name" [maxLength]="50"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+
+                                <!-- <label for="name" class="asterisk_input" translate>DrugClass.name</label>
+                                <input autofocus formControlName="DrugClassName" type="text" minlength="3"
+                                    maxlength="50" class="form-control" id="name" [ngClass]="{
+                      'is-invalid': submitted && f.DrugClassName.errors
+                    }" [(ngModel)]="item.displayName" placeholder="Drug Class Name"name="item_displayName" placeholder="Drug Class Name" required /> -->
+                                <!-- <div *ngIf="submitted && f.DrugClassName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DrugClassName.errors.required">
+                                        <label translate> DrugClass.namerequired </label>
+                                    </div>
+
+                                </div>
+                                <div *ngIf="formGroup.get('DrugClassName').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{
+                                        translationService.translate(formGroup.get("DrugClassName").errors?.serverError)
+                                        }}</label>
+                                </div> -->
+                                <!-- <div *ngIf="submitted && f.DrugClassName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DrugClassName.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                    <div *ngIf="f.DrugClassName.errors.pattern">
+                                        <label translate> Common.OnlyAlphaNumeric</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('DrugClassName').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DrugClassName").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="Narcotic" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check m-0">
+                                    <input type="checkbox" id="narcotic" class="custom-control-input"
+                                        (change)="onNarcoticChange(item)" [checked]="item.narcoticDrug" /><label
+                                        for="narcotic" class="custom-control-label form-check-label"
+                                        translate>DrugClass.Narcotic</label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+                <div class="card-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                (onCancelSelect)="onBackClick()">
+                            </gc-general-cancel-button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-end align-items-center mb-3">
+  <div class="d-flex align-items-center" style="gap: 10px;">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+      <mat-icon>add</mat-icon>
+      <span translate>Common.AddNew</span>
+    </button>
+    <general-page-title class="mobile-title-head" heading="Referrals.Title" [createButton]="false"
+      (onCreateClick)="create()" [exportButton]="true" [ImportHeading]="'ReferralMaster'" [importButton]="true"
+      (onExportClick)="ExportCSV($event)">
+    </general-page-title>
+  </div>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [actionalign]="'center'" [listName]="tableListName">
+  <gc-text-column column-title="Referrals.ReferredName" bind="referredName" orderBy="Name"
+    serviceName="commonserviceodataurl" controllerRoute="/referrals" [isDefaultColumn]=true [visible]=true
+    filterFieldName="name" [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.ReferredBy" bind="referredBy" orderBy="referredBy" [isDefaultColumn]=true
+    [visible]=true [columnWidth]="common.width"></gc-text-column>
+  <gc-text-column column-title="Referrals.AreaType" bind="areaType" orderBy="areaType" [isDefaultColumn]=true
+    [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.Street" bind="street" orderBy="street" isDefaultColumn="false"
+    visible="true" [columnWidth]="common.lowWidth"></gc-text-column>
+  <gc-text-column column-title="Common.Location" bind="location" orderBy="location" [isDefaultColumn]=false
+    [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.CityName" bind="cityName" [isDefaultColumn]=true [visible]=true
+    [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.DistrictName" bind="districtName" [isDefaultColumn]=false [visible]=true
+    [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.StateName" bind="stateName" [isDefaultColumn]=true [visible]=true
+    [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.CountryName" bind="countryName" [isDefaultColumn]=false [visible]=true
+    [columnWidth]="common.mediumWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.PIN" bind="pin" orderBy="pin" isDefaultColumn="false" visible="true"
+    [columnWidth]="common.lowWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.HomePhone" bind="homePhone" orderBy="homePhone" [isDefaultColumn]=true
+    [columnWidth]="common.phonewidth" [visible]=true></gc-text-column>
+  <gc-text-column column-title="Referrals.MobilePhone" bind="mobilePhone" orderBy="mobilePhone"
+    [isDefaultColumn]=false [visible]=true [columnWidth]="common.nameWidth"></gc-text-column>
+  <gc-text-column column-title="Referrals.EmailAddress" bind="emailAddress" orderBy="emailAddress"
+    [isDefaultColumn]=false [visible]=true [columnWidth]="common.width"></gc-text-column>
+  <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+    [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+  <cmn-referralss-detail [item]="item" (closeModal)="OnModalContentClose()">
+  </cmn-referralss-detail>
+</ng-template>

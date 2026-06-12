@@ -1,0 +1,114 @@
+<form [formGroup]="rateplandefinitionformGroup" class="needs-validation ">
+    <div class="col-md-12 col-md-12 col-xl-12">
+        <div class="row">
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-maskinput [module]="module" [code]="itemRatePlan.code" [formGroup]="rateplandefinitionformGroup"
+                    [submitted]="submitted" [lableinputmask]="'Insurance.rateplanId'"
+                    (onCodeValueChange)="onCodeChange($event)" serviceName="insuranceServiceUrl"
+                    controllerRoute="/tenantcodeconfiguraton" name="Ratepaln_rateplanId" aria-disabled="true">
+                </gc-maskinput>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xl-3 mr-5 mt-3 ml-5">
+                <gc-status name="status" [disbleForm]="false" [formGroup]="rateplandefinitionformGroup"
+                    *ngIf="itemRatePlan.status" [selected]="itemRatePlan.status"
+                    (statusChange)="onStatusChange($event)">
+                </gc-status>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xl-5">
+                <div class="position-relative form-group">
+                    <div class="col-md-12 col-sm-12 col-xl-12 mt-2 ">
+                        <div class="row">
+                            <button class="btn btn-add  professional-btn mr-2 ml-2" type="submit" disabled>
+                                <label translate> Insurance.copyOtherRatePlan</label>
+                            </button>
+                            <button class="btn btn-add  professional-btn mr-2" type="submit" disabled>
+                                <label translate> Insurance.exporttoexcelfile</label>
+                            </button>
+                            <button class="btn btn-add  professional-btn mr-2" type="submit" disabled>
+                                <label translate> Insurance.importtoexcelfile</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-md-12 col-xl-6 mr-5">
+                <gc-mat-textbox [fControl]=" rateplandefinitionformGroup.controls['Name']" [fieldText]="'name'"
+                    [fieldValue]="itemRatePlan.name" [CustomErrorValidationMsg]="'Common.NameExist'"
+                    [lableinputmask]="'Insurance.ratePlanName'" [inputType]="'text'" name="ratePlanName'"
+                    (onTextValueChange)="onTextValueChange($event)" [isRequired]="true">
+                </gc-mat-textbox>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3 ml-5">
+                <gc-mat-select #facility id="facilityId" value="id" title="name" cssClass="form-control"
+                    [selected]="itemRatePlan.facilityId" [fControl]="rateplandefinitionformGroup.controls['facility']"
+                    [isRequired]="true" [showError]="false" [lableinputmask]="'Department.Facility'"
+                    name="Ratepaln_facility" (selectionChange)="onFacilityChange($event)">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mask-date-input id="startDate" #dateControlstartDate [disabled]="false"
+                    [fControl]="rateplandefinitionformGroup.controls['startDate']" [showError]="false"
+                    [lableinputmask]="'Package.EffectiveStartDate'" name="Ratepaln_startDate" [isRequired]="true"
+                    (onDateValueChange)="onDateChange($event , 'startDate')"
+                    [inputvalue]="itemRatePlan.effectiveStartDate">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3 mr-5">
+                <gc-mask-date-input id="endDate" #dateControlendDate [disabled]="false"
+                    [fControl]="rateplandefinitionformGroup.controls['endDate']" [showError]="submitted"
+                    [lableinputmask]="'EmployeeEducation.EndDate'" name="Ratepaln_endDate" [isRequired]="true"
+                    (onDateValueChange)="onDateChange($event , 'endDate')" [inputvalue]="itemRatePlan.endDate">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-5 ml-5">
+                <div class="position-relative form-group" style="width: 310px;">
+                    <gc-mask-date-input id="createdDate" #dateControlcreatedDate [disabled]="false"
+                        [fControl]="rateplandefinitionformGroup.controls['createdDate']" [showError]="false"
+                        [lableinputmask]="'Insurance.createdDate'" name="Ratepaln_createdDate" [isRequired]="false"
+                        (onDateValueChange)="onDateChange($event , 'createDate')">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex">
+            <mat-tab label="{{searchCriteria}}">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <ins-searchcriteria [searchcriteriaformGroup]="searchcriteriaformGroup"
+                        [itemRatePlan]="itemRatePlan" (Setclasstariffs)="onTariffSelect($event)"></ins-searchcriteria>
+                </div>
+            </mat-tab>
+            <mat-tab label="{{serviceDetails}}">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <ins-standard-servicedetails *ngIf="!setclasstariffs && itemRatePlan"
+                        [serviceDetailsformGroup]="serviceDetailsformGroup" (serviceDetails)="getServiceDetails($event)"
+                        [itemRatePlan]="itemRatePlan"></ins-standard-servicedetails>
+
+                    <ins-billing-servicedetails *ngIf="setclasstariffs"
+                        [BillingClassDetailsformGroup]="BillingClassDetailsformGroup"></ins-billing-servicedetails>
+                </div>
+            </mat-tab>
+            <mat-tab label="{{AuditInformation}}">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <ins-rateplan-audit></ins-rateplan-audit>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 text-right">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save()">
+                <label translate> Common.Save</label>
+            </button>
+            <button id="btnCancelId" class="btn btn-secondary professional-btn" type="button" (click)="close()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</form>

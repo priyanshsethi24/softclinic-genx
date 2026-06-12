@@ -1,0 +1,196 @@
+<div class="calendar-header d-flex justify-content-between align-items-center mb-2 mt-1">
+    <div class="d-flex align-items-center">
+
+
+        <div>
+            <ng-template #Staffrt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <label class="staffcode-css" for="staffCode" translate>User.EmployeeName</label>
+            <input #staffinstance="ngbTypeahead" formControlName="employeeName"
+                placeholder="{{translationService.translate('User.EmployeeName')}}"
+                (focus)="focus$.next($event.target.value)" name="employeeName"
+                (click)="click$.next($event.target.value)" type="text" class="form-control" id="employeeName"
+                [ngbTypeahead]="searchemployeename" (blur)="clearEmployeeName()" [(ngModel)]="employeeName"
+                [inputFormatter]="formatter" [resultTemplate]="Staffrt" maxlength="50" autofocus
+                (selectItem)="onEmployeeChange($event)" style="width: 285px; height: 30px; border-color: black;" />
+        </div>
+        &nbsp;&nbsp;
+        <!-- <div [style.visibility]="isVisible ? 'visible' : 'hidden'" style="margin-top: 10px;"
+            class="date-control custom-control-date">
+            <gc-mask-date-input #DateControlCalenderDate [inputvalue]="viewDate"
+                [fControl]="formGroup.controls['viewDate']" (onDateValueChange)="onDateChange($event)">
+            </gc-mask-date-input>
+        </div> -->
+
+        <div [style.visibility]="isVisible ? 'visible' : 'hidden'" style="margin-top: 10px;">
+            <mat-form-field>
+                <input matInput [matDatepicker]="dp" placeholder="Month and Year" [formControl]="date"
+                    (click)="dp.open()" (keydown)="onKeydown($event)" (input)="onInput($event)">
+                <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+                <mat-datepicker #dp startView="multi-year" (yearSelected)="chosenYearHandler($event)"
+                    (monthSelected)="chosenMonthHandler($event, dp)" panelClass="example-month-picker">
+                </mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <!--   <div class="arrow-wrpaer ml-3">
+            <div class="btn  arrow-left" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+                (viewDateChange)="viewDateChange()">
+                <label translate>Common.Previous</label>
+            </div>
+
+            <div class="btn arrow-left" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+                (viewDateChange)="viewDateChange()">
+                <label translate>Common.Previous</label>
+            </div>
+            
+            <span class="mb-0 me-2" style="font-weight: bold;text-decoration: underline;">{{ viewDate |
+                calendarDate:'monthViewTitle' }}</span> &nbsp;&nbsp;&nbsp;
+            <div class="btn  arrow-right" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+                (viewDateChange)="viewDateChange()">
+                <label translate>Common.Next</label>
+            </div>
+        </div>
+        -->
+        &nbsp;&nbsp;
+        <button [style.visibility]="isVisible ? 'visible' : 'hidden'" type="submit" [disabled]="PunchedInDisable"
+            class="btn btn-primary" style="cursor: pointer; color: white;border-radius: 6px; margin-top: 3px;"
+            (click)="punchIn()">Punch-In</button>
+        &nbsp;&nbsp;
+        <button [style.visibility]="isVisible ? 'visible' : 'hidden'" type="submit" [disabled]="PunchedOutDisable"
+            class="btn btn-primary" style="cursor: pointer; color: white; border-radius: 6px; margin-top: 3px;"
+            (click)="punchOut()">Punch-Out</button>
+        &nbsp;&nbsp;
+        <button [style.visibility]="isVisible ? 'visible' : 'hidden'" type="submit" class="btn btn-primary"
+            style="cursor: pointer; color: white;border-radius: 6px;"
+            (click)="gotoSalaryPreview()">Salary-Preview</button>
+    </div>
+</div>
+
+<br />
+
+<div class="container">
+    <!-- Left side: Calendar -->
+    <div class="calendar-container">
+        <div [ngSwitch]="view" class="attendance-calender">
+            <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
+                [refresh]="refresh" (dayClicked)="dayClicked($event.day)" (eventClicked)="eventClicked($event.event)"
+                (eventTimesChanged)="eventTimesChanged($event)">
+            </mwl-calendar-month-view>
+        </div>
+    </div>
+    <div class="shift-details-card">
+        <h6 style="text-align: left; color: black; font-weight: bold;">Shift Details</h6>
+        <h4 class="shift-date mt-3">{{ viewDate | date: 'dd-MMM-yyyy' }}</h4>
+        <div class="shift-info">
+            <div class="shift-item">
+                <span class="shift-label">Shift Time</span>
+                <!-- <span class="shift-value">10:00 AM - 07:00 PM</span> -->
+                <div *ngIf="shiftTime; else noShift">
+                    <span class="shift-value">{{ shiftTime }}</span>
+                </div>
+                <ng-template #noShift>
+                    <span class="no-shift">No shift assigned</span>
+                </ng-template>
+            </div>
+            <div class="shift-item">
+                <span class="shift-label">Work Schedule Name</span>
+                <span class="shift-value">Default Work Schedule</span>
+            </div>
+        </div>
+        <div class="shift-buttons">
+            <button class="btn btn-primary" (click)="openModifyAttendanceDialog()" [disabled]="!isVisible">Modify
+                Attendance</button>
+            <button class="btn btn-secondary" (click)="goToLeaveRequest()">Leave Request</button>
+        </div>
+        <br>
+        <hr style="border-color: gray;" />
+        <br>
+        <h4 class="shift-date">Color code for leaves</h4>
+        <div class="status-labels">
+            <span class="status-label present">Present</span>
+            <span class="status-label absent">Absent</span>
+            <span class="status-label paid-leave">Paid Leave</span>
+            <span class="status-label unpaid-leave">Unpaid Leave</span>
+            <span class="status-label off-day">Off Day</span>
+            <span class="status-label holiday">Holiday</span>
+        </div>
+    </div>
+</div>
+
+<ng-template #modifyAttendanceModel let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">Modify Attendance</label>
+
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <div class="form-row mt-3">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input [inputvalue]="item.fromDate" [fControl]="formGroup.controls['fromDate']"
+                        (onDateValueChange)="onModifyAttendanceDateChange($event,'fromDate')"
+                        [lableinputmask]="'ResourceCalendar.fromDate'" name="fromDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input [inputvalue]="item.toDate" [fControl]="formGroup.controls['toDate']"
+                        (onDateValueChange)="onModifyAttendanceDateChange($event,'toDate')"
+                        [lableinputmask]="'ResourceCalendar.toDate'" name="toDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+        </div>
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-time [fControl]="formGroup.controls['startTime']" [fieldText]="'startTime'"
+                        [fieldValue]="item.startTime" (onTimeValueChange)="onTimeValueChange($event)"
+                        [lableinputmask]="'ShiftMaster.StartTime'" name="startTime" [isRequired]="true">
+                    </gc-mat-time>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-time [fControl]="formGroup.controls['endTime']" [fieldText]="'endTime'"
+                        [fieldValue]="item.endTime" (onTimeValueChange)="onTimeValueChange($event)"
+                        [lableinputmask]="'ShiftMaster.EndTime'" name="endTime" [isRequired]="true">
+                    </gc-mat-time>
+                </div>
+            </div>
+        </div>
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <mat-radio-group [(ngModel)]="item.markAs" name="markAs" (change)="onMarkAsChange($event)"
+                        class="d-flex align-items-center gap-3">
+                        <span class="me-2" style="font-weight: bold;">Mark As </span>&nbsp;&nbsp;
+                        <mat-radio-button value="Present">Present</mat-radio-button>
+                        <mat-radio-button value="Absent" class="ml-1 ms-3">Absent</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="submit"
+                    (click)="ConfirmModifyAttendanceData()">
+                    <label> Save </label>
+                </button>
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="ClearModifyAttendanceData()">
+                    <label> Clear </label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,217 @@
+<h6><b>{{templateBindName}} Template</b></h6>
+
+<!-- <perfect-scrollbar> -->
+
+<table width="100%" border="0" align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;"
+    *ngIf="dataForChiefComplain != '' && dataForChiefComplain != 'undefined' && dataForChiefComplain">
+    <tr>
+        <td height='20' align='left' style="border: transparent;font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important;">
+            <strong style='font-weight:bold;font-size: 18px;'>
+                <label translate>SoapNoteChiefComplaints.chiefComplaint</label>:</strong>
+        </td>
+    </tr>
+    <tr>
+        <td style="border: transparent; font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important; padding-bottom: 10px;">
+            <ul style="margin-bottom: 0px; padding-left: 20px; font-size: 18px;">
+                <span *ngFor='let Chief of dataForChiefComplain; let i = index'>
+                    <span *ngIf="i > 0">, </span>
+                    <li *ngIf="Chief">{{Chief.displayName}}
+                    </li>
+                </span>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<table *ngIf="dataForProblems != '' && dataForProblems != 'undefined' && dataForProblems" width="100%" border="0"
+    align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+    <tr>
+        <td height='20' align='left' style="border: transparent;font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important;">
+            <strong style='font-weight:bold;font-size: 14px;  font-size: 18px;'>
+                <label translate>ProblemDetail.Title</label>:</strong>
+        </td>
+    </tr>
+    <tr>
+        <td style="border: transparent;" style="font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important; padding-bottom: 10px;">
+            <ul style="margin-bottom: 0px; padding-left: 20px;  font-size: 18px;">
+                <li *ngFor="let prob of dataForProblems">
+                    <span *ngIf="prob.problemName">{{prob.problemName}}</span>
+                </li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<table *ngIf="dataForDiagnosis != '' && dataForDiagnosis != 'undefined' && dataForDiagnosis" width="100%" border="0"
+    align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+    <tr>
+        <td height='20' align='left' style="border: transparent;font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important;">
+            <strong style='font-weight:bold;font-size: 14px; font-size: 18px;'>
+                <label translate>SubMenu.Diagnosis</label>:</strong>
+        </td>
+    </tr>
+    <tr>
+        <td style="border: transparent;font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;  padding-bottom: 10px;">
+            <ul style="margin-bottom: 0px; padding-left: 20px; font-size: 18px;">
+                <li *ngFor="let diagnosis of dataForDiagnosis">
+                    <span *ngIf="diagnosis">{{diagnosis.displayAs}}</span>
+                </li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<table *ngIf="analysisAndPlan != '' && analysisAndPlan != 'undefined' && analysisAndPlan" width="100%" border="0"
+    align="center" cellpadding="0" cellspacing="0">
+    <tr *ngIf="analysisAndPlan">
+        <td height='20' align='left' style="border: transparent;font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important;">
+            <strong style='font-weight:bold;font-size: 18px;'>
+                <label translate>DWB.Analysisplan</label>:</strong>
+        </td>
+    </tr>
+    <tr *ngIf="analysisAndPlan">
+        <td style="border: transparent;font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important; padding-bottom: 10px;">
+            <ul style="margin-bottom: 0px; padding-left: 18px;">
+                <li>
+                    {{analysisAndPlan[0].analysisPlanDetail}}
+                </li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<table *ngIf="medicationdetails != '' && medicationdetails != 'undefined' && medicationdetails" width="100%" border="0"
+    align="center" cellpadding="0" cellspacing="0">
+    <tr>
+        <td height='20' align='left' style="border: transparent !important;font-family: sans-serif;
+                                        color: #333;
+                                        font-size: 13px;
+                                        font-weight: 200;
+                                        line-height: 16px;
+                                        margin: 0px;
+                                        min-width: 120px !important; "><strong
+                style='font-weight:bold;font-size: 14px;'>
+                <label translate>DWB.Rx</label></strong>
+        </td>
+    </tr>
+    <cpoe-prescription-detail #prescriptionDetail [patientId]="patientId" [visitNumberId]="visitNumberId"
+        [isSummaryReport]="true" [medicationPrintData]="medicationdetails">
+    </cpoe-prescription-detail>
+</table>
+
+
+<table *ngIf="otherOrderdata != '' && otherOrderdata != 'undefined' && otherOrderdata" width="100%" border="0"
+    align="center" cellpadding="0" cellspacing="0">
+    <tr *ngIf="otherOrderdata && otherOrderdata.length > 0">
+        <td height='20' align='left' style="border: transparent !important;font-family: sans-serif;
+                                        color: #333;
+                                        font-size: 13px;
+                                        font-weight: 200;
+                                        line-height: 16px;
+                                        margin: 0px;
+                                        min-width: 120px !important;">
+            <strong style='font-weight:bold;font-size: 14px;'>
+                <label translate>DWB.Advice</label>:</strong>
+        </td>
+    </tr>
+    <!-- <tr *ngIf="otherOrder.consumableData.length>0">
+        <td height='20' align='left' style="border: transparent !important;font-family: sans-serif;
+                                        color: #333;
+                                        font-size: 13px;
+                                        font-weight: 200;
+                                        line-height: 16px;
+                                        margin: 0px;
+                                        min-width: 120px !important; padding-bottom: 10px;"><strong
+                style='font-weight:bold;font-size: 13px;padding-left: 15px;'>
+                <label style='font-size: 13px;' translate>PatientOrder.Consumable</label></strong>
+        </td>
+    </tr> -->
+    <tr>
+        <td style="font-family: sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                    font-weight: 200;
+                                    line-height: 16px;
+                                    margin: 0px;
+                                    min-width: 120px !important; padding-bottom: 10px;">
+            <!-- <ul style="margin-bottom: 0px;padding-left: 35px;">
+                <li *ngFor="let consumable of otherOrder.consumableData">
+                    {{consumable.orderItemName}}
+                </li>
+            </ul> -->
+            <ul *ngFor="let otherOrders of otherOrderdata"
+                style="margin-bottom: 0px; padding-left: 15px;margin-top: 1px;  margin-bottom: 0; list-style: none;">
+                <li *ngIf="otherOrders.serviceGroup" style="font-weight: bold;">
+                    {{otherOrders.serviceGroup}} </li>
+                <ul>
+                    <span *ngFor="let otherOrderEle of otherOrderdata.groupItem;let i = index"
+                        style="margin-bottom: 0px;margin-top: 1px;  margin-bottom: 0; list-style: none;">
+                        <span *ngIf="i > 0">, </span>
+                        <span>{{otherOrderEle.orderItemName}}</span>
+                        <!-- {{otherOrderEle.startDateAndTime}}-->
+                        <!-- <span *ngIf="otherOrderEle.specialInstruction">&nbsp;({{otherOrderEle.specialInstruction}})
+                        </span> -->
+                    </span>
+                </ul>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<div class="form-row">
+    <div class="col-md-12 align-right">
+        <button class="btn btn-primary c1" type="submit" (click)="loadTemplate($event)">
+            <label translate> Common.loadTemplate</label>
+        </button>
+        <button class="btn btn-primary" (click)="Close($event)">
+            <label translate> Common.Cancel</label>
+        </button>
+    </div>
+</div>

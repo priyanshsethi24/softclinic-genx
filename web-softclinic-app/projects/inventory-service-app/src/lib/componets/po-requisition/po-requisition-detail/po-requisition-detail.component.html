@@ -1,0 +1,27 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+        <mat-tab-group [(selectedIndex)]="selectedtabIndex" (selectedTabChange)="onTabClick($event)"
+            disablePagination="true" class="multiline">
+            <mat-tab label="{{poRequisition}}">
+                <invt-po-requisition-general [item]='item' [formGroup]="formGroup"></invt-po-requisition-general>
+            </mat-tab>
+            <mat-tab label="{{itemTab}}">
+                <invt-po-requisition-item-list *ngIf="item.poRequisitionItemDetail" #itemDetail [allitem]="item"
+                    [item]="item.poRequisitionItemDetail" [isEdit]="isEdit">
+                </invt-po-requisition-item-list>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button *ngIf="showSubmitButton" id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

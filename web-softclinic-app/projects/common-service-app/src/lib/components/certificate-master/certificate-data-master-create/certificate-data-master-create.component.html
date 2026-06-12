@@ -1,0 +1,133 @@
+<general-page-title class="mobile-title-head" heading="CertificateMaster.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="container-fluid">
+    <form [formGroup]="formGroup" novalidate>
+        <div class="main-card mb-3 card certificate-section mb-4">
+            <div class="card-body">
+
+                <div class="row">
+                    <!-- Left Side -->
+                    <div class="col-xl-9 col-lg-8 col-md-12">
+                        <div class="row">
+                            <!-- Certificate Name -->
+                            <div class="col-md-6 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox id="certificatename"
+                                        [fControl]="formGroup.controls['certificateName']"
+                                        [fieldText]="'certificateName'" [fieldValue]="item.certificateName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'CertificateMaster.CertificateName'" name="certificateName"
+                                        [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Type -->
+                            <div class="col-md-6 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #CertificateType cssClass="form-control"
+                                        [fControl]="formGroup.controls['certificateType']"
+                                        [selected]="item.certificateType" [dataSource]="certificateTypeData"
+                                        [isRequired]="false" (selectionChange)="onFilterValueChange($event)"
+                                        value="value" title="display" [showSelectOption]="true"
+                                        [lableinputmask]="'CertificateMaster.CertificateType'">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Certificate Name -->
+                            <div class="col-md-6 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox id="issuedBy" [fControl]="formGroup.controls['issuedBy']"
+                                        [fieldText]="'issuedBy'" [fieldValue]="item.issuedBy"
+                                        (onTextValueChange)="onTextValueChangeIssue($event)"
+                                        [lableinputmask]="'CertificateMaster.IssuedBy'" name="issuedBy"
+                                        [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Type -->
+                            <div class="col-md-6 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox id="signatureOfAuthority"
+                                        [fControl]="formGroup.controls['signatureOfAuthority']"
+                                        [fieldText]="'signatureOfAuthority'" [fieldValue]="item.signatureOfAuthority"
+                                        (onTextValueChange)="onTextValueChangeSignature($event)"
+                                        [lableinputmask]="'CertificateMaster.SignatureOfAuthority'"
+                                        name="signatureOfAuthority" [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--    <div class="form-row horizontal-radio-group align-items-center mb-3">
+                            <label class="mr-3" translate>SubMenu.PatientType</label>
+                            <div class="col-md-6 col-sm-4 col-xl-6">
+                                <mat-radio-group #radiotariffGroup="matRadioGroup" name="ipdopd"
+                                    [(ngModel)]="item.typeOfPatient">
+                                    <mat-radio-button value="ipd" [checked]="true">
+                                        <label class="form-details button-margin" translate>
+                                            Pharmacy.IPD
+                                        </label>
+                                    </mat-radio-button>
+                                    <mat-radio-button value="opd">
+                                        <label class="form-details button-margin" translate>
+                                            Pharmacy.OPD
+                                        </label>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div> -->
+
+                        <!-- Angular Editor -->
+                        <div class="form-group">
+                            <angular-editor [ngModelOptions]="{ standalone: true }" [(ngModel)]="item.templateEditor"
+                                name="htmlBody" [config]="config">
+                            </angular-editor>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Sidebar -->
+                    <div class="col-xl-3 col-lg-4 col-md-12 sidebar-system-variable">
+                        <label class="mb-3" translate>CertificateMaster.SystemVariable</label>
+                        <mat-accordion #accordion>
+                            <mat-expansion-panel *ngFor="let group of variableGroups" (opened)="closeOtherPanels(panel)"
+                                #panel>
+                                <mat-expansion-panel-header>
+                                    <mat-panel-title>
+                                        {{ group.name }}
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <div class="properties-list" style="max-height: 400px; overflow-y: auto;">
+                                    <div *ngFor="let prop of group.properties" draggable="true"
+                                        (dragstart)="onDragStart($event, prop.placeholder)" class="property-item">
+                                        {{ prop.name }}
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <div class="modal-footer modal-footer-fixed singlepage_footer">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+
+</div>

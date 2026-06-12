@@ -1,0 +1,42 @@
+<form [formGroup]="ApplicationDateTimeFormatsrmgroup" class="needs-validation">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #PrimarylanguageDDL value="id" title="name"
+                            (selectionChange)="onDateFormatChange($event)" cssClass="form-control" [isRequired]="false"
+                            [fControl]="ApplicationDateTimeFormatsrmgroup.controls['DateFormat']"
+                            [dataSource]="DateData" [showError]="submitted" [selected]="item.dateFormate"
+                            [lableinputmask]="'ApplicationConfigurations.DateFomate'"
+                            name="ApplicationConfigurations_DateFomate">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #ScreenFeatureOrientationDDL value="id" title="name" [dataSource]="TimeData"
+                            (selectionChange)="onTimeFormatChange($event)" cssClass="form-control" [isRequired]="false"
+                            [fControl]="ApplicationDateTimeFormatsrmgroup.controls['TimeFormat']"
+                            [selected]="item.timeFormate" [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.TimeFomate'"
+                            name="ApplicationConfigurations_TimeFomate">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="Id" title="Name" [dataSource]="timeZoneData"
+                            (selectionChange)="onTimeZoneChange($event)" cssClass="form-control" [isRequired]="false"
+                            [fControl]="ApplicationDateTimeFormatsrmgroup.controls['TimeZone']"
+                            [selected]="item.timezoneId" [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.TimeZone'"
+                            name="ApplicationConfigurations_TimeZone">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>

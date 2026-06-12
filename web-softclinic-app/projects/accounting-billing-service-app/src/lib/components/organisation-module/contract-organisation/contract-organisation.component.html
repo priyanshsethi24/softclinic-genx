@@ -1,0 +1,140 @@
+<form [formGroup]="FacilitiesformGroup" class="needs-validation">
+    <div class="main-card mb-3 card">
+        <div class="card-body" style="width: 100%;">
+            <label class="form-lables" translate for="Contract.FacilitiesWise"> Contract.FacilitiesWise
+            </label>
+            <div class="form-row">
+                <div class="col-md-12 col-md-12 col-xl-12">
+                    <div class="custom-checkbox form-group">
+                        <input type="checkbox" id="active" checked="true" />
+                        <label class="form-check" translate for="Contract.OPVisit"> Contract.OPVisit
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <gc-mat-inline-editable-table #facilitiestable [deleteButton]="false" [editButton]="true"
+                    [showActionColumn]="true" (onRowEditClick)="edit1($event)" (onRowEditBind)="edit2()">
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Common.Select" bind="isActive"
+                        [isEditable] = 'false' [enableCheckBox]="false">
+                        <ng-template let-row="row">
+                            <mat-checkbox [checked]="row.isActive" (change)="onCheckboxValueChange($event, row)">
+                            </mat-checkbox>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-text-column column-title="Facility.FacilityName" bind="name" [isEditable]=false >
+                    </gc-mat-inline-editable-table-text-column>
+
+                    <!-- <gc-mat-inline-editable-table-text-column column-title="Contract.RoutineDays" bind="routineDays"
+                    [isEditable]="true">
+                    </gc-mat-inline-editable-table-text-column> -->
+                    <gc-mat-inline-editable-table-custom-column column-title="Contract.RoutineDays"
+                    bind="routineDays" >
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+  
+                      <span *ngIf="!editMode">{{ row.routineDays }} </span>
+                    
+                      <mat-form-field appearance="outline" *ngIf="editMode">
+                          <input matInput type="number"  value="{{ row.routineDays }}"
+                            name="row_routineDays" (blur)="row.routineDays = $event.target.value">
+                      </mat-form-field>
+                     
+                    </ng-template>
+                  </gc-mat-inline-editable-table-custom-column>                  
+
+                  <gc-mat-inline-editable-table-custom-column column-title="Contract.FollowUpDays"
+                  bind="followupDays" >
+                  <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+                    <span *ngIf="!editMode">{{ row.followupDays }} </span>
+                  
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <input matInput type="number"  value="{{ row.followupDays }}"
+                          name="row_followupDays" (blur)="row.followupDays = $event.target.value">
+                    </mat-form-field>
+                   
+                  </ng-template>
+                </gc-mat-inline-editable-table-custom-column>    
+
+                </gc-mat-inline-editable-table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <label class="form-details" translate for="Contract.GroupCompnies">
+                    Contract.GroupCompnies</label>
+                <!-- <gc-mat-inline-editable-table #facilitiestableData [deleteButton]="false" [editButton]="false"
+                    [showActionColumn]="false">
+                    <gc-mat-inline-editable-table-custom-column column-title="Contract.GroupCompnies"
+                        bind="GroupCompnies" [isEditable]=false [enableCheckBox]="false">
+                        <ng-template let-row="row">
+                            <mat-checkbox [checked]="row.selectAll">
+                            </mat-checkbox> xxxxxxxxxxxxxx
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table> -->
+                <!-- <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                      <div class="position-relative form-group">
+                        <label for="services" translate>ServiceInformation.SelectService</label> -->
+                        <ng-multiselect-dropdown
+                          name="Contract.GroupCompnies" [ngModelOptions]="{standalone: true}" 
+                          id="id" [data]="groupData"
+                          [settings]="dropdownSettings" (onSelect)="onItemSelect($event,true)"
+                          (onDeSelect)="onItemSelect($event,false)"
+                          [(ngModel)] = "groupCompanyData" >
+                        </ng-multiselect-dropdown>
+                      <!-- </div>
+                    </div>
+                  </div> -->
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6" style="padding-left: 5%; margin-top: 10px;">
+                <label class="form-details" translate for="Contract.GroupCompnies">
+                    Contract.GroupCompnies</label>
+                <div class="col-md-12 col-sm-12 col-xl-6" style="margin-top: 10px;">
+                    <gc-mat-select class="dropdown" #facilityInactivated value="id" title="displayName"
+                        cssClass="form-control" [fControl]="FacilitiesformGroup.controls['InactivtedBy']"
+                        [lableinputmask]="'Contract.InactivtedBy'" name="facilityInactivated_InactivtedBy"
+                        [isRequired]="false" (selectionChange)="onChange($event,'by')" [dataSource]="employeeData"
+                        [selected]="parentItem.inactivatedBy" [isRequired] = "parentItem.status != 'ACTIVE'">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <!-- <gc-mask-date-input id="createdDate" #dateControlDate [disabled]="disablefield"
+                        [fControl]="FacilitiesformGroup.controls['DateandTime']"
+                        [lableinputmask]="'Contract.DateandTime'" name="facilityInactivated_DateandTime"
+                        [isRequired]="false" (onDateValueChange)="onChange($event,'datetime')">
+                    </gc-mask-date-input> -->
+                    <input type="datetime-local" matInput (change) = "onChange($event,'datetime')" 
+                    [value] = "parentItem.inactivationDateTime" required="[parentItem.status != 'ACTIVE'" />
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-9">
+                    <gc-mat-textarea [fControl]="FacilitiesformGroup.controls['InactivationReason']"
+                        [fieldText]="'InactivationReason'" [lableinputmask]="'Contract.Reasons'"
+                        name="facilityInactivated_InactivationReason" [maxLength]="1000" [isRequired]="false"
+                        (onTextValueChange)="onChange($event,'reason')"
+                        [fieldValue] = "parentItem.inactivationReason" [isRequired] = "parentItem.status != 'ACTIVE'">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="form-row">
+        <div class="col-md-12">
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2" style="margin-left: 80%;">
+                <label translate> Common.Save</label>
+            </button> &nbsp;
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2">
+                <label translate> Common.Cancel</label>
+            </button> &nbsp;
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-secondary mb-2" (click)="close()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div> -->
+</form>

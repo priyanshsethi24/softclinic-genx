@@ -1,0 +1,105 @@
+<div class="w-100 patientregistration-wrpaer">
+    <gc-mat-inline-editable-table #stateTable [createButton]="true" (onCreateClick)="additem()"
+        HeaderText="PayScaleMaster.SalaryCalculation" (onRowDeleteClick)="onRowDelete($event)">
+
+        <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+            [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+        </gc-mat-inline-editable-table-text-column> -->
+
+        <gc-mat-inline-editable-table-custom-column column-title="PayScaletypeMaster.PayScaletypeCode"
+            [fControl]="salaryCalculationform.controls['PayScaletypeCode']" bind="code"
+            [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getPayScaletypeCodeName(row.code) }} </span>
+                <div *ngIf="editMode" class="patientregistration-1">
+                    <mat-form-field appearance="outline">
+                        <mat-select name="row_code" [formControl]="fControl" [(ngModel)]="row.code"
+                            (selectionChange)="onCodeChange(row, $event.value)">
+                            <!-- (selectionChange)="row.code = $event.value"> -->
+                            <mat-option *ngFor="let data of PayScaleTypeCodeData"
+                                [value]="data.name">{{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="salaryCalculationform.controls['PayScaletypeCode'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror">{{geterror(rowNumber,'code')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="PayScaletypeMaster.PayScaleType"
+            [fControl]="salaryCalculationform.controls['PayScaletype']" bind="payScaleName"
+            [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getPayScaletypeName(row.payScaleName) }}</span>
+                <div *ngIf="editMode" class="patientregistration-1">
+                    <mat-form-field appearance="outline">
+                        <mat-select name="row_code" [formControl]="fControl" [(ngModel)]="row.payScaleName"
+                            (selectionChange)="onNameChange(row, $event.value)">
+                            <!-- (selectionChange)="row.payScaleName = $event.value" -->
+                            <mat-option *ngFor="let data of PayScaleTypeData" [value]="data.name">{{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="salaryCalculationform.controls['PayScaletype'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror">{{geterror(rowNumber,'PayScaletype')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="PayScaleMaster.Amount" bind="identificationNo"
+            [fControl]="salaryCalculationform.controls['Amount']" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                <span *ngIf="!editMode">{{ row.amount }} </span>
+                <div *ngIf="editMode" class="patientregistration-1">
+                    <mat-form-field appearance="outline">
+                        <input matInput name="amount" [(ngModel)]="row.amount" name="row_amount"
+                            (paste)="blockNonNumericPaste($event, rowNumber)" (change)="row.amount=row.amount.trim()"
+                            pattern="[0-9]*" inputmode="numeric" (keypress)="allowOnlyNumber($event)"
+                            [formControl]="fControl">
+                    </mat-form-field>
+                    <div *ngIf="salaryCalculationform.controls['Amount'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <div *ngIf="salaryCalculationform.controls['Amount'].errors?.maxLength"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.MaxLengthValidation20 </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'amount')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="PayScaletypeMaster.Formula" bind="formula"
+            [fControl]="salaryCalculationform.controls['formula']" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                <span *ngIf="!editMode">{{ row.formula }} </span>
+                <div *ngIf="editMode" class="patientregistration-1">
+                    <mat-form-field appearance="outline">
+                        <input matInput name="formula" [(ngModel)]="row.formula" name="row_amount"
+                            (change)="row.formula=row.formula.trim()" [formControl]="fControl">
+                    </mat-form-field>
+                    <div *ngIf="salaryCalculationform.controls['formula'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <div *ngIf="salaryCalculationform.controls['formula'].errors?.maxLength"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.MaxLengthValidation20 </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'formula')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+    </gc-mat-inline-editable-table>
+</div>

@@ -1,0 +1,143 @@
+<!-- <general-page-title id="patientOrder" heading="PatientOrder.Title" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title> -->
+<div class="row" id="patientOrder">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <psa-patientinfo-search #patientInfoComponent [item]="item" [text]="text"
+                        [canDisable]="patientInfoDisabled" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                        (CallBackGetCrNo)="CallBackGetCrNo($event)"
+                        (CallBackGetVisitNumber)="onVisitNumberchange($event)" [IsLoadAppointmentList]="true">
+                    </psa-patientinfo-search>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="wpaer-btn">
+                        <button class="btn btn-secondary" type="submit" (click)="onSignSaveSelect()">
+                            <label translate>PatientOrder.SignSave</label>
+                        </button>
+                        <button class="btn btn-secondary" type="button" [attr.disabled]="PreviewDisabled ? '' : null"
+                            (click)="onPreviewSelect($event)">
+                            <label translate>PatientOrder.Preview</label>
+                        </button>
+                        <button class="btn btn-secondary" (click)="onClearSelect()">
+                            <label translate> Common.Clear</label>
+                        </button>
+                        <button class="btn btn-secondary" (click)="onBackClick()">
+                            <label translate> Common.Cancel</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <gc-patient-info #patientInfoComponent [item]="item">
+            </gc-patient-info>
+            <div class="mb-3 card mt-10" [ngClass]="{'OrderDetailDisabledDiv': OrderDetailDisabled}">
+                <div class="p-0">
+                    <div class="row mb-20">
+                        <div class="col-md-12">
+                            <div class="form-row mb-3">
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <nav class="select-navi">
+                                                <label for="touch"
+                                                    translate><span>PatientOrder.SELECTCONSULTING</span></label>
+                                                <input type="checkbox" checked="true" id="touch">
+                                                <ul class="slide">
+                                                    <li>
+                                                        <label align="center" translate>PatientOrder.SelectDr</label>
+                                                        <h3>{{item.doctorName}}</h3>
+                                                    </li>
+                                                </ul>
+                                            </nav>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <cpoe-orderviewmaster #patientorderviewer
+                                                (onMedicationExpand)="getMedicationRecord()">
+                                            </cpoe-orderviewmaster>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <cpoe-previous-patient-orders #patientPreviousOrder
+                                                (onOrderSelect)="onOrderDetailSelect($event)">
+                                            </cpoe-previous-patient-orders>
+                                        </div>
+                                    </div>
+                                </div>
+                                <cpoe-order-item-detail #orderItemDetailComponent class="col-md-10" [item]="item"
+                                    [formGroup]="formGroup" [submitted]="submitted"
+                                    [OrderDetailDisabled]="OrderDetailDisabled" [visitNumberId]="visitNumberId"
+                                    [appointmentListDataByPatient]="appointmentListDataByPatient"
+                                    [inputModuleName]="'cpoe'" (orderTreeViewCount)="orderTreeViewCountBinding($event)"
+                                    (refreshOrderTree)="refreshOrderTreeViewData()"
+                                    (callBackGetOrderDetails)="callBackGetOrderDetails($event)">
+                                </cpoe-order-item-detail>
+                                <div class="col-md-6" [style.display]="'none'">
+                                    <div class="position-relative form-group">
+                                        <label for="orderDate" class="asterisk_input"
+                                            translate>PatientOrder.OrderDateTime</label>
+                                        <mat-form-field appearance="outline" class="datePickerField">
+                                            <input #datePicker matInput [matDatepicker]="myDatepicker"
+                                                formControlName="OrderDate" onkeyup="
+                                    var v = this.value;
+                                    if (v.match(/^\d{2}$/) !== null) {
+                                        this.value = v + '/';
+                                    } else if (v.match(/^\d{2}\/\d{2}$/) !== null) {
+                                        this.value = v + '/';
+                                    }" (keypress)="_keyPress($event)" maxlength="10" [(ngModel)]="item.orderDate"
+                                                name="item_orderDate" [ngModel]="item.orderDate | date: 'yyyy-MM-dd'"
+                                                (focusout)="focusOutFunction($event,'OrderDate')"
+                                                placeholder="dd/mm/yyyy" [ngClass]="{
+                                                        'is-invalid': submitted && f.OrderDate.errors
+                                                      }" />
+                                            <mat-datepicker-toggle matSuffix [for]="myDatepicker">
+                                            </mat-datepicker-toggle>
+                                            <mat-datepicker #myDatepicker></mat-datepicker>
+                                            <mat-error *ngIf="submitted && formGroup.get('OrderDate').invalid">
+                                                <label translate>Common.InvalideDate</label>
+                                            </mat-error>
+                                            <mat-error *ngIf="formGroup.get('OrderDate').errors?.serverError"
+                                                class="invalid-feedback">
+                                                <label>{{translationService.translate(formGroup.get("OrderDate").errors?.serverError)}}</label>
+                                            </mat-error>
+                                        </mat-form-field>
+                                        <input type="time" class="form-control" id="orderTime"
+                                            [(ngModel)]="item.orderTime" formControlName="OrderTime"
+                                            name="item_orderTime" formControlName="OrderTime"
+                                            [ngClass]="{'is-invalid': submitted && f.OrderTime.errors}" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- </div> -->
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="patientOrder">
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>PatientOrder.SearchParameters</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <cpoe-search-filter-details>
+                </cpoe-search-filter-details>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>
+
+<div class="hide">
+    <cpoe-patient-order-print #patientorderPrint>
+    </cpoe-patient-order-print>
+</div>

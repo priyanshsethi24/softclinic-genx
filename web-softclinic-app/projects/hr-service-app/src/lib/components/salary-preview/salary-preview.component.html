@@ -1,0 +1,225 @@
+<button type="submit" class="btn btn-add professional-btn" style="cursor: pointer; color: white;border-radius: 6px;"
+    (click)="downloadPDF()">Export to PDF</button>
+
+&nbsp;&nbsp;
+<button type="submit" class="btn btn-add professional-btn" style="cursor: pointer; color: white;border-radius: 6px;"
+    (click)="gotoAttandenceForm()">Back</button>
+
+<div id="payslip-content">
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Payslip - September 2024</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 40px;
+            }
+
+            h2,
+            h3 {
+                text-align: center;
+                margin: 5px 0;
+            }
+
+            .logo {
+                float: left;
+                width: 80px;
+                height: 80px;
+                background-color: #ccc;
+                text-align: center;
+                line-height: 80px;
+                font-weight: bold;
+                margin-right: 20px;
+            }
+
+            table {
+                width: 100%;
+                /* border-collapse: collapse; */
+                border-collapse: collapse !important;
+                /* Ensures borders are collapsed */
+                border: 1px solid #000;
+                margin-top: 20px;
+            }
+
+            th,
+            td {
+                border: 1px solid #ccc;
+                padding: 8px;
+                vertical-align: top;
+            }
+
+            .no-border td {
+                border: none;
+            }
+
+            .text-right {
+                text-align: right;
+            }
+
+            .section-title {
+                background-color: #f0f0f0;
+                font-weight: bold;
+            }
+
+            .footer {
+                margin-top: 30px;
+            }
+
+            table.full-border {
+                width: 100%;
+                /* border-collapse: collapse; */
+                margin-top: 20px;
+            }
+
+            table.full-border td {
+                border: 1px solid #000;
+                padding: 8px;
+                vertical-align: top;
+            }
+
+            #employee-summary {
+                width: 100%;
+                border: 1px solid #000;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            #employee-summary td {
+                border: 1px solid #000;
+                padding: 8px;
+                vertical-align: top;
+            }
+        </style>
+    </head>
+
+    <body>
+
+
+        <div class="logo">JVS</div>
+        <h2>JVS TECHNOLOGIES PVT. LTD.</h2>
+        <h3>Payslip for the Month of {{Month}} {{Year}}</h3>
+
+        <table>
+            <tr>
+                <td><strong>Emp. No:</strong> {{item.code}}</td>
+                <td><strong>Gender:</strong> {{item.gender}}</td>
+                <td><strong>Payment Mode:</strong> Bank</td>
+            </tr>
+            <tr>
+                <td><strong>Employee Name:</strong> {{ item.firstName + ' ' + item.lastName }} </td>
+                <td><strong>Designation:</strong> {{ designation }}</td>
+                <td><strong>Bank Name:</strong> {{ bankName }}</td>
+            </tr>
+            <tr>
+                <td><strong>Date of Joining:</strong> {{ item.date_Of_Joining | date: 'dd/MM/yyyy' }}</td>
+                <!-- <td><strong>Department:</strong> {{ item.department }}</td> -->
+                <td><strong>Bank A/C No.:</strong> {{ item.bankDetails.accountNo }}</td>
+                <td><strong>PAN No:</strong> {{ item.pan }}</td>
+            </tr>
+            <tr>
+
+                <!-- <td><strong>Grade:</strong> CR</td> -->
+                <td><strong>Total Number of Days:</strong> {{totalMonthDays}}</td>
+                <td><strong>Working Days:</strong> {{totalWorkingDays}}</td>
+                <td><strong>Paid Days:</strong> {{paidDays}}</td>
+            </tr>
+            <!-- <tr>
+                <td><strong>PF No:</strong></td> -->
+            <!-- <td><strong>Vertical:</strong> -</td>
+            </tr> -->
+            <!-- <tr>
+            <td><strong>PF UAN No:</strong></td>
+            <td><strong>Division:</strong> -</td>
+        </tr> -->
+            <tr>
+                <!-- <td><strong>ESIC No:</strong></td> -->
+                <td><strong>Location:</strong> {{ item.work_location }}</td>
+                <td><strong>LOP Days:</strong> {{lopDays}}</td>
+                <td><strong>Paid Leave: </strong>{{paidLeaveCount}}</td>
+            </tr>
+            <tr>
+                <td><strong>UnPaid Leave: </strong>{{unpaidLeaveCount}}</td>
+                <td><strong>Holiday Leave: </strong>{{holidayCount}}</td>
+                <td><strong>BOD: </strong>{{ item.dob | date: 'dd/MM/yyyy' }}</td>
+            </tr>
+        </table>
+
+        <table>
+            <thead>
+                <tr class="section-title">
+                    <th colspan="4">Earnings</th>
+                    <th colspan="2">Deductions</th>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <th>Monthly Rate (INR)</th>
+                    <th>Current Month</th>
+                    <!-- <th>Arrears</th> -->
+                    <th>Total (INR)</th>
+                    <th>Description</th>
+                    <th>Total (INR)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let earning of earningsList; let i = index">
+                    <td>{{ earning.description }}</td>
+                    <td>{{ earning.monthlyRate | number:'1.2-2' }}</td>
+                    <!-- <td>{{ earning.currentMonth | number:'1.2-2' }}</td> -->
+                    <td>
+                        <ng-container *ngIf="!isDownloadMode; else staticCurrentMonth">
+                            <input type="number" [(ngModel)]="earning.currentMonth"
+                                (ngModelChange)="onCurrentMonthChange(i)" class="form-control" step="0.01" />
+                        </ng-container>
+                        <ng-template #staticCurrentMonth>
+                            {{ earning.currentMonth | number:'1.2-2' }}
+                        </ng-template>
+                    </td>
+                    <!-- <td>{{ earning.arrears | number:'1.2-2' }}</td> -->
+                    <td>{{ earning.total | number:'1.2-2' }}</td>
+
+                    <td>{{ deductionsList[i]?.description || '' }}</td>
+                    <!-- <td>{{ deductionsList[i]?.total ? (deductionsList[i].total | number:'1.2-2') : '' }}</td> -->
+                    <td>
+                        <ng-container *ngIf="deductionsList[i]?.isInitiallyVisible; else showStaticOnly">
+                            <ng-container *ngIf="!isDownloadMode; else staticDeductionTotal">
+                                <input type="number" [(ngModel)]="deductionsList[i].total"
+                                    (ngModelChange)="onDeductionChange(i)" class="form-control" step="0.01" />
+                            </ng-container>
+                            <ng-template #staticDeductionTotal>
+                                {{ deductionsList[i]?.total | number:'1.2-2' }}
+                            </ng-template>
+                        </ng-container>
+                        <ng-template #showStaticOnly>
+                            {{ deductionsList[i]?.total | number:'1.2-2' }}
+                        </ng-template>
+                    </td>
+
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="section-title">
+                    <td colspan="3" class="text-right"><strong>Gross Earnings</strong></td>
+                    <td><strong>{{ grossEarnings | number:'1.2-2' }}</strong></td>
+                    <td><strong>Total Deductions</strong></td>
+                    <td><strong>{{ totalDeductions | number:'1.2-2' }}</strong></td>
+                </tr>
+                <tr>
+                    <td colspan="4" class="text-right"><strong><strong>Net Salary Payable (In
+                                Words):</strong>{{netSalaryInWords}}</strong></td>
+                    <td colspan="1" class="text-right"><strong>Net Salary Payable (INR)</strong></td>
+                    <td colspan="1"><strong>{{ netSalary | number:'1.2-2' }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="footer">
+            <p><em>This is a computer-generated payslip and does not require a signature or stamp.</em></p>
+        </div>
+
+    </body>
+
+    </html>
+</div>

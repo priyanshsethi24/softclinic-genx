@@ -1,0 +1,138 @@
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12" *ngIf="medDisable">
+        <div class="main-card mb-3 border-top-1">
+            <div class="card-body">
+                <div class="col-md-12 innerTab">
+                    <mat-tab-group [selectedIndex]="step">
+                        <mat-tab label={{MedicationLable}}>
+                            <!--<ul class="list-group">
+                                <perfect-scrollbar class="h-190">
+                                    <li class="justify-content-between list-group-item"
+                                        [ngClass]="{'active': medicationItem == item}"
+                                        (click)="medicationClick($event, item)" *ngFor="let item of medicationData">
+                                        {{ item.name }}
+                                    </li>
+                                </perfect-scrollbar>
+                            </ul>-->
+                            <div class="mat11" (scroll)="onScroll($event,'medication')">
+                                <ul class="list-group">
+                                    <li class="justify-content-between list-group-item"
+                                        [ngClass]="{'active': medicationItem == item}"
+                                        (click)="medicationClick($event, item)" *ngFor="let item of medicationData">
+                                        {{item.name}}
+                                    </li>
+                                </ul>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label={{TemplatesLable}}>
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <cpoe-medicine-order-template [medDisable]="medDisable">
+                                    </cpoe-medicine-order-template>
+                                </div>
+                            </div>
+                        </mat-tab>
+                    </mat-tab-group>
+                </div>
+
+
+                <!-- 
+                <ul class="list-group">
+                    <perfect-scrollbar class="h-190">
+                        <li class="justify-content-between list-group-item"
+                            [ngClass]="{'active': medicationItem == item}" (click)="medicationClick($event, item)"
+                            *ngFor="let item of medicationData">
+                            {{ item.name }}
+                        </li>
+                    </perfect-scrollbar>
+                </ul> -->
+            </div>
+        </div>
+    </div>
+
+
+    <mat-tab-group *ngIf="orderDisable" class="orderinnerTab" [selectedIndex]="step">
+        <mat-tab label={{LaboratoryLable}}>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="main-card mb-3 border-top-1">
+                    <div class="card-body">
+                        <label>{{translationService.translate("PatientOrder.Laboratory")}}</label>
+                        <!--<ul class="list-group">
+                    <perfect-scrollbar class="h-190">
+                        <li class="justify-content-between list-group-item" [ngClass]="{'active': labItem == item}"
+                            (click)="labClick($event, item)" *ngFor="let item of labData">
+                            {{ item.name }}
+                        </li>
+                    </perfect-scrollbar>
+                </ul>-->
+                        <div class="mat11" (scroll)="onScroll($event,'other')">
+                            <ul class="list-group">
+                                <li class="justify-content-between list-group-item"
+                                    [ngClass]="{'active': labItem == item}" (click)="labClick($event, item)"
+                                    *ngFor="let item of labData">
+                                    {{ item.name }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+
+        <mat-tab label={{TemplatesLable}}>
+            <div class="row mx-auto">
+                <div class="col-md-12">
+                    <cpoe-medicine-order-template [orderDisable]="orderDisable">
+                    </cpoe-medicine-order-template>
+                </div>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+    <!--<div class="col-md-12 col-sm-12 col-xl-4" *ngIf="orderDisable">
+        <div class="main-card mb-3 border-top-1">
+            <div class="card-body">
+                <label>{{translationService.translate("PatientOrder.Consumable")}} </label>
+                <ul class="list-group">
+                    <perfect-scrollbar class="h-190">
+                        <li class="justify-content-between list-group-item" [ngClass]="{'active': consItem == item}"
+                            (click)="consClick($event, item)" *ngFor="let item of consumData">
+                            {{ item.name }}
+                        </li>
+                    </perfect-scrollbar>
+                </ul>
+            </div>
+        </div>
+    </div>-->
+
+    <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <h5>Radiology:</h5>
+                <ul class="list-group">
+                    <div >
+                        <li class="justify-content-between list-group-item"
+                            [ngClass]="{'active': radiologyItem == null}" (click)="radiologyClick($event ,null)">n/a
+                        </li>
+                        <li class="justify-content-between list-group-item"
+                            [ngClass]="{'active': radiologyItem == item}" (click)="radiologyClick($event, item)"
+                            *ngFor="let item of radiologyData">
+                            {{ item.name }}
+                        </li>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </div> -->
+</div>
+<!-- <div class="card-footer" >
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="button" (click)="update()">
+                <label>Update</label>
+            </button>
+            <button class="btn btn-secondary" type="reset" (click)="onBackClick()">
+                <label>Cancel</label>
+            </button>
+        </div>
+    </div>
+</div> -->

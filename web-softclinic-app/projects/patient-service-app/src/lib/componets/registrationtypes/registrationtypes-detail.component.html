@@ -1,0 +1,356 @@
+<div class="modal-header">
+	<!-- <general-page-title *ngIf="!IsPopup" heading="RegistrationType.Title" [formGroup]="formGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title> -->
+	<div class="modal-title">
+		<label>{{translationService.translate("RegistrationType.Title")}}</label>
+		<div class="float-right popup-patientregistration">
+			<button type="button" class="close close-ap-cross" (click)="onBackClick()">
+				<label class="modal-title">&times;</label>
+			</button>
+		</div>
+	</div>
+</div>
+<div class="modal-body pb-0 ">
+	<perfect-scrollbar class="h-78 ">
+		<div class="row ">
+			<div class="col-sm-12 col-xl-12">
+
+				<form *ngIf="item" [formGroup]="formGroup" class="needs-validation" novalidate>
+					<mat-tab-group>
+						<mat-tab label="{{registrationtypelable}}">
+							<div class="row mx-auto mt-10">
+								<div class="col-md-12">
+
+									<div class="form-row">
+										<div class="col-md-12 col-sm-12 col-xl-6">
+											<div class="position-relative form-group">
+												<!-- <label class="asterisk_input" for="code" translate>RegistrationType.RegistrationTypeCode</label> -->
+												<gc-maskinput [module]="module" [code]="item.code"
+													[formGroup]="formGroup" [submitted]="submitted"
+													serviceName="patientserviceurl"
+													(onCodeValueChange)="onCodeChange($event)"
+													controllerRoute="/tenantcodeconfiguraton"
+													[lableinputmask]="'RegistrationType.RegistrationTypeCode'"
+													name="RegistrationType_RegistrationTypeCode">
+												</gc-maskinput>
+											</div>
+										</div>
+										<div class="col-md-12 col-sm-12 col-xl-4">
+											<!-- <div class="position-relative form-group">
+					<label for="status" translate>RegistrationType.Status</label> -->
+											<gc-status name="status" *ngIf="item.status" [selected]="item.status"
+												[formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+												[disbleForm]="false">
+											</gc-status>
+											<!-- </div> -->
+										</div>
+									</div>
+									<div class="form-row">
+										<div class="col-md-12 col-sm-12 col-xl-6">
+											<div class="position-relative form-group">
+												<!-- <label for="facilityType" class="asterisk_input" translate>RegistrationType.facilityType</label> -->
+
+												<gc-mat-select autofocus #facilitytypeDDL [selected]="item.facilityId"
+													id="facilityId" value="id" title="name"
+													(selectionChange)="onfacilityTypeSelectedChange($event)"
+													cssClass="form-control"
+													[fControl]="formGroup.controls['FacilityType']"
+													[showError]="submitted"
+													[lableinputmask]="'RegistrationType.facilityType'"
+													name="RegistrationType_facilityType">
+												</gc-mat-select>
+
+												<!-- <div *ngIf="submitted && formGroup.controls['FacilityType'].errors?.required"
+					  class="invalid-feedback showerror">
+					  <label translate> RegistrationType.Facilityreq </label>
+					</div>
+					<div *ngIf="submitted && formGroup.controls['FacilityType'].errors?.serverError"
+					  class="invalid-feedback showerror">
+					  <label>{{translationService.translate(formGroup.get("FacilityType").errors?.serverError)}}</label>
+					</div> -->
+											</div>
+										</div>
+									</div>
+
+									<div class="form-row">
+										<div class="col-md-12 col-sm-12 col-xl-6">
+											<div class="position-relative form-group">
+												<gc-mat-textbox [fControl]="formGroup.controls['Name']"
+													[fieldText]="'name'" [fieldValue]="item.name"
+													(onTextValueChange)="onTextValueChange($event)"
+													[lableinputmask]="'RegistrationType.regType'"
+													name="RegistrationType_regType" [maxLength]="50">
+												</gc-mat-textbox>
+
+												<!-- <label class="asterisk_input" for="regType" translate>RegistrationType.regType</label>
+					<input translate formControlName="Name" type="text" class="form-control" id="regType" [ngClass]="{
+						'is-invalid': submitted && f.Name.errors
+					  }" [(ngModel)]="item.name" placeholder="name="item_name" placeholder="{{
+						translationService.translate(
+						  'RegistrationType.regType'
+						)
+					  }}" maxlength="50" required />
+					<div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+					  <div *ngIf="f.Name.errors.required" translate>
+						RegistrationType.RegistrationTypereq
+					  </div>
+					  <div *ngIf="f.Name.errors.pattern">
+						<label translate> Common.OnlyAlphaNumeric</label>
+					  </div>
+					</div>
+					<div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+					  <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+					</div> -->
+											</div>
+										</div>
+									</div>
+									<div class="form-row">
+										<div class="col-md-12 col-sm-12 col-xl-6">
+											<div class="position-relative form-group">
+												<!-- <label class="asterisk_input" for="regCategory" translate>RegistrationType.regCategory</label> -->
+												<gc-mat-select #regCategoryDDL cssClass="form-control"
+													id="item.regCategory" [fControl]="formGroup.controls['RegCategory']"
+													[showError]="submitted" [selected]="item.regCategory"
+													(selectionChange)="onregCategorySelectedChange($event)" value="id"
+													title="name" name="regCategory" [showSelectOption]=true
+													[lableinputmask]="'RegistrationType.regCategory'"
+													name="RegistrationType_regCategory">
+												</gc-mat-select>
+
+												<!-- <div *ngIf="submitted && formGroup.controls['RegCategory'].errors?.required"
+					  class="invalid-feedback showerror">
+					  <label translate>RegistrationType.Categoryreq</label>
+					</div>
+					<div *ngIf="submitted && formGroup.controls['RegCategory'].errors?.serverError"
+					  class="invalid-feedback showerror">
+					  <label>{{translationService.translate(formGroup.get("RegCategory").errors?.serverError)}}</label>
+					</div> -->
+											</div>
+										</div>
+									</div>
+
+									<div class="form-row">
+										<div class="col-md-12 col-sm-12 col-xl-3">
+											<div class="position-relative form-group">
+												<div class="custom-checkbox custom-control form-group form-check" ml-2>
+													<input type="checkbox" id="chargeRegistrationFee"
+														class="custom-control-input"
+														(change)="onchargeRegistrationChange(item)"
+														[checked]="item.chargeRegistrationFee" /><label
+														for="chargeRegistrationFee"
+														class="custom-control-label form-check-label "
+														translate>RegistrationType.chargeRegistrationFee</label>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-12 col-sm-12 col-xl-3">
+											<div class="position-relative form-group">
+												<div class="custom-checkbox custom-control form-group form-check">
+													<input type="checkbox" id="renewalRegistrationFee"
+														class="custom-control-input"
+														(change)="onrenewalRegistrationChange(item)"
+														[checked]="item.renewalRegistrationFee" /><label
+														for="renewalRegistrationFee"
+														class="custom-control-label form-check-label"
+														translate>RegistrationType.renewalRegistrationFee</label>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-12 col-sm-12 col-xl-3">
+											<div class="position-relative form-group">
+												<div class="custom-checkbox custom-control form-group form-check">
+													<input type="checkbox" id="cardReprintFee"
+														class="custom-control-input"
+														(change)="oncardReprintFeeChange(item)"
+														[checked]="item.cardReprintFee" /><label for="cardReprintFee"
+														class="custom-control-label form-check-label"
+														translate>RegistrationType.cardReprintFee</label>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-md-12 col-sm-12 col-xl-3">
+											<div class="position-relative form-group">
+												<div class="custom-checkbox custom-control form-group form-check">
+													<input type="checkbox" id="queueManagementApplicable"
+														class="custom-control-input"
+														(change)="onqueueManagementChange(item)"
+														[checked]="item.queuemanagementApplicable" /><label
+														for="queueManagementApplicable"
+														class="custom-control-label form-check-label"
+														translate>RegistrationType.queueManagementApplicable</label>
+												</div>
+											</div>
+										</div>
+
+									</div>
+
+									<!-- <div class="form-row">
+										<div class="col-md-12 col-sm-12 col-xl-3">
+											<div class="position-relative form-group">
+												<div class="custom-checkbox custom-control form-group form-check">
+													<input type="checkbox" id="isdefualt" class="custom-control-input"
+														(change)="onchangeisdefualt($event)"
+														[(ngModel)]="item.isdefualt"
+														[ngModelOptions]="{standalone: true}" /><label for="isdefualt"
+														class="custom-control-label form-check-label"
+														translate>RegistrationType.isdefualt</label>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-12 col-sm-12 col-xl-3"></div>
+										<div class="col-md-12 col-sm-12 col-xl-3"></div>
+										<div class="col-md-12 col-sm-12 col-xl-3"></div>
+									</div> -->
+
+								</div>
+							</div>
+						</mat-tab>
+						<mat-tab label="{{screenParameterslable}}">
+							<div class="row mx-auto">
+								<div class="col-md-12">
+									<psa-registrationfeature #patientregistrationfeature
+										*ngIf="item && item.registrationParamInfoDetail"
+										[data]="item.registrationParamInfoDetail" [submitted]="submitted">
+									</psa-registrationfeature>
+								</div>
+							</div>
+						</mat-tab>
+						<mat-tab label="{{queueQuotalable}}">
+							<div class="row mx-auto">
+								<div class="col-md-12">
+									<psa-patienttype #patientQueueDetails
+										*ngIf="item && item.patientQueueDetails && item.patientQueueMaster"
+										[data]="item.patientQueueDetails" [masterdata]="item.patientQueueMaster"
+										[submitted]="submitted" [formGroup]="patientQueueMasterformGroup">
+									</psa-patienttype>
+								</div>
+							</div>
+
+						</mat-tab>
+						<mat-tab label="{{feeconfigurationlable}}">
+							<div class="row mx-auto">
+								<div class="col-md-12">
+									<psa-registrationfee #patientRegistrationFee
+										*ngIf="item && item.patientRegistrationFee && item.patientRegistrationFeeDetail && item.patientRegistrationRenewalDetail && item.patientRegistrationReprintDetail"
+										[Feedata]="item.patientRegistrationFeeDetail"
+										[Renewaldata]="item.patientRegistrationRenewalDetail"
+										[Reprintdata]="item.patientRegistrationReprintDetail"
+										[masterdata]="item.patientRegistrationFee" [submitted]="submitted">
+									</psa-registrationfee>
+								</div>
+							</div>
+						</mat-tab>
+						<!--<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+      <mat-accordion class="example-headers-align">
+        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+          <mat-expansion-panel-header>
+            <mat-panel-title translate>
+              RegistrationType.AccPatientRegistrationFeature
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="card-body">
+            <psa-registrationfeature #patientregistrationfeature *ngIf="item && item.registrationParamInfoDetail"
+              [data]="item.registrationParamInfoDetail" [submitted]="submitted">
+            </psa-registrationfeature>
+          </div>
+          <mat-action-row>
+            <button mat-button color="warn" (click)="prevStep()">
+              <label translate>Common.Previous</label>
+
+            </button>
+            <button mat-button color="primary" (click)="nextStep()">
+              <label translate>Common.Next</label>
+
+            </button>
+          </mat-action-row>
+        </mat-expansion-panel>
+        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="font-weight-bold" translate>
+              RegistrationType.AccPatientTypeAndQueue
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="card-body">
+            <psa-patienttype #patientQueueDetails *ngIf="item && item.patientQueueDetails && item.patientQueueMaster"
+              [data]="item.patientQueueDetails" [masterdata]="item.patientQueueMaster" [submitted]="submitted"
+              [formGroup]="patientQueueMasterformGroup">
+            </psa-patienttype>
+          </div>
+          <mat-action-row>
+            <button mat-button color="warn" (click)="prevStep()">
+              <label translate>Common.Previous</label>
+
+            </button>
+            <button mat-button color="primary" (click)="nextStep()">
+              <label translate>Common.Next</label>
+
+            </button>
+          </mat-action-row>
+        </mat-expansion-panel>
+        <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" hideToggle="false">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="font-weight-bold" translate>
+              RegistrationType.AccPatientRegistrationFee
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="card-body">
+            <psa-registrationfee #patientRegistrationFee
+              *ngIf="item && item.patientRegistrationFee && item.patientRegistrationFeeDetail && item.patientRegistrationRenewalDetail && item.patientRegistrationReprintDetail"
+              [Feedata]="item.patientRegistrationFeeDetail" [Renewaldata]="item.patientRegistrationRenewalDetail"
+              [Reprintdata]="item.patientRegistrationReprintDetail" [masterdata]="item.patientRegistrationFee"
+              [submitted]="submitted">
+            </psa-registrationfee>
+          </div>
+          <mat-action-row>
+            <button mat-button color="warn" (click)="prevStep()">
+              <label translate>Common.Previous</label>
+
+            </button>
+            <button mat-button color="primary" (click)="nextStep()">
+              <label translate>Common.Next</label>
+
+            </button>
+          </mat-action-row>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>-->
+					</mat-tab-group>
+				</form>
+			</div>
+		</div>
+	</perfect-scrollbar>
+</div>
+
+
+<div class="modal-footer modal-footer-fixed ">
+	<div class="form-row">
+		<div class="col-md-12 align-right">
+			<button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+				<label translate> Common.Save</label>
+			</button>
+			<button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+				<label translate> Common.Cancel</label>
+			</button>
+		</div>
+	</div>
+</div>
+
+<!--
+<div class="card-footer">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+        <label translate> Common.Save</label>
+      </button>
+      <gc-general-cancel-button *ngIf="!IsPopup" [formGroup]="formGroup" [label]="'Cancel'"
+        (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+  </div>
+</div>-->

@@ -1,0 +1,76 @@
+<gc-mat-inline-editable-table class="billing-action-table" #InvoicesServiceItem rowHeight="24px" footerRowHeight="26px"
+    headerRowHeight="26px" headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F"
+    footerBgColor="#EEFAE6" HeaderText="Billing.InvoiceItems" [editButton]=false [showFooterRow]="true"
+    headerFontSize="10px" [showActionColumn]=true [deleteButton]="false" [actionColumnsList]="actionColumns">
+
+    <gc-mat-inline-editable-table-text-column column-title="Billing.ServiceGroupName" bind="serviceName"
+        columnWidth="200px">
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-text-column column-title="Billing.OrderingConsultantId" textAlign="center"
+        [columnWidth]="common.nameWidth" bind="serviceDoctorName" [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-text-column column-title="Billing.Price" textAlign="center" bind="price"
+        columnWidth="80px">
+        <!-- <ng-template let-row="row" let-editMode="editMode">
+            <mat-form-field appearance="outline" style="width:80px !important;">
+                <input type="number" style="text-align: right !important; margin-left: 21px;" matInput name="row_price"
+                    maxlength="2" maxlength="2" [(ngModel)]="row.price"
+                    [disabled]="!row.isVariableService">
+            </mat-form-field>
+        </ng-template> -->
+    </gc-mat-inline-editable-table-text-column>
+
+
+
+    <gc-mat-inline-editable-table-text-column column-title="Billing.Quantity" textAlign="center" bind="quantity"
+        columnWidth="80px">
+        <!-- <ng-template let-row="row" let-editMode="editMode">
+
+            <mat-form-field appearance="outline" style="width:80px !important;">
+                <input type="number" style="text-align: right !important;" matInput name="row_quantity" maxlength="2"
+                  maxlength="2" [(ngModel)]="row.quantity"
+                    [disabled]="!row.isServiceDisable">
+            </mat-form-field>
+
+        </ng-template> -->
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-text-column column-title="Billing.Amount" textAlign="center" columnWidth="150px"
+        bind="amount" [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column>
+
+
+
+
+    <!-- <gc-mat-inline-editable-table-custom-column column-title="Billing.Percent" textAlign="right" bind="percentage"
+        columnWidth="80px">
+        <ng-template let-row="row" let-editMode="editMode">
+            <mat-form-field appearance="outline" style="width:80px !important;">
+                <input type="number" style="text-align: right !important;" matInput name="row_percentage" maxlength="2"
+                    (change)="onChangePercentage($event,row)" maxlength="2" [(ngModel)]="row.percentage"
+                    [disabled]="isLineWiseDiscount ? row.hasDiscountData && !row.EnableDiscount : true">
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column> -->
+
+    <!-- <gc-mat-inline-editable-table-custom-column column-title="Billing.Disc" textAlign="right" bind="discount"
+        columnWidth="80px">
+        <ng-template let-row="row" let-editMode="editMode">
+            <mat-form-field appearance="outline" style="width:80px !important;">
+                <input type="number" style="text-align: right !important;" matInput name="row_discount" maxlength="2"
+                    (change)="onChangeDiscount($event,row)" maxlength="2" [(ngModel)]="row.discount"
+                    [disabled]="isLineWiseDiscount ? row.hasDiscountData && !row.EnableDiscount : true">
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column> -->
+
+    <!-- <gc-mat-inline-editable-table-text-column column-title="Common.Tax" textAlign="right" columnWidth="60px"
+        bind="displaytax" [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column> -->
+    <!-- <gc-mat-inline-editable-table-text-column column-title="Billing.Amount" textAlign="right" columnWidth="110px"
+        bind="displaynetamonunt" [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column> -->
+
+</gc-mat-inline-editable-table>

@@ -1,0 +1,20 @@
+<general-page-title heading="AdditiveFixative.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=false isFilterAllowed="true"
+        filterFieldName="code" controllerRoute="/machinetestmappings" serviceName="labintegrationserviceodataurl"
+        filterAutoStartAfter="1" [visible]=true>
+    </gc-text-column>
+    <!-- <gc-text-column column-title="machinetypemapping.MachineSettingId" bind="machineSettingId"
+        serviceName="labintegrationserviceodataurl" [isDefaultColumn]=true [visible]=true filterAutoStartAfter="1">
+    </gc-text-column> -->
+
+    <gc-text-column column-title="machinetypemapping.MachineTestName" bind="machineTestName"
+        serviceName="labintegrationserviceodataurl" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+</gc-mat-table>

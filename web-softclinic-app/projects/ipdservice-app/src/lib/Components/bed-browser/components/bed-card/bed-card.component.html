@@ -1,0 +1,24 @@
+<div class="bed-card"
+     [style.borderLeftColor]="borderColor"
+     [class.bed-vacant]="isVacant"
+     [class.bed-occupied]="isOccupied"
+     [title]="tooltip"
+     (click)="onClick()">
+
+  <div class="bed-header">
+    <span class="bed-icon">🛏</span>
+    <span class="bed-name">{{ bed?.displayName || bed?.name }}</span>
+  </div>
+
+  <div class="bed-class">{{ bed?.bedClassName || bed?.bedGender || '' }}</div>
+
+  <div class="bed-patient" *ngIf="isOccupied && bed?.patientName">
+    {{ bed.patientName }}
+  </div>
+
+  <div class="bed-status">
+    <span class="status-dot" [style.backgroundColor]="borderColor"></span>
+    <span class="status-label">{{ statusLabel }}</span>
+  </div>
+
+</div>

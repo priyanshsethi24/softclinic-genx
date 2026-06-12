@@ -1,0 +1,101 @@
+<form>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-6">
+            <div class="position-relative form-group">
+                <mat-checkbox (change)="onRestrictionOnEmployeeTypeChange(item)"
+                    [checked]="item.restrictionOnEmployeeType">
+                    <label for="restrictionOnEmployeeType"
+                        translate>ServiceRequisitionRestriction.IsRestrictionOnEmployeeTypeText</label>
+                </mat-checkbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-6">
+            <div class="position-relative form-group">
+                <mat-checkbox (change)="onIsRequisonChange(item)" [checked]="item.restrictionOnEmployeeLocation">
+                    <label for="restrictionOnEmployeeLocation"
+                        translate>ServiceRequisitionRestriction.IsRestrictionOnEmployeeLocationText</label>
+                </mat-checkbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-6">
+            <div class="position-relative form-group">
+                <mat-checkbox (change)="onRestrictionOnEmployeeStatusChange(item)"
+                    [checked]="item.restrictionOnEmployeeStatus">
+                    <label for="restrictionOnEmployeeLocation"
+                        translate>ServiceRequisitionRestriction.IsRestrictionOnEmployeeStatusText</label>
+                </mat-checkbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12" [style.visibility]="
+                employeeTypedisabled ? 'visible' : 'hidden'
+              " [style.display]="employeeTypedisabled ? 'block' : 'none'">
+            <span
+                class="mtextbox">{{translationService.translate("ServiceRequisitionRestriction.RestrictionOnEmployeeType")}}</span>
+            <div class="col-md-4 position-relative form-group">
+                <label for="employeeType" translate>ServiceRequisitionRestriction.EmployeeType</label>
+                <ng-select [ngModelOptions]="{standalone: true}" [items]="employeeCategoryDate" bindLabel="displayName"
+                    bindValue="id" [(ngModel)]="item.employeeTypeId" [multiple]="true" name="item_employeeTypeId"
+                    [multiple]="true">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12" [style.visibility]="
+                showRequisionDetail ? 'visible' : 'hidden'
+              " [style.display]="showRequisionDetail ? 'block' : 'none'">
+            <span
+                class="mtextbox">{{translationService.translate("ServiceRequisitionRestriction.RestrictionOnEmployeeLocation")}}</span>
+            <div class="col-md-12 position-relative form-group">
+                <gc-mat-inline-editable-table #requisitionRestrictions [createButton]="true"
+                    (onCreateClick)="additem()">
+                    <gc-mat-inline-editable-table-custom-column column-title="ServicePerformingLocation.FacilityName"
+                        bind="facilityId">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <span *ngIf="!editMode">{{ getFacilityName(row.facilityId) }} </span>
+
+                            <mat-form-field appearance="outline" *ngIf="editMode">
+                                <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.facilityId"
+                                    name="row_facilityId">
+                                    <mat-option *ngFor="let data of facilityData" [value]="data.id">
+                                        {{data.displayName}} </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Common.Location" bind="locationID">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <span *ngIf="!editMode">{{getLocationName(row.locationId)}} </span>
+
+                            <mat-form-field appearance="outline" *ngIf="editMode">
+                                <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.locationId"
+                                    name="row_locationId">
+                                    <mat-option *ngFor="let data of locationData" [value]="data.id">
+                                        {{data.displayName}} </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12" [style.visibility]="
+                statusIdsdisabled ? 'visible' : 'hidden'
+              " [style.display]="statusIdsdisabled ? 'block' : 'none'">
+            <span
+                class="mtextbox">{{translationService.translate("ServiceRequisitionRestriction.RestrictionOnEmployeeStatus")}}</span>
+
+            <div class="col-md-4 position-relative form-group">
+                <label for="statusIds" translate>ServiceRequisitionRestriction.StatusIds</label>
+                <ng-select [ngModelOptions]="{standalone: true}" [items]="statusData" bindLabel="displayName"
+                    bindValue="id" [(ngModel)]="item.statusIds" [multiple]="true" name="item_statusIds"
+                    [multiple]="true">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+</form>

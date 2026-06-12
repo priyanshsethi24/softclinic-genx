@@ -1,0 +1,88 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("StainingMethod.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!--<general-page-title heading="StainingMethod.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>-->
+<!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="specimenRemarksSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner> -->
+
+<div class="modal-body pb-0">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-12 detailTopMargin">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                [submitted]="submitted" serviceName="labserviceurl"
+                                (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                [lableinputmask]="'Common.Code'" name="Common_Code">
+                            </gc-maskinput>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                    [disbleForm]="false">
+                                </gc-status>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'StainingMethod.Name'" name="StainingMethod_Name" [maxLength]="50">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['ShortName']" [fieldText]="'shortName'"
+                                [fieldValue]="item.shortName" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'StainingMethod.ShortNameSlideLable'"
+                                name="StainingMethod_ShortNameSlideLable" [maxLength]="50"
+                                [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['Comments']" [fieldText]="'comments'"
+                                [fieldValue]="item.comments" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [lableinputmask]="'Common.Comments'" name="Common_Comments" [maxLength]="1000"
+                                [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class=" modal-footer modal-footer-fixed ">
+    <div class=" form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

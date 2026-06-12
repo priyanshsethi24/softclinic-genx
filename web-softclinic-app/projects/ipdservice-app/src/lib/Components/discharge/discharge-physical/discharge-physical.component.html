@@ -1,0 +1,77 @@
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf='item'>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <mat-checkbox (change)="onChangeCheck(item)" [checked]="item.isDischargeSummaryPrepared">
+                        <label for="IsDischargeSummaryPrepared" translate>PatientDischarge.DischargeSummary</label>
+                    </mat-checkbox>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <!--<a href="javascript:void();" class="physummary">
+                            <label translate>PatientDischarge.PrintDischarge</label>
+                        </a>-->
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <!--<a href="javascript:void();" class="physummary">
+                            <label translate>PatientDischarge.SendReminderPrint</label>
+                        </a>-->
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="ReportedDate" [inputvalue]="item.folloupDate"
+                            [fControl]="formGroup.controls['folloupDate']" [isRequired]="false"
+                            (onDateValueChange)="onDateChange($event,'folloupDate')"
+                            [lableinputmask]="'DWB.FollowUpDate'">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <a href="javascript:void();" class="physummary">
+                            <label translate>DWB.ScheduleAppointment</label>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-general-ng-select #ReferredData [isRequiredAddFuntion]="true" [selected]="item.referredBy"
+                            (addNewClick)="addCustomUser($event)" cssClass="form-control"
+                            (selectionChange)="selectReferredBData($event)"
+                            [fControl]="formGroup.controls['referredBy']"
+                            [lableinputmask]="'ReferralDetails.ReferredbyName'" name="ReferralDetails_ReferredbyName">
+                        </gc-general-ng-select>
+                        <button id="btnopen" class="btn btn-primary hide" (click)="openfunction(modalContent)"></button>
+                    </div>
+                    <ng-template #modalContent let-c="close" let-d="dismiss">
+                        <div class="modal-header">
+                            <label class="modal-title" translate>PatientReffereal.ReferralDetail</label>
+                            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <perfect-scrollbar class="centre_padding">
+                                <cmn-referralss-detail [isVisibleTitle]="false" [referredname]="referredByName"
+                                    (onSaveClick)="onSave($event)" (onCancelClick)="onCancel()"
+                                    (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                                    (CallBackOnCancel)="CallBackOnCancel($event)">
+                                </cmn-referralss-detail>
+                            </perfect-scrollbar>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

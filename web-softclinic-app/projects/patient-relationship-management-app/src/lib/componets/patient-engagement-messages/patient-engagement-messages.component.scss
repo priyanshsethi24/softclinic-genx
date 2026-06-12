@@ -1,0 +1,187 @@
+// Patient Engagement Messages — same labels/dropdowns/date as Feedback Sent List / Nursing Dashboard
+@import '../pfm-shared';
+
+$primary: #2a5298;
+$accent: #4a90d9;
+$bg-card: #ffffff;
+$bg-panel: #f0f4fa;
+$border: #dce3ef;
+$text-main: #2c3e50;
+$text-muted: #6b7a99;
+$radius: 10px;
+$radius-sm: 6px;
+$shadow: 0 2px 12px rgba(42, 82, 152, 0.1);
+
+:host {
+  font-family: 'Roboto', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: $text-main;
+}
+
+.pem-page-header {
+  text-align: center;
+  padding: 24px 20px 28px;
+  margin: 0 0 20px;
+  background: linear-gradient(135deg, $primary 0%, $accent 100%);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(42, 82, 152, 0.25);
+}
+.pem-page-title { margin: 0; font-size: 1.75rem; font-weight: 700; color: #fff; }
+.pem-page-subtitle { margin: 6px 0 0; font-size: 0.9rem; color: rgba(255,255,255,0.9); }
+
+.pem-card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.pem-card-title { margin: 0 0 16px; font-size: 1.1rem; font-weight: 700; color: $primary; }
+.pem-card-desc { margin: -8px 0 12px; font-size: 13px; color: $text-muted; }
+
+.pem-form .pem-form-row { margin-bottom: 14px; }
+.pem-form .pem-form-row--upload { margin-bottom: 8px; }
+.pem-form .pem-label {
+  @extend %pfm-label;
+}
+.pem-form .form-control {
+  @extend %pfm-form-control;
+  max-width: 480px;
+  box-sizing: border-box;
+}
+.pem-form .form-control::placeholder { color: #aab4c8; }
+.pem-textarea { min-height: 100px; resize: vertical; height: auto; }
+.pem-hint { display: block; font-size: 12px; color: $text-muted; margin-top: 4px; }
+
+// gc-mat-select / gc-mask-date-input (same as Feedback Sent List)
+.pem-create-card ::ng-deep {
+  .mat-form-field-wrapper { padding-bottom: 1.25em !important; }
+  input.form-control, select.form-control, .form-control { @extend %pfm-form-control; }
+  label.lable-input-mask { @extend %pfm-label; }
+  .mat-form-field-label, mat-label { opacity: 1 !important; color: inherit !important; }
+}
+.pem-form-row--2 .pem-time-input {
+  @extend %pfm-form-control;
+  max-width: 140px;
+}
+
+// Schedule date + Time: keep fields side-by-side without large gap
+.pem-form-row--2 {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-top: 4px;
+}
+.pem-form-row--2 .pem-form-group {
+  flex: 0 1 auto;
+  min-width: 160px;
+  max-width: 220px;
+}
+
+.pem-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+.pem-form-actions .professional-btn {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: $radius-sm;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pem-form-actions .professional-btn mat-icon { font-size: 18px; width: 18px; height: 18px; }
+// Preview: secondary style
+.pem-form-actions .professional-btn:first-child {
+  background: $bg-panel;
+  color: $text-main;
+  border: 1px solid $border;
+}
+.pem-form-actions .professional-btn:first-child:hover {
+  border-color: $accent;
+  color: $primary;
+}
+// Schedule message: primary style (same as Choose image on other pages)
+.pem-form-actions .professional-btn.pem-btn-schedule:not(:disabled) {
+  background: $primary;
+  color: #fff;
+  border: 1px solid $primary;
+}
+.pem-form-actions .professional-btn.pem-btn-schedule:hover:not(:disabled) { opacity: 0.95; }
+.pem-form-actions .professional-btn.pem-btn-schedule:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #b0bec5;
+  border-color: #b0bec5;
+  color: #fff;
+}
+
+.pem-image-upload { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.pem-file-input { display: none; }
+.pem-image-upload .professional-btn {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  background: $primary;
+  color: #fff;
+  border: 1px solid $primary;
+  border-radius: $radius-sm;
+}
+.pem-image-upload .professional-btn:hover { opacity: 0.95; }
+.pem-preview-img { max-width: 120px; max-height: 80px; object-fit: contain; border: 1px solid $border; border-radius: $radius-sm; }
+.pem-image-upload button:last-of-type.professional-btn { background: $bg-panel; color: $text-main; border: 1px solid $border; }
+.pem-image-upload button:last-of-type.professional-btn:hover { border-color: $accent; color: $primary; }
+
+.pem-preview-box { margin-top: 20px; padding: 16px; background: #f8fafd; border: 1px solid $border; border-radius: $radius-sm; }
+.pem-preview-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: $text-main; }
+.pem-preview-content-img { max-width: 200px; max-height: 100px; object-fit: contain; margin-bottom: 8px; display: block; }
+.pem-preview-text { margin: 0; font-size: 14px; color: $text-main; white-space: pre-wrap; }
+.btn-pem-close-preview { margin-top: 10px; padding: 6px 12px; font-size: 12px; background: $bg-panel; border: 1px solid $border; border-radius: $radius-sm; cursor: pointer; }
+
+.pem-log-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.pem-log-filter-group {
+  min-width: 180px;
+}
+.pem-log-card ::ng-deep {
+  .mat-form-field-wrapper { padding-bottom: 1.25em !important; }
+  input.form-control, select.form-control, .form-control { @extend %pfm-form-control; }
+  label.lable-input-mask { @extend %pfm-label; }
+  .mat-form-field-label, mat-label { opacity: 1 !important; color: inherit !important; }
+}
+.pem-log-filter {
+  min-width: 180px;
+  width: 100%;
+}
+.pem-table-wrap { overflow-x: auto; }
+.pem-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pem-table th, .pem-table td { padding: 10px 12px; text-align: center; border-bottom: 1px solid $border; }
+.pem-table th { font-weight: 600; color: $text-muted; background: $bg-panel; }
+.pem-msg-cell { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.pem-status-badge { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+.pem-status-pending { background: #fff3e0; color: #e65100; }
+.pem-status-sent { background: #e3f2fd; color: #1565c0; }
+.pem-status-failed { background: #ffebee; color: #c62828; }
+.pem-empty-row td { color: $text-muted; font-style: italic; padding: 20px; text-align: center; }
+.pem-log-pagination { margin-top: 12px; font-size: 12px; color: $text-muted; }
+
+// Match the other module tables: zebra stripes + subtle hover.
+.pem-table tbody .pem-data-row:nth-of-type(even) { background: rgba(42, 82, 152, 0.03); }
+.pem-table tbody .pem-data-row:hover { background: #f0f5fc; }
+
+@media (max-width: 768px) {
+  .pem-form-row--2 { flex-direction: column; }
+  .pem-form .form-control { max-width: 100%; }
+  .pem-log-filters { flex-direction: column; }
+}

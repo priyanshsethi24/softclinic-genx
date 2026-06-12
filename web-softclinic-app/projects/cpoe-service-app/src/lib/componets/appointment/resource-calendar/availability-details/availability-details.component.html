@@ -1,0 +1,260 @@
+<div class="col-lg-12">
+    <div class="main-card mb-3 card">
+        <div class="card-body form-group table-responsive">
+            <div class="form-row">
+                <div class="col-md-2">
+                    <div class="position-relative form-group">
+                        <!-- <label for="fromTime" translate>ResourceCalendar.fromTime</label>
+                        <input type="time" class="form-control" id="fromTime" [(ngModel)]="item.fromTime"name="item_fromTime" /> -->
+
+
+                        <gc-mat-time [fControl]="availabilityDetailsformGroup.controls['FormTime']"
+                            [fieldText]="'fromTime'" [fieldValue]="item.fromTime"
+                            (onTimeValueChange)="onTimeValueChange($event)"
+                            [lableinputmask]="'ResourceCalendar.fromTime'" name="ResourceCalendar_fromTime"
+                            [isRequired]="false">
+                        </gc-mat-time>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="position-relative form-group">
+                        <!-- <label for="toTime" translate>ResourceCalendar.toTime</label>
+                        <input type="time" class="form-control" id="toTime" [(ngModel)]="item.toTime"name="item_toTime" /> -->
+                        <gc-mat-time [fControl]="availabilityDetailsformGroup.controls['ToTime']" [fieldText]="'toTime'"
+                            [fieldValue]="item.toTime" (onTimeValueChange)="onTimeValueChange($event)"
+                            [lableinputmask]="'ResourceCalendar.toTime'" name="ResourceCalendar_toTime"
+                            [isRequired]="false">
+                        </gc-mat-time>
+                    </div>
+                </div>
+            </div>
+            <table class="mb-0 table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="2">
+                            {{translationService.translate("ResourceCalendar.WeekDay")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.SlotType")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.FromTime")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.ToTime")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.MinSlot")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.maxSlot")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.waitList")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.Active")}}
+                        </th>
+                    </tr>
+
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let rcAvailability of item.rcAvailabilityTimings">
+                        <tr>
+                            <td colspan="2" [attr.rowspan]="rcAvailability.slotTypes.length+1" scope="row">
+                                {{rcAvailability.day}}</td>
+                        </tr>
+                        <tr *ngFor="let slots of rcAvailability.slotTypes;let i = index">
+                            <td>{{slots.name}}</td>
+                            <td>
+                                <input [attr.disabled]="true" class="form-control"
+                                    [(ngModel)]="rcAvailability.slotTypes[i].fromTime"
+                                    name="rcAvailability.slotTypes[i]_fromTime"
+                                    [min]="rcAvailability.slotTypes[i].validatefromTime"
+                                    [max]="rcAvailability.slotTypes[i].validateToTime" type="time"
+                                    (dblclick)="OpenModalPopup(rcAvailability.day,slots.name,rcAvailability.slotTypes[i].fromTime,rcAvailability.slotTypes[i].toTime)" />
+                            </td>
+                            <td>
+                                <input [attr.disabled]="true" class="form-control"
+                                    [(ngModel)]="rcAvailability.slotTypes[i].toTime"
+                                    name="rcAvailability.slotTypes[i]_toTime"
+                                    [min]="rcAvailability.slotTypes[i].fromTime"
+                                    [max]="rcAvailability.slotTypes[i].validateToTime" type="time"
+                                    (dblclick)="OpenModalPopup(rcAvailability.day,slots.name,rcAvailability.slotTypes[i].fromTime,rcAvailability.slotTypes[i].toTime)" />
+                            </td>
+                            <td>
+                                <input [(ngModel)]="rcAvailability.slotTypes[i].minSlot" type="number"
+                                    name="rcAvailability.slotTypes[i]_minSlot" type="number"
+                                    (keypress)="onStatusSet(rcAvailability.slotTypes[i])"
+                                    (blur)="onStatusSet(rcAvailability.slotTypes[i])" />
+                            </td>
+                            <td>
+                                <!-- <input [(ngModel)]="rcAvailability.slotTypes[i].maxSlot" type="number"
+                                    name="rcAvailability.slotTypes[i]_maxSlot" type="number"
+                                    (blur)="onStatusSet(rcAvailability.slotTypes[i])"
+                                    (keypress)="onStatusSet(rcAvailability.slotTypes[i])" /> -->
+                                <select style="width: 100%;" name="rcAvailability.slotTypes[i]_maxSlot" id="maxSlot"
+                                    [(ngModel)]="rcAvailability.slotTypes[i].maxSlot"
+                                    (change)="onStatusSet(rcAvailability.slotTypes[i])">
+                                    <option value="">Select</option>
+                                    <option value="60">60</option>
+                                    <option value="30">30</option>
+                                    <option value="20">20</option>
+                                    <option value="15">15</option>
+                                    <option value="10">10</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input [(ngModel)]="rcAvailability.slotTypes[i].waitList" type="number"
+                                    name="rcAvailability.slotTypes[i]_waitList" type="number"
+                                    (blur)="onStatusSet(rcAvailability.slotTypes[i])"
+                                    (keypress)="onStatusSet(rcAvailability.slotTypes[i])" />
+                            </td>
+                            <td>
+                                <input [(ngModel)]="rcAvailability.slotTypes[i].active" type="checkbox"
+                                    name="rcAvailability.slotTypes[i]_active" type="checkbox" />
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<ng-template #modalContent let-close="close">
+    <div class="modal-header">
+        <label translate>ResourceCalendar.AvailableTimePeriods</label>
+        <button type="button" class="close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body form-group" [formGroup]="ModalformGroup">
+        <div>
+            Week Day = <b>{{Modalday}}</b>
+            <br>
+            Slot Type = <b>{{ModalSlot}}</b>
+        </div>
+        <br>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <label class="asterisk_input" for="fromTime" translate>ResourceCalendar.fromTime</label>
+                    <input formControlName="fromTime" type="time" class="form-control" id="modalfromTime"
+                        [(ngModel)]="modalItem.slotTimings.fromTime" name="modalItem.slotTimings_fromTime"
+                        [ngClass]="{'is-invalid': submitted && f.fromTime.errors}" />
+                    <div *ngIf="submitted && f.fromTime.errors" class="invalid-feedback">
+                        <div *ngIf="f.fromTime.errors.required">
+                            <label translate>ResourceCalendar.ReqField</label>
+                        </div>
+                    </div>
+
+                    <!-- <gc-mat-time [fControl]="ModalformGroup.controls['fromTime']" [fieldText]="'slotTimings.fromTime'"
+                        [fieldValue]="modalItem.slotTimings.fromTime"
+                        (onTimeValueChange)="onTimeValueChangePopup($event)"
+                        [lableinputmask]="'ResourceCalendar.fromTime'" name="ResourceCalendar_fromTime" [isRequired]="true">
+                    </gc-mat-time> -->
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <label class="asterisk_input" for="toTime" translate>ResourceCalendar.toTime</label>
+                    <input formControlName="toTime" type="time" class="form-control" id="modaltoTime"
+                        [(ngModel)]="modalItem.slotTimings.toTime" name="modalItem.slotTimings_toTime"
+                        [ngClass]="{'is-invalid': submitted && f.toTime.errors}" />
+                    <div *ngIf="submitted && f.toTime.errors" class="invalid-feedback">
+                        <div *ngIf="f.toTime.errors.required">
+                            <label translate>ResourceCalendar.ReqField</label>
+                        </div>
+                    </div>
+
+                    <!-- <gc-mat-time [fControl]="ModalformGroup.controls['toTime']" [fieldText]="'slotTimings.toTime'"
+                        [fieldValue]="modalItem.slotTimings.toTime" (onTimeValueChange)="onTimeValueChangePopup($event)"
+                        [lableinputmask]="'ResourceCalendar.toTime'" name="ResourceCalendar_toTime" [isRequired]="true">
+                    </gc-mat-time> -->
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <label class="asterisk_input" for="modalfromTime" translate>ResourceCalendar.minSlot</label>
+                    <input formControlName="minSlot" type="number" class="form-control"
+                        [(ngModel)]="modalItem.slotTimings.minSlot" name="modalItem.slotTimings_minSlot"
+                        [ngClass]="{'is-invalid': submitted && f.minSlot.errors}" />
+                    <div *ngIf="submitted && f.minSlot.errors" class="invalid-feedback">
+                        <div *ngIf="f.minSlot.errors.required">
+                            <label translate>ResourceCalendar.ReqField</label>
+                        </div>
+                    </div>
+
+                    <!-- <gc-mat-textbox [fControl]="ModalformGroup.controls['minSlot']" [fieldText]="'slotTimings.minSlot'"
+                        [fieldValue]="modalItem.slotTimings.minSlot"
+                        (onTextValueChange)="onTextValueChangePopup($event)"
+                        [lableinputmask]="'ResourceCalendar.minSlot'" [maxLength]="3" [inputType]="'number'" name="ResourceCalendar_minSlot'" [maxLength]="3" [inputType]="'number"
+                        [isRequired]="true">
+                    </gc-mat-textbox> -->
+
+
+
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <label for="modaltoTime" class="asterisk_input" translate>ResourceCalendar.maxSlot</label>
+                    <input formControlName="maxSlot" type="number" class="form-control" id="modaltoTime"
+                        [(ngModel)]="modalItem.slotTimings.maxSlot" name="modalItem.slotTimings_maxSlot"
+                        [ngClass]="{'is-invalid': submitted && f.maxSlot.errors}" />
+                    <div *ngIf="submitted && f.maxSlot.errors" class="invalid-feedback">
+                        <div *ngIf="f.maxSlot.errors.required">
+                            <label translate>ResourceCalendar.ReqField</label>
+                        </div>
+                    </div>
+                    <div *ngIf="submitted && f.maxSlot.errors" class="invalid-feedback">
+                        <div *ngIf="f.maxSlot.errors.incorrect">
+                            <label translate>ResourceCalendar.MaxInvalid</label>
+                        </div>
+                    </div>
+
+                    <!-- <gc-mat-textbox [fControl]="ModalformGroup.controls['maxSlot']" [fieldText]="'slotTimings.maxSlot'"
+                        [fieldValue]="modalItem.slotTimings.maxSlot"
+                        (onTextValueChange)="onTextValueChangePopup($event)"
+                        [lableinputmask]="'ResourceCalendar.maxSlot'" [maxLength]="3" [inputType]="'number'" name="ResourceCalendar_maxSlot'" [maxLength]="3" [inputType]="'number"
+                        [isRequired]="true">
+                    </gc-mat-textbox> -->
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <label for="modalwaitList" translate>ResourceCalendar.waitList</label>
+                    <input type="number" class="form-control" id="modalwaitList"
+                        [(ngModel)]="modalItem.slotTimings.waitList" [ngModelOptions]="{standalone: true}"
+                        name="modalItem.slotTimings_waitList" [ngModelOptions]="{standalone: true}" />
+                    <!-- <gc-mat-textbox [fControl]="ModalformGroup.controls['waitList']"
+                        [fieldText]="'slotTimings.waitList'" [fieldValue]="modalItem.slotTimings.waitList"
+                        (onTextValueChange)="onTextValueChangePopup($event)"
+                        [lableinputmask]="'ResourceCalendar.waitList'" [maxLength]="3" [inputType]="'number'" name="ResourceCalendar_waitList'" [maxLength]="3" [inputType]="'number"
+                        [isRequired]="true">
+                    </gc-mat-textbox> -->
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <label translate>ResourceCalendar.ModalWeekDayLabel</label>
+                <ng-multiselect-dropdown formControlName="weekdays" [placeholder]="'Select Week Day'"
+                    [data]="modalWeekDays" [settings]="dropdownSettings" [(ngModel)]="modalItem.days"
+                    name="modalItem_days" [ngClass]="{'is-invalid': submitted && f.weekdays.errors}">
+                </ng-multiselect-dropdown>
+                <div *ngIf="submitted && f.weekdays.errors" class="invalid-feedback">
+                    <div *ngIf="f.weekdays.errors.required">
+                        <label translate>ResourceCalendar.ReqField</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="submit()">
+            <label translate> Common.Yes</label>
+        </button>
+        <button class="btn btn-secondary" type="reset" (click)="close()">
+            <label translate> Common.No</label>
+        </button>
+    </div>
+</ng-template>

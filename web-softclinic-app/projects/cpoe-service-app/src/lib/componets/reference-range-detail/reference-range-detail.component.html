@@ -1,0 +1,208 @@
+<div class="form-group">
+    <div class="form-row margin-botton-custom margin-top-custom">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" name="" id="" (change)="ageWiseChange()" class="ml-2" /><label translate>
+                        VitalMaster.AgeWise</label>
+                </div> -->
+
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="ageWiseVitalMaster" class="custom-control-input"
+                        (change)="ageWiseChange()" [checked]="ageWiseVitalMaster"
+                        formControlName="ageWiseVitalMaster" /><label for="ageWiseVitalMaster"
+                        class="custom-control-label form-check-label marginTopVitalMasterCheckbox" translate>
+                        VitalMaster.AgeWise</label>
+                </div>
+
+
+                <!-- <div *ngIf="formGroup.get('Active').errors?.serverError" class="invalid-feedback showerror">
+                    <label>{{translationService.translate(formGroup.get("Active").errors?.serverError)}}</label>
+                </div> -->
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" name="" id="" (change)="genderWiseChange()" /> <label translate> -->
+                <!-- VitalMaster.GenderWise</label> -->
+                <!-- <label for="Active" class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                        translate>
+                        VitalMaster.Active</label> -->
+                <!-- </div> -->
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="genderWiseVitalMaster" class="custom-control-input"
+                        (change)="genderWiseChange()" [checked]="genderWiseVitalMaster"
+                        formControlName="genderWiseVitalMaster" /><label for="genderWiseVitalMaster"
+                        class="custom-control-label form-check-label marginTopVitalMasterCheckbox" translate>
+                        VitalMaster.GenderWise</label>
+                </div>
+                <!-- <div *ngIf="formGroup.get('Active').errors?.serverError" class="invalid-feedback showerror">
+                    <label>{{translationService.translate(formGroup.get("Active").errors?.serverError)}}</label>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="form-row" [style.visibility]="
+    Vendorgrid ? 'visible' : 'hidden'
+  " [style.display]="Vendorgrid ? 'block' : 'none'">
+        <gc-mat-inline-editable-table #referenceRangeTable class="col-md-12" [createButton]="true"
+            (onCreateClick)="additem()">
+            <gc-mat-inline-editable-table-custom-column column-title="Common.Gender"
+                [fControl]="ReferenceGrid.controls['gender']" bind="gender" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getGender(row.gender) }} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="uomWidth">
+                        <mat-select [(ngModel)]="row.gender" [disabled]="!genderWiseVitalMaster" name="row_gender"
+                            [formControl]="fControl">
+                            <mat-option *ngFor="let data of GenderData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="ReferenceGrid.controls['gender'].errors?.required && !row.gender"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'gender')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.AgeFrom"
+                [fControl]="ReferenceGrid.controls['ageFrom']" bind="ageFrom">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.ageFrom}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="agewidth">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.ageFrom"
+                            name="row_ageFrom" [disabled]="!ageWiseVitalMaster" [formControl]="fControl">
+                    </div>
+                    <div *ngIf="ReferenceGrid.controls['ageFrom'].errors?.required && !row.ageFrom && row.ageFrom != 0"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageFrom')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.UOM"
+                [fControl]="ReferenceGrid.controls['ageUom']" bind="ageUom" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getAgeFromUOM(row.ageUom) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="uomWidth">
+                        <mat-select [(ngModel)]="row.ageUom" [disabled]="!ageWiseVitalMaster" [formControl]="fControl"
+                            name="row_ageUom">
+                            <mat-option *ngFor="let data of AgeFromUOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="ReferenceGrid.controls['ageUom'].errors?.required && !row.ageUom"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageUom')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.AgeTo"
+                [fControl]="ReferenceGrid.controls['ageTo']" bind="ageTo" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.ageTo}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="agewidth">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.ageTo"
+                            name="row_ageTo" [disabled]="!ageWiseVitalMaster" [formControl]="fControl">
+                    </div>
+                    <div *ngIf="ReferenceGrid.controls['ageTo'].errors?.required && !row.ageTo && row.ageTo != 0"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageTo')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.UOM"
+                [fControl]="ReferenceGrid.controls['unitOfMeasurement']" bind="unitOfMeasurement"
+                [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getAgeToUOM(row.unitOfMeasurement) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="uomWidth">
+                        <mat-select [(ngModel)]="row.unitOfMeasurement" [disabled]="!ageWiseVitalMaster"
+                            name="row_unitOfMeasurement" [formControl]="fControl">
+                            <mat-option *ngFor="let data of AgeToUOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="ReferenceGrid.controls['unitOfMeasurement'].errors?.required && !row.unitOfMeasurement"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'unitOfMeasurement')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.MinimumValue"
+                [fControl]="ReferenceGrid.controls['minimumValue']" bind="minimumValue" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.minimumValue}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="agewidth">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.minimumValue"
+                            name="row_minimumValue" (focusout)="formatTypeChange(row)" [disabled]="!minmaxEnable"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="ReferenceGrid.controls['minimumValue'].errors?.required && !row.minimumValue && row.minimumValue != 0"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'minimumValue')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.MaximumValue"
+                [fControl]="ReferenceGrid.controls['maximumValue']" bind="maximumValue" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.maximumValue}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="agewidth">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.maximumValue"
+                            name="row_maximumValue" (focusout)="formatTypeChange(row)" [disabled]="!minmaxEnable"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="ReferenceGrid.controls['maximumValue'].errors?.required && !row.maximumValue && row.maximumValue != 0"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'maximumValue')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.UOM"
+                [fControl]="ReferenceGrid.controls['uom']" bind="uom" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getUOM(row.uom) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="uomWidth">
+                        <mat-select [(ngModel)]="row.uom" name="row_uom" [disabled]="!uomFlag" [formControl]="fControl">
+                            <mat-option *ngFor="let data of UOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="ReferenceGrid.controls['uom'].errors?.required && !row.uom"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'uom')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.Active"
+                [fControl]="ReferenceGrid.controls['status']" bind="status" [columnWidth]="common.lowWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.status}} </span>
+                    <mat-checkbox *ngIf="editMode" [(ngModel)]="row.status" [formControl]="fControl" name="row_status">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+
+
+        </gc-mat-inline-editable-table>
+    </div>
+</div>

@@ -1,0 +1,90 @@
+<form [formGroup]="facilityContactDetailformGroup" class="needs-validation" *ngIf="item">
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityIncharge" translate>Facility.FacilityIncharge</label>
+        <input type="text" formControlName="FacilityInCharge" id="facilityIncharge" [(ngModel)]="item.facilityInCharge"name="item_facilityInCharge"
+          [ngClass]="{ 'is-invalid': submitted && f.FacilityInCharge.errors }" placeholder="{{
+            translationService.translate('Facility.FacilityInchargePH')
+          }}" class="form-control" maxlength="25" /> -->
+        <!-- <div *ngIf="submitted && f.FacilityInCharge.errors" class="invalid-feedback">
+          <div *ngIf="f.FacilityInCharge.errors">
+            <label translate> Common.OnlyAlpha</label>
+          </div>
+        </div>
+        <div *ngIf="facilityContactDetailformGroup.get('FacilityInCharge').errors?.serverError"
+          class="invalid-feedback">
+          <label>{{translationService.translate(facilityContactDetailformGroup.get("FacilityInCharge").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityContactDetailformGroup.controls['FacilityInCharge']"
+          [fieldText]="'facilityInCharge'" [fieldValue]="item.facilityInCharge"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Facility.FacilityIncharge'"
+          name="Facility_FacilityIncharge" [patternValidationMsg]="'Common.OnlyAlpha'" [isRequired]="false"
+          [maxLength]="25" [inputType]="'text'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="inchargeDesignation" translate>Facility.InchargeDesignation</label> -->
+
+        <gc-mat-select cssClass="form-control" #InchargeDesTypeList
+          [fControl]="facilityContactDetailformGroup.controls['InChargeDesignationId']" [showError]="submitted"
+          [selected]="item.inChargeDesignationId" (selectionChange)="onInchargeDesTypeSelection($event)" value="id"
+          title="name" [showSelectOption]=true [lableinputmask]="'Facility.InchargeDesignation'"
+          name="Facility_InchargeDesignation" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="emailId" translate>Common.EmailId</label>
+        <input id="facilityContactPersonDetail-emailId" formControlName="EmailId"
+          [ngClass]="{ 'is-invalid': submitted && f.EmailId.errors }" [(ngModel)]="item.emailId" type="email"name="item_emailId" type="email"
+          placeholder="{{ translationService.translate('Common.EmailIdPH') }}" class="form-control" maxlength="50" />
+        <div *ngIf="submitted && f.EmailId.errors" class="invalid-feedback">
+          <div *ngIf="f.EmailId.errors">
+            <label translate> Common.InvalidEmail</label>
+          </div>
+        </div>
+        <div *ngIf="facilityContactDetailformGroup.get('EmailId').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityContactDetailformGroup.get("EmailId").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityContactDetailformGroup.controls['EmailId']" [fieldText]="'emailId'"
+          [fieldValue]="item.emailId" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.EmailId'" [isRequired]="false" [maxLength]="50" [inputType]="'email'"
+          name="Common_EmailId'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="phoneNumber" translate>Common.PhoneNumber</label>
+        <input formControlName="PhoneNumber" id="phoneNumber"
+          [ngClass]="{ 'is-invalid': submitted && f.PhoneNumber.errors }" [(ngModel)]="item.phoneNumber" type="text"name="item_phoneNumber" type="text"
+          placeholder="{{
+            translationService.translate('Common.PhoneNumberPH')
+          }}" class="form-control" maxlength="25" />
+        <div *ngIf="submitted && f.PhoneNumber.errors" class="invalid-feedback">
+          <div *ngIf="f.PhoneNumber.errors">
+            <label translate> Common.OnlyNumeric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityContactDetailformGroup.get('PhoneNumber').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityContactDetailformGroup.get("PhoneNumber").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityContactDetailformGroup.controls['PhoneNumber']" [fieldText]="'phoneNumber'"
+          [fieldValue]="item.phoneNumber" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.PhoneNumber'" [isRequired]="false" [maxLength]="25" [inputType]="'text'"
+          name="Common_PhoneNumber'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+</form>

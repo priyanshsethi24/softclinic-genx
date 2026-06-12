@@ -1,0 +1,30 @@
+<general-page-title class="mobile-title-head" heading="LeaveReasonMaster.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=true [visible]=true
+        serviceName="hrserviceodataurl" controllerRoute="/leavereasonmaster" isFilterAllowed="true"></gc-text-column>
+
+    <gc-text-column column-title="LeaveReasonMaster.LeaveReason" bind="leaveReason" orderBy="leaveReason"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="LeaveReasonMaster.LeaveType" bind="leaveType" orderBy="leaveType"
+        [isDefaultColumn]=false [visible]=true serviceName="hrserviceodataurl" isFilterAllowed="true"
+        controllerRoute="/leavetypemaster" filterFieldName="leavetype"></gc-text-column>
+
+    <gc-text-column column-title="LeaveReasonMaster.LeaveInterval" bind="interval" orderBy="interval"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <hr-leave-reason-master-detail [item]="item" (closeModal)="OnModalContentClose()"></hr-leave-reason-master-detail>
+</ng-template>

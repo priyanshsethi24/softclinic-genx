@@ -1,0 +1,213 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BedTransfer.BedTransferPatient")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar>
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation" appKeyboardNav novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="form-row billing-detail-section">
+                                <div class="col-md-12 col-sm-12 col-xl-4 order-1">
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.patientName" [term]="t"></ngb-highlight>
+                                        <div class="gender-input">
+                                            <small *ngIf="r.dob">&nbsp; {{r.dob}} </small>
+                                            <small *ngIf="r.gender"> / {{r.gender}}</small>
+                                        </div>
+                                        <div class="code-input">
+                                            <small *ngIf="r.code">, {{r.pcode}}</small>
+                                            <small *ngIf="r.mobileNo">, {{r.mobileNo}}</small>
+                                        </div>
+                                    </ng-template>
+                                    <div class="position-relative form-group">
+                                        <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                                            formControlName="patientId"
+                                            placeholder="{{translationService.translate('PatientOrder.SelectPatient')}}"
+                                            (focus)="focus$.next($event.target.value)"
+                                            (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                            [ngbTypeahead]="search" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                            maxlength="50" (selectItem)="onPatientChange($event)"
+                                            value="{{item.patientName}}" [readonly]="item.patientName" />
+                                        <div *ngIf="submitted && f.patientId.errors" class="invalid-feedback">
+                                            <div *ngIf="f.patientId.errors.required">
+                                                <label translate> Common.Required </label>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="formGroup.get('patientId').errors?.serverError"
+                                            class="invalid-feedback">
+                                            <label>{{translationService.translate(formGroup.get("patientId").errors?.serverError)}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <gc-patient-info [item]="item">
+                            </gc-patient-info>
+                        </div>
+                    </div>
+                    <span style="margin-top:15px;"
+                        class="mtextbox">{{translationService.translate("BedTransfer.TransferDetails")}}
+                    </span>
+                    <div class="form-row" style="margin-top: 15px;">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input id="requestedDate" [inputvalue]="item.requestedDate"
+                                    [fControl]="formGroup.controls['requestedDate']"
+                                    (onDateValueChange)="onDateChange($event,'requestedDate')"
+                                    [lableinputmask]="'BedTransfer.RequestedDate'" name="BedTransfer_RequestedDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-time id="requestedTime" [fControl]="formGroup.controls['requestedTime']"
+                                    [fieldText]="'requestedTime'" [fieldValue]="item.requestedTime"
+                                    (onTimeValueChange)="onTimeValueChange($event)"
+                                    [lableinputmask]="'BedTransfer.RequestedTime'" name="BedTransfer_RequestedTime"
+                                    [isRequired]="true">
+                                </gc-mat-time>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.transferType" value="id" title="name"
+                                    [lableinputmask]="'BedTransfer.TransferType'" [dataSource]="transferData"
+                                    name="BedTransfer_TransferType" (selectionChange)="onTransferSelect($event)"
+                                    cssClass="form-control" [isRequired]="true"
+                                    [fControl]="formGroup.controls['transferType']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['transferReason']"
+                                    [fieldText]="'transferReason'" [fieldValue]="item.transferReason"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'BedTransfer.ReasonTransfer'" name="BedTransfer_ReasonTransfer"
+                                    [maxLength]="1000" [isRequired]="true">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.transferStatus" value="id" title="name"
+                                    [lableinputmask]="'BedTransfer.TransferRequestStatus'" [dataSource]="statusData"
+                                    name="TransferType_TransferRequestStatus" (selectionChange)="onStatusSelect($event)"
+                                    cssClass="form-control" [isRequired]="true"
+                                    [fControl]="formGroup.controls['transferStatus']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mtextbox">{{translationService.translate("BedTransfer.BedTransferRequestDet")}}
+                    </span>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #hospital [selected]="item.toFacilityId || item.facilityId" value="id" title="name"
+                                    [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                    name="AppointmentOutPatient_Hospital"
+                                    (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                                    [isRequired]="true" [fControl]="formGroup.controls['facilityId']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="wardId"
+                                    [fControl]="formGroup.controls['wardId']" [selected]="item.toWardId"
+                                    (selectionChange)="onWardSelection($event)" [dataSource]="wardData" value="id"
+                                    title="name" name="wardId" [showSelectOption]=true
+                                    [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="roomId"
+                                    [fControl]="formGroup.controls['roomId']" [selected]="item.toRoomId"
+                                    (selectionChange)="onRoomSelection($event)" value="id" title="name" name="roomId"
+                                    [showSelectOption]=true [lableinputmask]="'AdmissionList.Room'"
+                                    [dataSource]="roomData" name="AdmissionList_Room" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [dataSource]="" [selected]="item.toBedClassId"
+                                    [fControl]="formGroup.controls['bedClassId']" value="id" title="name"
+                                    cssClass="form-control" [lableinputmask]="'SubMenu.BedClass'"
+                                    (selectionChange)="onBedClassSelect($event)" [dataSource]="bedclassList"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.toBedId" [fControl]="formGroup.controls['bedId']"
+                                    value="id" title="name" cssClass="form-control" [dataSource]="bedlist"
+                                    [lableinputmask]="'AdmissionList.Bed'" (selectionChange)="onBedSelect($event)"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="retainBed" name="retainBed" [checked]="item.retainBed"
+                                        (change)="onChangeRetainBed($event)" class="custom-control-input">
+                                    <label for="retainBed" class="custom-control-label form-check-label"
+                                        translate>BedTransfer.RetainCurrentBed</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" *ngIf="item.id">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['declineReason']"
+                                    [fieldText]="'declineReason'" [fieldValue]="item.declineReason"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'BedTransfer.ReasonDeclinet'" name="BedTransfer_ReasonTransfer"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

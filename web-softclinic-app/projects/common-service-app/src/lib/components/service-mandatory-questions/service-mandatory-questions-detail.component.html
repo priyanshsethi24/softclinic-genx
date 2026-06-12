@@ -1,0 +1,17 @@
+<form>
+    <gc-mat-inline-editable-table #serviceMandatoryQuestion [createButton]="true" (onCreateClick)="additem()">
+        <gc-mat-inline-editable-table-custom-column column-title="ServiceMandatoryQuestion.Question" bind="questionId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getMandatoryQuestionName(row.questionId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.questionId"
+                        name="row_questionId">
+                        <mat-option *ngFor="let data of MandatoryQuestionData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+</form>

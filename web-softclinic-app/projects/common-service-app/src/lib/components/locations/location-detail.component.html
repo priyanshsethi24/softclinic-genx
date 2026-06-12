@@ -1,0 +1,123 @@
+<div class="modal-header">
+  <!-- <general-page-title heading="Location.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+  </general-page-title> -->
+  <div class="modal-title">
+    <label>{{ translationService.translate("Location.Title") }}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="modal-body pb-0">
+  <form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-7">
+            <div class="position-relative form-group">
+              <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                [lableinputmask]="'Location.LocationCode'" name="Location_LocationCode"
+                controllerRoute="/tenantcodeconfiguraton">
+              </gc-maskinput>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-1"></div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="form-row status-lable-location">
+              <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-7">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'" [fieldValue]="item.name"
+                (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Name'" name="Common_Name"
+                [inputType]="'text'">
+              </gc-mat-textbox>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-7">
+            <div class="position-relative form-group">
+              <gc-mat-select #LocationTypeList [selected]="item.locationTypeId" value="id" title="name"
+                (selectionChange)="onLocationSelection($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['LocationTypeId']" [showError]="submitted"
+                [lableinputmask]="'Location.LocationType'" name="Location_LocationType">
+              </gc-mat-select>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-7">
+            <div class="position-relative form-group">
+              <gc-mat-select #LocationDataList [selected]="item.parentId" value="id"
+                [fControl]="formGroup.controls['ParentLocationId']" title="name"
+                (selectionChange)="onLocationParentSelection($event)" cssClass="form-control"
+                [lableinputmask]="'Location.ParentLocation'" name="Location_ParentLocation"
+                [isRequired]="isParentRequired">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-1"></div>
+          <div class="col-md-12 col-sm-12 col-xl-3 mt-3">
+            <div class="form-row status-lable-location">
+              <label class="lableclr" *ngIf="facilityName != null">Facility Name : {{ facilityName }}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-md-12 col-sm-12 col-xl-1"></div> -->
+      <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+        <div class="form-row status-lable-location"> -->
+      <!-- <div class="position-relative form-group">
+        <label for="status" translate>Common.Status</label> -->
+      <!-- <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+            (statusChange)="onStatusChange($event)" [disbleForm]="false">
+          </gc-status>
+
+        </div> -->
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-md-12 col-xl-4">
+        <div class="position-relative form-group">
+          <div class="custom-checkbox custom-control form-group form-check">
+            <input type="checkbox" id="isMainStore" class="custom-control-input" (change)="onIsMainStoreChange(item)"
+              [checked]="item.mainStore" [disabled]="storeDisabled" /><label for="isMainStore"
+              class="custom-control-label form-check-label" translate>Location.MainStore</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-md-12 col-xl-4">
+        <div class="position-relative form-group">
+          <div class="custom-checkbox custom-control form-group form-check">
+            <input type="checkbox" id="inventoryStorageUnitAttched" class="custom-control-input"
+              (change)="onIsinventoryStorageUnitAttchedChange(item)"
+              [checked]="item.inventoryStorageUnitAttched" /><label for="inventoryStorageUnitAttched"
+              class="custom-control-label form-check-label" translate>Location.inventoryStorageUnitAttched</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+        <label translate> Common.Save</label>
+      </button>
+      <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+  </div>
+</div>

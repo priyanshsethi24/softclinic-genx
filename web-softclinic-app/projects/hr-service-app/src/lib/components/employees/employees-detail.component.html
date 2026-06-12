@@ -1,0 +1,599 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("Employee.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!--<general-page-title heading="Employee.Title" [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>-->
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12 detailTopMargin">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <mat-tab-group disablePagination="true" class="multiline" [(selectedIndex)]="selectedtabIndex">
+                        <mat-tab label="{{employeelable}}">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                            [submitted]="submitted" serviceName="hrserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Employee.Code'"
+                                            name="Employee_Code">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['EmpNumber']"
+                                            [fieldText]="'employeeNumber'" [fieldValue]="item.employeeNumber"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Employee.EmpNumber'" name="Employee_EmpNumber"
+                                            [maxLength]="50">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                            [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                            class="emp_status" [disbleForm]="false">
+                                        </gc-status>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="col-md-4 dep_prefix">
+                                            <gc-mat-select #employeeprefixDDL [selected]="item.prefix" value="id"
+                                                title="name" [fControl]=" formGroup.controls['PrefixType']"
+                                                (selectionChange)="onprefixSelection($event)" cssClass="form-control"
+                                                [lableinputmask]="'Employee.prefix'" name="Employee_prefix"
+                                                [isRequired]="false">
+                                            </gc-mat-select>
+                                        </div>
+                                        <div class="col-md-8 dep_firstname">
+                                            <gc-mat-textbox [fControl]="formGroup.controls['EmpFirstName']"
+                                                [fieldText]="'firstName'" [fieldValue]="item.firstName"
+                                                (onTextValueChange)="onTextValueChange($event)"
+                                                [lableinputmask]="'Employee.EmpFirstName'" name="Employee_EmpFirstName"
+                                                [maxLength]="50" [patternValidationMsg]="'Common.OnlyAlpha'">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['EmpMiddleName']"
+                                            [fieldText]="'middleName'" [fieldValue]="item.middleName"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Employee.MiddleName'" name="Employee_MiddleName"
+                                            [maxLength]="50" [patternValidationMsg]="'Common.OnlyAlpha'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['EmpLastName']"
+                                            [fieldText]="'lastName'" [fieldValue]="item.lastName"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Employee.EmpLastName'" name="Employee_EmpLastName"
+                                            [maxLength]="50" [patternValidationMsg]="'Common.OnlyAlpha'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row h-70 mobile-hr">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #employegenderDDL [selected]="item.gender"
+                                            [dataSource]="genderData" value="id" title="name"
+                                            [fControl]="formGroup.controls['Gender']"
+                                            (selectionChange)="ongenderSelection($event)" cssClass="form-control"
+                                            [lableinputmask]="'Common.Gender'" name="Common_Gender">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group employee-date-section">
+                                        <gc-mask-date-input #dateControldob [inputvalue]="item.dob"
+                                            [fControl]="formGroup.controls['EmpDOB']" [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event,'EmpDOB')"
+                                            [lableinputmask]="'Employee.Dob'" name="Employee_Dob" [isRequired]="true">
+                                        </gc-mask-date-input>
+                                        <div *ngIf="submitted && formGroup.controls['EmpDOB'].errors"
+                                            class="invalid-feedback showerror">
+                                            <div *ngIf="formGroup.controls['EmpDOB'].errors.CustomError">
+                                                <label translate>Employee.ValidYears</label>
+                                            </div>
+                                        </div>
+                                        <!-- <div *ngIf="formGroup.get('EmpDOB').errors?.serverError"
+                                            class="invalid-feedback">
+                                            <label>{{
+                                                translationService.translate(formGroup.get("EmpDOB").errors?.serverError)
+                                                }}</label>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox #Year [fControl]="formGroup.controls['Year']"
+                                            [fieldText]="'ageyear'" [fieldValue]="ageyear"
+                                            (onTextValueChange)="setdob($event)" [lableinputmask]="'Employee.EmpAge'"
+                                            name="Employee_EmpAge" [canDisable]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Email']"
+                                            [fieldText]="'emailAddress'" [fieldValue]="item.emailAddress"
+                                            (onTextValueChange)="onTextValueChange($event)" [canDisable]="false"
+                                            [lableinputmask]="'EmployeeContact.Email'" name="EmployeeContact_Email"
+                                            [maxLength]="50" [isRequired]="true" [inputType]="'email'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['MobileNumber']"
+                                            [fieldText]="'mobileNumber'" [fieldValue]="item.mobileNumber"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                                            [MinLengthValidationMsg]="'Common.MaxLengthValidation4'" [maxLength]="15"
+                                            [lableinputmask]="'EmployeeContact.MobilePhone'"
+                                            name="EmployeeContact_MobilePhone" [isRequired]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input #Joiningdate [inputvalue]="item.date_Of_Joining"
+                                            [fControl]="formGroup.controls['DOJoining']" [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event, 'DOJoining')"
+                                            [lableinputmask]="'NewEmployee.DOJoining'" name="Employee_date_Of_Joining"
+                                            [isRequired]="false">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #countryDDL cssClass="form-control" id="countryId"
+                                            [fControl]="formGroup.controls['CountryName']" [showError]="submitted"
+                                            [selected]="item.country"
+                                            (selectionChange)="onCountrySelectedChange($event)" value="id" title="name"
+                                            name="countryId" [showSelectOption]=true [lableinputmask]="'Common.Country'"
+                                            name="Common_Country">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #stateDDL [selected]="item.state" value="id" title="name"
+                                            cssClass="form-control" [fControl]="formGroup.controls['StateName']"
+                                            [showError]="submitted" (selectionChange)="onStateNameSelection($event)"
+                                            [lableinputmask]="'NewEmployee.StateName'" name="EmployeeContact_StateName">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select cssClass="form-control" id="cityId"
+                                            [fControl]="formGroup.controls['CityName']" #CityDDL [showError]="submitted"
+                                            [selected]="item.city" value="id" title="name" name="cityId"
+                                            [showSelectOption]=true (selectionChange)="onCitySelectedChange($event)"
+                                            [lableinputmask]="'NewEmployee.City'" name="Common_City">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="form-row h-70 mobile-hr">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Pan']" [fieldText]="'pan'"
+                                            [fieldValue]="item.pan" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'NewEmployee.Pan'" name="EmployeePanNumber"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['work_location']"
+                                        [fieldText]="'work_location'" [fieldValue]="item.work_location"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'NewEmployee.WorkLocation'" name="Employee_work_location"
+                                        [maxLength]="50">
+                                    </gc-mat-textbox>
+                                </div>
+
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="designation" translate>EmployeeProfessional.designation</label> -->
+                                        <gc-mat-select #designationDDL [fControl]="formGroup.controls['Designation']"
+                                            [selected]="item.designation" value="id" title="name"
+                                            (selectionChange)="ondesignationSelection($event)" cssClass="form-control"
+                                            [lableinputmask]="'EmployeeProfessional.designation'"
+                                            name="EmployeeProfessional_designation" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Pin']" [fieldText]="'pincode'"
+                                            [fieldValue]="item.pincode" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'NewEmployee.PIN'" name="EmployeeContact_PIN"
+                                            [maxLength]="6" [isRequired]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="formGroup?.controls['source']">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #sourceDDL [fControl]="formGroup.controls['source']"
+                                            [selected]="item?.source" value="id" title="name"
+                                            (selectionChange)="onsourceSelection($event)" cssClass="form-control"
+                                            [lableinputmask]="'NewEmployee.Source'" name="Employee_source"
+                                            [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Street']" [fieldText]="'street'"
+                                            [fieldValue]="item.street" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'NewEmployee.Street'" name="Referrals_Street"
+                                            [maxLength]="50">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Location']"
+                                            [fieldText]="'location'" [fieldValue]="item.location"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'NewEmployee.Location'" name="Common_Location"
+                                            [maxLength]="50" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div [style.visibility]="showHideCreateUserDiv ? 'visible' : 'hidden'"
+                                [style.display]="showHideCreateUserDiv ? 'block' : 'none'" class="form-row">
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <div class="position-relative form-group">
+                                            <div class="custom-checkbox custom-control mt-l-15 form-group form-check">
+                                                <input formControlName="IsCreateUser" type="checkbox" id="IsCreateUser"
+                                                    class="custom-control-input" (change)="IsCreateUserChanged(item)"
+                                                    [checked]="item.IsCreateUser" />
+                                                <label for="IsCreateUser" class="custom-control-label form-check-label"
+                                                    translate>Employee.IsCreateUser</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-4 employee-box">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-select-multiple [canDisable]="isRoleEnable"
+                                                [selected]="item.userRoles" [dataSource]="RoleData" value="item_id"
+                                                title="item_text" [lableinputmask]="'User.SelectRole'"
+                                                name="User_SelectRole" [fControl]="formGroup.controls['Role']"
+                                                [isRequired]="requiredField" (selectionChange)="setClass($event)">
+                                            </gc-mat-select-multiple>
+                                            <div *ngIf="formGroup.get('Role').errors?.serverError"
+                                                class="invalid-feedback">
+                                                <label>{{translationService.translate(formGroup.get("Role").errors?.serverError)}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-textbox [fControl]="formGroup.controls['UserId']"
+                                                [fieldText]="'UserId'" [fieldValue]="item.UserId"
+                                                (onTextValueChange)="onTextValueChange($event)"
+                                                [lableinputmask]="'Employee.UserId'" name="Employee_UserId" [maxLength]="50"
+                                                [isRequired]="showHideCreateUser">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <a class="more" (click)="showMoreInfo()">
+                                        {{ isShown ? 'Less': 'More' }}
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="form-row" @ngIfAnimation *ngIf="isShown">
+                                <div class="col-md-12 col-sm-12 col-xl-12" @easeInOut>
+                                    <div class="position-relative form-group">
+                                        <hr-employee-more-info-detail *ngIf="item && item.employeeMoreInformation"
+                                            [item]="item.employeeMoreInformation" [formGroup]="empMoreInfoformGroup"
+                                            (onCrNumberCall)="onCrNumberCallDetail($event)" [submitted]="submitted">
+                                        </hr-employee-more-info-detail>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <!--<mat-tab label="{{employemoreinfo}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-employee-more-info-detail *ngIf="item && item.employeeMoreInformation"
+                                        [item]="item.employeeMoreInformation" [formGroup]="empMoreInfoformGroup"
+                                        (onCrNumberCall)="onCrNumberCallDetail($event)" [submitted]="submitted">
+                                    </hr-employee-more-info-detail>
+                                </div>
+                            </div>
+                        </mat-tab>-->
+                        <mat-tab label="{{employeecontactdetail}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-employee-contact-detail #employeeContactDetailComponent
+                                        (onNewRowAdd)="onNewRowAddinDetail()" *ngIf="item && item.employeeContactDetail"
+                                        [mainitem]="item" [item]="item.employeeContactDetail">
+                                    </hr-employee-contact-detail>
+                                    <hr-employee-contact-table #employeeContactTableComponent
+                                        (onContactEdit)="onContactDetailEdit($event)"
+                                        *ngIf="item && item.employeeContactDetail" [item]="item.employeeContactDetail">
+                                    </hr-employee-contact-table>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="{{employeeeducation}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-employee-education-detail #employeeEducationDetailComponent
+                                        [click]="!disablesavebtn" (onNewRowEducationAdd)="onNewRowEducationAddClick()"
+                                        [item]="item.employeeEducationDetail">
+                                    </hr-employee-education-detail>
+                                    <hr-employee-education-table #employeeEducationTableComponent
+                                        (onEducationEdit)="onEducationDetailEdit($event)"
+                                        *ngIf="item && item.employeeEducationDetail"
+                                        [item]="item.employeeEducationDetail"></hr-employee-education-table>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="{{employeeprofession}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <div class="form-row">
+                                        <hr-employee-professional-biometrics-detail
+                                            *ngIf="item && item.employeeProfessionalDetail"
+                                            [item]="item.employeeProfessionalDetail" [empPic]="empPic"
+                                            [empSign]="empSign" [empFinger]="empFinger" [submitted]="submitted"
+                                            [formGroup]="employeeProfessionalDetail">
+                                        </hr-employee-professional-biometrics-detail>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="{{employeebiometrics}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <label for="photograph" class="picLabel"
+                                                    translate>EmployeeProfessional.Photograph</label>
+                                                <div *ngIf="empPic.ImagePath else defaultShowPhoto"
+                                                    class="overlay width-100 height-100 m-10 imgContent">
+                                                    <!--<a (click)="deletephotoimage('photo',photovariable)"><i
+                                                            class="fa fa-close color-light-red float-right"></i></a>-->
+                                                    <img [src]="getImage(empPic.ImagePath)" width="100" height="100" />
+
+                                                </div>
+                                                <ng-template #defaultShowPhoto>
+                                                    <div class="imgContent">
+                                                        <img src="./assets/images/default_img.jpg" width="100"
+                                                            height="100" />
+                                                    </div>
+                                                </ng-template>
+
+                                                <div class="imgContent">
+                                                    <label for="deePhoto"
+                                                        class="btn-add professional-btn custom-file-upload mr-1"
+                                                        translate>Common.Upload</label>
+                                                    <input #photovariable class="form-control"
+                                                        (change)="photographPicked($event,'photo')" id="deePhoto"
+                                                        type="file" name="photograph" />
+
+                                                    <a (click)="deletephotoimage('photo',photovariable)">
+                                                        <button
+                                                            class="btn-add professional-btn custom-file-upload-clear"
+                                                            translate>Common.Clear</button>
+                                                    </a>
+                                                </div>
+
+                                            </div>
+                                            <!--<div>{{ this.photograph_imageItem.ImageName }}</div>-->
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <label for="signature" class="picLabel"
+                                                    translate>EmployeeProfessional.Signature</label>
+
+                                                <div *ngIf="empSign.ImagePath else defaultShowImg"
+                                                    class="overlay width-100 m-10 height imgContent">
+                                                    <!--<a (click)="deletephotoimage('sign',signaturevariable)"><i
+                                                            class="fa fa-close color-light-red float-right"></i></a>-->
+                                                    <img [src]="getImage(empSign.ImagePath)" width="100" height="100" />
+                                                </div>
+                                                <ng-template #defaultShowImg>
+                                                    <div class="imgContent">
+                                                        <img src="./assets/images/default_img.jpg" width="100"
+                                                            height="100" />
+                                                    </div>
+                                                </ng-template>
+
+                                                <div class="imgContent">
+                                                    <label for="deeSign"
+                                                        class="btn-add professional-btn custom-file-upload mr-1"
+                                                        translate>Common.Upload</label>
+                                                    <input #signaturevariable class="form-control"
+                                                        (change)="signaturePicked($event,'sign')" id="deeSign"
+                                                        type="file" name="signature" />
+                                                    <a (click)="deletephotoimage('sign',signaturevariable)">
+                                                        <button
+                                                            class="btn-add professional-btn custom-file-upload-clear"
+                                                            translate>Common.Clear</button>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <!--<div>{{ this.signature_imageItem.ImageName }}</div>-->
+                                        </div>
+                                    </div>
+                                    <div class="form-row mg-bottom">
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <label for="fingerprint" class="picLabel"
+                                                    translate>EmployeeProfessional.Fingerprint</label>
+
+                                                <div class="row imgContent"
+                                                    *ngIf="empFinger.Files?.length else defaultShowFinger">
+                                                    <div *ngFor="let data of empFinger.Files; let i = index"
+                                                        class="overlay width-100 m-10 height img-wrap">
+                                                        <a (click)="deleteimage(data,i,fingerprintvariable)"
+                                                            class="close"><i
+                                                                class="fa fa-close color-light-red float-right"></i></a>
+                                                        <img [src]="getImage(data.ImagePath)" width="90" height="90" />
+                                                    </div>
+                                                </div>
+                                                <ng-template #defaultShowFinger>
+                                                    <div class="imgContent">
+                                                        <img src="./assets/images/default_img.jpg" width="100"
+                                                            height="100" />
+                                                    </div>
+                                                </ng-template>
+
+                                                <div class="imgContent">
+                                                    <label for="deeFinger"
+                                                        class="btn-add professional-btn custom-file-upload mr-1"
+                                                        translate>Common.Upload</label>
+                                                    <input #fingerprintvariable class="form-control"
+                                                        (change)="picked($event,'fingerprint')" id="deeFinger"
+                                                        type="file" multiple name="fingerprint" />
+                                                    <!--<a>
+                                                    <button class="btn-add professional-btncustom-file-upload-clear">Clear
+                                                        all</button>
+                                                </a>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="{{employeedepartment}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-employee-dependent-detail #employeeDependentDetail
+                                        *ngIf="item && item.employeeDependentDetail" [disable]="!disablesavebtn"
+                                        (onNewRowDependentAdd)="onNewRowDependentAddClick()"
+                                        [item]="item.employeeDependentDetail">
+                                    </hr-employee-dependent-detail>
+                                    <hr-employee-dependent-table #employeeDependentTableComponent
+                                        (onDependentEdit)="onDependentDetailEdit($event)"
+                                        *ngIf="item && item.employeeDependentDetail"
+                                        [item]="item.employeeDependentDetail"></hr-employee-dependent-table>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="{{employeeservicedepartment}}">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="card-hover-shadow-2x mb-3 card">
+                                                <hr-employee-service-group-activity-detail #serviceGroupActivity
+                                                    *ngIf="item && item.employeeServiceGroupAndActivity"
+                                                    [item]="item.employeeServiceGroupAndActivity" class="">
+                                                </hr-employee-service-group-activity-detail>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="card-hover-shadow-2x mb-3 card">
+                                                <hr-employeed-department-clinic-area-detail #departmentClinicArea
+                                                    *ngIf="item && item.employeeDepartmentCaptureArea"
+                                                    [item]="item.employeeDepartmentCaptureArea" class="">
+                                                </hr-employeed-department-clinic-area-detail>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="File Manager">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-file-manager #fileManagerComponent *ngIf="item && item.fileManager"
+                                        [itemList]="item.fileManager" [isEditMode]="editmode"></hr-file-manager>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="Bank Details">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-bank-details #bankDetailsComponent *ngIf="item && item.bankDetails"
+                                        [item]="item.bankDetails" [formGroup]="bankDetails"></hr-bank-details>
+                                </div>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="Payment Information">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-employee-payment-information #EmployeePaymentInformationComponent
+                                        *ngIf="item && item.bankDetails" [item]="item.bankDetails"
+                                        [formGroup]="bankDetails"></hr-employee-payment-information>
+                                </div>
+                            </div>
+                        </mat-tab>
+
+                    </mat-tab-group>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

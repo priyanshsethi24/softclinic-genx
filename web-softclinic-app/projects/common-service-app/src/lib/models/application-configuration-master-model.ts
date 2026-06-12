@@ -1,0 +1,52 @@
+import { Time } from "@angular/common";
+import { EntityModel } from "pck-general-components";
+
+export class ApplicationConfigurationMasterModel extends EntityModel {
+  facilityId: string = "00000000-0000-0000-0000-000000000000";
+  ispatientappointment: string;
+  followupDays: number = 0;
+  routineDays: number = 0;
+  durationDays: number = 0;
+  isConfirmationAppointment: boolean = false;
+  isApplicable: boolean;
+  autoFetchReferredBy: boolean;
+  amountAppearInOtherOrder: boolean;
+  remarks: string;
+  isPreConsultation: string;
+  isPostConsultation: string = "isPre";
+  isPreService: string;
+  isPostService: string;
+  count: number = 0;
+  confirmedCode: string = "#ffb31a";
+  showCode: string = "#7e3a85af";
+  cancelledCode: string = "#cf1019f8";
+  bookedCode: string = "#2ceaf2";
+  noShowCode: string = "#8B4513";
+  startedCode: string = "#61253d";
+  markCancellationCode: string = "#800000";
+  completedCode: string = "#FF10F0";
+  visitClosedCode: string = "#056969";
+  availbleCode: string = "#44c344";
+  nonavailbleCode: string = "#7e3a85af";
+  holidayCode: string = "#7874e8";
+  elapsedCode: string = "#bacccc";
+  watingListCode: string = "#5fc987";
+  fromTime: Time;
+  toTime: Time;
+  defaultAppointmentSlot: number;
+  status: string = "ACTIVE";
+  showTotalPrescription: boolean;
+  showGenericName: boolean;
+  capitalPrescription: boolean;
+  dwbPrintCapital: boolean;
+  requestedCode: string = "#261141";
+  appointmentReminderdays: any;
+  isBirthdayReminder: boolean;
+  whatsapp: boolean;
+  sms: boolean;
+  email: boolean;
+  isAppointmentBasedOnInsurance: boolean = false;
+  /** JSON: [{ InsuranceId, InsuranceName, ColorCode, IsChecked }] */
+  insuranceDetails: string;
+  isSequentialForm: boolean = false;
+}

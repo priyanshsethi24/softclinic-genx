@@ -1,0 +1,48 @@
+<div class="row">
+    <div class="col-md-12">
+        <form>
+            <div class="card product-card-alt portlet">
+                <perfect-scrollbar class="h-328 h-50vh">
+                    <div class="imgContent mt-2">
+                        <cpoe-camera-capture class="d_camera" #cameracomponent
+                            (pictureTaken)="parentpictureTaken($event)" [displayImageForSoapNote]="capturedImages"
+                            (selectedImagesByDoctor)="useImages($event)">
+                        </cpoe-camera-capture>
+
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div *ngIf="selectedImages.length > 0">
+                                <div class="col-md-3 mt-4 ml-2" *ngFor="let image of selectedImages; let i = index"
+                                    style="display: inline-block;">
+                                    <label class="mylable" [for]="'myCheckbox2' + i">
+                                        <img height=" 150" width="200" [src]="image.imagePath"
+                                            (click)="openFullScreen(image)" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div *ngIf="getImages.length > 0">
+                                <div class="col-md-3 mt-4 ml-2 overlay" *ngFor="let image of TakenImages"
+                                    style="display: inline-block;">
+                                    <div class="image-container">
+                                        <label class="mylable">
+                                            <img [src]="image" (click)="openFullScreen(image)" />
+                                        </label>
+                                        <div class="full-screen" *ngIf="showFullScreen" (click)="closeFullScreen()">
+                                            <img [src]="fullImage">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class=" col-md-12 col-sm-12 col-xl-12">
+                        <gc-footer-button (saveCloseClick)="save($event)" [formGroup]="formGroup" [saveButtonLbl]=true
+                            [saveCloseLbl]=false [saveCloseButton]=false [saveAddButton]=false
+                            (cancelClick)="onCancel(true)" [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=true
+                            (saveAndNextClick)="save($event,true)">
+                        </gc-footer-button>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </form>
+    </div>
+</div>

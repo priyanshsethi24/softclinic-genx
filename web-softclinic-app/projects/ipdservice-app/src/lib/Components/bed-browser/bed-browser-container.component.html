@@ -1,0 +1,69 @@
+<div class="bed-browser-container">
+  <!-- Sticky Filter Bar -->
+  <div class="filter-section">
+    <ipd-bed-filter-bar #filterBar (filterChange)="onFilterChange($event)"></ipd-bed-filter-bar>
+  </div>
+
+  <!-- Summary Bar -->
+  <div class="summary-section">
+    <ipd-bed-summary-bar [summary]="summary" (statusFilter)="onStatusFilter($event)"></ipd-bed-summary-bar>
+  </div>
+
+  <!-- Loading Skeletons -->
+  <div class="bed-grid" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let s of skeletons">
+      <div class="skeleton-line wide"></div>
+      <div class="skeleton-line narrow"></div>
+      <div class="skeleton-line narrow"></div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && beds.length === 0">
+    No beds found. Adjust your filters.
+  </div>
+
+  <!-- Ward-grouped view (when All wards selected) -->
+  <ng-container *ngIf="!loading && isGrouped && groupedBeds.length > 0">
+    <div *ngFor="let group of groupedBeds" class="ward-group">
+      <div class="ward-group__header">
+        <span class="ward-group__name">{{ group.wardName }}</span>
+        <span class="ward-group__stats">
+          {{ group.total }} beds &mdash;
+          <span style="color: #22c55e">{{ group.vacant }} vacant</span>,
+          <span style="color: #ef4444">{{ group.occupied }} occupied</span>
+          <span *ngIf="group.maintenance > 0" style="color: #f59e0b">
+            , {{ group.maintenance }} maintenance
+          </span>
+        </span>
+      </div>
+      <div class="bed-grid">
+        <ipd-bed-card *ngFor="let bed of group.beds; trackBy: trackByBedId"
+                      [bed]="bed"
+                      (bedSelect)="onBedSelect($event)">
+        </ipd-bed-card>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Flat view (when specific ward selected) -->
+  <ng-container *ngIf="!loading && !isGrouped && beds.length > 0 && !useVirtualScroll">
+    <div class="bed-grid">
+      <ipd-bed-card *ngFor="let bed of beds; trackBy: trackByBedId"
+                    [bed]="bed"
+                    (bedSelect)="onBedSelect($event)">
+      </ipd-bed-card>
+    </div>
+  </ng-container>
+
+  <!-- Flat view with virtual scroll (200+ beds) -->
+  <cdk-virtual-scroll-viewport *ngIf="!loading && !isGrouped && beds.length > 0 && useVirtualScroll"
+                               itemSize="116" class="virtual-viewport">
+    <div class="bed-grid">
+      <ipd-bed-card *cdkVirtualFor="let bed of beds; trackBy: trackByBedId"
+                    [bed]="bed"
+                    (bedSelect)="onBedSelect($event)">
+      </ipd-bed-card>
+    </div>
+  </cdk-virtual-scroll-viewport>
+</div>

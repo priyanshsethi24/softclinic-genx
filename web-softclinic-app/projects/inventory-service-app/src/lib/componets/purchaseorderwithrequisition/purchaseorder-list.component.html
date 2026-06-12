@@ -1,0 +1,138 @@
+<div>
+    <general-page-title *ngIf="!isGRN" heading="PurchaseOrder.Title" [createButton]="false" (onCreateClick)="create()">
+    </general-page-title>
+</div>
+
+<div class="row">
+    <!-- *ngIf="isPurchaseReturn" -->
+    <div class="col-md-12">
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+            <div class="col-md-12">
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-select cssClass="form-control" [selected]="itemPurchaseSearch.storeId"
+                            [fControl]="formGroup.controls['storeId']" [dataSource]="storeData" [isRequired]="true"
+                            (selectionChange)="changeStore($event)" value="id" title="name"
+                            [lableinputmask]="'PurchaseReturn.store'" name="PurchaseReturn_Store">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-select [selected]="itemPurchaseSearch.supplierId" [dataSource]="vendorData" value="id"
+                            title="name" id="supplierId" cssClass="form-control"
+                            [lableinputmask]="'GoodsReceipt.VendorSupplier'" [isRequired]="false"
+                            [fControl]="formGroup.controls['supplierId']" (selectionChange)="changevendor($event)">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <input formControlName="itemId" type="text" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('Item.ItemName')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="itemId" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                                maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                                (selectItem)="onItemChange($event)" />
+                        </div>
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-select [selected]="itemPurchaseSearch.documentStatus" [dataSource]="documentStatusData"
+                            value="id" title="name" id="documentStatus" cssClass="form-control"
+                            [lableinputmask]="'OpeningStock.DocumentStatus'" [isRequired]="true"
+                            [fControl]="formGroup.controls['documentStatus']" [canDisable]="false"
+                            (selectionChange)="changeStatus($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <input formControlName="poNumber" type="text" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('PurchaseOrder.POnumber')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="poNumber" [ngbTypeahead]="searchPONo"
+                                [inputFormatter]="formatterGRN" maxlength="50" [resultTemplate]="rt1"
+                                [(ngModel)]="invName1" (selectItem)="onPoChange($event)" />
+                        </div>
+                        <ng-template #rt1 let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.code" [term]="t"></ngb-highlight>
+                        </ng-template>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mask-date-input [inputvalue]="itemPurchaseSearch.fromDate"
+                            [fControl]="formGroup.controls['fromDate']"
+                            (onDateValueChange)="onDateChange($event,'fromDate')"
+                            [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                            [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mask-date-input [inputvalue]="itemPurchaseSearch.toDate"
+                            [fControl]="formGroup.controls['toDate']"
+                            (onDateValueChange)="onDateChange($event,'toDate')"
+                            [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate"
+                            [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="left-btn" style="text-align: left;">
+                            <button class="btn btn-add professional-btn mt-2 mr-1"
+                                (click)="searchPurchase(itemPurchaseSearch)">
+                                <mat-icon class="btn-icon">search</mat-icon>
+                                <span translate> Common.Search</span>
+                            </button>
+                            <button class="btn btn-add professional-btn mt-2 mr-1" (click)="clearAll()">
+                                <mat-icon class="btn-icon">clear</mat-icon>
+                                <span translate> Common.Clear</span>
+                            </button>
+                            <button type="button" class="btn btn-add professional-btn mt-2" (click)="create()">
+                                <mat-icon class="btn-icon">add</mat-icon>
+                                <span class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="right-btn" style="text-align: right;">
+                            <button class="btn btn-primary mt-2 mr-1" (click)="searchPurchase(itemPurchaseSearch)">
+                                <label translate> Common.Search</label>
+                            </button>
+                            <button class="btn btn-primary mt-2 mr-1" (click)="clearAll()">
+                                <label translate> Common.Clear</label>
+                            </button>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </form>
+    </div>
+</div>
+<gc-mat-table #listTable [actionColumnsList]="isGRN ? actionColumnsGRN : actionColumns" [showActionFilter]="true"
+    [listName]="tableListName">
+    <gc-text-column column-title="OpeningStock.DocumentNumber" bind="code" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="OpeningStock.DocumentDate" bind="documentDateShow" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.VendorSupplier" bind="displayVendorName" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatusName" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PurchaseOrder.RequestedBy" bind="preparedByName" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="BillAdjustment.Amount" bind="displayAmount" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <invt-purchaseorder-detail *ngIf="routeid" [routeid]="routeid" [item]="item" (closeModal)="OnModalContentClose()">
+    </invt-purchaseorder-detail>
+</ng-template>
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

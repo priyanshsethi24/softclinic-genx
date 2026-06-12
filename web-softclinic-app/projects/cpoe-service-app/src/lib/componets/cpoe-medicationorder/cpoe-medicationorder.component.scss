@@ -1,0 +1,707 @@
+.cpoe-medication-order-container {
+  padding: 15px;
+  background-color: #f5f5f5;
+
+  .patient-details-header {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+
+    .patient-info-card {
+      .patient-avatar {
+        display: inline-block;
+        margin-right: 15px;
+
+        .avatar-circle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: #e91e63;
+          color: white;
+          font-size: 24px;
+          font-weight: bold;
+        }
+      }
+
+      .patient-basic-info {
+        display: inline-block;
+        vertical-align: top;
+      }
+
+      .info-row {
+        margin-bottom: 8px;
+        font-size: 14px;
+
+        label {
+          font-weight: 600;
+          margin-right: 8px;
+          color: #333;
+          margin-bottom: 0;
+        }
+
+        span {
+          color: #666;
+        }
+      }
+
+      .contact-info {
+        color: #666;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .order-tabs-section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin-bottom: 20px;
+
+    ::ng-deep .mat-tab-body-wrapper {
+      overflow: visible !important;
+    }
+
+    ::ng-deep .mat-tab-body.mat-tab-body-active {
+      overflow: visible !important;
+    }
+
+    ::ng-deep .mat-tab-body-content {
+      overflow: visible !important;
+    }
+
+    ::ng-deep ngb-typeahead-window {
+      z-index: 1050 !important;
+    }
+
+    ::ng-deep .mat-tab-label {
+      min-width: 120px;
+      padding: 0 24px;
+      font-weight: 500;
+    }
+
+    // Enable text wrapping in table cells
+    ::ng-deep gc-mat-table {
+      .mat-table {
+
+        .mat-cell,
+        .mat-header-cell {
+          white-space: normal !important;
+          word-wrap: break-word !important;
+          overflow-wrap: break-word !important;
+          word-break: break-word !important;
+        }
+      }
+    }
+
+    .tab-content-wrapper {
+      padding: 20px 10px;
+    }
+
+    .medicine-order-table {
+      overflow-x: auto;
+
+      table {
+        width: 100%;
+        margin-bottom: 0;
+
+        thead {
+          background-color: #f8f9fa;
+
+          th {
+            font-weight: 600;
+            font-size: 13px;
+            padding: 12px 8px;
+            border: 1px solid #dee2e6;
+          }
+        }
+
+        tbody {
+          td {
+            padding: 8px;
+            vertical-align: middle;
+            border: 1px solid #dee2e6;
+
+            .badge {
+              font-size: 11px;
+              padding: 4px 8px;
+            }
+
+            .medicine-name {
+              strong {
+                font-size: 13px;
+                display: block;
+                margin-bottom: 4px;
+              }
+
+              small {
+                font-size: 11px;
+              }
+            }
+
+            .quantity-input {
+              height: 35px;
+              font-size: 13px;
+              text-align: center;
+            }
+
+            .note-input {
+              font-size: 12px;
+              resize: none;
+            }
+
+            .bg-warning {
+              background-color: #fff3cd !important;
+            }
+          }
+        }
+      }
+
+      .add-medicine-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        input,
+        textarea {
+          flex: 1;
+        }
+      }
+    }
+  }
+
+  .order-list-section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+
+    .order-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+
+      h5 {
+        margin: 0;
+        font-weight: 600;
+      }
+
+      .search-filter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        label {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        select {
+          width: 150px;
+          height: 35px;
+          font-size: 13px;
+        }
+      }
+    }
+
+    .order-list-table {
+      font-size: 13px;
+
+      thead {
+        background-color: #f8f9fa;
+
+        th {
+          font-weight: 600;
+          padding: 10px 8px;
+          border: 1px solid #dee2e6;
+        }
+      }
+
+      tbody {
+        td {
+          padding: 10px 8px;
+          vertical-align: middle;
+          border: 1px solid #dee2e6;
+
+          .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+          }
+
+          .text-primary {
+            color: #007bff !important;
+            cursor: pointer;
+            text-decoration: underline;
+          }
+        }
+
+        .order-details-row {
+          background-color: #f8f9fa;
+
+          td {
+            padding: 0;
+
+            table {
+              margin: 0;
+              background-color: white;
+
+              thead {
+                background-color: #e9ecef;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .expanded-details {
+    .card {
+      border: 1px solid #dee2e6;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+      .card-header {
+        padding: 10px 15px;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .card-body {
+        padding: 15px;
+      }
+    }
+  }
+
+  .table-container {
+    margin-top: 20px;
+
+    .mat-elevation-z8 {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .mat-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+      .mat-header-row {
+        background: linear-gradient(135deg, #2A5298 0%, #5578C7 100%);
+        height: 48px;
+      }
+
+      .mat-header-cell {
+        color: #ffffff;
+        font-weight: 600;
+        padding: 12px 16px;
+        border: none;
+        font-size: 13px;
+        text-align: center;
+        vertical-align: middle;
+        letter-spacing: 0.3px;
+
+        &:first-child {
+          width: 50px;
+          text-align: center;
+        }
+      }
+
+      .mat-row {
+        border-bottom: 1px solid #e8e8e8;
+        transition: background-color 0.15s ease;
+        height: 48px;
+
+        &:hover {
+          background-color: #f8f9fa;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+
+      .mat-cell {
+        padding: 12px 16px;
+        border: none;
+        font-size: 14px;
+        color: #000000;
+        vertical-align: middle;
+        line-height: 1.5;
+        font-weight: 500;
+        text-align: center;
+
+        &:first-child {
+          text-align: center;
+          width: 50px;
+
+          i {
+            color: #2A5298;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+
+            &:hover {
+              color: #2A5298;
+            }
+          }
+        }
+      }
+
+      // Expanded row styling
+      .mat-row.expanded-row {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e8e8e8;
+
+        .mat-cell {
+          padding: 20px;
+        }
+
+        .lab-order-expanded-details {
+          width: 100%;
+
+          .d-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+
+          h6 {
+            color: #2A5298;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2A5298;
+          }
+
+          .table {
+            margin-bottom: 0;
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            overflow: hidden;
+
+            thead {
+              background-color: #e9ecef;
+
+              th {
+                padding: 10px 12px;
+                font-size: 13px;
+                font-weight: 500;
+                color: #000000;
+                border-bottom: 2px solid #dee2e6;
+                text-align: center;
+
+                &.text-center {
+                  text-align: center;
+                }
+              }
+            }
+
+            tbody {
+              tr {
+                border-bottom: 1px solid #f0f0f0;
+
+                &:last-child {
+                  border-bottom: none;
+                }
+
+                &:hover {
+                  background-color: #f8f9fa;
+                }
+
+                td {
+                  padding: 10px 12px;
+                  font-size: 13px;
+                  color: #000000;
+                  vertical-align: middle;
+                  font-weight: 400;
+
+                  &.text-center {
+                    text-align: center;
+                  }
+
+                  &.lab-detail-report-cell {
+                    vertical-align: middle;
+                  }
+                }
+
+                .lab-detail-report-col-header {
+                  text-align: center;
+                }
+
+                .lab-detail-view-btn {
+                  padding: 2px 8px;
+                  line-height: 1.2;
+                  min-width: 2rem;
+
+                  .fa-eye {
+                    font-size: 13px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // No records row
+      .no-records-row {
+        .mat-cell {
+          text-align: center;
+          padding: 40px 20px;
+          color: #6c757d;
+          font-size: 14px;
+        }
+      }
+    }
+
+    .mat-paginator {
+      border-top: 1px solid #e8e8e8;
+      padding: 10px 16px;
+      background-color: white;
+
+      .mat-paginator-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .mat-paginator-page-size {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .mat-paginator-page-size-label {
+          font-size: 13px;
+          color: #495057;
+        }
+
+        .mat-paginator-page-size-select {
+          padding: 4px 8px;
+          border: 1px solid #ced4da;
+          border-radius: 4px;
+          font-size: 13px;
+          background-color: white;
+          color: #495057;
+
+          &:focus {
+            outline: none;
+            border-color: #2A5298;
+            box-shadow: 0 0 0 0.2rem rgba(66, 103, 178, 0.25);
+          }
+        }
+      }
+
+      .mat-paginator-range-label {
+        font-size: 13px;
+        color: #495057;
+        margin: 0 16px;
+      }
+
+      button {
+        border: 1px solid #ced4da;
+        background: white;
+        padding: 6px 10px;
+        margin: 0 2px;
+        cursor: pointer;
+        border-radius: 4px;
+        color: #495057;
+        font-size: 14px;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background-color: #2A5298;
+          color: white;
+          border-color: #2A5298;
+        }
+
+        &:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+          background-color: #f8f9fa;
+        }
+      }
+    }
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 6px 12px;
+
+    &.btn-sm {
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+  }
+
+  .btn-cancel-themed {
+    color: #ffffff;
+    border: 1px solid #2A5298;
+    background-color: #2A5298;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #081f47;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(42, 82, 152, 0.35);
+    }
+  }
+
+  .action-cell {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+
+    &.btn-action-edit {
+      background-color: rgba(42, 82, 152, 0.1);
+      color: #2A5298;
+
+      &:hover {
+        background-color: #2A5298;
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(42, 82, 152, 0.35);
+      }
+    }
+
+    &.btn-action-delete {
+      background-color: rgba(220, 53, 69, 0.1);
+      color: #dc3545;
+
+      &:hover {
+        background-color: #dc3545;
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(220, 53, 69, 0.35);
+      }
+    }
+  }
+
+  .custom-checkbox {
+    display: flex;
+    align-items: center;
+
+    .custom-control-input {
+      margin-right: 5px;
+    }
+
+    .custom-control-label {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+  }
+}
+
+// Lab requisition print overlay (same-page, no redirect — like lab-requisitions)
+.lab-print-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lab-print-modal {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 95vw;
+  width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-print-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dee2e6;
+  flex-shrink: 0;
+}
+
+.lab-print-modal-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.lab-print-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lab-print-modal-hint {
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  font-size: 13px;
+  color: #495057;
+}
+
+.lab-print-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+
+.lab-print-iframe {
+  width: 100%;
+  height: 75vh;
+  min-height: 400px;
+  border: none;
+  display: block;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .cpoe-medication-order-container {
+    .patient-details-header {
+      .patient-info-card {
+        .info-row {
+          flex-direction: column;
+        }
+      }
+    }
+
+    .order-list-section {
+      .order-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  }
+}

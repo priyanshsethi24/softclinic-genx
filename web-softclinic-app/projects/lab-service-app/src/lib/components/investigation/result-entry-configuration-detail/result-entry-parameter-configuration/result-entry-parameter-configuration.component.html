@@ -1,0 +1,229 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="form-group">
+        <div class="form-row edittable_label" [style.visibility]="
+        Vendorgrid ? 'visible' : 'hidden'
+      " [style.display]="Vendorgrid ? 'block' : 'none'">
+            <gc-mat-inline-editable-table #referenceRangeCodedTable class="col-md-12  result-entry-section"
+                [createButton]="true" (onCreateClick)="additem()" (onRowEditBind)="editDataBind($event)"
+                (onRowEditClick)="onRowEditClick($event)" (onRowDeleteClick)="onRowDeleteClick($event)"
+                HeaderText="Investigation.ParameterConfig">
+
+                <!-- <gc-mat-inline-editable-table-custom-column column-title="Common.SrNo" bind="seqNo"
+                    [fControl]="formGroup.controls['sequence']" [columnWidth]="common.lowWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                        let-fControl="fControl">
+                        <span *ngIf="!editMode">{{ row.seqNo }} </span>
+                        <div *ngIf="editMode">
+                            <mat-form-field appearance="outline">
+                                <input matInput name="sequence" [(ngModel)]="row.seqNo" type="number" name="row_seqNo"
+                                    type="number" [formControl]="fControl">
+                            </mat-form-field>
+                            <div *ngIf="formGroup.controls['sequence'].errors?.required"
+                                class="invalid-feedback showerror">
+                                <label translate> Common.Required </label>
+                            </div>
+                        </div>
+                         <span class="invalid-feedback showerror"
+                        translate>{{geterror(rowNumber,'sequence')}}</span>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column> -->
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.ParameterName"
+                    bind="parameterName" [columnWidth]="customMediumWidth"
+                    [fControl]="formGroup.controls['parameterName']">
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.parameterDisplayName}} </span>
+                        <div appearance="outline" *ngIf="editMode">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <input #instance="ngbTypeahead" placeholder="{{
+               translationService.translate('Investigation.ParameterName')
+             }}" (focus)="focus$.next($event.target.value)" [formControl]="fControl"
+                                (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                id="InvestigationId" [ngbTypeahead]="search" [(ngModel)]="row.parameterName"
+                                (selectItem)="onInvestigationNameSelection($event,row)" [inputFormatter]="formatter"
+                                [resultTemplate]="rt" maxlength="500" [formControl]="fControl" *ngIf="editMode" />
+                        </div>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <!-- <gc-mat-inline-editable-table-custom-column column-title="Investigation.HasSubParameter"
+                    bind="hasSubParameter" [fControl]="formGroup.controls['hasSubParameter']"
+                    [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.hasSubParameter}} </span>
+                        <mat-checkbox class="ml-2" *ngIf="editMode" [(ngModel)]="row.hasSubParameter"
+                            name="row_hasSubParameter" [formControl]="fControl">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column> -->
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.ResultType"
+                    [fControl]="formGroup.controls['resultType']" bind="resultType" [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                        let-fControl="fControl">
+                        <span *ngIf="!editMode">{{ getCodedElement(row.resultType) }} </span>
+                        <mat-form-field appearance="outline" *ngIf="editMode" class="uomWidth">
+                            <mat-select [(ngModel)]="row.resultType" [disabled]="false" [formControl]="fControl"
+                                name="row_resultType" [disabled]="true" [formControl]="fControl">
+                                <mat-option *ngFor="let data of CodedDataList" [value]="data.id">
+                                    {{data.displayName}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <div *ngIf="formGroup.controls['resultType'].errors?.required && !row.resultType"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                        <span>{{geterror(rowNumber,'resultType')}}</span>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.RangeResultConfiguration"
+                    bind="rangeResultConfiguration" [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                        <a *ngIf="row.resultType == 'CODEDELEMENT'" [routerLink]=""
+                            (click)="openContact(contentCodedElement,ResultEntryCodedElement,row)"><label translate>
+                                Investigation.NormalRangeAndResultConfiguration</label></a>
+                        <a *ngIf="row.resultType == 'TEXT'" [routerLink]=""
+                            (click)="openContact(contentResultText,ResultEntryResultText,row)"><label translate>
+                                Investigation.NormalRangeAndResultConfiguration</label></a>
+                        <a *ngIf="row.resultType == 'NUMERIC'" [routerLink]=""
+                            (click)="openContact(contentReferenceRange,ResultEntryReferenceRange,row)"><label translate>
+                                Investigation.NormalRangeAndResultConfiguration</label></a>
+                        <a *ngIf="row.resultType == 'TEMPLATE'" [routerLink]=""
+                            (click)="openContact(contentTemplate,ResultEntryTemplate,row)"><label translate>
+                                Investigation.NormalRangeAndResultConfiguration</label></a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.PrintFlag" bind="printFlag"
+                    [fControl]="formGroup.controls['printFlag']" [columnWidth]="customLowWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.printDisplay}} </span>
+                        <mat-checkbox class="ml-2" *ngIf="editMode" [ngModel]="row.print"
+                            (change)="onValueChange($event, row)" name="row_printFlag" [formControl]="fControl">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <!-- <gc-mat-inline-editable-table-custom-column column-title="PatientOrderHistory.Order"
+                    [fControl]="f.controls['sequence']" bind="seqNo">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                        let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.seqNo}} </span>
+                        <div appearance="outline" *ngIf="editMode" class="ageNumericWidth">
+                            <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.seqNo"
+                                name="row_seqNo" [formControl]="fControl">
+                        </div>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column> -->
+            </gc-mat-inline-editable-table>
+        </div>
+    </div>
+    <div class="card-body">
+        <ng-template #contentCodedElement let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>Investigation.ResultTypeDataConfiguration</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-60">
+                    <lab-result-entry-coded-element #ResultEntryCodedElementComponent
+                        [item]="rowResultEntryCodedElement"
+                        [formGroup]="formGroup.controls['rangeResultConfigurationForCodedElement']"
+                        [disableAllFields]="true">
+                    </lab-result-entry-coded-element>
+                    <div class="card-footer mt-10">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> DefineChild.OK</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+    </div>
+    <div class="card-body">
+        <ng-template #contentReferenceRange let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>Investigation.ResultTypeDataConfiguration</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-60">
+                    <lab-result-entry-reference-range #ResultEntryReferenceRangeComponent
+                        [item]="rowResultEntryReferenceRange"
+                        [formGroup]="formGroup.controls['rangeResultConfigurationForyReferenceRange']"
+                        [disableAllFields]="true">
+                    </lab-result-entry-reference-range>
+                    <div class="card-footer mt-10">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> DefineChild.OK</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+    </div>
+    <div class="card-body">
+        <ng-template #contentResultText let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>Investigation.ResultTypeDataConfiguration</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-60">
+                    <lab-result-entry-result-text #ResultEntryResultTextComponent [item]="rowResultEntryResultText"
+                        [formGroup]="formGroup.controls['rangeResultConfigurationForResultText']"
+                        [disableAllFields]="true">
+                    </lab-result-entry-result-text>
+                    <div class="card-footer mt-10">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> DefineChild.OK</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+    </div>
+    <div class="card-body">
+        <ng-template #contentTemplate let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>Investigation.ResultTypeDataConfiguration</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-60">
+                    <lab-result-entry-template #ResultEntryTemplateComponent [item]="rowResultEntryTemplate"
+                        [formGroup]="formGroup.controls['resultEntryTemplate']" [disableAllFields]="true">
+                    </lab-result-entry-template>
+                    <div class="card-footer mt-10">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> DefineChild.OK</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+    </div>
+</form>

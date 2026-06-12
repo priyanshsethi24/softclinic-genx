@@ -1,0 +1,123 @@
+<div class="col-md-12">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <perfect-scrollbar class="h-60">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [selected]="SmsDetails.provider" value="id" title="name"
+                                            (selectionChange)="providerChange($event)" cssClass="form-control"
+                                            [dataSource]="providerData" [fControl]="formGroup.controls['Provider']"
+                                            [isRequired]="true" [showError]="submitted"
+                                            [lableinputmask]="'Notification.Provider'" name="Notification_Provider">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [selected]="SmsDetails.route" value="id" title="name"
+                                            (selectionChange)="routeChange($event)" cssClass="form-control"
+                                            [dataSource]="routeData" [fControl]="formGroup.controls['Route']"
+                                            [isRequired]="true" [showError]="submitted"
+                                            [lableinputmask]="'Notification.Route'" name="Notification_Route"
+                                            [CustomErrorValidationMsg]="'Common.NameExist'">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row" [style.visibility]="showGenericConfig ? 'visible' : 'hidden'"
+                                [style.display]="showGenericConfig ? 'block' : 'none'">
+                                <div class="col-md-12">
+                                    <noti-generic-sms-configuration [data]="processData" [item]="genericSmsData"
+                                        [genericSmsFormGroup]="genericSmsFormGroup">
+                                    </noti-generic-sms-configuration>
+                                </div>
+                            </div>
+                            <div class="form-row" [style.visibility]="!showGenericConfig ? 'visible' : 'hidden'">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('UserName')" [fieldText]="'userName'"
+                                            [fieldValue]="SmsDetails.userName"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Notification.UserName'" name="Notification_UserName"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('Password')" [fieldText]="'password'"
+                                            [fieldValue]="SmsDetails.password" [inputType]="'password'"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Notification.Password'" name="Notification_Password"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row" [style.visibility]="!showGenericConfig ? 'visible' : 'hidden'">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('ApiKey')" [fieldText]="'apiKey'"
+                                            [fieldValue]="SmsDetails.apiKey"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Notification.ApiKey'" name="Notification_ApiKey"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('Url')" [fieldText]="'url'"
+                                            [fieldValue]="SmsDetails.url"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Notification.Url'" name="Notification_Url"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row" [style.visibility]="!showGenericConfig ? 'visible' : 'hidden'">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('SenderId')" [fieldText]="'senderId'"
+                                            [fieldValue]="SmsDetails.senderId"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Notification.SenderId'" name="Notification_SenderId"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('CountryCode')"
+                                            [fieldText]="'countryCode'" [fieldValue]="SmsDetails.countryCode"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Notification.CountryCode'"
+                                            name="Notification_CountryCode" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </perfect-scrollbar>
+                <div class="modal-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add  professional-btn mr-2" (click)="save()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <button class="btn btn-secondary professional-btn" (click)="onBackClick()">
+                                <label translate> Common.Cancel</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,199 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="position-relative form-group">
+      <form [formGroup]="visitMgmtListformGroup">
+        <div class="row pl-2">
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>ResourceCalendar.FromDate</label>
+              <input type="date" class="form-control" formControlName="fromDate" />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>Common.ToDate</label>
+              <input type="date" class="form-control" formControlName="toDate" />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>visitMgmt.technician</label>
+              <select class="form-control" formControlName="technicianId">
+                <option value="">Select technician</option>
+                <option *ngFor="let item of technicianList" [value]="item.id">{{item.displayName}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>visitMgmt.status</label>
+              <select class="form-control" formControlName="statusId">
+                <option value="">Select status</option>
+                <option *ngFor="let item of statusList" [value]="item.id">{{item.value}}</option>
+              </select>
+            </div>
+          </div>
+          <!-- <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>assetManagement.AssetName</label>
+              <asset-info-search [assetDTO]="assetDTO" (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+              </asset-info-search>
+            </div>
+          </div> -->
+        </div>
+      </form>
+      <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onExportToCSV()">
+          <mat-icon class="btn-icon">file_download</mat-icon>
+          <span translate>Common.ExportToCSV</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onSearchClick()">
+          <mat-icon class="btn-icon">search</mat-icon>
+          <span translate>Common.Search</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onClearClick()">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span translate>Common.Clear</span>
+        </button>
+        <!-- <button type="button" class="btn btn-add professional-btn" (click)="onAddNewClick()">
+          <mat-icon class="btn-icon">add</mat-icon>
+          <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-md-12 col-sm-12 col-xl-12">
+  <gc-mat-table #listTable [showActionFilter]="false" [actionColumnsList]="actionColumns"
+    (onFilterSelected)="onFilterSelect($event)" tableMaxHeight="calc(100vh - 218px)" [listName]="tableListName">
+    <gc-text-column column-title="visitMgmt.visitId" bind="code" orderBy="code" isFilterAllowed="false"
+      [isDefaultColumn]="false" [visible]="true" [columnWidth]="common. width">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.technician" bind="technicianName" isFilterAllowed="false"
+      [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.visitStartDate" bind="visitStartDate" isFilterAllowed="false"
+      [isDefaultColumn]="false" [columnWidth]="common.maxWidth" [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.visitEndDate" bind="visitEndDate" isFilterAllowed="false"
+      [isDefaultColumn]="false" [columnWidth]="common.maxWidth" [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.status" bind="currentVisitStatus" isFilterAllowed="false"
+      [isDefaultColumn]="false" [columnWidth]="common.maxWidth" [visible]="true">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="visitMgmt.complaintRef" bind="complaintCode" orderBy="complaintCode"
+      isFilterAllowed="false" [isDefaultColumn]="false" [visible]="true" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    
+    <gc-text-column column-title="visitMgmt.jobType" bind="jobType" [isDefaultColumn]=false [visible]="true"
+      [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.scheduledFor" bind="assignmentScheduledVisit" isFilterAllowed="false"
+      filterFieldName="assignmentScheduledVisit" [columnWidth]="common.maxWidth" [isDefaultColumn]=false
+      [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.priority" bind="jobPriorityId" isFilterAllowed="false"
+      [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="visitMgmt.assignedByName" bind="asssignId" orderBy="asssignId"
+      [columnWidth]="common.largeWidth" isFilterAllowed="false" [isDefaultColumn]="false" [visible]="true">
+    </gc-text-column> -->
+  </gc-mat-table>
+</div>
+
+
+<!-- <div id="generalcontent">
+  <mat-card class="mb-3">
+    <mat-card-content>
+      <form [formGroup]="visitMgmtListformGroup">
+        <div class="row"> 
+          <div class="col-md-2 mb-2">
+            <gc-mask-date-input id="startDate" [fControl]="visitMgmtListformGroup.controls['fromDate']"
+              (onDateValueChange)="onDateChange($event, 'startDate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+              name="visitMgmt_startDate" [isRequired]="false">
+            </gc-mask-date-input>
+          </div>
+
+          <div class="col-md-2 mb-2">
+            <gc-mask-date-input id="endDate" [fControl]="visitMgmtListformGroup.controls['toDate']"
+              (onDateValueChange)="onDateChange($event, 'endDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+              name="visitMgmt_endDate" [isRequired]="false">
+            </gc-mask-date-input>
+          </div>
+
+          <div class="col-md-2 mb-2">
+            <gc-mat-select [fControl]="visitMgmtListformGroup.controls['technicianId']" [dataSource]="technicianList"
+              [selected]="item.technicianFilter" (selectionChange)="onSelectionChange($event, 'technician')" value="id"
+              title="displayName" [showSelectOption]="true" [lableinputmask]="'visitMgmt.technician'" name="technician"
+              [isRequired]="false">
+            </gc-mat-select>
+          </div>
+
+          <div class="col-md-2 mb-2">
+            <gc-mat-select [fControl]="visitMgmtListformGroup.controls['statusId']" [dataSource]="statusList"
+              [selected]="item.statusFilter" (selectionChange)="onSelectionChange($event, 'status')" value="id"
+              title="displayName" [showSelectOption]="true" [lableinputmask]="'visitMgmt.status'" name="status"
+              [isRequired]="false">
+            </gc-mat-select>
+          </div>
+          <button type="button" class="btn btn-add professional-btn mr-2" (click)="search()">
+            <mat-icon class="btn-icon">search</mat-icon>
+            <span translate>Common.Search</span>
+          </button>
+
+          <button type="button" class="btn btn-add professional-btn" (click)="clearFilter()">
+            <mat-icon class="btn-icon">clear</mat-icon>
+            <span translate>Common.Clear</span>
+          </button>
+
+          <button type="button" class="btn btn-add professional-btn ml-1" (click)="AddVisit()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span translate>Common.Add</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="table-container" [class.loading]="isTableLoading">
+    <div class="sc-loader-overlay" *ngIf="isTableLoading">
+      <div class="sc-loader-container">
+        <div class="sc-loader-spinner"></div>
+        <div class="sc-loader-text">Loading data...</div>
+        <div class="sc-loader-subtext">Please wait while we fetch the records</div>
+      </div>
+    </div>
+
+    <gc-mat-table #listTable [showPagination]="true" [actionColumnsList]="actionColumns" [actionalign]="'center'"
+      [listName]="tableListName">
+
+      <gc-text-column column-title="visitMgmt.visitId" bind="visitId" orderBy="visitId" isFilterAllowed="false"
+        [isDefaultColumn]="false" [visible]="true" [columnWidth]="common. width">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.complaintRef" bind="complaintRef" orderBy="complaintRef"
+        isFilterAllowed="false" [isDefaultColumn]="false" [visible]="true" [columnWidth]="common.nameWidth">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.technician" bind="technician" isFilterAllowed="false"
+        [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.jobType" bind="jobType" [isDefaultColumn]=false [visible]="true"
+        [columnWidth]="common.maxWidth">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.scheduledFor" bind="scheduledFor" isFilterAllowed="false"
+        filterFieldName="scheduledFor" [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.priority" bind="priority" isFilterAllowed="false"
+        [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.status" bind="status" isFilterAllowed="false" [isDefaultColumn]="false"
+        [columnWidth]="common.maxWidth" [visible]="true">
+      </gc-text-column>
+      <gc-text-column column-title="visitMgmt.assignedByName" bind="assignedByName" orderBy="assignedByName"
+        [columnWidth]="common.largeWidth" isFilterAllowed="false" [isDefaultColumn]="false" [visible]="true">
+      </gc-text-column>
+
+    </gc-mat-table>
+
+  </div>
+</div> -->

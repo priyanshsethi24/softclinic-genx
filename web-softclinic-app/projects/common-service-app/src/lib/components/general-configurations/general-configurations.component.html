@@ -1,0 +1,510 @@
+<general-page-title heading="Item.Title" [formGroup]="formGroup">
+</general-page-title>
+
+
+<div class="row">
+    <div class="col-md-12 indColor">
+        <form [formGroup]="formGroup" class="needs-validation general-configurations-section" novalidate>
+            <span
+                class="mtextbox">{{translationService.translate("ApplicationConfigurations.GeneralApplicationConfigurations")}}
+            </span>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <div class="col-md-4 ">
+                        <div style="padding: 10px;">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #FacilityDDL value="id" title="name" [selected]="item.facilityId"
+                                    (selectionChange)="onfacilityelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Facility']" [dataSource]="hospitalData"
+                                    [lableinputmask]="'ApplicationConfigurations.Facility'"
+                                    name="ApplicationConfigurations_Facility">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <mat-accordion class="example-headers-align" [multi]="true">
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panelH (click)="panelH._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.PaperSetting
+                                </mat-panel-title>
+                                <button *ngIf="saveHidePa" class="edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelHidePa" class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancelButtonPa($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHidePa" class=" edit-button btn btn-add professional-btn mr-2 "
+                                    type="submit" (click)="EditButtonPa($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="PapersettingDetail?'disableDiv':null">
+                                <div class="card-body">
+                                    <cmn-paper-setting [formGroup]="formGroup" [submitted]="submitted" [item]="item"
+                                        [PaperSettingformgroup]="PaperSettingformgroup">
+                                    </cmn-paper-setting>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panel1H (click)="panel1H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.ReportSetting
+                                </mat-panel-title>
+                                <button *ngIf="saveHideReport" class="edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelHideReport" class="edit-button btn btn-secondary mr-2"
+                                    type="submit" (click)="cancelButtonReport($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHideReport" class=" edit-button btn btn-add professional-btn mr-2 "
+                                    type="submit" (click)="EditButtonReport($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <cmn-report-setting #reportSetting [formGroup]="formGroup" [submitted]="submitted"
+                                    [item]="ReportItem" [ReportSettingformGroup]="ReportSettingformGroup"
+                                    [reportTableReadonly]="ReportSettingDetail">
+                                </cmn-report-setting>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panel5H (click)="panel5H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    UserRoleCustom.ThermalPrintSetting
+                                </mat-panel-title>
+                                <button *ngIf="saveHideThermalPrintSetting"
+                                    class="edit-button btn btn-add professional-btn mr-2" type="button"
+                                    (click)="saveThermalPrintSetting($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelHideThermalPrintSetting" class="edit-button btn btn-secondary mr-2"
+                                    type="button" (click)="cancelButtonThermalPrintSetting($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHideThermalPrintSetting"
+                                    class="edit-button btn btn-add professional-btn mr-2" type="button"
+                                    (click)="EditButtonThermalPrintSetting($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="ThermalPrintSetting?'disableDiv':null">
+                                <div class="card-body">
+
+                                    <cmn-thermal-printer-setting #ThermalPrintSettingDetails [formGroup]="formGroup"
+                                        [submitted]="submitted" [item]="item"
+                                        [ThermalPrintSettingformGroup]="ThermalPrintSettingformGroup">
+                                    </cmn-thermal-printer-setting>
+
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panel4H (click)="panel4H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    UserRoleCustom.LabelPrintSetting
+                                </mat-panel-title>
+                                <button *ngIf="saveHideLabelPrintSetting"
+                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="saveLabelPrintSetting($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelHideLabelPrintSetting"
+                                    class="edit-button btn btn-add  professional-btn mr-2" type="submit"
+                                    (click)="cancelButtonLabelPrintSetting($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHideLabelPrintSetting"
+                                    class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                    (click)="EditButtonLabelPrintSetting($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="ReportLabelPrintSetting?'disableDiv':null">
+                                <div class="card-body">
+
+                                    <cmn-label-print-setting #LabelPrintSetting [formGroup]="formGroup" [item]="item">
+                                    </cmn-label-print-setting>
+
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panel2H (click)="panel2H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.ApplicationLanguageDetail
+                                </mat-panel-title>
+                                <button *ngIf="saveHideOne" class="edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelHideOne" class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancelButtonOne($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHideOne" class=" edit-button btn btn-add professional-btn mr-2 "
+                                    type="submit" (click)="EditButtonOne($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+
+
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="EmployeeLanguageDetail?'disableDiv':null">
+                                <div class="card-body">
+                                    <cmn-application-language-detail [formGroup]="formGroup" [submitted]="submitted"
+                                        [item]="item"
+                                        [ApplicationLanguageDetailformGroup]="ApplicationLanguageDetailformGroup">
+                                    </cmn-application-language-detail>
+                                </div>
+                            </div>
+
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane2H (click)="pane2H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.ApplicationHeader
+                                </mat-panel-title>
+                                <button *ngIf="saveHideButton" class=" edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <button *ngIf="cancelButton" class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancel($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHideButton" class="edit-button btn btn-add professional-btn mr-2 "
+                                    type="submit" (click)="Edit($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"></i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="EmployeeAddressDetails?'disableDiv':null">
+                                <div class="card-body">
+                                    <cmn-employee-address-etails #empaddress [formGroup]="formGroup"
+                                        [submitted]="submitted" [item]="item"
+                                        [EmployeeAddresseDtailsformgroup]="EmployeeAddresseDtailsformgroup">
+                                    </cmn-employee-address-etails>
+                                </div>
+                            </div>
+
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane3H (click)="pane3H._toggle()">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.ApplicationDateandTimeFormatsArea
+                                </mat-panel-title>
+                                <button *ngIf="saveHideButtonOne" class="edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelButtonTwo" class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancelbutton($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+
+                                <button *ngIf="!editHideButtonOne"
+                                    class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                    (click)="EditButton($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="ApplicationDateTimeFormats?'disableDiv':null">
+                                <div class="card-body">
+                                    <cmn-application-date-time-formats [formGroup]="formGroup" [submitted]="submitted"
+                                        [item]="item"
+                                        [ApplicationDateTimeFormatsrmgroup]="ApplicationDateTimeFormatsrmgroup">
+                                    </cmn-application-date-time-formats>
+                                </div>
+                            </div>
+
+                        </mat-expansion-panel>
+                        <!-- pin/zip code configuration panel -->
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane5H (click)="pane5H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.Zip/PinCodeConfiguration
+                                </mat-panel-title>
+                                <button *ngIf="saveHidePincodeConfiguration" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelHidePincodeConfiguration" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="cancelPincodeConfigurationButton($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editHideOnePincodeConfiguration"
+                                    class="edit-button btn btn-primary mr-2 " type="submit"
+                                    (click)="EditPincodeConfigurationButton($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="PincodeOrZipcodeConfiguration?'disableDiv':null">
+                                <div class="card-body">
+                                    <cmn-zipcode-pincode-configuration [submitted]="submitted" [item]="item"
+                                        [pincodeconfigurationformGroup]="pincodeconfigurationformGroup">
+                                    </cmn-zipcode-pincode-configuration>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane6H (click)="pane6H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.ShowOrederNo/PreparedBy
+                                </mat-panel-title>
+                                <button *ngIf="showOrederNoAndPreparedBy" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelOrederNoAndPreparedBy" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="cancelOrederNoAndPreparedByButton($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editOredrNoAndPreparedBy" class="edit-button btn btn-primary mr-2 "
+                                    type="submit" (click)="EditOrederNoAndPreparedByButton($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="EnableOrederNoAndPreparedBy?'disableDiv':null">
+                                <div class="card-body">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="showOrederNo" name="showOrederNo"
+                                                                [checked]="item.showOrederNo"
+                                                                (change)="item.showOrederNo = $event.target.checked"
+                                                                class="custom-control-input">
+                                                            <label for="showOrederNo"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>Common.OrderNumber</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="showPreparedBy"
+                                                                name="showPreparedBy" [checked]="item.showPreparedBy"
+                                                                (change)="item.showPreparedBy = $event.target.checked"
+                                                                class="custom-control-input">
+                                                            <label for="showPreparedBy"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>Common.prepareBy</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane8H (click)="pane8H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.PatientResistartionPrefixMandatory
+                                </mat-panel-title>
+                                <button *ngIf="showPatientPrefixMandatory" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelPatientPrefixMandatory" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="cancelPatientPrefixMandatoryButton($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editPatientPrefixMandatory" class="edit-button btn btn-primary mr-2 "
+                                    type="submit" (click)="EditPatientPrefixMandatoryButton($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="EnablePatientPrefixMandatory?'disableDiv':null">
+                                <div class="card-body">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="IsPatientprefixMandatory"
+                                                                name="IsPatientprefixMandatory"
+                                                                [checked]="item.isPatientprefixMandatory"
+                                                                (change)="item.isPatientprefixMandatory = $event.target.checked"
+                                                                class="custom-control-input">
+                                                            <label for="IsPatientprefixMandatory"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>ApplicationConfigurations.IsPatientprefixMandatory</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="SaveUnregisterPatient"
+                                                                name="SaveUnregisterPatient"
+                                                                [checked]="item.saveUnregisterPatient"
+                                                                (change)="item.saveUnregisterPatient = $event.target.checked"
+                                                                class="custom-control-input">
+                                                            <input type="checkbox" id="SaveUnregisterPatient"
+                                                                name="SaveUnregisterPatient"
+                                                                [checked]="item.saveUnregisterPatient"
+                                                                (change)="item.saveUnregisterPatient = $event.target.checked"
+                                                                class="custom-control-input">
+                                                            <label for="SaveUnregisterPatient"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>ApplicationConfigurations.SaveUnregisterPatient</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane9H (click)="pane9H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title>
+                                    Admission
+                                </mat-panel-title>
+                                <button *ngIf="showAdmission" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelAdmission" class="edit-button btn btn-primary mr-2"
+                                    type="submit" (click)="cancelAdmissionButton($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+                                <button *ngIf="!editAdmission" class="edit-button btn btn-primary mr-2 "
+                                    type="submit" (click)="EditAdmissionButton($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="EnableAdmission?'disableDiv':null">
+                                <div class="card-body">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="IsPatientConditionMandatory"
+                                                                name="IsPatientConditionMandatory"
+                                                                [checked]="item.isPatientConditionMandatory"
+                                                                (change)="item.isPatientConditionMandatory = $event.target.checked"
+                                                                class="custom-control-input">
+                                                            <label for="IsPatientConditionMandatory"
+                                                                class="custom-control-label form-check-label"
+                                                                >Patient Condition Mandatory</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <!-- <mat-expansion-panel [expanded]="step === 4" (opened)="setStep(2)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.VoiceToTextConversionFunctionality
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <cmn-voice-text-conversion-functionality></cmn-voice-text-conversion-functionality>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel> -->
+                        <!-- <mat-expansion-panel [expanded]="step === 5" (opened)="setStep(2)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    ApplicationConfigurations.PatientBannerFormate
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <cmn-vpatient-banner-formate [formGroup]="formGroup"
+                                    [PatientBannerFormateformgroup]="PatientBannerFormateformgroup">
+                                </cmn-vpatient-banner-formate>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel> -->
+                    </mat-accordion>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>

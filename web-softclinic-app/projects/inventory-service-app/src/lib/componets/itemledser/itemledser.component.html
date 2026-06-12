@@ -1,0 +1,93 @@
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+        <gc-mat-select #FacilityName [selected]="item.facilityId" value="id" title="displayName"
+            (selectionChange)="selectChangeHandler($event)" cssClass="form-control"
+            [fControl]="formGroup.controls['FacilityName']" [lableinputmask]="'Facility.FacilityName'"
+            [isRequired]="true">
+        </gc-mat-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+        <gc-mat-select #StoreDll cssClass="form-control" [selected]="item.storeId" [dataSource]="StoreName"
+            [fControl]="formGroup.controls['Store']" (selectionChange)="selectStoreChange($event)" value="id"
+            title="name" [showSelectOption]=true [lableinputmask]="'GstReports.Store'">
+        </gc-mat-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+        <gc-mat-select cssClass="form-control" #TransationType [fControl]="formGroup.controls['TransationType']"
+            [dataSource]="TransactionName" [selected]="item.TransactionName"
+            (selectionChange)="selectTransationTypeChange($event)" value="transactionType" title="transactionType"
+            [showSelectOption]=true [lableinputmask]="'GstReports.TransactionType'">
+        </gc-mat-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+        <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+            [fControl]="formGroup.controls['FromDate']" (onDateValueChange)="onDateChange($event,'FromDate')"
+            [lableinputmask]="'Pharmacy.FromDate'" name="BillingMain_FromDate" [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+        <gc-mask-date-input #dateControlToDate [inputvalue]="item.toDate" [fControl]="formGroup.controls['ToDate']"
+            (onDateValueChange)="onDateChange($event,'ToDate')" [lableinputmask]="'Pharmacy.ToDate'"
+            name="BillingMain_ToDate" [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-xl-2 col-lg-6 col-md-8 col-sm-12 d-flex justify-content-end gap-2">
+        <button class="btn btn-add professional-btn" (click)="searchOPD()">
+            <span translate>Common.Search</span>
+        </button>
+        <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+            (onExportClick)="ExportCSV($event)" [createButton]="false">
+        </general-page-title>
+    </div>
+</div>
+
+
+<!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="ItemLedgerSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner> -->
+
+<gc-mat-table #ItemLegderTable [showActionColumn]="false" (onFilterSelected)="onFilterSelect($event)"
+    [listName]="tableListName">
+
+
+    <gc-text-column column-title="GstReports.TransactionDate" bind="transactionDate" isFilterAllowed="false"
+        orderBy="transactionDate" [isDefaultColumn]="false">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.PatientCRNO" bind="patientCRNo">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.PatientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.StoreName" bind="storeName">
+    </gc-text-column>
+
+    <gc-text-column column-title="PharmacyReturn.ItemName" bind="itemName" isFilterAllowed="true" [isDefaultColumn]=true
+        [visible]=true serviceName="inventoryserviceodataurl" controllerRoute="/items" filterFieldName="displayName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Facility.FacilityName" bind="facilityName">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.TransactionType" bind="transactionType">
+    </gc-text-column>
+
+    <gc-text-column column-title="Commissions.VendorName" bind="vendorName">
+    </gc-text-column>
+
+    <gc-text-column column-title="PharmacyReturn.UOMName" bind="uomName">
+    </gc-text-column>
+
+    <gc-text-column column-title="PurchaseReturn.TransactionQty" bind="transactionQty">
+    </gc-text-column>
+
+    <gc-text-column column-title="PurchaseReturn.Rate" bind="rate">
+    </gc-text-column>
+
+    <gc-text-column column-title="PurchaseReturn.wtavgCost" bind="wtavgCost">
+    </gc-text-column>
+
+    <gc-text-column column-title="PurchaseReturn.Amount" bind="amount">
+    </gc-text-column>
+
+</gc-mat-table>

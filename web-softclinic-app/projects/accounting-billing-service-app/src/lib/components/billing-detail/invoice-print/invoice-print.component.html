@@ -1,0 +1,366 @@
+<div class="blling table-section" #printelement *ngIf="item">
+    <table border="0" cellpadding="5" cellspacing="5" width="100%" class="print-table responsive-table"
+        style="font-family: Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#333; max-width: 950px; margin: 0 auto; border: 0px solid #e0e0e0;">
+        <tbody>
+
+            <tr>
+                <td>
+                    <div class="display: block;clear: both;"></div>
+                    <p align="center" style="font-size:15px; font-weight:bold;">INVOICE CUM RECEIPT</p>
+                    <hr style="color:#666; border:solid 1px #333;">
+                    <div style="float: left;  width: 46%;">
+                        <table width="100%" border="0" cellspacing="0" style="font-size: 13px; line-height: 15px;"
+                            cellpadding="3">
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Bill No.</td>
+                                <td width="10%"> :</td>
+                                <td>{{item.code}}</td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Name</td>
+                                <td width="10%">:</td>
+                                <td> {{item.firstName | titlecase}} {{item.middleName | titlecase}}
+                                    {{item.lastName | titlecase}} </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Mobile</td>
+                                <td width="10%">:</td>
+                                <td> {{item.mobileNo}}</td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Address</td>
+                                <td width="10%">:</td>
+                                <td> {{item.address}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="float: left; width: 42%;">
+                        <table width="100%" border="0" cellspacing="0" style="font-size: 13px; line-height: 15px;"
+                            cellpadding="3">
+                            <tbody>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle">Bill Date &amp; Time</td>
+                                    <td width="10%">:</td>
+                                    <td> {{item.invoiceDatetime }}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle">
+                                        <label> Case Number </label>
+                                    </td>
+                                    <td width="10%">:</td>
+                                    <td>{{item.motherCrNo}}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle">Age / Gender</td>
+                                    <td width="10%">:</td>
+                                    <td> {{item.gender | titlecase}}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle">
+                                        <label translate> Common.VisitNumber</label>
+                                    </td>
+                                    <td width="10%">:</td>
+                                    <td>{{item.visitNumberId}} ({{item.visitTypeId | titlecase }})</td>
+                                </tr>
+                                <!-- && item.visitTypeId == LABORATORY-->
+
+                                <tr
+                                    *ngIf="consultant && item.visitTypeId != 'LABORATORY' && item.visitTypeId != 'PHARMACY'">
+                                    <td align="left" width="40%" valign="middle">Consultant</td>
+                                    <td width="10%">:</td>
+                                    <td>{{item.doctor}}</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="float: right;  width: 12%;">
+                        <div *ngIf="jsonvalue">
+                            <gc-general-qrcode [QRJson]="jsonvalue"></gc-general-qrcode>
+                        </div>
+                    </div>
+                    <br>
+                    <div style="clear:both"></div>
+                    <hr style="color:#666; border:solid 1px #333;">
+                    <div style="clear:both"></div>
+                    <table style="border-collapse: collapse;" cellpadding="3" width="100%"
+                        *ngIf="invoiceServiceDetails?.length > 0">
+                        <tbody>
+                            <tr style="font-size:13px; border-bottom: 1px solid #CCC;
+                            padding: 7px;">
+                                <th width="24%" style="border-bottom: 1px solid #CCC;" align="left">Service Name</th>
+                                <th width="13%" style="text-align: left;border-bottom: 1px solid #CCC;" valign="middle">
+                                    Service Date</th>
+                                <th width="13%" style="text-align: right; border-bottom: 1px solid #CCC;"
+                                    valign="middle">Rate</th>
+                                <th width="7%" style="text-align: right; border-bottom: 1px solid #CCC;"
+                                    valign="middle">Qty</th>
+                                <th width="12%" style="text-align: right; border-bottom: 1px solid #CCC;"
+                                    valign="middle">
+                                    Amount
+                                </th>
+                                <th width="8%" style="text-align: right;border-bottom: 1px solid #CCC;" valign="middle">
+                                    Tax</th>
+                                <!-- <th width="6%" style="text-align: right;border-bottom: 1px solid #CCC;" valign="middle">
+                                    Dis.</th> -->
+                                <th width="13%"
+                                    style="text-align: right;padding-right:0px;border-bottom: 1px solid #CCC;"
+                                    valign="middle">
+                                    <label> Net <span [innerHTML]="currencyhexCode"></span></label>
+                                </th>
+                            </tr>
+                            <div *ngFor="let gp of invoiceServiceGroupDetails let j=index">
+                                <tr>
+                                    <td colspan="4" style="border-bottom: 1px solid #CCC;">
+                                        <b>{{gp.serviceGroupName}}</b>
+                                    </td>
+                                    <td colspan="3" style="border-bottom: 1px solid #CCC;text-align: right">
+                                        <b> {{gp.total }}</b>
+                                    </td>
+                                </tr>
+                                <tr style=" font-size:13px; border-bottom: 1px solid #CCC; padding: 7px;"
+                                    *ngFor="let invoiceItem of invoiceServiceDetails">
+
+
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="border-bottom: 1px solid #CCC;"> {{ invoiceItem.serviceId }}</td>
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="border-bottom: 1px solid #CCC;"> {{ invoiceItem.serviceDate }}</td>
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="border-bottom: 1px solid #CCC;" align="right" valign="middle">{{
+                                        invoiceItem.price | number : '1.2-2' }}</td>
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="border-bottom: 1px solid #CCC;" align="right">{{ invoiceItem.quantity
+                                        }}
+                                    </td>
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="border-bottom: 1px solid #CCC;" align="right">{{ invoiceItem.price *
+                                        invoiceItem.quantity | number: '1.2-2' }}</td>
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="border-bottom: 1px solid #CCC;" align="right">{{ invoiceItem.amount -
+                                        invoiceItem.price *invoiceItem.quantity |
+                                        number :
+                                        '1.2-2' }}</td>
+                                    <!-- <td style="border-bottom: 1px solid #CCC;" align="right">{{ invoiceItem.discount |
+                                    number :
+                                    '1.2-2' }}</td> -->
+                                    <td *ngIf="gp.serviceGroupName==invoiceItem.serviceGroupName"
+                                        style="padding-right:0px;border-bottom: 1px solid #CCC;" align="right"
+                                        valign="middle">{{ invoiceItem.amount | number:'1.2-2'
+                                        }}</td>
+                                </tr>
+                            </div>
+                            <tr style="font-size:15px;border-bottom: 1px solid #CCC;
+                            padding: 7px;">
+                                <td colspan="6" align="right" style="padding-left:0px; font-size: 13px; border-bottom: 1px solid #CCC;
+                                padding: 7px;">
+                                    <div style=" float:left; width:75%; text-align:left">
+                                        <b *ngIf="dueAmount>0">Patient Payable Amount:
+                                        </b>
+                                        <b *ngIf="dueAmount==0">Amount Paid:
+                                        </b>
+                                        <span *ngIf="dueAmount>0">{{withDecimal(dueAmount) }}</span>
+                                        <span
+                                            *ngIf="dueAmount==0 &&  item.invoiceMasterDetail.settlementType!='FULLSETTLEMENT' ">{{withDecimal(totalAmount)
+                                            }}</span>
+                                        <span
+                                            *ngIf="dueAmount==0 &&  item.invoiceMasterDetail.settlementType=='FULLSETTLEMENT' ">{{withDecimal(totalAmount)
+                                            }}</span>
+
+                                    </div>
+
+                                    <div><b>Total Amount:
+                                            <span
+                                                *ngIf="item.invoiceDiscount && item.invoiceDiscount.discountAmount && item.invoiceDiscount.discountAmount>0"
+                                                style="padding-left:5%">Discount
+                                                :</span><br>
+                                            <span *ngIf="totalDepositAmount>0">
+                                                Deposit Amount:<br />
+                                            </span>
+                                            Amount Paid:<br />
+                                            <span *ngIf="totalRefundAmount>0"><span *ngIf="totalRefundAmount>0">Refund
+                                                    Amount:</span> <br /></span>
+                                            <span
+                                                *ngIf="item.invoiceMasterDetail && item.invoiceMasterDetail.settlementType && item.invoiceMasterDetail.settlementType!='FULLSETTLEMENT' &&  dueAmount>0">Amount
+                                                Due:</span>
+                                        </b></div>
+                                </td>
+                                <td align="right" valign="middle" style="padding-right:0px; font-size: 13px;border-bottom: 1px solid #CCC;
+                            ">
+                                    <div>
+                                        <span style="display: contents;"> {{totalBillAmount | currency:
+                                            currencysymbol}}</span><br>
+                                        <span
+                                            *ngIf="item.invoiceDiscount && item.invoiceDiscount.discountAmount && item.invoiceDiscount.discountAmount>0">{{item.invoiceDiscount.discountAmount
+                                            |currency: currencysymbol}}</span><br
+                                            *ngIf="item.invoiceDiscount && item.invoiceDiscount.discountAmount && item.invoiceDiscount.discountAmount>0">
+                                        <span *ngIf="totalDepositAmount>0">
+                                            <span>{{totalDepositAmount |currency: currencysymbol}}</span><br />
+                                        </span>
+                                        <span>{{ totalAmount |currency: currencysymbol
+                                            }}</span><br />
+                                        <span *ngIf="totalRefundAmount>0"><span> {{totalRefundAmount |currency:
+                                                currencysymbol}}</span><br /></span>
+                                        <span *ngIf="dueAmount>0">{{dueAmount
+                                            |currency: currencysymbol}}</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <p align="center" style="font-size: 15px; font-weight:bold; margin: 0px;"
+                        *ngIf="item.invoicePaymentDetails?.length > 0">
+                        PAYMENT SUMMARY</p>
+                    <hr>
+                </td>
+            </tr>
+            <tr>
+
+                <td>
+                    <table style="border-collapse: collapse;" width="100%" cellpadding="3"
+                        *ngIf="item.invoicePaymentDetails?.length > 0">
+                        <tbody>
+
+                            <tr style="font-size: 13px;border-bottom: 1px solid #CCC;
+                            padding: 7px;">
+                                <th width="25%" align="left" valign="middle" style="padding-left:0px;border-bottom: 1px solid #CCC;
+                                padding: 7px;">Receipt No.</th>
+                                <th width="21%" style="border-bottom: 1px solid #CCC;
+                                padding: 7px;" align="left">Payment Date</th>
+                                <th width="16%" style="text-align: right;border-bottom: 1px solid #CCC;
+                                padding: 7px;" valign="middle">
+                                    <label> Amount <span [innerHTML]="currencyhexCode"></span></label>
+                                </th>
+                                <th width="21%" style="text-align: right;border-bottom: 1px solid #CCC;
+                                padding: 7px;" valign="middle">Status</th>
+                                <th width="17%" style="text-align: right;border-bottom: 1px solid #CCC;
+                                padding: 7px;" valign="middle">Method</th>
+                            </tr>
+
+                            <ng-container *ngFor="let payment of item.invoicePaymentDetails;let j = index">
+                                <tr style="font-size: 13px;border-bottom: 1px solid #CCC;
+                                padding: 7px;">
+                                    <td align="left" valign="middle" style="border-bottom: 1px solid #CCC;
+                                    padding: 7px;">{{payment.code}}</td>
+                                    <td style="border-bottom: 1px solid #CCC;
+                                    padding: 7px;">{{payment.paidDate}}</td>
+                                    <td align="right" style="border-bottom: 1px solid #CCC;
+                                    padding: 7px;" valign="middle">{{ payment.receivedAmount | currency: currencysymbol
+                                        }}
+                                    </td>
+                                    <td align="right" style="border-bottom: 1px solid #CCC;
+                                    padding: 7px;">Paid</td>
+                                    <td align="right" style="border-bottom: 1px solid #CCC;
+                                    padding: 7px;" valign="middle">{{payment.paymentType | titlecase}}</td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="line-height: 2px;">
+                    <div
+                        style="padding-top: 10px;float: left; width: 25%; height:100px;font-size: 15px;margin-top: 1.5rem!important;">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div class="signature-box" [ngClass]="isSign?'d-block':'d-none'">
+                                        <div style="width:150px; height:50px;">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Patient's Signature</strong>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div
+                        style="padding-top: 10px;right:0; bottom: -2px;text-align: right;float: right; width: 25%; height:100px;font-size: 15px;margin-top: 1.5rem!important;">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div [ngClass]="isSign?'d-block':'d-none'">
+                                        <div class="signature-box" style="width:150px; height:50px;">
+                                            <img *ngIf="SignatureImageSing" style="width:150px; height:50px;"
+                                                [src]="SignatureImageSing" class="img-fluid" />
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style=" font-weight: 700;font-size: 15px;">Authorized Signatory</strong><br>
+                                    <!-- <span *ngIf="doctorDegree"
+                                        style="font-weight:200;display: block;margin-top: 10px;">{{doctorDegree}}</span><br>
+                                    <span *ngIf="specialityName"
+                                        style="font-weight:200;display: block;margin-top: 10px;">({{specialityName}})</span> -->
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div #printreportheader *ngIf='facilityPrintRecord' class="hide">
+    <div *ngIf="this.facilityImage">
+        <div class="logo"><img [src]="this.facilityImage" style="height: 90px;width:100%;float:left" />
+        </div>
+    </div>
+    <div *ngIf="!this.facilityImage">
+        <div style="float: left;">
+            <div class="logo" *ngIf="facilityPrintRecord.facilityLogo"><img [src]="facilityPrintRecord.facilityLogo"
+                    style="height: 90px;width:150px;float:left" />
+            </div>
+        </div>
+        <!--<div style="float: right;" class="ml-3" *ngIf="jsonvalue">
+            <gc-general-qrcode [QRJson]="jsonvalue"></gc-general-qrcode>
+        </div>-->
+    </div>
+
+    <div *ngIf="!this.facilityImage"
+        style="float:right; width:60%; text-align:right;line-height: 20px;font-size: 15px;"><span
+            style="font-size: 25px;font-weight: 700;">{{facilityPrintRecord.displayName}}</span><br>
+
+        <span *ngIf="facilityPrintRecord.facilityAddress['addressLine1']">
+            {{facilityPrintRecord.facilityAddress['addressLine1']}}
+            {{facilityPrintRecord.facilityAddress['addressLine2']}} {{facilityPrintRecord.city |
+            titlecase }}, {{facilityPrintRecord.state}}, {{facilityPrintRecord.country}}</span><br>
+        <span>Phone: {{facilityPrintRecord.facilityAddress['phoneNumber1']}}, Email:
+            {{facilityPrintRecord.facilityAddress['emailId']}}</span>
+    </div>
+</div>
+
+<div #printreportFooter>
+    <table>
+        <tbody>
+
+            <tr>
+                <td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td>
+            </tr>
+        </tbody>
+
+    </table>
+</div>

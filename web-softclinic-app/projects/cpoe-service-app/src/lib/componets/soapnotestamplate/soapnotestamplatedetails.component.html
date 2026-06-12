@@ -1,0 +1,288 @@
+<general-page-title class="mobile-title-head" heading="SoapNoteTamplate.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2" style="padding-left: 30px;">
+
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+
+                        <div class="col-md-10 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.visitType"
+                                    [dataSource]="VisitTypeData" value="id" title="name" name="visitType"
+                                    (selectionChange)="onVisitTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['VisitType']" [showError]="submitted"
+                                    [lableinputmask]="'SoapNoteTamplate.VisitType'" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-10 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.soapNoteType"
+                                    [dataSource]="SoapNoteTypeData" value="id" title="name"
+                                    (selectionChange)="onSoapNoteTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['SoapNoteType']"
+                                    [lableinputmask]="'SoapNoteTamplate.SoapNoteType'" [showError]="submitted"
+                                    name="SoapNoteTamplate_SoapNoteType" [isRequired]="true"
+                                    [canDisable]="item.visitType !== 'INPATIENT' ">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+
+
+                        <div class="col-md-10 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <label for="serializedOption" style="font-size: 18px;">Serialized:</label>
+                                <mat-radio-group aria-label="Select an option" id="serializedOption"
+                                    #radioGroup="matRadioGroup" [disabled]="editRadio || isDisableRadio">
+                                    &nbsp;&nbsp;
+                                    <mat-radio-button [value]="true" (change)="onSerializeTypeChange($event)"
+                                        [checked]="item.serialized" matTooltip="Enable serialization">
+                                        Yes
+                                    </mat-radio-button>
+                                    &nbsp;&nbsp;
+                                    <mat-radio-button [value]="false" (change)="onSerializeTypeChange($event)"
+                                        [checked]="!item.serialized" matTooltip="Disable serialization">
+                                        No
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+
+
+
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #nursingDDL [selected]="item.nursing" value="id" title="name"
+                                    (selectionChange)="onNursingSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Nursing']" [showError]="submitted"
+                                    [lableinputmask]="'NursingWorkBench.Nursing'" name="SoapNoteTamplate_Nursing"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div> -->
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'SoapNoteTamplate.Name'" [maxLength]="50" [inputType]="'text'"
+                                    name="SoapNoteTamplate_Name'" [isRequired]="true"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'" maxLength="50"
+                                    [canDisable]="editMode">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group mb-10">
+                                <label for="facility" translate>SoapNoteTamplate.Facility</label>
+                                <ng-multiselect-dropdown formControlName="Facility" name="Facility" id="id"
+                                    [data]="facilityData" [settings]="dropdownSettings" [(ngModel)]="item.facility"
+                                    name="item_facility" (onSelect)="onItemSelect($event)"
+                                    (onDeSelect)="onItemDeSelect($event)" (onDeSelectAll)="onItemDeSelectAll($event)"
+                                    (onSelectAll)="onSelectAll($event)">
+                                </ng-multiselect-dropdown>
+                                <div *ngIf="submitted && formGroup.controls['Facility'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>SoapNoteTamplate.FacilityRequired</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['PrintTitle']" [fieldText]="'printTitle'"
+                                    [fieldValue]="item.printTitle" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'SoapNoteTamplate.PrintTitle'" [maxLength]="50"
+                                    [inputType]="'text'" name="SoapNoteTamplate_PrintTitle'" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <label for="Departmentspecific" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check m-2">
+                                    <input type="checkbox" id="departmentSpecific" class="custom-control-input"
+                                        (change)="onDepartmentspecific(item)"
+                                        [checked]="item.departmentSpecific" /><label for="departmentSpecific"
+                                        class="custom-control-label form-check-label"
+                                        translate>SoapNoteTamplate.DepartmentSpecific</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <label for="Departmentspecific" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check m-2">
+                                    <input type="checkbox" id="clinicSpecific" class="custom-control-input"
+                                        (change)="onClinicspecific(item)" [checked]="item.clinicSpecific" /><label
+                                        for="clinicSpecific" class="custom-control-label form-check-label"
+                                        translate>SoapNoteTamplate.ClinicSpecific</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <ng-container
+                                    *ngIf="(item.visitType === 'INPATIENT' &&  item.soapNoteType == '365c1d99-9547-48d9-90ba-a6e21efd1b8b') || item.visitType === 'OUTPATIENT' ">
+                                    <label for="BaseTamplate" translate></label>
+                                    <div class="custom-checkbox custom-control form-group form-check m-2">
+                                        <input [disabled]="isDisabled" type="checkbox" id="baseTamplate"
+                                            class="custom-control-input" (change)="onBasetamplatespecific(item)"
+                                            [checked]="item.baseTamplate" /><label for="baseTamplate"
+                                            class="custom-control-label form-check-label"
+                                            translate>SoapNoteTamplate.BaseTamplate</label>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <label for="Confidential" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check m-2">
+                                    <input type="checkbox" id="confidential" class="custom-control-input"
+                                        (change)="onconfidential(item)" [checked]="item.confidential" /><label
+                                        for="confidential" class="custom-control-label form-check-label"
+                                        translate>SoapNoteTamplate.Confidential</label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #departmentlist #departmentDDL [selected]="item.department" value="id"
+                                    title="name" (selectionChange)="ondepartmentSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Department']"
+                                    [showError]="submitted" [lableinputmask]="'SoapNoteTamplate.Department'"
+                                    name="SoapNoteTamplate_Department" [canDisable]="!item.departmentSpecific"
+                                    [isRequired]="item.departmentSpecific?true:false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #confidentialtypeDDL [selected]="item.confidentialType"
+                                    [dataSource]="confidentialtypelist" value="id" title="name"
+                                    (selectionChange)="onconfidentialtypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ConfidentailType']" [showError]="submitted"
+                                    [lableinputmask]="'SoapNoteTamplate.ConfidentailType'"
+                                    name="SoapNoteTamplate_ConfidentailType" [canDisable]="!item.confidential"
+                                    [isRequired]="item.confidential?true:false">
+                                </gc-mat-select>
+                                <!-- <label for="confidentialtype" translate>SoapNoteTamplate.ConfidentailType</label>
+                                <gc-mat-select #confidentialtypeDDL [selected]="item.confidentialType" value="id"
+                                    title="name" (selectionChange)="onconfidentialtypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ConfidentailType']"
+                                    [showError]="submitted" [dataSource]="confidentialtypelist">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['ConfidentailType'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> SoapNoteTamplate.confidentialTypeReq</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['ConfidentailType'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ConfidentailType"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #cliniclist #clinictDDL [selected]="item.clinic" value="id" title="name"
+                                    (selectionChange)="onclinicSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Clinic']" [showError]="submitted"
+                                    [lableinputmask]="'SoapNoteTamplate.Clinic'" name="SoapNoteTamplate_Clinic"
+                                    [canDisable]="!item.clinicSpecific" [isRequired]="item.clinicSpecific?true:false">
+                                </gc-mat-select>
+                                <!-- <label for="clinic" translate>SoapNoteTamplate.Clinic</label>
+                                <gc-mat-select #clinictDDL [selected]="item.clinic" value="id" title="name"
+                                    (selectionChange)="onclinicSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Clinic']" [showError]="submitted"
+                                    [dataSource]="cliniclist">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['Clinic'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> SoapNoteTamplate.ClinicReq</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['Clinic'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["Clinic"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.applicableGender"
+                                    [dataSource]="ApplicableGenderData" value="id" title="name"
+                                    (selectionChange)="onApplicableGenderSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ApplicableGender']" [showError]="submitted"
+                                    [lableinputmask]="'SoapNoteTamplate.ApplicableGender'"
+                                    name="SoapNoteTamplate_ApplicableGender" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="ApplicableGender"
+                                    translate>SoapNoteTamplate.ApplicableGender</label>
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.applicableGender"
+                                    [dataSource]="ApplicableGenderData" value="id" title="name"
+                                    (selectionChange)="onApplicableGenderSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ApplicableGender']" [showError]="submitted">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['ApplicableGender'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>SoapNoteTamplate.ApplicableGenderReq</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['ApplicableGender'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ApplicableGender"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <cpoe-tamplatesectionblockdetail #tamplateSectionBlockDetail
+                                *ngIf="item && item.tamplatesectionblockdetail" [item]="item.tamplatesectionblockdetail"
+                                [TamplateSectionFormGroup]="tamplateSectionFormGroup" [submitted]="submitted">
+                            </cpoe-tamplatesectionblockdetail>
+                        </div>
+                    </div>
+                    <div class="card-footer mt-10 mb-3">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate>Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

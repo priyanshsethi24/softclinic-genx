@@ -1,0 +1,119 @@
+// Table sizing
+
+.table-lg {
+  th,
+  td {
+    padding: ($table-cell-padding * 2) ($table-cell-padding * 1.5);
+  }
+}
+
+.table {
+  .sorting {
+    outline: none !important;
+
+    &::before {
+      right: 1.2rem !important;
+    }
+  }
+
+  &.align-middle {
+    th,
+    td {
+      vertical-align: middle;
+    }
+  }
+}
+
+// Enhanced responsive table wrapper
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: visible;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  
+  .table {
+    margin-bottom: 0;
+    
+    th {
+      background-color: #f8f9fa;
+      border-bottom: 2px solid #dee2e6;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #6b7280 !important;
+      text-transform: none !important;
+    }
+    
+    td {
+      white-space: nowrap;
+    }
+  }
+  
+  // Mobile specific table styles - single scroll solution
+  @media (max-width: 768px) {
+    border: none;
+    border-radius: 0;
+    overflow-x: visible;
+    
+    .table {
+      min-width: 100vw;
+      font-size: 0.875rem;
+      
+      th, td {
+        padding: 0.5rem 0.375rem;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+      }
+      
+      th {
+        background-color: #f8f9fa;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        color: #6b7280 !important;
+        text-transform: none !important;
+      }
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .table {
+      min-width: 500px;
+      
+      th, td {
+        padding: 0.375rem 0.25rem;
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
+// Scrollbar styling for better UX
+.table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #a8a8a8;
+  }
+}
+
+// Table action buttons mobile optimization
+.table-actions {
+  @media (max-width: 768px) {
+    .btn {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      margin: 0 0.125rem;
+    }
+  }
+}

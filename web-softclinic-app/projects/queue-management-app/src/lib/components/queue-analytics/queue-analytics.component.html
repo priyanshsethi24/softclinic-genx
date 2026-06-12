@@ -1,0 +1,126 @@
+<div class="app-page-title app-page-title-simple mb-0">
+  <div class="page-title-wrapper">
+    <div class="page-title-heading">Queue Analytics</div>
+    <div class="page-title-actions">
+      <input type="date" class="form-control d-inline-block" style="width:200px" [(ngModel)]="selectedDate" (change)="onDateChange()">
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="text-center py-4">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!isLoading && dailyReport">
+  <div class="row">
+    <div class="col-md-3"><div class="card mb-3 p-3 text-center"><div class="text-muted">Total Tokens</div><h3>{{dailyReport.totalTokens}}</h3></div></div>
+    <div class="col-md-3"><div class="card mb-3 p-3 text-center"><div class="text-muted">Completed</div><h3 class="text-success">{{dailyReport.completedTokens}}</h3></div></div>
+    <div class="col-md-3"><div class="card mb-3 p-3 text-center"><div class="text-muted">Avg Wait (min)</div><h3 class="text-warning">{{dailyReport.averageWaitTimeMinutes | number:'1.1-1'}}</h3></div></div>
+    <div class="col-md-3"><div class="card mb-3 p-3 text-center"><div class="text-muted">No-Show Rate</div><h3 class="text-danger">{{dailyReport.noShowRate | number:'1.1-1'}}%</h3></div></div>
+  </div>
+
+  <mat-card class="mb-3" *ngIf="dailyReport.doctorPerformances && dailyReport.doctorPerformances.length > 0">
+    <mat-card-content class="p-0">
+      <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom">Doctor Performance</h6>
+      <div class="qm-gc-table-host px-0">
+        <gc-mat-table
+          #doctorPerfTable
+          [showActionFilter]="false"
+          [showActionColumn]="false"
+          [showPagination]="true"
+          [listName]="'Queue-analytics-doctor-perf'"
+        >
+          <gc-text-column column-title="QueueAnalytics.Doctor" bind="doctorName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+          <gc-text-column column-title="QueueAnalytics.Served" bind="tokensServed" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueAnalytics.AvgWait" bind="avgWaitDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+          <gc-text-column column-title="QueueAnalytics.AvgService" bind="avgServiceDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+          <gc-text-column column-title="QueueAnalytics.NoShows" bind="noShowCount" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        </gc-mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<mat-card class="mb-3" *ngIf="!isLoading && peakHours && peakHours.hourlyBreakdown?.length">
+  <mat-card-content class="p-0">
+    <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom">Peak Hours — peak at {{peakHours.peakHour}}:00 ({{peakHours.peakHourTokenCount}} tokens)</h6>
+    <div class="qm-gc-table-host">
+      <gc-mat-table
+        #peakHourTable
+        [showActionFilter]="false"
+        [showActionColumn]="false"
+        [showPagination]="true"
+        [listName]="'Queue-analytics-peak-hours'"
+      >
+        <gc-text-column column-title="QueueAnalytics.Hour" bind="hourDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.Tokens" bind="tokenCount" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.AvgWait" bind="avgWaitDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+      </gc-mat-table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="mb-3" *ngIf="!isLoading && departmentComparison.length > 0">
+  <mat-card-content class="p-0">
+    <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom">Department Comparison</h6>
+    <div class="qm-gc-table-host">
+      <gc-mat-table
+        #deptCompareTable
+        [showActionFilter]="false"
+        [showActionColumn]="false"
+        [showPagination]="true"
+        [listName]="'Queue-analytics-dept-compare'"
+      >
+        <gc-text-column column-title="QueueAnalytics.Department" bind="departmentName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.Total" bind="totalTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.AvgWait" bind="avgWaitDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.Throughput" bind="throughput" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.NoShowRate" bind="noShowRateDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+      </gc-mat-table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="mb-3" *ngIf="!isLoading && noShowAnalytics">
+  <mat-card-content class="p-0">
+    <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom" translate>QueueAnalytics.NoShowDetail</h6>
+    <div class="row px-3 py-3 border-bottom">
+      <div class="col-md-4">
+        <div class="text-muted small" translate>QueueAnalytics.TotalNoShows</div>
+        <h4 class="mb-0">{{ noShowAnalytics.totalNoShows }}</h4>
+      </div>
+      <div class="col-md-4">
+        <div class="text-muted small" translate>QueueAnalytics.NoShowRate</div>
+        <h4 class="mb-0">{{ noShowAnalytics.noShowRate | number:'1.1-1' }}%</h4>
+      </div>
+    </div>
+    <div class="qm-gc-table-host px-0" *ngIf="noShowDoctorRows.length > 0">
+      <h6 class="px-3 py-2 mb-0 text-muted small" translate>QueueAnalytics.NoShowByDoctor</h6>
+      <gc-mat-table
+        #noShowDoctorTable
+        [showActionFilter]="false"
+        [showActionColumn]="false"
+        [showPagination]="true"
+        [listName]="'Queue-analytics-noshow-doctor'"
+      >
+        <gc-text-column column-title="QueueAnalytics.Doctor" bind="doctorName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.NoShows" bind="noShowCount" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.Total" bind="totalTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.NoShowRate" bind="noShowRateDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+      </gc-mat-table>
+    </div>
+    <div class="qm-gc-table-host px-0" *ngIf="noShowHourRows.length > 0">
+      <h6 class="px-3 py-2 mb-0 text-muted small" translate>QueueAnalytics.NoShowByHour</h6>
+      <gc-mat-table
+        #noShowHourTable
+        [showActionFilter]="false"
+        [showActionColumn]="false"
+        [showPagination]="true"
+        [listName]="'Queue-analytics-noshow-hour'"
+      >
+        <gc-text-column column-title="QueueAnalytics.Hour" bind="hourDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="QueueAnalytics.NoShows" bind="noShowCount" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+      </gc-mat-table>
+    </div>
+  </mat-card-content>
+</mat-card>

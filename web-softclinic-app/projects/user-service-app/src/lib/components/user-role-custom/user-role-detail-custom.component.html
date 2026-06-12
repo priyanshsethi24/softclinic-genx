@@ -1,0 +1,157 @@
+<general-page-title heading="UserRoleCustom.Title" [formGroup]="fGroup">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card-body">
+            <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-2">
+                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="fGroup" [submitted]="submitted"
+                            serviceName="UserServiceUrl" (onCodeValueChange)="onCodeChange($event)"
+                            controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'">
+                        </gc-maskinput>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <gc-mat-textbox [fControl]="fGroup.controls['Name']" [fieldText]="'name'"
+                            [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'UserRoleCustom.RoleName'">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-2">
+                        <gc-status *ngIf="item.status" [selected]="item.status" [formGroup]="fGroup"
+                            (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                        </gc-status>
+                    </div>
+                    <div class="col-md-12 col-md-12 col-xl-4">
+                        <div class="wpaer-btn pull-right">
+                            <button class="btn btn-secondary" (click)="privewconfigration()">
+                                <label translate>UserRoleCustom.privewconfiguration</label>
+                            </button>
+                            <gc-general-cancel-button [formGroup]="fGroup" [label]="'Close'"
+                                (onCancelSelect)="onBackClick()">
+                            </gc-general-cancel-button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        <div class="card-header-tab card-header">
+                            <label class="font-weight-bold">Modules</label>
+                        </div>
+                        <div class="modal-body p-0">
+                            <perfect-scrollbar>
+                                <div class="row multilinenew">
+                                    <div class="col-md-12 col-sm-12 col-xl-12">
+                                        <mat-tab-group class="" disablePagination="true" [selectedIndex]="0"
+                                            (selectedTabChange)="onTabClick($event)">
+
+                                            <mat-tab class="text-center" label="{{PatientRegistration}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{AppointmentScheduling}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{PatientAccountingBilling}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{BayManagement}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{DoctorsWorkbench}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{ComputerisedphysicianOrderEntry}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{GeneralMasters}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{InventoryManagementSystem}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{PharmacyManagementSystem}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center" label="{{ApplicationConfigurations}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+
+                                            <mat-tab class="text-center"
+                                                label="{{ApplicationSecurityAccessManagement}}">
+                                                <div class="row mx-auto">
+                                                    <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                    </div>
+                                </div>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer">
+            <div class="form-row">
+                <div class="col-md-12 align-right">
+                    <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                        <label translate> Common.Save</label>
+                    </button>
+                    <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                    </gc-general-cancel-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

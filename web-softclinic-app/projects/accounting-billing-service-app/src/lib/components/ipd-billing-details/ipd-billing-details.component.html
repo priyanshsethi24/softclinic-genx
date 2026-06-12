@@ -1,0 +1,268 @@
+<gc-patient-info [item]="itemInvoice"></gc-patient-info>
+
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="col-md-12">
+        <div class="form-row pt-2">
+            <div class="col-md-12 col-md-12 col-xl-3 ">
+                <div class="position-relative form-group">
+                    <gc-maskinput [module]="module" [code]="itemInvoice.code" [formGroup]="formGroup"
+                        [submitted]="submitted" serviceName="accountingserviceurl"
+                        (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                        [lableinputmask]="'IpdBilling.InvoiceNumber'" name="Common_Code">
+                    </gc-maskinput>
+                </div>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3 ">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input [disabled]=true #dateControlregistrationDate
+                        [inputvalue]="itemInvoice.invoiceDate" [fControl]="formGroup.controls['InvoiceDate']"
+                        [showError]="submitted" [lableinputmask]="'IpdBilling.DateTime'" name="IpdBilling_FromDate"
+                        [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #invoiceBy value="id" title="name" [selected]="itemInvoice.invoiceBy"
+                        (selectionChange)="onInvoiceBySelectChange($event)" [canDisable]="true" cssClass="form-control"
+                        [isRequired]="false" [fControl]="formGroup.controls['InvoiceBy']" [showError]="submitted"
+                        [lableinputmask]="'IpdBilling.InvoiceBy'" name="IpdBilling_invoicedBy">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <div class="ipd-overview-grid">
+                    <div class="ipd-overview-item">
+                        <span class="label">Bill Amount</span>
+                        <span class="value">{{ balanceOverview.billAmount | number:'1.2-2' }}</span>
+                    </div>
+                    <div class="ipd-overview-item">
+                        <span class="label">Deposit</span>
+                        <span class="value">{{ balanceOverview.depositAmount | number:'1.2-2' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row pt-2">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <label translate>IpdBilling.InvoiceType</label>
+                <div class="position-relative form-group">
+                    <mat-radio-group [(ngModel)]="itemInvoice.invoiceType" name="invoiceType"
+                        #radioGroup="matRadioGroup">
+                        <mat-radio-button value="isPre" [checked]="true" (change)="radioChange('Cash')">
+                            <label translate>IpdBilling.Cash</label>
+                        </mat-radio-button>
+                        &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+                        <mat-radio-button value="isPost" (change)="radioChange('Credit')">
+                            <label translate>IpdBilling.Credit</label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #invoiceLocation [selected]="itemInvoice.invoiceLocation" value="id"
+                        title="displayName" (selectionChange)="onInvoiceLocationSelectChange($event)"
+                        cssClass="form-control" [fControl]="formGroup.controls['InvoiceLocation']"
+                        [showError]="submitted" [lableinputmask]="'IpdBilling.InvoiceLocation'" name="InvoiceLocation"
+                        [isRequired]="false" [canDisable]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <label translate>IpdBilling.TodaysTotalCollectionBy</label>
+                <div class="position-relative form-group">
+                    <b><label>{{CollectionByName}} (in INR):{{totalCollectionAmount}}</label></b>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="ipd-overview-grid">
+                    <div class="ipd-overview-item">
+                        <span class="label">Paid</span>
+                        <span class="value">{{ balanceOverview.paidAmount | number:'1.2-2' }}</span>
+                    </div>
+                    <div class="ipd-overview-item">
+                        <span class="label">Refund</span>
+                        <span class="value">{{ balanceOverview.refundAmount | number:'1.2-2' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <mat-accordion class="example-headers-align" [multi]="true">
+                <mat-expansion-panel [expanded]="true">
+                    <mat-expansion-panel-header header style="background: whitesmoke;">
+                        <mat-panel-title translate>
+                            IpdBilling.ServiceGroupWiseInvoice
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <perfect-scrollbar>
+                                <gc-mat-inline-editable-table #invoiceServiceGroupItem [showActionColumn]=false
+                                    [editButton]=false [deleteButton]="false"
+                                    (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+                                    <gc-mat-inline-editable-table-custom-column column-title="" bind="select"
+                                        [enableCheckBox]="true" [columnWidth]="'5px'">
+                                        <ng-template let-row="row">
+                                            <mat-checkbox [checked]="row.select"
+                                                (change)="onSelectFilterCheckbox($event,row)">
+                                            </mat-checkbox>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="IpdBilling.ServiceGroup"
+                                        bind="serviceGroupName">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="IpdBilling.TotalAmount"
+                                        bind="amount">
+                                    </gc-mat-inline-editable-table-text-column>
+
+                                </gc-mat-inline-editable-table>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+                <mat-expansion-panel [expanded]="true">
+                    <mat-expansion-panel-header header style="background: whitesmoke;">
+                        <mat-panel-title translate>
+                            IpdBilling.InvoiceItem
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <perfect-scrollbar>
+                                <gc-mat-inline-editable-table #invoiceServiceItem [showActionColumn]=true
+                                    [actionColumnsList]="actionColumns" [editButton]=false [deleteButton]="false">
+                                    <gc-mat-inline-editable-table-text-column
+                                        column-title="BillAdjustment.RequisitionNumber" bind="code">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Date"
+                                        bind="displayDate">
+                                    </gc-mat-inline-editable-table-text-column>
+
+                                    <gc-mat-inline-editable-table-text-column
+                                        column-title="BillAdjustment.ServiceITemName" bind="serviceName">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="Package.PackageName"
+                                        bind="packageName">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <!-- <gc-mat-inline-editable-table-text-column column-title="Package.ProfitLossService"
+                                        bind="profitLossService">
+                                    </gc-mat-inline-editable-table-text-column> -->
+                                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Qty"
+                                        bind="serviceItemQty">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Price"
+                                        bind="serviceItemMrp">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Amount"
+                                        bind="serviceItemAmt" [isEditable]=false>
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="Common.Net" textAlign="right" columnWidth="110px"
+                                        bind="displayamount" [isEditable]=false>
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Rendered"
+                                        bind="render">
+                                        <ng-template let-row="row">
+                                            <input type="checkbox" [checked]="row.render" [disabled]="true"
+                                                (change)="onSelectRenderCheckbox($event,row)" />
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                    <gc-mat-inline-editable-table-custom-column column-title="Billing.Percent"
+                                        textAlign="right" bind="percentage" columnWidth="80px">
+                                        <ng-template let-row="row" let-editMode="editMode">
+                                            <mat-form-field appearance="outline" style="width:80px !important;">
+                                                <input type="number" style="text-align: right !important;" matInput
+                                                    [attr.name]="'ipd_percentage_' + row.code + '_' + (row.serviceOrdDt || row.displayDate || '')"
+                                                    [ngModel]="row.percentage"
+                                                    (ngModelChange)="onChangePercentage($event, row)"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [disabled]="!isLineWiseDiscount">
+                                            </mat-form-field>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                    <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Discount"
+                                        bind="patientDiscount" columnWidth="80px">
+                                        <ng-template let-row="row" let-editMode="editMode">
+                                            <mat-form-field appearance="outline" style="width:80px !important;">
+                                                <input type="number" style="text-align: right !important;" matInput
+                                                    [attr.name]="'ipd_patientDiscount_' + row.code + '_' + (row.serviceOrdDt || row.displayDate || '')"
+                                                    [ngModel]="row.patientDiscount"
+                                                    (ngModelChange)="onDiscountChange($event, row)"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    [disabled]="!isLineWiseDiscount">
+                                            </mat-form-field>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                    <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Cancel"
+                                        bind="cancellation">
+                                        <ng-template let-row="row">
+                                            <input type="checkbox" [checked]="row.cancellation"
+                                                (change)="onSelectCancelCheckbox($event,row)" [disabled]="true" />
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                </gc-mat-inline-editable-table>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+                <!-- TODO: Re-enable credit-specific display condition when needed: [style.display]="itemInvoice.invoiceType !== 'Credit' ? 'block' : 'none'" -->
+                <mat-expansion-panel [expanded]="true"
+                    [style.display]="itemInvoice.invoiceType !== 'Credit' ? 'block' : 'none'">
+                    <mat-expansion-panel-header header style="background: whitesmoke;">
+                        <mat-panel-title translate>
+                            IpdBilling.ModeOfPayment
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <gc-paymentwith-option [item]="itemInvoice" #paymentComponent [formGroup]="formGroup"
+                                [roundOff]="roundOff" (OnAddBank)="OnAddBankfun($event)"
+                                (onDiscountTypeChange)="discountTypeChange($event)"
+                                (onDiscountValueChange)="headerDiscountValueChange($event)"
+                                (onDipositClose)="onDepositClose($event)">
+                            </gc-paymentwith-option>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+    <div class="modal-footer modal-footer-fixed singlepage_footer">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" [disabled]="loading"
+                    (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <!-- <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="clearAll()">
+                    <label translate> Common.Clear</label>
+                </button> -->
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="backToList()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="card-body">
+    <ng-template #bankcontent let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+            <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <acc-bank-detail [bankName]="bankName" (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+            </acc-bank-detail>
+        </div>
+    </ng-template>
+</div>
+
+<ng-template let-c="close" let-d="dismiss">
+    <acc-ipd-package-service-details (closeModal)="modalClose()">
+    </acc-ipd-package-service-details>
+</ng-template>

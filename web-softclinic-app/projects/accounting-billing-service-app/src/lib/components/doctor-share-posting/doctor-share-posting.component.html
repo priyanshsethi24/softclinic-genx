@@ -1,0 +1,57 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+                    <div class="form-row pt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input #dateControlDate [inputvalue]="date"
+                                    [fControl]="formGroup.controls['Date']"
+                                    (onDateValueChange)="onDateChange($event,'Date')"
+                                    [lableinputmask]="'AddServices.Date'" name="AddServices_Date" [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #VisitTypeDDL value="id" title="name" [dataSource]="visitTypeData"
+                                    [selected]="visitType" (selectionChange)="onVisitTypeChange($event)"
+                                    cssClass="form-control" [isRequired]="false"
+                                    [fControl]="formGroup.controls['VisitType']" [lableinputmask]="'Visit.VisitType'"
+                                    name="BillAdjustment_VisitType">
+                                </gc-mat-select>
+                            </div>
+                        </div> -->
+
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <mat-radio-group #radiotariffGroup="matRadioGroup" name="classtype" [(ngModel)]="visitType"
+                                [ngModelOptions]="{ standalone: true }">
+                                <div class="form-row">
+                                    <ng-container *ngFor="let visit of visitTypeData let j=index">
+                                        <mat-radio-button value={{visit.id}} (change)="radioChange(visit.id)"
+                                            class="ml-3">
+                                            <label class="form-details button-margin">
+                                                {{visit.displayName}}
+                                            </label>
+                                        </mat-radio-button>
+                                        &nbsp;
+                                        &nbsp;
+                                    </ng-container>
+                                </div>
+                            </mat-radio-group>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-1">
+                            <div class="position-relative form-group">
+                                <button class="btn btn btn-add professional-btn mr-2" (click)="process()">
+                                    <label translate> DoctorShareReward.Process</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

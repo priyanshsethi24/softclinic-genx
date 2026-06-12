@@ -1,0 +1,47 @@
+<div class="row">
+  <div class="col-md-12">
+    <div *ngIf="isLoading" class="text-center py-4">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <mat-card class="mb-3" *ngIf="!isLoading">
+      <mat-card-content>
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+          <div class="form-row">
+            <div class="col-12 d-flex flex-wrap align-items-center justify-content-between">
+              <label class="form-details mb-0">Counters</label>
+              <div class="d-flex gap-2" style="gap: 10px !important;">
+                <button type="button" class="btn btn-add professional-btn d-inline-flex align-items-center" (click)="create()">
+                  <mat-icon class="btn-icon">add</mat-icon>
+                  <span class="font-weight-bold">Add Counter</span>
+                </button>
+                <button type="button" class="btn btn-add professional-btn btn-sm" (click)="refreshTable()">
+                  <mat-icon class="btn-icon">refresh</mat-icon>
+                  <span translate>Common.Refresh</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="qm-gc-table-host" *ngIf="!isLoading">
+      <gc-mat-table
+        #counterTable
+        [actionColumnsList]="counterActionColumns"
+        [showActionFilter]="false"
+        [showActionColumn]="true"
+        [showPagination]="true"
+        [actionalign]="'right'"
+        [listName]="'Service-counter-list'"
+      >
+        <gc-text-column column-title="ServiceCounter.CounterNo" bind="counterNumber" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        <gc-text-column column-title="ServiceCounter.Name" bind="counterName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="ServiceCounter.Location" bind="location" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="ServiceCounter.Department" bind="departmentName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="ServiceCounter.Status" bind="counterStatus" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+      </gc-mat-table>
+    </div>
+  </div>
+</div>

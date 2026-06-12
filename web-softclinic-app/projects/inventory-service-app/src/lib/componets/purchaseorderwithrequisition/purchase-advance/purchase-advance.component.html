@@ -1,0 +1,127 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.recoveryType" [dataSource]="recoveryData" value="id"
+                                    title="name" (selectionChange)="onrecoverySelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['recoveryType']"
+                                    [lableinputmask]="'PurchaseOrder.RecoveryType'" name="PurchaseOrder_RecoveryType"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['advancePercentage']"
+                                    [fieldText]="'advancePercentage'" [fieldValue]="item.advancePercentage"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.Advanceper'" [isRequired]="false"
+                                    name="PurcahseOrder_Advanceper">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['advanceAmount']"
+                                    [fieldText]="'advanceAmount'" [fieldValue]="item.advanceAmount"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.AdvanceAmount'" [isRequired]="false"
+                                    name="PurcahseOrder_AdvanceAmount">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.advanceCurr" id="advanceCurr" value="id" title="name"
+                                    name="Facility_FacilityName" [dataSource]="currencyData" cssClass="form-control"
+                                    (selectionChange)="onadvcurr($event)" [fControl]="formGroup.controls['advanceCurr']"
+                                    [lableinputmask]="'SubMenu.Currency'" [canDisable]="true" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['amountPaid']" [fieldText]="'amountPaid'"
+                                    [fieldValue]="item.amountPaid" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.AmountPaid'" [isRequired]="false"
+                                    name="PurcahseOrder_AmountPaid">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.amountCurr" id="amountCurr" value="id" title="name"
+                                    name="Facility_FacilityName" [dataSource]="currencyData" cssClass="form-control"
+                                    [dataSource]="currencyData" (selectionChange)="onamutcurr($event)"
+                                    [fControl]="formGroup.controls['amountCurr']" [canDisable]="true"
+                                    [lableinputmask]="'SubMenu.Currency'" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['balanceAmount']"
+                                    [fieldText]="'balanceAmount'" [fieldValue]="item.balanceAmount"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.BalanceAmount'" [isRequired]="false"
+                                    name="PurcahseOrder_BalanceAmount">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.balanceCurr" id="balanceCurr" value="id" title="name"
+                                    name="Facility_FacilityName" [dataSource]="currencyData" cssClass="form-control"
+                                    (selectionChange)="onbalancurr($event)"
+                                    [fControl]="formGroup.controls['balanceCurr']" [canDisable]="true"
+                                    [lableinputmask]="'SubMenu.Currency'" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['beneficiaryName']"
+                                    [fieldText]="'beneficiaryName'" [fieldValue]="item.beneficiaryName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.BeneficiaryName'" [isRequired]="false"
+                                    name="PurcahseOrder_BeneficiaryName">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['description']"
+                                    [fieldText]="'description'" [fieldValue]="item.description"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'Common.Description'" name="Common_Description" [maxLength]="1000"
+                                    [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                                    [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'Cancellation.Remarks'" name="Cancellation_Remarks"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

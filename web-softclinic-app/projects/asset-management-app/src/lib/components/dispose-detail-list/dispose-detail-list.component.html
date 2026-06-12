@@ -1,0 +1,43 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="position-relative form-group d-flex justify-content-between ">
+      <div class="pl-2">
+        <asset-info-search [assetDTO]="assetDTO" (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+        </asset-info-search>
+      </div>
+      <div class="align-content-center">
+        <button id="new" class="btn btn-add professional-btn mr-2" type="button" (click)="AddGroup()">
+          <mat-icon class="btn-icon">add</mat-icon>
+          <span translate>Common.AddNew</span>
+        </button>
+        <button class="btn btn-add professional-btn mr-2" type="button" (click)="clearForm()">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span translate>Common.Clear</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form [formGroup]="formGroup" class="needs-validation">
+  <div class="col-md-12 col-sm-12 col-xl-12">
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+      [showPagination]="true" [showActionFilter]="false" [showActionColumn]="true" tableMaxHeight="calc(100vh - 210px)"
+      [listName]="tableListName">
+      <gc-text-column column-title="DisposeDetails.srNo" bind="srNo" [visible]="true" columnWidth="80px"
+        isFilterAllowed="false"></gc-text-column>
+      <gc-text-column column-title="DisposeDetails.assetId" bind="assetCode" isFilterAllowed="false" [visible]="true"
+        columnWidth="120px"></gc-text-column>
+      <gc-text-column column-title="DisposeDetails.assetName" bind="assetName" [visible]="true" isFilterAllowed="false"
+        columnWidth="200px"></gc-text-column>
+      <gc-text-column column-title="DisposeDetails.date" bind="transactionDate" orderBy="transactionDate"
+        isFilterAllowed="false" [visible]="true" columnWidth="120px"></gc-text-column>
+      <gc-text-column column-title="DisposeDetails.disposeType" bind="disposalType" isFilterAllowed="false"
+        [visible]="true" columnWidth="150px"></gc-text-column>
+      <gc-text-column column-title="DisposeDetails.value" bind="disposalValue" orderBy="disposalValue"
+        isFilterAllowed="false" [visible]="true" columnWidth="100px"></gc-text-column>
+      <gc-text-column column-title="DisposeDetails.user" bind="authorizedByUserName" isFilterAllowed="false"
+        [visible]="true" columnWidth="180px"></gc-text-column>
+    </gc-mat-table>
+  </div>
+</form>

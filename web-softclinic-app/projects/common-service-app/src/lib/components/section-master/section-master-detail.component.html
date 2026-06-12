@@ -1,0 +1,60 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("SubMenu.SectionMaster")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                    serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                    controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'" name="Common_Code">
+                </gc-maskinput>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'" [fieldValue]="item.name"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Name'" name="Common_Name"
+                    [maxLength]="50" [inputType]="'text'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #SectionTypeDDL [selected]="item.sectionType" value="id" title="name"
+                    (selectionChange)="onSelectedChange($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['SectionType']" [showError]="submitted"
+                    [lableinputmask]="'SectionMaster.SectionType'" name="Common_sectionType" [isRequired]="true"
+                    [dataSource]="SectionTypeData">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+            </gc-status>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

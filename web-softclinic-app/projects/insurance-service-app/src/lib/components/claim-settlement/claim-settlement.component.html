@@ -1,0 +1,367 @@
+<div class="row" id="patientOrder">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 font-weight-bold card subheadtitle">
+                <div>
+                    <label translate for="settlementDetails" class="ml-2 mt-2">
+                        ClaimSettlement.SettlementDetails </label>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <form [formGroup]="claimSettlementFromGroup">
+                    <div class="form-row mt-15">
+                        <div class="col-md-12 col-md-12 col-xl-12">
+                            <div class="form-row">
+                                <div class="col-md-3 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #organizationNameDDL
+                                            [fControl]="claimSettlementFromGroup.controls['OrganizationName']"
+                                            value="id" title="name"
+                                            (selectionChange)="organizationNameSelection($event)"
+                                            cssClass="form-control" [selected]="claimSettlementModel.organizationId"
+                                            [dataSource]="organizationsTypeData"
+                                            [lableinputmask]="'ClaimSettlement.OrganizationName'"
+                                            name="PatientInsurance_OrganizationName">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-xl-3">
+                                    <div class="position-relative form-group ">
+                                        <gc-mat-select #facilitylist cssClass="form-control" id="facility"
+                                            [fControl]="claimSettlementFromGroup.controls['Facility']"
+                                            [selected]="claimSettlementModel.facilityId" [dataSource]="facilityData"
+                                            (selectionChange)="selectFacilityData($event)" value="id" title="name"
+                                            name="facility" [showSelectOption]=true
+                                            [lableinputmask]="'ClaimSettlement.Facility'">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox id="discountMethodValue"
+                                            [fControl]="claimSettlementFromGroup.controls['TotalAmount']"
+                                            [fieldText]="'totalAmount'"
+                                            (onTextValueChange)="onTextValueChangeForClaim($event)"
+                                            [fieldValue]="claimSettlementModel.totalAmount" name="Amount"
+                                            [lableinputmask]="'ClaimSettlement.TotalAmount'" [maxLength]="50"
+                                            [isRequired]="true" [inputType]="'number'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-xl-2">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox id="discountMethodValue"
+                                            [fControl]="claimSettlementFromGroup.controls['TdsPercentage']"
+                                            [fieldText]="'tdsPercentage'"
+                                            (onTextValueChange)="onTextValueChangeForClaim($event)"
+                                            [fieldValue]="claimSettlementModel.tdsPercentage" name="tdsPercentage"
+                                            [lableinputmask]="'ClaimSettlement.TdsPercentage'" [maxLength]="50"
+                                            [isRequired]="true" [inputType]="'number'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="form-row" style="float: right;">
+                                        <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                                            (click)="show($event)" [disabled]="disableShowButton">
+                                            <label translate> ClaimSettlement.Show</label>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <form [formGroup]="formGroup">
+                    <div class="form-row mt-15">
+                        <div class="col-md-12">
+                            <mat-tab-group (selectedTabChange)="setPaymentMode($event)" [(selectedIndex)]="matTabIndex"
+                                #tabGroup>
+                                <mat-tab label="Cheque">
+                                    <ng-template mat-tab-label>
+                                        <label translate>ModeOfPayment.Cheque</label>
+                                    </ng-template>
+                                    <div class="mattabcustom" formGroupName="chequeformGroup">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select cssClass="form-control" id="currencyId"
+                                                            [fControl]="chequeformGroup.controls['currencyId']"
+                                                            #currencyIDDL [showError]="submitted"
+                                                            [selected]="itemPayment.currencyId"
+                                                            (selectionChange)="oncurrencyIdSelectedChange($event)"
+                                                            value="id" title="name" name="currencyId"
+                                                            [showSelectOption]=true [dataSource]="currencyData"
+                                                            [lableinputmask]="'ModeOfPayment.Currency'">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mask-date-input #dateControlchequeDate
+                                                            [inputvalue]="itemPayment.chequeDate"
+                                                            [fControl]="chequeformGroup.controls['chequeDate']"
+                                                            [showError]="submitted"
+                                                            (onDateValueChange)="onDateChange($event,'chequeDate')"
+                                                            [lableinputmask]="'ModeOfPayment.ChequeDate'"
+                                                            [isRequired]="true">
+                                                        </gc-mask-date-input>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox
+                                                            [fControl]="chequeformGroup.controls['chequeNumber']"
+                                                            [fieldText]="'chequeNumber'"
+                                                            [fieldValue]="itemPayment.chequeNumber" [maxLength]="12"
+                                                            [minLength]="0"
+                                                            [MaxLengthValidationMsg]="'Common.ChequeNumber'"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'ModeOfPayment.ChequeNumber'"
+                                                            [inputType]="'number'">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox
+                                                            [fControl]="chequeformGroup.controls['receivedAmount']"
+                                                            [fieldText]="'receivedAmount'"
+                                                            [fieldValue]="itemPayment.receivedAmount"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'ModeOfPayment.ChequeAmount'"
+                                                            [maxLength]="12" [minLength]="0"
+                                                            [MaxLengthValidationMsg]="'Common.ChequeAmount'"
+                                                            [patternValidationMsg]="'Common.AmtCollected'"
+                                                            [CustomErrorValidationMsg]="'Common.InvalidAmount'"
+                                                            [inputType]="'number'">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-3">
+                                                    <label translate for="banknamefield"
+                                                        class="asterisk_input">ModeOfPayment.BankName</label>
+                                                    <ng-template #rt let-r="result" let-t="term">
+                                                        <ngb-highlight [result]="r.name" [term]="t">
+                                                        </ngb-highlight>
+                                                    </ng-template>
+                                                    <input #instance="ngbTypeahead" formControlName="bankName"
+                                                        (focus)="focus$.next($event.target.value)"
+                                                        (click)="click$.next($event.target.value)" type="text"
+                                                        class="form-control" id="bankName" [ngbTypeahead]="search"
+                                                        [(ngModel)]="displaybankName" [inputFormatter]="formatter"
+                                                        [resultTemplate]="rt" maxlength="500"
+                                                        (selectItem)="bankOnchange($event,displaybankName)"
+                                                        container="body" />
+                                                    <span *ngIf="submitted && cardFC.bankName.errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate>Common.Required</label>
+                                                    </span>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox
+                                                            [fControl]="chequeformGroup.controls['drawername']"
+                                                            [fieldText]="'drawerName'"
+                                                            [fieldValue]="itemPayment.drawerName"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'ModeOfPayment.DrawerName'"
+                                                            [maxLength]="20" [minLength]="0"
+                                                            [MaxLengthValidationMsg]="'Common.DrawerName'"
+                                                            [patternValidationMsg]="'Common.MinCardLength'"
+                                                            [inputType]="'text'">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab label="eWallet">
+                                    <ng-template mat-tab-label>
+                                        <label translate>ModeOfPayment.EWallet</label>
+                                    </ng-template>
+                                    <div class="mattabcustom" formGroupName="eWalletformGroup">
+                                        <div class="form-row">
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select cssClass="form-control" id="currencyId"
+                                                        [fControl]="eWalletformGroup.controls['currencyId']"
+                                                        #currencyIDDL [showError]="submitted"
+                                                        [selected]="itemPayment.currencyId"
+                                                        (selectionChange)="oncurrencyIdSelectedChange($event)"
+                                                        value="id" title="name" name="currencyId"
+                                                        [showSelectOption]=true [dataSource]="currencyData"
+                                                        [lableinputmask]="'ModeOfPayment.Currency'">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mask-date-input #dateControlpaidDateItem
+                                                        [inputvalue]="itemPayment.paidDate"
+                                                        [fControl]="eWalletformGroup.controls['paidDate']"
+                                                        [showError]="submitted"
+                                                        (onDateValueChange)="onDateChange($event,'paidDate')"
+                                                        [lableinputmask]="'ModeOfPayment.PaidDate'" [isRequired]="true">
+                                                    </gc-mask-date-input>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select cssClass="form-control" id="ewalletTyfield"
+                                                        [fControl]="eWalletformGroup.controls['WalletType']"
+                                                        #ewalletTyfield [showError]="submitted"
+                                                        [selected]="itemPayment.eWalletType"
+                                                        (selectionChange)="onewalletTypeIdSelectedChange($event)"
+                                                        value="id" title="displayName" name="baseCurrencyId"
+                                                        [showSelectOption]=true [dataSource]="ewalletType"
+                                                        [lableinputmask]="'ModeOfPayment.EWalletType'">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox
+                                                        [fControl]="eWalletformGroup.controls['phoneNumber']"
+                                                        [fieldText]="'phoneNumber'" #ewalletphonenumberfield
+                                                        [fieldValue]="itemPayment.phoneNumber" [maxLength]="15"
+                                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                        [MinLengthValidationMsg]="'Common.MaxLengthValidation4'"
+                                                        [MaxLengthValidationMsg]="'Common.InvalidMobileNoMax15'"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [lableinputmask]="'Common.PhoneNumber'" [inputType]="'text'">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox
+                                                        [fControl]="eWalletformGroup.controls['receivedAmount']"
+                                                        [fieldText]="'receivedAmount'"
+                                                        [fieldValue]="itemPayment.receivedAmount"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [lableinputmask]="'ModeOfPayment.PaidAmount'"
+                                                        [inputType]="'number'" [minLength]="0" [maxLength]="12"
+                                                        [CustomErrorValidationMsg]="'Common.InvalidAmount'"
+                                                        [MinValueValidationMsg]="'Common.MinAmountValidate'"
+                                                        [patternValidationMsg]="'Common.AmtCollected'"
+                                                        [MaxLengthValidationMsg]="'Common.MinAmountValidate'">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox
+                                                        [fControl]="eWalletformGroup.controls['authorizationNo']"
+                                                        [fieldText]="'authorizationNumber'"
+                                                        [fieldValue]="itemPayment.authorizationNumber"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [lableinputmask]="'ModeOfPayment.AuthorisationNo'"
+                                                        [inputType]="'number'" [maxLength]="15" [minLength]="0"
+                                                        [MaxLengthValidationMsg]="'ModeOfPayment.AuthorizeNoInvalid'">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="row mt-3">
+                            <div class="col-md-12 font-weight-bold card subheadtitle">
+                                <div>
+                                    <label translate for="patient" class="ml-2 mt-2">
+                                        ClaimSettlement.PatientTitle </label>
+                                </div>
+                            </div>
+                            <gc-mat-inline-editable-table #ClaimDetailsTable [showActionColumn]=false [editButton]=false
+                                [deleteButton]="false" (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+                                <gc-mat-inline-editable-table-custom-column column-title="" bind="select"
+                                    [enableCheckBox]="true">
+                                    <ng-template let-row="row">
+                                        <mat-checkbox [checked]="row.select"
+                                            (change)="onSelectFilterCheckbox($event,row)">
+                                        </mat-checkbox>
+                                    </ng-template>
+                                </gc-mat-inline-editable-table-custom-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.RegNo"
+                                    bind="registrationNo">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.ClaimNo"
+                                    bind="claimNo">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.IPNo"
+                                    bind="ipNo">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.PTNNo"
+                                    bind="ptnNo">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.Name"
+                                    bind="name">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.BillYR"
+                                    bind="invoiceDateDisplay">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.BillAMT"
+                                    bind="billAmount">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.ClaimAMT"
+                                    bind="claimAmount">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.BalanceAmount"
+                                    bind="balAmount">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-custom-column column-title="ClaimSettlement.ReceiptAMT"
+                                    textAlign="right" bind="receiptAmount" columnWidth="0px">
+                                    <ng-template let-row="row" let-editMode="editMode">
+                                        <mat-form-field appearance="outline">
+                                            <input type="number" style="text-align: right !important;" matInput
+                                                name="row_percentage" (change)="onChangeClaimAmount($event,row)"
+                                                [ngModelOptions]="{standalone: true}" [(ngModel)]="row.receiptAmount"
+                                                [disabled]="!row.select">
+                                        </mat-form-field>
+                                    </ng-template>
+                                </gc-mat-inline-editable-table-custom-column>
+                                <gc-mat-inline-editable-table-text-column column-title="ClaimSettlement.TDSAMT"
+                                    bind="tdsAmount">
+                                </gc-mat-inline-editable-table-text-column>
+                                <gc-mat-inline-editable-table-custom-column
+                                    column-title="ClaimSettlement.ReceiptRemarks" textAlign="right" bind="remark">
+                                    <ng-template let-row="row" let-editMode="editMode">
+                                        <mat-form-field appearance="outline">
+                                            <input type="text" style="text-align: right !important;" matInput
+                                                name="row_remarks" [(ngModel)]="row.receiptRemarks"
+                                                [disabled]="!row.select">
+                                        </mat-form-field>
+                                    </ng-template>
+                                </gc-mat-inline-editable-table-custom-column>
+                            </gc-mat-inline-editable-table>
+                        </div>
+                    </div>
+                    <div class="card-footer bottom-30">
+                        <div class="form-row">
+                            <div class="col-md-12 button">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()"
+                                    [disabled]="disableSaveButton">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

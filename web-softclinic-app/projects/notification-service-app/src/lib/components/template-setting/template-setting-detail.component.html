@@ -1,0 +1,521 @@
+<general-page-title class="mobile-title-head" heading="Notification.TemplateSetting" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <form [formGroup]="formGroup" class="needs-validation">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                        [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'Common.Name'" name="Common_Name" [maxLength]="50"
+                                        [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="item.category" value="id" title="name"
+                                        (selectionChange)="onCategorySelectedChange($event)" [dataSource]="jsonCategory"
+                                        cssClass="form-control" [fControl]="formGroup.controls['Category']"
+                                        [showError]="submitted" [lableinputmask]="'Notification.Category'"
+                                        name="Notification_Category" [isRequired]="true">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #SubCategoryList [selected]="item.subCategory" value="id"
+                                        title="name" (selectionChange)="onSubCategorySelectedChange($event)"
+                                        cssClass="form-control" [fControl]="formGroup.controls['SubCategory']"
+                                        [dataSource]="jsonSubCategory" [showError]="submitted"
+                                        [lableinputmask]="'Notification.SubCategory'" name="Notification_SubCategory"
+                                        [isRequired]="true">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChangeCommon($event)"
+                                    [disbleForm]="false">
+                                </gc-status>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <!-- <div class="col-md-3 col-sm-12 col-xl-3">
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChangeCommon($event)"
+                                    [disbleForm]="false">
+                                </gc-status>
+                            </div> -->
+                            <!-- <div class="col-md-2 col-md-12 col-xl-1">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="emailFlag" class="custom-control-input"
+                                            (change)="onEmailFlagChange(item)"
+                                            [checked]="item.emailFlag" /><label for="emailFlag"
+                                            class="custom-control-label form-check-label"
+                                            translate>Notification.Email</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-md-12 col-xl-1">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="smsFlag" class="custom-control-input"
+                                            (change)="onSmsFlagChange(item)"
+                                            [checked]="item.smsFlag" /><label for="smsFlag"
+                                            class="custom-control-label form-check-label"
+                                            translate>Notification.SMS</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-md-12 col-xl-1">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="whatsAppFlag" class="custom-control-input"
+                                            (change)="onWhatsappFlagChange(item)"
+                                            [checked]="item.whatsappFlag" /><label for="whatsAppFlag"
+                                            class="custom-control-label form-check-label"
+                                            translate>Notification.WhatsApp</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-md-12 col-xl-1">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="webFlag" class="custom-control-input"
+                                            (change)="onWebFlagChange(item)"
+                                            [checked]="item.webFlag" /><label for="webFlag"
+                                            class="custom-control-label form-check-label"
+                                            translate>Notification.Web</label>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex"
+                            (selectedTabChange)="tabChanged($event)">
+                            <mat-tab *ngFor="let itemData of notificationForEnum; let i = index;"
+                                label="{{itemData.name}}" class="mb-3">
+                                <div *ngIf="selectedtabIndex == i">
+                                    <div class="row mt-3">
+                                        <div class="col-md-2 col-md-12 col-xl-1">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="emailFlag" class="custom-control-input"
+                                                        (change)="onEmailFlagChange(flagGroupItems[itemData.id], itemData.id)"
+                                                        [checked]="flagGroupItems[itemData.id]?.emailFlag" /><label
+                                                        for="emailFlag" class="custom-control-label form-check-label"
+                                                        translate>Notification.Email</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-md-12 col-xl-1">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="smsFlag" class="custom-control-input"
+                                                        (change)="onSmsFlagChange(flagGroupItems[itemData.id], itemData.id)"
+                                                        [checked]="flagGroupItems[itemData.id]?.smsFlag" /><label
+                                                        for="smsFlag" class="custom-control-label form-check-label"
+                                                        translate>Notification.SMS</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-md-12 col-xl-1">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="whatsAppFlag"
+                                                        class="custom-control-input"
+                                                        (change)="onWhatsappFlagChange(flagGroupItems[itemData.id], itemData.id)"
+                                                        [checked]="flagGroupItems[itemData.id]?.whatsappFlag" /><label
+                                                        for="whatsAppFlag" class="custom-control-label form-check-label"
+                                                        translate>Notification.WhatsApp</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-md-12 col-xl-1">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="webFlag" class="custom-control-input"
+                                                        (change)="onWebFlagChange(flagGroupItems[itemData.id], itemData.id)"
+                                                        [checked]="flagGroupItems[itemData.id]?.webFlag" /><label
+                                                        for="webFlag" class="custom-control-label form-check-label"
+                                                        translate>Notification.Web</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <mat-accordion class="example-headers-align mt-3">
+                                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)"
+                                            [style.visibility]="flagGroupItems[itemData.id]?.emailFlag ? 'visible' : 'hidden'"
+                                            [style.display]="flagGroupItems[itemData.id]?.emailFlag ? 'block' : 'none'"
+                                            hideToggle="false">
+                                            <mat-expansion-panel-header>
+                                                <mat-panel-title translate>
+                                                    Notification.Email
+                                                </mat-panel-title>
+                                            </mat-expansion-panel-header>
+                                            <div class="card-body">
+                                                <noti-email *ngIf='emailGroupItems[itemData.id]'
+                                                    [itemDetail]="emailGroupItems[itemData.id]"
+                                                    [emailFormGroup]="emailFormGroup.controls[itemData.id]"
+                                                    [submitted]="submitted"></noti-email>
+                                                <!-- <div class="form-row" [style.visibility]="showEmail ? 'hidden' : 'hidden'" [style.display]="showEmail ? 'block' : 'none'">
+                                                        <div class="col-md-12" style="display: none;">
+                                                            <div class="row">
+                                                                <div class="col-md-12 align-items-end">
+                                                                    <button type="button"
+                                                                        class="btn-shadow d-inline-flex align-items-center btn pull-left margin-bottom-5 pl-20 medium-fot">
+                                                                        <label translate> Notification.NotifyTo </label>
+                                                                    </button>
+                                                                    <span id="lblError"
+                                                                        class="btn-shadow d-inline-flex align-items-center btn pull-left margin-bottom-5 pl-20 medium-fot red"></span>
+                                                                    <button type="button"
+                                                                        class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right margin-bottom-5"
+                                                                        (click)="additememail()">
+                    
+                                                                        <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                                        <label translate> Common.AddNew </label>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <gc-mat-inline-editable-table #notificationToEmailList>
+                                                                <gc-mat-inline-editable-table-custom-column column-title="Common.Name"
+                                                                    bind="name">
+                                                                    <ng-template let-row="row" let-editMode="editMode">
+                                                                        <span *ngIf="!editMode"> {{row.name}} </span>
+                                                                        <mat-form-field appearance="outline" *ngIf="editMode">
+                                                                            <mat-select [ngModelOptions]="{standalone: true}"
+                                                                                [(ngModel)]="row.name" name="row_name">
+                                                                                <mat-option *ngFor="let data of NotificationData"
+                                                                                    [value]="data">
+                                                                                    {{data}} </mat-option>
+                                                                            </mat-select>
+                                                                        </mat-form-field>
+                                                                    </ng-template>
+                                                                </gc-mat-inline-editable-table-custom-column>
+                                                                <gc-mat-inline-editable-table-custom-column
+                                                                    column-title="Notification.Discription" bind="value">
+                                                                    <ng-template let-row="row" let-editMode="editMode"
+                                                                        let-rowNumber="rowNumber">
+                                                                        <span *ngIf="!editMode">{{row.value}} </span>
+                                                                        <div appearance="outline" *ngIf="editMode">
+                                                                            <textarea [ngModelOptions]="{standalone: true}"
+                                                                                placeholder="##value##" class="form-control"
+                                                                                *ngIf="editMode" type="text"
+                                                                                ng-pattern-restrict="/^##(.+?)##$/" [(ngModel)]="row.value"
+                                                                                name="row_value"></textarea>
+                                                                            <span id="lblError" class="red"></span>
+                                                                        </div>
+                                                                        <span>{{geterror(rowNumber,'value')}}</span>
+                                                                    </ng-template>
+                                                                </gc-mat-inline-editable-table-custom-column>
+                                                            </gc-mat-inline-editable-table>
+                                                        </div>
+                                                    </div> -->
+                                            </div>
+                                        </mat-expansion-panel>
+
+                                        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)"
+                                            [style.visibility]="flagGroupItems[itemData.id]?.smsFlag ? 'visible' : 'hidden'"
+                                            [style.display]="flagGroupItems[itemData.id]?.smsFlag ? 'block' : 'none'"
+                                            hideToggle="false">
+                                            <mat-expansion-panel-header>
+                                                <mat-panel-title translate>
+                                                    Notification.SMS
+                                                </mat-panel-title>
+                                            </mat-expansion-panel-header>
+                                            <div class="card-body">
+                                                <noti-sms *ngIf='smsGroupItems[itemData.id]'
+                                                    [itemDetail]="smsGroupItems[itemData.id]"
+                                                    [smsFormGroup]="smsFormGroup.controls[itemData.id]"
+                                                    [submitted]="submitted">
+                                                </noti-sms>
+                                                <!-- <div class="form-row" [style.visibility]="showSms ? 'hidden' : 'hidden'" [style.display]="showSms ? 'block' : 'none'">
+                                                    <div class="col-md-12" style="display: none;">
+                                                        <div class="row">
+                                                            <div class="col-md-12 align-items-end">
+                                                                <button type="button"
+                                                                    class="btn-shadow d-inline-flex align-items-center btn pull-left margin-bottom-5 pl-20 medium-fot">
+                                                                    <label translate> Notification.NotifyTo </label>
+                                                                </button>
+                                                                <button type="button"
+                                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right margin-bottom-5"
+                                                                    (click)="additemsms()">
+                                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                                    <label translate> Common.AddNew </label>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <gc-mat-inline-editable-table #notificationToSmsList>
+                                                            <gc-mat-inline-editable-table-custom-column column-title="Common.Name"
+                                                                bind="name">
+                                                                <ng-template let-row="row" let-editMode="editMode">
+                                                                    <span *ngIf="!editMode">{{row.name}} </span>
+                                                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                                                        <mat-select [ngModelOptions]="{standalone: true}"
+                                                                            [(ngModel)]="row.name" name="row_name">
+                                                                            <mat-option *ngFor="let data of NotificationData"
+                                                                                [value]="data">
+                                                                                {{data}} </mat-option>
+                                                                        </mat-select>
+                                                                    </mat-form-field>
+                                                                </ng-template>
+                                                            </gc-mat-inline-editable-table-custom-column>
+                                                            <gc-mat-inline-editable-table-custom-column
+                                                                column-title="Notification.Discription" bind="value">
+                                                                <ng-template let-row="row" let-editMode="editMode"
+                                                                    let-rowNumber="rowNumber">
+                                                                    <span *ngIf="!editMode">{{row.value}} </span>
+                                                                    <div appearance="outline" *ngIf="editMode">
+                                                                        <textarea placeholder="##value##"
+                                                                            [ngModelOptions]="{standalone: true}" class="form-control"
+                                                                            *ngIf="editMode" type="text" [(ngModel)]="row.value"
+                                                                            name="row_value"></textarea>
+                                                                    </div>
+                                                                    <span>{{geterror(rowNumber,'value')}}</span>
+                                                                </ng-template>
+                                                            </gc-mat-inline-editable-table-custom-column>
+                                                        </gc-mat-inline-editable-table>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </mat-expansion-panel>
+
+                                        <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)"
+                                            [style.visibility]="flagGroupItems[itemData.id]?.whatsappFlag ? 'visible' : 'hidden'"
+                                            [style.display]="flagGroupItems[itemData.id]?.whatsappFlag ? 'block' : 'none'"
+                                            hideToggle="false">
+                                            <mat-expansion-panel-header>
+                                                <mat-panel-title translate>
+                                                    Notification.WhatsApp
+                                                </mat-panel-title>
+                                            </mat-expansion-panel-header>
+                                            <div class="card-body">
+                                                <noti-whatsapp *ngIf='whatsappGroupItems[itemData.id]'
+                                                    [itemDetail]="whatsappGroupItems[itemData.id]"
+                                                    [whatsappFormGroup]="whatsappFormGroup.controls[itemData.id]"
+                                                    [submitted]="submitted"></noti-whatsapp>
+                                                <!-- <div class="form-row" [style.visibility]="showWhatsapp ? 'hidden' : 'hidden'" [style.display]="showWhatsapp ? 'block' : 'none'">
+                                                        <div class="col-md-12" style="display: none;">
+                                                            <div class="row">
+                                                                <div class="col-md-12 align-items-end">
+                                                                    <button type="button"
+                                                                        class="btn-shadow d-inline-flex align-items-center btn pull-left margin-bottom-5 pl-20 medium-fot">
+                                                                        <label translate> Notification.NotifyTo </label>
+                                                                    </button>
+                                                                    <button type="button"
+                                                                        class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right margin-bottom-5"
+                                                                        (click)="additemwhatsapp()">
+                                                                        <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                                        <label translate> Common.AddNew </label>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <gc-mat-inline-editable-table #notificationToWhatsappList>
+                                                                <gc-mat-inline-editable-table-custom-column column-title="Common.Name"
+                                                                    bind="name">
+                                                                    <ng-template let-row="row" let-editMode="editMode">
+                                                                        <span *ngIf="!editMode"> </span>
+                                                                        <mat-form-field appearance="outline" *ngIf="editMode">
+                                                                            <mat-select [ngModelOptions]="{standalone: true}"
+                                                                                [(ngModel)]="row.name" name="row_name">
+                                                                                <mat-option *ngFor="let data of NotificationData"
+                                                                                    [value]="data">
+                                                                                    {{data}} </mat-option>
+                                                                            </mat-select>
+                                                                        </mat-form-field>
+                                                                    </ng-template>
+                                                                </gc-mat-inline-editable-table-custom-column>
+                                                                <gc-mat-inline-editable-table-custom-column
+                                                                    column-title="Notification.Discription" bind="value">
+                                                                    <ng-template let-row="row" let-editMode="editMode"
+                                                                        let-rowNumber="rowNumber">
+                                                                        <span *ngIf="!editMode">{{row.value}} </span>
+                                                                        <div appearance="outline" *ngIf="editMode">
+                                                                            <textarea placeholder="##value##"
+                                                                                [ngModelOptions]="{standalone: true}" class="form-control"
+                                                                                *ngIf="editMode" type="text" [(ngModel)]="row.value"
+                                                                                name="row_value"></textarea>
+                                                                        </div>
+                                                                        <span>{{geterror(rowNumber,'value')}}</span>
+                                                                    </ng-template>
+                                                                </gc-mat-inline-editable-table-custom-column>
+                                                            </gc-mat-inline-editable-table>
+                                                        </div>
+                                                    </div> -->
+                                            </div>
+                                        </mat-expansion-panel>
+
+                                        <mat-expansion-panel [expanded]="step === 4" (opened)="setStep(4)"
+                                            [style.visibility]="flagGroupItems[itemData.id]?.webFlag ? 'visible' : 'hidden'"
+                                            hideToggle="false"
+                                            [ngClass]="flagGroupItems[itemData.id]?.webFlag ? 'd-block' : 'd-none'">
+                                            <mat-expansion-panel-header>
+                                                <mat-panel-title translate>
+                                                    Notification.Web
+                                                </mat-panel-title>
+                                            </mat-expansion-panel-header>
+                                            <div class="card-body">
+                                                <noti-web *ngIf='webGroupItems[itemData.id]'
+                                                    [itemDetail]="webGroupItems[itemData.id]"
+                                                    [webFormGroup]="webFormGroup.controls[itemData.id]"
+                                                    [submitted]="submitted">
+                                                </noti-web>
+                                                <!-- <div class="form-row" [style.visibility]="showWeb ? 'hidden' : 'hidden'" [style.display]="showWeb ? 'block' : 'none'">
+                                                    <div class="col-md-12">
+                                                        <div class="row">
+                                                            <div class="col-md-12 align-items-end">
+                                                                <button type="button"
+                                                                    class="btn-shadow d-inline-flex align-items-center btn pull-left margin-bottom-5 pl-20 medium-fot">
+                                                                    <label translate> Notification.NotifyTo </label>
+                                                                </button>
+                                                                <button type="button"
+                                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right margin-bottom-5"
+                                                                    (click)="additemweb()">
+                                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                                    <label translate> Common.AddNew </label>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <gc-mat-inline-editable-table #notificationToWebList>
+                                                            <gc-mat-inline-editable-table-custom-column column-title="Common.Name"
+                                                                bind="name">
+                                                                <ng-template let-row="row" let-editMode="editMode">
+                                                                    <span *ngIf="!editMode"> </span>
+                                                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                                                        <mat-select [ngModelOptions]="{standalone: true}"
+                                                                            [(ngModel)]="row.name" name="row_name">
+                                                                            <mat-option *ngFor="let data of NotificationData"
+                                                                                [value]="data">
+                                                                                {{data}} </mat-option>
+                                                                        </mat-select>
+                                                                    </mat-form-field>
+                                                                </ng-template>
+                                                            </gc-mat-inline-editable-table-custom-column>
+                                                            <gc-mat-inline-editable-table-custom-column
+                                                                column-title="Notification.Discription" bind="value">
+                                                                <ng-template let-row="row" let-editMode="editMode"
+                                                                    let-rowNumber="rowNumber">
+                                                                    <span *ngIf="!editMode">{{row.value}} </span>
+                                                                    <div appearance="outline" *ngIf="editMode">
+                                                                        <textarea placeholder="##value##"
+                                                                            [ngModelOptions]="{standalone: true}" class="form-control"
+                                                                            *ngIf="editMode" type="text" [(ngModel)]="row.value"
+                                                                            name="row_value"></textarea>
+                                                                    </div>
+                                                                    <span>{{geterror(rowNumber,'value')}}</span>
+                                                                </ng-template>
+                                                            </gc-mat-inline-editable-table-custom-column>
+                                                        </gc-mat-inline-editable-table>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </mat-expansion-panel>
+                                    </mat-accordion>
+                                </div>
+                            </mat-tab>
+                        </mat-tab-group>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="main-card mb-3 card">
+                        <div class="card-header" translate>
+                            Notification.MetaData
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="col-md-12">
+                                    <div class="example-container">
+                                        <ng-container *ngIf="jsonMataDataRead">
+                                            <ng-container *ngFor="let data of jsonDefault">
+                                                <tr (dblclick)="dblRow(data.id,data.name)">
+                                                    {{data.name}}
+                                                </tr>
+                                            </ng-container>
+                                            <div *ngIf="jsonMataDataAllRead.isShowAppointment">
+                                                <ng-container *ngFor="let data of jsonAppointment">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                            <div *ngIf="jsonMataDataAllRead.isShowPateint">
+                                                <ng-container *ngFor="let data of jsonPateint">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                            <div *ngIf="jsonMataDataAllRead.isShowUser">
+                                                <ng-container *ngFor="let data of jsonUser">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                            <div *ngIf="jsonMataDataAllRead.isShowLab">
+                                                <ng-container *ngFor="let data of jsonLaboratory">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                            <div *ngIf="jsonMataDataAllRead.isShowBilling">
+                                                <ng-container *ngFor="let data of jsonBilling">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                            <div *ngIf="jsonMataDataAllRead.isConsultation">
+                                                <ng-container *ngFor="let data of jsonConsultation">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                            <div *ngIf="jsonMataDataAllRead.isAdmission">
+                                                <ng-container *ngFor="let data of jsonAdmission">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+
+                                            <div *ngIf="jsonMataDataAllRead.isDischarge">
+                                                <ng-container *ngFor="let data of jsonDischarge">
+                                                    <tr (dblclick)="dblRow(data.id,data.name)">
+                                                        {{data.name}}
+                                                    </tr>
+                                                </ng-container>
+                                            </div>
+                                        </ng-container>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+        <div class="card-footer mb-3">
+            <div class="form-row">
+                <div class="col-md-12 align-right">
+                    <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                        <label translate> Common.Save</label>
+                    </button>
+                    <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                        (onCancelSelect)="onBackClick()">
+                    </gc-general-cancel-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

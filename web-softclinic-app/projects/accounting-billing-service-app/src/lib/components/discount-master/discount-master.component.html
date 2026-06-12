@@ -1,0 +1,18 @@
+<general-page-title class="mobile-title-head" heading="DiscountMaster.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="DiscountMaster.Code" bind="code" orderBy="code"
+        serviceName="accountingserviceodataurl" controllerRoute="/discountmasters" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="DiscountMaster.Name" bind="displayName" filterFieldName="displayName"
+        serviceName="accountingserviceodataurl" controllerRoute="/discountmasters" orderBy="displayName"
+        [isDefaultColumn]=true [visible]=true> </gc-text-column>
+    <gc-text-column column-title="DiscountMaster.VisitType" bind="visitType" orderBy="visitType" [isDefaultColumn]=false
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="DiscountMaster.AccountCode" bind="accountCode" orderBy="accountCode"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

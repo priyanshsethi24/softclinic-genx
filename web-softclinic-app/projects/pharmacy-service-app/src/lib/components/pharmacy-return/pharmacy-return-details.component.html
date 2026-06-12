@@ -1,0 +1,279 @@
+<form class="needs-validation requisitions-detail-section" id="mainform">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <psa-patientinfo-search #patientSearchComponent *ngIf="item" class="patientInfo-search1"
+                    [item]="patregiModel" [IsVisibilitySelectPatient]="isVisibilitySelectPatient"
+                    [IsVisibilityCRVisit]="true" [HideVisibilityAddPatient]="false" [text]="text"
+                    (CallBackGetCrNo)="CallBackGetCrNo($event)" [IsLoadAppointmentList]="false"
+                    [IsVisibilityVisit]="false" (ClearData)="clearSelection($event,'clearCard')"
+                    (getPateintClick)="getPateintClick($event)" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                    (CallBackGetPatientId)="CallBackGetPatientId($event)" [patientType]="patientType">
+                </psa-patientinfo-search>
+            </div>
+
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-maskinput [module]="'PHARMACYRETURN'" *ngIf="item" [code]="item.code" [formGroup]="formGroup"
+                    [submitted]="submitted" serviceName="pharmacyServiceUrl" [lableinputmask]="'Common.Code'"
+                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2 mt-2">
+            <div class="position-relative form-group">
+                <mat-radio-group formControlName="patientType">
+                    <mat-radio-button value="IPD" (change)="radioChange('IPD')"
+                        [checked]="item.patientType && item.patientType =='IPD'">
+                        <label for=" billType" translate>Pharmacy.IPD</label>
+                    </mat-radio-button>
+                    <!-- <mat-radio-button value="IPD" (change)="radioChange('IPD')"
+                        [checked]="item.patientType && item.patientType == 'IPD'"
+                        [disabled]="ipIssueflag != undefined && ipIssueflag == false">
+                        <label for="billType" translate>Pharmacy.IPD</label>
+                    </mat-radio-button> -->
+                    &nbsp;
+                    <mat-radio-button value="OPD" (change)="radioChange('OPD')"
+                        [checked]="item.patientType && item.patientType =='OPD'">
+                        <label for=" Formattwo" translate>Pharmacy.OPD</label>
+                    </mat-radio-button>&nbsp;
+                    <mat-radio-button value="WalkIn" [checked]="item.patientType && item.patientType == 'WalkIn'"
+                        (change)="radioChange('WalkIn')">
+                        <label for="Formattwo" translate>Pharmacy.WalkIn</label>
+                    </mat-radio-button>&nbsp;
+                </mat-radio-group>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3 mt-2">
+            <div class="position-relative form-group">
+                <label class="asterisk_input font-weight-bold" translate>Pharmacy.BillType</label> &nbsp;
+                <mat-radio-group formControlName="billType" [value]="billType" (change)="onBillTypeChange($event)"
+                    [disabled]="patientType == 'IPD'? true : false">
+                    <mat-radio-button value="Cash">
+                        <label for="billType" translate>BillingMain.Cash</label>
+                    </mat-radio-button>
+                    &nbsp;
+                    <mat-radio-button value="Credit">
+                        <label for="Formattwo" translate>Common.Credit</label>
+                    </mat-radio-button>
+                </mat-radio-group>
+                <!-- <mat-radio-group #radioGroup="matRadioGroup" formControlName="billType" [(ngModel)]="billType"
+                    (change)="onBillTypeChange($event)" [disabled]="patientType == 'IPD'? true : false">
+                    <mat-radio-button value="Cash">
+                        <label for="billType" translate>BillingMain.Cash</label>
+                    </mat-radio-button>
+                    &nbsp;
+                    <mat-radio-button value="Credit">
+                        <label for="Formattwo" translate>Common.Credit</label>
+                    </mat-radio-button>&nbsp;
+                </mat-radio-group> -->
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-3 mt-2">
+            <div class="d-flex align-items-center" style="gap: 5px;">
+                <gc-button-dropdown mainBtnText="Common.Save" [optionBtn]="optionArray"
+                    className="btn btn-add professional-btn" (OutClickChange)="CallBackOptionBtnClick($event)">
+                </gc-button-dropdown>
+                <button class="btn btn-add professional-btn">
+                    <span translate> Common.Clear</span>
+                </button>
+                <button class="btn btn-add professional-btn" (click)="onBackClick()">
+                    <span translate> Common.Close</span>
+                </button>
+                <!-- <gc-general-cancel-button [formGroup]="formGroup" [label]="'Close'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button> -->
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <!-- <div class="col-md-12 col-sm-12 col-xl-1 mt-2">
+            <div class="position reletive">
+                <button id="btnopen" class="btn btn-primary" (click)="create()"
+                    (closeModal)="OnModalContentClose($event)">
+                    <label translate>PharmacyReturn.SelectInvoice</label>
+                </button>
+            </div>
+        </div> -->
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="invoiceNo" [fControl]="formGroup.controls['invoiceNo']" [fieldText]="'invoiceNo'"
+                    [fieldValue]="itemData.invoiceNo" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PharmacyReturn.InvoiceNo'" name="PharmacyReturn.InvoiceNo" [maxLength]="50"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="itemName" [fControl]="formGroup.controls['itemName']" [fieldText]="'itemName'"
+                    [fieldValue]="itemData.itemName" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PharmacyReturn.ItemName'" name="PharmacyReturn.ItemName" [maxLength]="500"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="batchId" [fControl]="formGroup.controls['batchId']" [fieldText]="'batchId'"
+                    [fieldValue]="itemData.batchNo" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PharmacyReturn.BatchId'" name="PharmacyReturn.BatchId" [maxLength]="50"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="retutnquantity" [fControl]="formGroup.controls['quantity']" [fieldText]="'quantity'"
+                    [fieldValue]="itemData.quantity" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PharmacyReturn.ReturnQuantity'" name="PharmacyReturn.ReturnQuantity"
+                    [maxLength]="50" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <!-- <div class="col-md-12 col-md-12 col-xl-1 mt-2"> -->
+        <div class="mt-2">
+            <button class="btn btn-add" type="submit" (click)="addItemData()">
+                <span translate>Common.Add</span>
+            </button>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2 mt-2">
+            <div class="position reletive">
+                <button id="btnopen" class="btn btn-add" (click)="create()" (closeModal)="OnModalContentClose($event)"
+                    [disabled]="!item.patientId">
+                    <span translate>PharmacyReturn.SelectInvoice</span>
+                </button>
+                <!-- <general-page-title class=" mobile-title-head" heading="PharmacyReturn.SelectInvoice"
+                    [createButton]="true" [exportButton]="false" (onCreateClick)="create()">
+                 
+                </general-page-title> -->
+            </div>
+        </div>
+    </div>
+    <div class="form-row" *ngIf="ipdFacilityShow">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item.ipdPos.facilityId" value="id" title="name"
+                    [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                    [dataSource]="hospitalData" cssClass="form-control"
+                    [fControl]="ipdPosFormGroup.controls['facilityId']" [isRequired]="true"
+                    [canDisable]="patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="wardId" [fControl]="ipdPosFormGroup.controls['wardId']"
+                    [selected]="item.ipdPos.wardId" value="id" title="name" name="wardId" [showSelectOption]=true
+                    [dataSource]="wardData" [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward"
+                    [isRequired]="true" [canDisable]="patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="roomId" [fControl]="ipdPosFormGroup.controls['roomId']"
+                    [selected]="item.ipdPos.roomId" value="id" title="name" name="roomId" [showSelectOption]=true
+                    [dataSource]="roomData" [lableinputmask]="'AdmissionList.Room'" name="AdmissionList_Room"
+                    [isRequired]="true" [canDisable]="patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="bedClassId" [selected]="item.ipdPos.bedClassId"
+                    [fControl]="ipdPosFormGroup.controls['bedClassId']" value="id" title="name" [showSelectOption]=true
+                    [dataSource]="bedClassData" [lableinputmask]="'SubMenu.BedClass'" name="AdmissionList_BedClass"
+                    [isRequired]="true" [canDisable]="patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" [selected]="item.ipdPos.bedId"
+                    [fControl]="ipdPosFormGroup.controls['bedId']" value="id" title="name" [showSelectOption]=true
+                    [dataSource]="bedData" [lableinputmask]="'AdmissionList.Bed'" [isRequired]="true"
+                    [canDisable]="patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 patient-info">
+            <gc-patient-info [item]="patregiModel">
+            </gc-patient-info>
+        </div>
+    </div>
+    <!-- <div class="row"> -->
+    <div id="generalcontent" class="form-row class card-body">
+        <div class="col-md-12">
+            <gc-mat-table #listTable [actionColumnsList]="actionColumns" [listName]="tableListName">
+                <gc-text-column column-title="PharmacyReturn.InvoiceNo" [columnWidth]="common.mediumWidth"
+                    [visible]=true bind="invoiceNo">
+                </gc-text-column>
+                <gc-text-column column-title="PharmacyReturn.InvoiceDate" [columnWidth]="common.largeWidth"
+                    [visible]=true bind="invoiceDate">
+                </gc-text-column>
+                <gc-text-column column-title="Medicationdetails.MedicineName" [columnWidth]="common.largeWidth"
+                    [visible]=true bind="itemName">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.BatchNumber" [columnWidth]="common.largeWidth" [visible]=true
+                    bind="batchNo">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.ExpDate" [columnWidth]="common.largeWidth" [visible]=true
+                    bind="displayExpiryDate">
+                </gc-text-column>
+                <gc-text-column column-title="PharmacyReturn.RentableQuantity" [columnWidth]="common.mediumWidth"
+                    [visible]=true bind="rentableQuantity">
+                </gc-text-column>
+                <gc-text-column column-title="PharmacyReturn.ReturnQuantity" [columnWidth]="common.mediumWidth"
+                    [visible]=true bind="returnQuantity">
+                </gc-text-column>
+                <gc-text-column column-title="PriceList.Rate" [columnWidth]="common.mediumWidth" [visible]=true
+                    bind="rate">
+                </gc-text-column>
+                <gc-text-column column-title="Billing.Discount" [columnWidth]="common.mediumWidth" [visible]=true
+                    bind="discount">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.TaxAmount" [columnWidth]="common.mediumWidth" [visible]=true
+                    bind="taxAmount">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.TaxPercentage" [columnWidth]="common.mediumWidth" [visible]=true
+                    bind="tax">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.Taxablevalue" [columnWidth]="common.maxWidth" [visible]=true
+                    bind="taxableValue">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.TotalAmount" [columnWidth]="common.maxWidth" [visible]=true
+                    bind="amount">
+                </gc-text-column>
+                <gc-text-column column-title="Pharmacy.Quantity" [columnWidth]="common.mediumWidth" [visible]=true
+                    bind="quantity">
+                </gc-text-column>
+
+            </gc-mat-table>
+        </div>
+    </div>
+    <!-- </div> -->
+    <div class="form-row" id="patientOrder" *ngIf="patientType == 'OPD' || patientType == 'WalkIn'">
+        <div class="col-md-12">
+            <gc-paymentwith-option #paymentComponent [item]="item" [formGroup]="formGroup"
+                (paymentType)="paymentTypes($event)">
+            </gc-paymentwith-option>
+        </div>
+    </div>
+
+</form>
+<ng-template #modalContent let-close="close">
+    <!-- <pharmacy-search-invoice [itemData]="item.pharmacyItems" [patientId]="item.patientId"
+        [patientType]="item.patientType" [billType]="billType" (closeModal)="OnModalContentClose($event)">
+    </pharmacy-search-invoice> -->
+    <pharmacy-pharmacy-return-search-invoice (closeModal)="OnModalContentClose($event)" [patientId]="item.patientId"
+        [facilityId]="item.facilityId" [patientType]="item.patientType" [billType]="billType">
+    </pharmacy-pharmacy-return-search-invoice>
+</ng-template>
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf" (onCloseClick)="onCloseprintpreviewClick($event)">
+    </gc-pdf-viewer>
+</div>

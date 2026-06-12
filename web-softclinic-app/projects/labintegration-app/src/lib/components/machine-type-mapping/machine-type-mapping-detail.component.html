@@ -1,0 +1,110 @@
+<general-page-title heading="AdditiveFixative.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [formGroup]="formGroup" [module]="module" [submitted]="submitted"
+                                    [code]="item.code" serviceName="labintegrationserviceUrl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'machineTestName'"
+                                    (onTextValueChange)="onTextValueChange($event)" [fieldValue]="item.machineTestName"
+                                    [lableinputmask]="'machinetypemapping.MachineTestName'"
+                                    name="machinetypemapping_MachineTestName" [maxLength]="50" [inputType]="'text'"
+                                    [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['MachineTestId']"
+                                    [fieldText]="'machineTestId'" (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.machineTestId"
+                                    [lableinputmask]="'machinetypemapping.MachineTestId'"
+                                    name="machinetypemapping_MachineTestId" [maxLength]="50" [inputType]="'text'"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #SoftwareListData value="id" title="name" [selected]="item.software"
+                                    (selectionChange)="onSoftwareSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Software']"
+                                    [lableinputmask]="'MachineType.Software'" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label translate>machinetypemapping.SoftwareTestId</label>
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <input #instance="ngbTypeahead" formControlName="SoftwareTestId"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                    id="softwareTestId" [ngbTypeahead]="search" [(ngModel)]="softwareTestIdDispaly"
+                                    [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                                    (selectItem)="onSoftwareTestIdSelection($event)"
+                                    placeholder="{{translationService.translate('machinetypemapping.SoftwareTestId')}}" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #MachineTypeDDL value="id" title="name" [selected]="item.machine"
+                                    (selectionChange)="onMachineSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Machine']" [lableinputmask]="'MachineType.Machine'"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

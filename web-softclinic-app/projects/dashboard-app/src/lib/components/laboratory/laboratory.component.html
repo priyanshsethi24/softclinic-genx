@@ -1,0 +1,57 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="laboratorydetailsSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+        <gc-mat-select [selected]="selectedValue" value="id" title="displayName" [dataSource]="laboratoryOptions"
+            (selectionChange)="selectChangeHandler($event)" cssClass="form-control"
+            [fControl]="formGroup.controls['laboratory']" [isRequired]="true"
+            [lableinputmask]="'MISReports.FilterType'">
+        </gc-mat-select>
+    </div>
+
+
+    <div>
+        <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+            (onExportClick)="ExportCSV($event)" [createButton]="false" style="margin-left: 641px; margin-top: 3px;">
+        </general-page-title>
+    </div>
+</div>
+
+<gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+
+    <gc-text-column column-title="Laboratory.InvoiceDate" bind="invoiceDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="mainBilling.patientname" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Laboratory.ServiceDate" bind="serviceDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="Service.ServiceName" bind="serviceName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Laboratory.ServiceGroupName" bind="serviceGroupName">
+    </gc-text-column>
+
+    <gc-text-column column-title="BillingMain.VisitType" bind="visitTypeId">
+    </gc-text-column>
+
+    <gc-text-column column-title="Receiptlist.Discount" bind="discount">
+    </gc-text-column>
+
+    <gc-text-column column-title="PharmacyReturn.Quantity" bind="quantity">
+    </gc-text-column>
+
+    <gc-text-column column-title="Laboratory.Price" bind="price">
+    </gc-text-column>
+
+    <gc-text-column column-title="CommissionDetail.Amount" bind="amount">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.TotalAmount" bind="totalAmount">
+    </gc-text-column>
+
+
+</gc-mat-table>

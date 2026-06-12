@@ -1,0 +1,159 @@
+<form class="form-row" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mat-textbox class="form-text" [fControl]="formGroup.controls['headerName']"
+                    [lableinputmask]="'Insurance.HeaderName'" name="standard_headerName" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mat-textbox class="form-text" [fControl]="formGroup.controls['organizationName']"
+                    [lableinputmask]="'Facility.OrganizationName'" name="standard_organizationName"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <gc-mat-textbox class="form-text" [fControl]="formGroup.controls['currency']"
+                            [lableinputmask]="'ModeOfPayment.Currency'" name="standard_currency" [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="form-row">
+                    <div class="column1-4">
+                        <button class="btn btn-primary mb-2">
+                            <label translate> Common.Print</label>
+                        </button>
+                    </div>
+                    <div class="col-md-12 column1-4 col-xl-6">
+                        <button class="btn btn-primary mb-2">
+                            <label translate> Insurance.ExportTo</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-2 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['startDate']"
+                        [lableinputmask]="'Insurance.StartDateTime'" name="BillingMain_startDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['endDate']"
+                        [lableinputmask]="'Insurance.EndDateTime'" name="BillingMain_ToDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 column1-10 col-xl-6">
+                <label translate> Insurance.DiscountToHos</label>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <mat-radio-group class="form-radios" #radioGroup="matRadioGroup" name="item_type">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <mat-radio-button value="Iscommon" [checked]="true">
+                        <label translate> Insurance.Standard/Common </label>
+                    </mat-radio-button>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <mat-radio-button value="Isbilling">
+                        <label translate> Insurance.BillingClass </label>
+                    </mat-radio-button>
+                </div>
+            </div>
+        </mat-radio-group>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <mat-accordion class="example-headers-align" [multi]="true">
+            <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                <mat-expansion-panel-header header style="background: whitesmoke;">
+                    <mat-panel-title translate>
+                        Insurance.ServiceInclusion
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <acc-filters></acc-filters>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <perfect-scrollbar class="h-60">
+                <gc-mat-table #tariffsDataTable [showActionFilter]="false" [showActionColumn]="false"
+                    [showFooterRow]="true" [listName]="tableListName">
+
+                    <gc-text-column column-title="Service.ServiceCode" bind="code" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="Service.ServiceName" bind="name" columnWidth="'400px'">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="Service.ServiceGroup" bind="group" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="SubMenu.ServiceType" bind="type" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="Insurance.StandardPrice" bind="standardprice" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="Insurance.DebtorPrice" bind="debtorprice" columnWidth="'200px">
+                    </gc-text-column>
+                </gc-mat-table>
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <perfect-scrollbar class="h-40">
+                <gc-mat-table #tariffServiceDataTable [showActionFilter]="false" [showActionColumn]="false"
+                    [showFooterRow]="true" [listName]="tableListName">
+
+                    <gc-text-column column-title="Service.ServiceCode" bind="serviceCode" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="Service.ServiceName" bind="serviceName" columnWidth="'400px'">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="AgreementTariff.STDPrice" bind="stdPrice" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="AgreementTariff.DebtorPrice" bind="debtorPrice" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="AgreementTariff.STDGeneral" bind="stdGeneral" columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="AgreementTariff.DebtorGeneral" bind="debtorGeneral"
+                        columnWidth="'200px">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="AgreementTariff.STDTwin" bind="stdTwin" columnWidth="'200px">
+                    </gc-text-column>
+                </gc-mat-table>
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row form-details">
+            <button class="btn btn-add  professional-btn mr-2">
+                <label translate> Common.Cancel</label>
+            </button>
+            <button class="btn btn-secondary professional-btn mr-2" (click)="close()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div>
+</form>

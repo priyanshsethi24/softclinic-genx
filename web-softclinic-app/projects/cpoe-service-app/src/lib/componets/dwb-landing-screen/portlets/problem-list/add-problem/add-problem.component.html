@@ -1,0 +1,45 @@
+<form class="problem-detail-section">
+    <div class="form-row">
+        <div class="col-md-12">
+            <button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'"
+                ngbDropdown>
+                <mat-icon>arrow_drop_down</mat-icon></button>
+            <mat-menu #menu="matMenu">
+                <div mat-menu-item *ngFor="let item of sections">
+                    <button (click)="onSelectItemClick(item)" id="dropbtn"
+                        style="width: inline-block;border:none">{{item.displayName}}</button>
+                </div>
+            </mat-menu>
+            <cpoe-problem-detail-recording #problemDetails [isVisible]="true" [Latestitem]="Latestitem"
+                [vnid]="visitnumid" [vtid]="visittypeid" (onCancelClick)="onCloseClick($event)">
+            </cpoe-problem-detail-recording>
+        </div>
+    </div>
+</form>
+
+
+
+<!-- <div class="card-body col-md-12">
+    <mat-card>
+        <mat-card-content>
+            <mat-tab-group class="demo-tab-group">
+                <mat-tab label={{problemEntry}}>
+                    <div class="demo-tab-content">
+                        New Problem Entry Screen
+                        <cpoe-problem-detail-recording [pid]="pid" [vnid]="vnid" [vtid]="vtid"
+                            (onCancelClick)="onCloseClick()">
+                        </cpoe-problem-detail-recording>
+                    </div>
+                </mat-tab>
+                <mat-tab label={{problemList}}>
+                    <div class="demo-tab-content">
+                        Problem List
+                        <cpoe-problem-detail-recording-table *ngIf="vnid" #problemDetailRecordingTableComponent
+                            [visitNumberId]="vnid" [patientId]="pid">
+                        </cpoe-problem-detail-recording-table>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </mat-card-content>
+    </mat-card>
+</div> -->

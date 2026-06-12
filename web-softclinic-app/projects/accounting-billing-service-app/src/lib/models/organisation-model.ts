@@ -1,0 +1,40 @@
+import { AgreementDetailsModel } from './agreementdetails-model';
+import { AgreementTariffsClaimPatternDetailsModel } from './agreementtariffsclaimpatterndetails-model';
+import { OrganisationContactPersonDetailsModel } from './organisationcontactpersondetails-model';
+import { OrganisationFacilityDetailsModel } from './organisationfacilitydetails-model';
+
+export class OrganisationModel {
+    id: string;
+    code: string;
+    name: string;
+    organisationName: string;
+    organisationType: string;
+    organisationTypeName: string;
+    accountCode: string;
+    postBoxNo: string;
+    cityId: string;
+    address: string;
+    stateId: string;
+    stateName: string;
+    countryId: string;
+    countryName: string;
+    zipCode: string;
+    phone1: string;
+    phone2: string;
+    faxNumber: string;
+    emailId: string;
+    website: string;
+    status: string;
+    inactivatedBy: string;
+    inactivationDateTime: any;
+    inactivationReason: string;
+    groupCompanyId: any;
+    baseRateOrganization: boolean;
+    doctorShareParameter: boolean;
+    isTpaApplicable: boolean;
+    tpaId: string;
+    organisationAgreements: AgreementDetailsModel[];
+    organisationContPerDtls: OrganisationContactPersonDetailsModel[];
+    organisationAgreementTariffsClaimPatternsDtls: AgreementTariffsClaimPatternDetailsModel[];
+    organisationWiseOpdVisit: OrganisationFacilityDetailsModel[];
+}

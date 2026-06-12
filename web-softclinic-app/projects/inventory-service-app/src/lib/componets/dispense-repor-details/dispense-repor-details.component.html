@@ -1,0 +1,223 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="POSummatyReportSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="form-row">
+    <div class="col-md-2">
+        <div class="position-relative form-group">
+            <gc-mat-select #FacilityName [selected]="facilityId" value="id" title="displayName"
+                (selectionChange)="selectChangeHandler($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['FacilityName']" [lableinputmask]="'Facility.FacilityName'"
+                [isRequired]="true" [showSelectOption]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <gc-mat-select value="id" title="displayName" [selected]="storeId" cssClass="form-control"
+            [fControl]="formGroup.controls['StoreName']" (selectionChange)="selectStoreChangeHandler($event)"
+            [dataSource]="storeData" [lableinputmask]="'StoreMaster.Name'" name="StoreMaster_Name" [isRequired]="true">
+        </gc-mat-select>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3">
+        <gc-mat-select #ReportType cssClass="form-control" [fControl]="formGroup.controls['ReportTypeData']"
+            [selected]="selectedValue" [dataSource]="ReportTypeData" [isRequired]="false"
+            (selectionChange)="onReportValueChange($event)" value="id" title="display" name="name"
+            [showSelectOption]="true" [lableinputmask]="'MISReports.ReportType'">
+        </gc-mat-select>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3">
+        <gc-mat-select #TransactionType cssClass="form-control" [fControl]="formGroup.controls['TransactionTypeData']"
+            [selected]="transactionValue" [dataSource]="TransactionTypeData" [isRequired]="false"
+            (selectionChange)="onTransationValueChange($event)" value="id" title="display" name="name"
+            [showSelectOption]="true" [lableinputmask]="'Receiptlist.TransactionType'">
+        </gc-mat-select>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3" *ngIf="showDepositType">
+        <gc-mat-select #DepositType cssClass="form-control" [fControl]="formGroup.controls['DepositTypeData']"
+            [selected]="deposittypeValue" [dataSource]="DepositTypeData" [isRequired]="false"
+            (selectionChange)="onDepositTypeValueChange($event)" value="id" title="display" name="name"
+            [showSelectOption]="true" [lableinputmask]="'Common.Cash/Credit'">
+        </gc-mat-select>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3" *ngIf="showDepartmentType">
+        <div class="position-relative form-group">
+            <gc-mat-select #DaparmentName [selected]="departmentId" value="id" title="displayName"
+                (selectionChange)="OnDepartmentValueChange($event)" [dataSource]="departmentData"
+                cssClass="form-control" [fControl]="formGroup.controls['DeparmentTypeData']"
+                [lableinputmask]="'Department.DepartmentName'" [isRequired]="true">
+            </gc-mat-select>
+        </div>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3">
+        <div class="position-relative form-group">
+            <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+                [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="fromDate"
+                (onDateValueChange)="onDateChange($event,'FromDate')" name="BillingMain_FromDate" [isRequired]="true">
+            </gc-mask-date-input>
+        </div>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3">
+        <div class="position-relative form-group">
+            <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+                [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="toDate" name="BillingMain_ToDate"
+                (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="true">
+            </gc-mask-date-input>
+        </div>
+    </div>
+</div>
+
+<div class="export-button-container">
+    <div class="form-row">
+        <div class="col-xm-1">
+            <div>
+                <button class="btn btn-add professional-btn mt-1" (click)="search()">
+                    <label translate> Common.Search</label>
+                </button>
+            </div>
+        </div>
+        <div class="col-xm-1">
+            <div>
+                <button class="btn btn-add professional-btn mt-1" (click)="clearData()">
+                    <label translate> Common.Clear</label>
+                </button>
+            </div>
+        </div>
+        <div style="margin-top: 3px;">
+            <general-page-title class="mobile-title-head export-button" heading="mainBilling.Title"
+                [exportButton]="true" (onExportClick)="ExportCSV($event)" [createButton]="false">
+            </general-page-title>
+        </div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionalign]="'right'" [showActionColumn]="false"
+    [showActionFilter]="true" [ngClass]="selectedValue == 'Dispense'? 'd-block':'d-none'">
+
+    <gc-text-column column-title="GstReports.StoreName" bind="storeName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ReportType" bind="reportType" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.TransactionType" bind="transactionType" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="UserRoleCustom.Name" bind="patientName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Date" bind="createAt" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.InvoiceDate" bind="invoiceDate" [isDefaultColumn]=true [visible]=false
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.InvoiceNo" bind="invoiceNo" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.HSNNo" bind="hsnNo" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Uom" bind="uomName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Discount" bind="discount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.TaxPercentage" bind="taxPercantage" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.TaxAmount" bind="taxAmount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Quantity" bind="quantity" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Rate" bind="rate" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Amount" bind="totalAmount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+</gc-mat-table>
+
+
+
+<gc-mat-table #returnlistTable (onFilterSelected)="onFilterSelect($event)" [actionalign]="'right'"
+    [showActionColumn]="false" [showActionFilter]="true" [ngClass]="selectedValue == 'Return'? 'd-block':'d-none'">
+
+    <gc-text-column column-title="GstReports.StoreName" bind="storeName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ReportType" bind="reportType" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.TransactionType" bind="transactionType" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="UserRoleCustom.Name" bind="patientName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Date" bind="createAt" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Uom" bind="uomName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Discount" bind="discount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.TaxPercentage" bind="taxPercantage" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.TaxAmount" bind="taxAmount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Quantity" bind="quantity" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Rate" bind="rate" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Amount" bind="totalAmount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+
+</gc-mat-table>

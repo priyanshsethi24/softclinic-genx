@@ -1,0 +1,454 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="priority" translate>RadiologyOrderdetails.Priority</label>
+
+
+
+                                <gc-mat-select cssClass="form-control" id="priority"
+                                    [fControl]="formGroup.controls['Priority']" #priority [showError]="submitted"
+                                    [selected]="item.priority" (selectionChange)="selectpriority($event)"
+                                    [dataSource]="priorityData" value="id" title="name" name="priority"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="formGroup.get('Priority').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Priority").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="frequency" class="asterisk_input"
+                                    translate>RadiologyOrderdetails.Frequency</label>
+
+
+
+
+                                <gc-mat-select #frequencyData cssClass="form-control" id="frequency"
+                                    [fControl]="formGroup.controls['Frequency']" #frequency [showError]="submitted"
+                                    [selected]="item.frequency" (selectionChange)="selectfrequency($event)" value="id"
+                                    title="name" name="frequency" [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && f.Frequency.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Frequency.errors.required">
+                                        <label translate>RadiologyOrderdetails.FrequencyReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Frequency').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Frequency").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="durationDays" class="asterisk_input"
+                                    translate>RadiologyOrderdetails.DurationDays</label>
+                                <input formControlName="DurationDays" type="number" class="form-control"
+                                    id="durationDays" [ngClass]="{
+                    'is-invalid': submitted && f.DurationDays.errors
+                  }" [(ngModel)]="item.durationDays" name="item_durationDays"
+                                    placeholder="{{translationService.translate('RadiologyOrderdetails.DurationDays')}}"
+                                    required />
+                                <div *ngIf="submitted && f.DurationDays.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DurationDays.errors.required">
+                                        <label translate> RadiologyOrderdetails.DurationDaysReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('DurationDays').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DurationDays").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="contrast" class="asterisk_input"
+                                    translate>RadiologyOrderdetails.Contrast</label>
+
+
+
+                                <gc-mat-select cssClass="form-control" id="contrast"
+                                    [fControl]="formGroup.controls['Contrast']" #contrast [showError]="submitted"
+                                    [selected]="item.contrast" (selectionChange)="selectcontrast($event)"
+                                    [dataSource]="contrastData" value="id" title="name" name="contrast"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+
+                                <div *ngIf="submitted && f.Contrast.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Contrast.errors.required">
+                                        <label translate>RadiologyOrderdetails.ContrastReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Contrast').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Contrast").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="pregnant" class="asterisk_input"
+                                    translate>RadiologyOrderdetails.Pregnant</label>
+
+
+
+                                <gc-mat-select cssClass="form-control" id="pregnant"
+                                    [fControl]="formGroup.controls['Pregnant']" #pregnant [showError]="submitted"
+                                    [selected]="item.pregnant" (selectionChange)="selectpregnant($event)"
+                                    [dataSource]="pregnantData" value="id" title="name" name="pregnant"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+
+                                <div *ngIf="submitted && f.Pregnant.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Pregnant.errors.required">
+                                        <label translate>RadiologyOrderdetails.PregnantReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Pregnant').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Pregnant").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="quantity" translate>RadiologyOrderdetails.Quantity</label>
+                                <input formControlName="Quantity" type="number" class="form-control" id="quantity"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Quantity.errors
+                  }" [(ngModel)]="item.quantity" name="item_quantity"
+                                    placeholder="{{translationService.translate('RadiologyOrderdetails.uantity')}}"
+                                    required />
+                                <!-- <div *ngIf="submitted && f.Quantity.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Quantity.errors.required">
+                                        <label translate> RadiologyOrderdetails.QuantityReq</label>
+                                    </div>
+                                </div> -->
+                                <div *ngIf="formGroup.get('Quantity').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Quantity").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="testPrice" translate>RadiologyOrderdetails.TestPrice</label>
+                                <input formControlName="TestPrice" type="number" class="form-control" id="testPrice"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.TestPrice.errors
+                  }" [(ngModel)]="item.testPrice" name="item_testPrice"
+                                    placeholder="{{translationService.translate('RadiologyOrderdetails.uantity')}}"
+                                    required />
+                                <!-- <div *ngIf="submitted && f.TestPrice.errors" class="invalid-feedback">
+                                    <div *ngIf="f.TestPrice.errors.required">
+                                        <label translate> RadiologyOrderdetails.TestPriceReq</label>
+                                    </div>
+                                </div> -->
+                                <div *ngIf="formGroup.get('TestPrice').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("TestPrice").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="totalPrice" translate>RadiologyOrderdetails.TotalPrice</label>
+                                <input formControlName="TotalPrice" type="number" class="form-control" id="totalPrice"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.TotalPrice.errors
+                  }" [(ngModel)]="item.totalPrice" name="item_totalPrice"
+                                    placeholder="{{translationService.translate('RadiologyOrderdetails.uantity')}}"
+                                    required />
+                                <!-- <div *ngIf="submitted && f.TotalPrice.errors" class="invalid-feedback">
+                                    <div *ngIf="f.TotalPrice.errors.required">
+                                        <label translate> RadiologyOrderdetails.TotalPriceReq</label>
+                                    </div>
+                                </div> -->
+                                <div *ngIf="formGroup.get('TotalPrice').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("TotalPrice").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label class="asterisk_input" for="startDateAndTime"
+                                    translate>RadiologyOrderdetails.StartDateTime</label>
+                                <!-- <input formControlName="StartDateTime" type="date" [ngClass]="{
+                                    'is-invalid': submitted && f.StartDateTime.errors
+                                  }" class="form-control" id="startDateAndTime"
+                                    [ngModel]="item.startDateAndTime | date: 'yyyy-MM-dd'"
+                                    [(ngModel)]="item.startDateAndTime"name="item_startDateAndTime" /> -->
+
+
+
+                                <mat-form-field appearance="outline" class="datePickerField">
+                                    <input #datePicker matInput [matDatepicker]="myDatepicker"
+                                        formControlName="StartDateTime" onkeyup="
+var v = this.value;
+if (v.match(/^\d{2}$/) !== null) {
+this.value = v + '/';
+} else if (v.match(/^\d{2}\/\d{2}$/) !== null) {
+this.value = v + '/';
+}" (keypress)="_keyPress($event)" maxlength="10" [(ngModel)]="item.startDateAndTime" name="item_startDateAndTime"
+                                        [ngModel]="item.startDateAndTime | date: 'yyyy-MM-dd'"
+                                        (focusout)="focusOutFunction($event,'StartDateTime')" placeholder="dd/mm/yyyy"
+                                        [ngClass]="{
+            'is-invalid': submitted && f.StartDateTime.errors
+          }" />
+                                    <mat-datepicker-toggle matSuffix [for]="myDatepicker">
+                                    </mat-datepicker-toggle>
+                                    <mat-datepicker #myDatepicker></mat-datepicker>
+                                    <mat-error *ngIf="submitted && formGroup.get('StartDateTime').invalid">
+                                        <label translate>Common.InvalideDate</label>
+                                    </mat-error>
+                                    <mat-error *ngIf="formGroup.get('StartDateTime').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("StartDateTime").errors?.serverError)}}</label>
+                                    </mat-error>
+                                </mat-form-field>
+
+                                <!-- <div *ngIf="submitted && f.StartDateTime.errors" class="invalid-feedback">
+                                    <div *ngIf="f.StartDateTime.errors.required">
+                                        <label translate> RadiologyOrderdetails.StartDateTimeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('StartDateTime').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{
+                                        translationService.translate(formGroup.get("StartDateTime").errors?.serverError)
+                                        }}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label for="serviceCentreLaboratoryProcedureRoom" class="asterisk_input"
+                                    translate>RadiologyOrderdetails.ServiceCenter</label>
+
+
+
+                                <gc-mat-select cssClass="form-control" id="serviceCentreLaboratoryProcedureRoom"
+                                    [fControl]="formGroup.controls['ServiceCenter']"
+                                    #serviceCentreLaboratoryProcedureRoom [showError]="submitted"
+                                    [selected]="item.serviceCentreLaboratoryProcedureRoom"
+                                    (selectionChange)="selectsserviceCentreLaboratoryProcedureRoom($event)"
+                                    [dataSource]="serviceCentreData" value="id" title="name"
+                                    name="serviceCentreLaboratoryProcedureRoom" [showSelectOption]=true>
+                                </gc-mat-select>
+
+
+                                <div *ngIf="submitted && f.ServiceCenter.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ServiceCenter.errors.required">
+                                        <label translate>RadiologyOrderdetails.ServiceCenterReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ServiceCenter').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ServiceCenter").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <!-- <label for="specialInstruction"
+                                    translate>RadiologyOrderdetails.SpecialInstruction</label>
+                                <textarea formControlName="SpecialInstruction" maxlength="1000" type="text"
+                                    class="form-control" id="specialInstruction" [ngClass]="{
+                              'is-invalid': submitted && f.SpecialInstruction.errors
+                            }" [(ngModel)]="item.specialInstruction"name="item_specialInstruction"
+                                    placeholder="{{translationService.translate('RadiologyOrderdetails.SpecialInstruction')}}"></textarea>
+                                <div *ngIf="submitted && f.SpecialInstruction.errors" class="invalid-feedback">
+                                    <div *ngIf="f.SpecialInstruction.errors.required">
+                                        <label translate> RadiologyOrderdetails.SpecialInstructionReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('SpecialInstruction').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("SpecialInstruction").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textarea [fControl]="formGroup.controls['SpecialInstruction']"
+                                    [fieldText]="'specialInstruction'" [fieldValue]="item.specialInstruction"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'RadiologyOrderdetails.SpecialInstruction'"
+                                    name="RadiologyOrderdetails_SpecialInstruction" [maxLength]="1000"
+                                    [isRequired]="true">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="reasonForExamDcp" translate>RadiologyOrderdetails.ResonForExamDCP</label>
+
+
+
+                                <gc-mat-select #reasonForExamDcpData cssClass="form-control" id="reasonForExamDcp"
+                                    [fControl]="formGroup.controls['ResonForExamDCP']" #reasonForExamDcp
+                                    [showError]="submitted" [selected]="item.reasonForExamDcp"
+                                    (selectionChange)="selectreasonForExamDcp($event)" value="id" title="name"
+                                    name="reasonForExamDcp" [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="formGroup.get('ResonForExamDCP').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ResonForExamDCP").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <!-- <label for="reasonForExam" translate>RadiologyOrderdetails.ResonForExam</label>
+                                <textarea formControlName="ResonForExam" maxlength="1000" type="text"
+                                    class="form-control" id="reasonForExam" [ngClass]="{
+                              'is-invalid': submitted && f.ResonForExam.errors
+                            }" [(ngModel)]="item.reasonForExam"name="item_reasonForExam"
+                                    placeholder="{{translationService.translate('RadiologyOrderdetails.ResonForExam')}}"></textarea>
+                                <div *ngIf="submitted && f.ResonForExam.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ResonForExam.errors.required">
+                                        <label translate> RadiologyOrderdetails.ResonForExamReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ResonForExam').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ResonForExam").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textarea [fControl]="formGroup.controls['ResonForExam']"
+                                    [fieldText]="'reasonForExam'" [fieldValue]="item.reasonForExam"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'RadiologyOrderdetails.ResonForExam'"
+                                    name="RadiologyOrderdetails_ResonForExam" [maxLength]="1000" [isRequired]="true">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="main-card mb-3 card">
+                                <div class="card-body">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12">
+                                                    <div class="position-relative form-group">
+                                                        <label for="packageName"
+                                                            translate>RadiologyOrderdetails.PackageName</label>
+
+
+
+
+                                                        <gc-mat-select cssClass="form-control" id="packageName"
+                                                            [fControl]="formGroup.controls['PackageName']" #packageName
+                                                            [showError]="submitted" [selected]="item.packageName"
+                                                            (selectionChange)="selectpackageName($event)"
+                                                            [dataSource]="packageNameData" value="id" title="name"
+                                                            name="packageName" [showSelectOption]=true>
+                                                        </gc-mat-select>
+
+
+                                                        <div *ngIf="formGroup.get('PackageName').errors?.serverError"
+                                                            class="invalid-feedback">
+                                                            <label>{{translationService.translate(formGroup.get("PackageName").errors?.serverError)}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12">
+                                                    <div class="position-relative form-group">
+                                                        <label for="packageQuantity"
+                                                            translate>RadiologyOrderdetails.Qty</label>
+                                                        <input formControlName="Qty" type="number" class="form-control"
+                                                            id="packageQuantity" [ngClass]="{
+                                            'is-invalid': submitted && f.Qty.errors
+                                          }" [(ngModel)]="item.packageQuantity" name="item_packageQuantity"
+                                                            placeholder="{{translationService.translate('RadiologyOrderdetails.Qty')}}"
+                                                            required />
+                                                        <!-- <div *ngIf="submitted && f.Qty.errors" class="invalid-feedback">
+                                                            <div *ngIf="f.Qty.errors.required">
+                                                                <label translate> RadiologyOrderdetails.QtyReq</label>
+                                                            </div>
+                                                        </div> -->
+                                                        <div *ngIf="formGroup.get('Qty').errors?.serverError"
+                                                            class="invalid-feedback">
+                                                            <label>{{translationService.translate(formGroup.get("Qty").errors?.serverError)}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="form-row">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div class="row mb-20">
+                                            <div class="col-md-12">
+                                                <div class="form-row">
+                                                    <div class="col-md-12">
+                                                        <div class="position-relative form-group">
+                                                            <div
+                                                                class="custom-checkbox custom-control form-group form-check">
+                                                                <input type="checkbox" id="insuranceCoverage"
+                                                                    class="custom-control-input"
+                                                                    (change)="oninsuranceCoverageChange(item)"
+                                                                    [checked]="item.insuranceCoverage" /><label
+                                                                    for="insuranceCoverage"
+                                                                    class="custom-control-label form-check-label"
+                                                                    translate>RadiologyOrderdetails.InsuranceCoverage</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-12">
+                                                        <div class="position-relative form-group">
+                                                            <div
+                                                                class="custom-checkbox custom-control form-group form-check">
+                                                                <input type="checkbox" id="preAuthorizationRequired"
+                                                                    class="custom-control-input"
+                                                                    (change)="onpreAuthorizationRequiredChange(item)"
+                                                                    [checked]="item.preAuthorizationRequired" /><label
+                                                                    for="preAuthorizationRequired"
+                                                                    class="custom-control-label form-check-label"
+                                                                    translate>RadiologyOrderdetails.PreAuthorization</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit">
+                                    <label>Mandatory Information</label>
+                                </button>
+                                <button class="btn btn-secondary professional-btn" type="reset">
+                                    <label translate> Common.Cancel</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,365 @@
+<general-page-title heading="Cancellation.Title">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="form-row billing-detail-section">
+                                <div class="col-md-12 col-sm-12 col-xl-4 order-1">
+                                    <psa-patientinfo-search [item]="itemCancellation" [IsVisibilitySelectPatient]=true
+                                        [IsVisibilityCRVisit]="false" [HideVisibilityAddPatient]="true" [text]="text"
+                                        [autoselectedvisitnumber]=!disabledpatientinfo [IsVisibilityVisit]="false"
+                                        [canDisable]="disabledpatientinfo" [isAppointment]="true"
+                                        (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                                        [IsDisabledvisitNumberId]="visitNumberVisitIdDisebled" [EmployeeId]="employeeId"
+                                        [isRemoveInvioce]="isRemoveInvioce" [IsLoadAppointmentList]="true">
+                                    </psa-patientinfo-search>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2 order-2">
+                                    <gc-mask-date-input id="fromDate" [inputvalue]="fromDate" #dateControlstartDate
+                                        [fControl]="formGroup.controls['fromdate']"
+                                        (onDateValueChange)="onDateValueChange($event , 'FromDate')"
+                                        [lableinputmask]="'ResourceCalendar.fromDate'" name="invoice_fromdate"
+                                        [isRequired]="true">
+                                    </gc-mask-date-input>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2 order-3">
+                                    <gc-mask-date-input id="toDate" [inputvalue]="toDate" #dateControlendDate
+                                        [fControl]="formGroup.controls['todate']"
+                                        (onDateValueChange)="onDateValueChange($event , 'ToDate')"
+                                        [lableinputmask]="'ResourceCalendar.toDate'" name="invoice_todate"
+                                        [isRequired]="true">
+                                    </gc-mask-date-input>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4 order-4">
+                                    <div class="wpaer-btn d-flex justify-content-end align-items-center">
+                                        <button class="btn btn-add professional-btn mr-1" (click)="SearchInvoiceData()">
+                                            <span translate> Common.Search</span>
+                                        </button>
+                                        <button class="btn btn-add professional-btn mr-1"
+                                            (click)="CallBackOptionBtnClick('Save',$event)">
+                                            <span translate> Common.Save</span>
+                                        </button>
+                                        <button class="btn btn-add professional-btn mr-1" (click)="onClearSelect()">
+                                            <span translate> Common.Clear</span>
+                                        </button>
+                                        <button class="btn btn-add professional-btn mr-1" (click)="onBackClick()">
+                                            <span translate> Common.Cancel</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <gc-patient-info *ngIf="itemCancellation" [item]="itemCancellation">
+                            </gc-patient-info>
+
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 mt-2">
+                            <div class="main-card mb-3 card">
+                                <div>
+                                    <div class="col-md-12 font-weight-bold card subheadtitle">
+                                        <label translate for="payment" class="ml-2 mt-2">
+                                            Cancellation.CancellationDetails</label>
+                                    </div>
+
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-maskinput [module]="module" [code]="itemCancellation.code"
+                                                    [formGroup]="formGroup" [submitted]="submitted"
+                                                    serviceName="accountingserviceurl"
+                                                    [lableinputmask]="'Cancellation.CancellationNo'"
+                                                    name="Cancellation_CancellationNo"
+                                                    (onCodeValueChange)="onCodeChange($event)"
+                                                    controllerRoute="/tenantcodeconfiguraton">
+                                                </gc-maskinput>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mask-date-input #dateControlregistrationDate
+                                                    [inputvalue]="itemCancellation.cancellationReceipt.receiptDateTime"
+                                                    [fControl]="formGroup.controls['CancellationDateTime']"
+                                                    [showError]="submitted"
+                                                    (onDateValueChange)="onDateChange($event,'cancellationDateTime')"
+                                                    [lableinputmask]="'Cancellation.CancellationDate'"
+                                                    name="Cancellation_CancellationDate" [isRequired]="true">
+                                                </gc-mask-date-input>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-time [fControl]="formGroup.controls['CancellationTime']"
+                                                    [fieldText]="'cancellationtime'"
+                                                    [fieldValue]="itemCancellation.cancellationReceipt.receiptTime"
+                                                    (onTimeValueChange)="changeSlotTime($event)"
+                                                    [lableinputmask]="'Cancellation.CancellationTime'"
+                                                    name="Cancellation_CancellationTime" [isRequired]="true">
+                                                </gc-mat-time>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-select #documentTypeId
+                                                    [selected]="itemCancellation.documentType"
+                                                    [dataSource]="documentTypeData" value="displayName"
+                                                    title="displayName" (selectionChange)="ontypeSelectedChange($event)"
+                                                    cssClass="form-control"
+                                                    [fControl]="formGroup.controls['DocumentType']"
+                                                    [showError]="submitted"
+                                                    [lableinputmask]="'Cancellation.DocumentType'"
+                                                    name="Cancellation_DocumentType" [isRequired]="true">
+                                                </gc-mat-select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <!-- <gc-mat-select #documentId [selected]="itemCancellation.documentId"
+                                                    [dataSource]="documentNoData" value="id" title="code"
+                                                    (selectionChange)="onDocNoSelectedChange(itemCancellation.documentId)"
+                                                    cssClass="form-control"
+                                                    [fControl]="formGroup.controls['DocumentNo']"
+                                                    [showError]="submitted" [lableinputmask]="'Cancellation.DocumentNo'"
+                                                    name="Cancellation_DocumentNo" [isRequired]="true">
+                                                </gc-mat-select> -->
+                                                <gc-mat-textbox [fControl]="formGroup.controls['DocumentNo']"
+                                                    [canDisable]="true" [fieldText]="'documentNo'"
+                                                    [fieldValue]="itemCancellation.documentNo"
+                                                    [lableinputmask]="'Cancellation.DocumentNo'"
+                                                    name="Cancellation_DocumentNo'" [isRequired]="true">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mask-date-input #dateControlregistrationDate
+                                                    [inputvalue]="itemCancellation.displaydocumentDate"
+                                                    [fControl]="formGroup.controls['DisplaydocumentDate']"
+                                                    [showError]="submitted"
+                                                    (onDateValueChange)="onDateChange($event,'displaydocumentDate')"
+                                                    [lableinputmask]="'Cancellation.DocumentDate'"
+                                                    name="Cancellation_DocumentDate" [isRequired]="true">
+                                                </gc-mask-date-input>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <gc-mat-time [fControl]="formGroup.controls['DocumentTime']"
+                                                [fieldText]="'documenTime'" [fieldValue]="itemCancellation.documenTime"
+                                                (onTimeValueChange)="changeSlotTime($event)"
+                                                [lableinputmask]="'Cancellation.DocumentTime'"
+                                                name="Cancellation_DocumentTime" [isRequired]="true">
+                                            </gc-mat-time>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TotalAmount']"
+                                                    [canDisable]="true" [fieldText]="'totalAmount'"
+                                                    [fieldValue]="itemCancellation.totalAmount"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [lableinputmask]="'Cancellation.TotalAmount'" [inputType]="'number'"
+                                                    name="Cancellation_TotalAmount'" [isRequired]="true">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group mt-3">
+                                                <gc-mat-textbox [fControl]="formGroup.controls['TotalDiscount']"
+                                                    [canDisable]="true" [fieldText]="'totalDiscount'"
+                                                    [fieldValue]="itemCancellation.totalDiscount"
+                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                    [lableinputmask]="'Cancellation.TotalDiscount'"
+                                                    [inputType]="'number'" name="Cancellation_TotalDiscount'"
+                                                    [isRequired]="true">
+                                                </gc-mat-textbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="position-relative form-group mt-3">
+                                                <gc-mat-select #documentId
+                                                    [selected]="itemCancellation.cancellationReason"
+                                                    [dataSource]="cancellationTypeData" value="id" title="name"
+                                                    (selectionChange)="cancellationTypeDataChange($event)"
+                                                    cssClass="form-control"
+                                                    [fControl]="formGroup.controls['CancellationType']"
+                                                    [showError]="submitted"
+                                                    [lableinputmask]="'Cancellation.CancellationType'"
+                                                    name="Cancellation_CancellationType" [isRequired]="true">
+                                                </gc-mat-select>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-textarea [fControl]="formGroup.controls['Remarks']"
+                                                    [fieldText]="'remark'" [fieldValue]="itemCancellation.remark"
+                                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                                    [lableinputmask]="'Cancellation.Remarks'"
+                                                    name="Cancellation_Remarks" [maxLength]="1000" [isRequired]="true">
+                                                </gc-mat-textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-2">
+                            <div class="main-card mb-3 card">
+
+                                <div>
+                                    <div class="col-md-12 font-weight-bold card subheadtitle">
+                                        <label translate for="payment" class="ml-2 mt-2">
+                                            Cancellation.DocumentDetail</label>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <perfect-scrollbar class="h-530">
+                                        <acc-invoice-cancellation-item #cancellationItemComponent *ngIf="invoieItem"
+                                            (totalAmountChange)="onTotalAmountChange($event)">
+                                        </acc-invoice-cancellation-item>
+                                    </perfect-scrollbar>
+                                    <div class="form-row">
+                                        <div class="col-md-6 mt-1">
+                                            <acc-invoice-detail-item #invoiceDetailItemComponent>
+                                            </acc-invoice-detail-item>
+                                        </div>
+                                        <div class="col-md-6 mt-4">
+                                            <div class="main-card mb-3 card">
+
+                                                <div>
+                                                    <div class="col-md-12 font-weight-bold card subheadtitle">
+                                                        <label translate for="payment" class="ml-2 mt-2">
+                                                            Cancellation.RefundDetails</label>
+                                                    </div>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="form-row">
+                                                        <div class="col-md-12">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-textbox
+                                                                    [fControl]="formGroup.controls['RefundNo']"
+                                                                    [fieldText]="'refundReceipt.refundNumber'"
+                                                                    [fieldValue]="itemCancellation.refundReceipt.refundNumber"
+                                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                                    [lableinputmask]="'Cancellation.RefundNumber'"
+                                                                    name="Cancellation_RefundNumber"
+                                                                    [inputType]="'number'" [isRequired]="false"
+                                                                    [canDisable]="true">
+                                                                </gc-mat-textbox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-textbox
+                                                                    [fControl]="formGroup.controls['RefundAmount']"
+                                                                    [fieldText]="'refundReceipt.refundAmount'"
+                                                                    [fieldValue]="itemCancellation.refundReceipt.refundAmount"
+                                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                                    [lableinputmask]="'Cancellation.RefundAmount'"
+                                                                    name="Cancellation_RefundAmount"
+                                                                    [inputType]="'number'" [isRequired]="true"
+                                                                    [canDisable]="true">
+                                                                </gc-mat-textbox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-6">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mask-date-input #dateControlregistrationDate
+                                                                    [inputvalue]="itemCancellation.refundReceipt.displayrefundDateTime"
+                                                                    [fControl]="formGroup.controls['RefundDateTime']"
+                                                                    [showError]="submitted"
+                                                                    (onDateValueChange)="onDateChange($event,'cancellationDateTime')"
+                                                                    [lableinputmask]="'Cancellation.RefundDate'"
+                                                                    name="Cancellation_RefundDate" [isRequired]="true">
+                                                                </gc-mask-date-input>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['RefundTime']"
+                                                                    [fieldText]="'refundReceipt.refundTime'"
+                                                                    [fieldValue]="itemCancellation.refundReceipt.refundTime"
+                                                                    (onTimeValueChange)="changeSlotTime($event)"
+                                                                    [lableinputmask]="'Cancellation.RefundTime'"
+                                                                    name="Cancellation_RefundTime" [isRequired]="true">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="col-md-12 font-weight-bold card subheadtitle">
+                                            <label translate for="payment" class="mt-2">
+                                                Refund.RefundDetails</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-row card-body">
+                                        <gc-payment-mode #paymentModeComponent class="col-md-12"
+                                            [item]="itemCancellation.invoicePaymentDetails"
+                                            (OnAddBank)="OnAddBankfun($event)" [isShowPaymentDetails]="true"
+                                            [isShowPaymentSummary]="false" [itemPayment]="itemPayment">
+                                        </gc-payment-mode>
+                                        <div class="card-body">
+                                            <ng-template #bankcontent let-c="close" let-d="dismiss">
+                                                <div class="modal-header">
+                                                    <label class="modal-title"
+                                                        translate>ModeOfPayment.BankDetail</label>
+                                                    <button type="button" class="close" aria-label="Close"
+                                                        (click)="modalClose()">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <acc-bank-detail [bankName]="bankName"
+                                                        (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+                                                    </acc-bank-detail>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template class="modal-content" #InvoicemodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Billing.Patientinvoices</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <acc-patient-invoice-list [patientId]="itemCancellation.patientId" [fromDate]="fromDate" [toDate]="toDate"
+                (closeModal)="OnInoviceModalClose($event)">
+            </acc-patient-invoice-list>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

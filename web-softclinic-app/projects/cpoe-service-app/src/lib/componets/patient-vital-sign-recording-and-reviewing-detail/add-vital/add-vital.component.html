@@ -1,0 +1,204 @@
+<!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="dynemicPortletSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner> -->
+<div class="col-md-12 pt-0">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 vital-sign-recording-section">
+                <perfect-scrollbar class="h-55">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row mt-2">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select autofocus #vitalSignChartData cssClass="form-control"
+                                            id="notesTemplate" [fControl]="formGroup.controls['VitalSignChart']"
+                                            #VitalSignChart [showError]="submitted" [selected]="item.vitalSignChartId"
+                                            (selectionChange)="selectVitalSignChart($event)" value="id" title="name"
+                                            name="VitalSignChart" [showSelectOption]=true [canDisable]=false
+                                            [lableinputmask]="'VitalSignRecording.VitalSignChartName'"
+                                            name="VitalSignRecording_VitalSignChartName" [isRequired]=false>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select autofocus #vitalSignChartDurationData
+                                            [fControl]="formGroup.controls['Duration']" value="id" title="displayName"
+                                            [showError]="submitted" [selected]="item.duration"
+                                            [dataSource]="durationEnumData"
+                                            (selectionChange)="selectVitalSignChartDuration($event)"
+                                            [showSelectOption]=true [lableinputmask]="'DiagnosisDetail.Duration'"
+                                            name="DiagnosisDetail_Duration" [isRequired]=false>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div [style.visibility]="showTab ? 'visible' : 'hidden'"
+                                [style.display]="showTab ? 'block' : 'none'" class="text-right"
+                                [ngClass]="{'disableDiv': disable}">
+                                <div class="btn-group btn-group-toggle" ngbRadioGroup [(ngModel)]="defualt"
+                                    [ngModelOptions]="{standalone: true}">
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm" id="Last24Selection">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last24hrs">
+                                        <label translate>VitalSignRecording.Last24hrs</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last7days">
+                                        <label translate>VitalSignRecording.Last7days</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last15days">
+                                        <label translate>VitalSignRecording.Last15days</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last1months">
+                                        <label translate>VitalSignRecording.Last1months</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last3months">
+                                        <label translate>VitalSignRecording.Last3months</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last6months">
+                                        <label translate>VitalSignRecording.Last6months</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last1years">
+                                        <label translate>VitalSignRecording.Last1years</label>
+                                    </label>
+                                    <label ngbButtonLabel class="btn-outline-primary btn-sm">
+                                        <input ngbButton type="radio" (click)="dateChange($event.target.value)"
+                                            value="last2years">
+                                        <label translate>VitalSignRecording.Last2years</label>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-row"
+                                *ngIf="item.vitalSignRecordingDetails && sortData && DistinctVitalName">
+                                <div class="col-sm-12 col-lg-12">
+                                    <div class="card-hover-shadow-2x table-responsive mb-3 card-hover-new wrapper">
+                                        <table class="table table-new table-bordered table-add-vital">
+                                            <thead>
+                                                <tr>
+                                                    <th class="sticky-col first-col"> <label
+                                                            translate>VitalSignRecording.VitalName</label></th>
+                                                    <ng-container *ngFor="let date of sortData;let i = index">
+                                                        <th class="Cursor " (click)="EditRecord(sortData[i])">
+                                                            {{sortData[i].displayDateTime}}
+                                                        </th>
+                                                    </ng-container>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <ng-container
+                                                    *ngFor="let vitalName of DistinctVitalName;let iMain = index">
+                                                    <tr *ngIf="!vitalName.isSkip">
+                                                        <td class="sticky-col first-col">
+                                                            {{vitalName.name}}
+                                                        </td>
+                                                        <ng-container *ngFor="let vital of itemDetail;let i = index">
+                                                            <!-- <td *ngIf="vitalName===vital.vitalSignRecordingDetails[i].vitalSignParameterName"> -->
+                                                            <td>
+                                                                <input [ngModelOptions]="{ standalone: true }"
+                                                                    type="text"
+                                                                    [ngModel]="vital.vitalSignRecordingDetails[iMain].vitalValue" />
+                                                                <input [ngModelOptions]="{ standalone: true }"
+                                                                    type="text"
+                                                                    *ngIf="setVitalchartSectionId(vital.vitalSignRecordingDetails[iMain].vitalSignChartSectionId) && vital.vitalSignRecordingDetails[iMain].vitalSignParameterName==vitalName.name"
+                                                                    [ngModel]="vital.vitalSignRecordingDetails[setVitalchartSectionIndex(vital.vitalSignRecordingDetails[iMain].vitalSignChartSectionId,iMain)].vitalValue" />
+
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showCharacter"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalCharacterData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].character"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_character">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showFlowRate"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalOxygenFlowRateData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].oxygenFlowRate"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_oxygenFlowRate">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showMeasurementFrom"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalMeasurementSiteData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].measurementSite"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_measurementSite">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showOxygenSource"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalOxygenSourceData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].oxygenSource"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_oxygenSource">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showPosition"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalPositionsData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].positions"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_positions">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showRhythm"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalRhythmData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].rhythm"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_rhythm">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showSource"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalSourceData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].source"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_source">
+                                                                </ng-select>
+                                                                <ng-select
+                                                                    *ngIf="vital.vitalSignRecordingDetails[iMain].showVolume"
+                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                    [items]="dynemicVitalVolumeData"
+                                                                    bindLabel="displayName" bindValue="id"
+                                                                    [(ngModel)]="vital.vitalSignRecordingDetails[iMain].volume"
+                                                                    name="vital.vitalSignRecordingDetails[iMain]_volume">
+                                                                </ng-select>
+                                                            </td>
+
+                                                        </ng-container>
+                                                    </tr>
+                                                </ng-container>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </perfect-scrollbar>
+
+                <div class="col-md-12">
+                    <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                        [saveCloseLbl]="false" (cancelClick)="onBackClick($event)" [formGroup]="formGroup"
+                        [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false>
+                    </gc-footer-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

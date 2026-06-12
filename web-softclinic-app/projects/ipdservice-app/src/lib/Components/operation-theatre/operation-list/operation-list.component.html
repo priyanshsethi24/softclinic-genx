@@ -1,0 +1,61 @@
+<div id="generalcontent">
+    <gc-mat-table #listTable [actionColumnsList]="OTSchedulActionColumns" [showActionFilter]="true"
+        [showActionColumn]="true" [showPagination]="true" (onFilterSelected)="onFilterSelect($event)"
+        [actionalign]="'right'" [listName]="tableListName">
+
+        <gc-text-column column-title="Billing.Date" bind="operationDate" orderBy="operationDate" isFilterAllowed="false"
+            [isDefaultColumn]="false" columnWidth="90px">
+        </gc-text-column>
+        <gc-text-column column-title="OperationTheatre.OperationStartTime" bind="operationStartTime"
+            isFilterAllowed="false" [isDefaultColumn]="false" columnWidth="130px">
+        </gc-text-column>
+        <gc-text-column column-title="OperationTheatre.OperationEndTime" bind="operationEndTime" isFilterAllowed="false"
+            [isDefaultColumn]="false" columnWidth="130px">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.PatientName" bind="patientName" isFilterAllowed="true"
+            serviceName="patientserviceurl" orderBy="patientId" controllerRoute="/patientregistration/getencpatientlist"
+            [isDefaultColumn]="true" [visible]="true" columnWidth="130px">
+        </gc-text-column>
+
+        <gc-text-column column-title="SubMenu.Procedure" bind="serviceName" controllerRoute="/services"
+            isFilterAllowed="true" serviceName="commonserviceodataurl" orderBy="serviceId" [isDefaultColumn]="true"
+            [visible]="true" [columnWidth]="commonmethod.largeWidth" filterFieldName="displayName">
+        </gc-text-column>
+
+        <gc-text-column column-title="AppointmentOutPatient.hospital" bind="facilityName" isFilterAllowed="false"
+            [isDefaultColumn]="false" [columnWidth]="commonmethod.largeWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="AdmissionList.Room" bind="clinicName" isFilterAllowed="false"
+            [isDefaultColumn]="false" columnWidth="120px">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.Doctor" bind="doctorName" isFilterAllowed="false" [isDefaultColumn]="false"
+            [columnWidth]="commonmethod.largeWidth">
+        </gc-text-column>
+        <gc-text-column column-title="OperationTheatre.AnesthesiologistName" bind="anesthesiologistName"
+            isFilterAllowed="false" [isDefaultColumn]="false" [columnWidth]="commonmethod.largeWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="OperationTheatre.Anaesthesia" bind="anaesthesia" isFilterAllowed="false"
+            [isDefaultColumn]="false" [columnWidth]="commonmethod.largeWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.Status" bind="operationStatus" isFilterAllowed="false"
+            [isDefaultColumn]="false" columnWidth="70px">
+        </gc-text-column>
+        <!-- <gc-text-column column-title="Diagnosis.Remark" bind="remark" isFilterAllowed="false" [isDefaultColumn]="false"
+            [columnWidth]="commonmethod.largeWidth">
+        </gc-text-column> -->
+    </gc-mat-table>
+
+    <!--<psa-appointment-calendar #appointmentCalendar [calendarVisibility]="false" [callBackRequired]="true"
+        (childComponentRefresh)="ChildComponentRefresh()">
+    </psa-appointment-calendar>-->
+</div>
+
+<div class="col-md-12 padding-0 appointment-calendar-form">
+    <ipd-operation-add #operationAdd [Operationdata]="item" (refreshList)="prepareDataSource()"
+        [formItem]="ItemData"></ipd-operation-add>
+</div>

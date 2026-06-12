@@ -1,0 +1,120 @@
+<general-page-title heading="AdmissionList.Title" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="row">
+            <div class="col-md-12">
+                <form class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #hospital [selected]="itemSearch.facilityId" value="id" title="name"
+                                        [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                        name="AppointmentOutPatient_Hospital" [showSelectOption]="false"
+                                        (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                                        [isRequired]="false" [fControl]="formGroup.controls['facilityId']">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #Ward cssClass="form-control"
+                                        [fControl]="formGroup.controls['wardId']" [selected]="itemSearch.wardId"
+                                        (selectionChange)="selectCondition($event)" value="id" title="name"
+                                        name="wardId" [showSelectOption]=true [lableinputmask]="'AdmissionList.Ward'"
+                                        name="AdmissionList_Ward" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mask-date-input [inputvalue]="itemSearch.fromDate"
+                                        [fControl]="formGroup.controls['fromDate']"
+                                        (onDateValueChange)="onDateChange($event,'FromDate')"
+                                        [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                                        [isRequired]="false">
+                                    </gc-mask-date-input>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mask-date-input [inputvalue]="itemSearch.toDate"
+                                        [fControl]="formGroup.controls['toDate']"
+                                        (onDateValueChange)="onDateChange($event,'ToDate')"
+                                        [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate"
+                                        [isRequired]="false">
+                                    </gc-mask-date-input>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #Doctor cssClass="form-control" [selected]="itemSearch.consultantId"
+                                        [fControl]="formGroup.controls['consultantId']"
+                                        (selectionChange)="selecAdmittingDoctor($event)" value="id" title="name"
+                                        [isRequired]="false" [showSelectOption]=true
+                                        [lableinputmask]="'AdmissionList.AdmittingConsultant'">
+                                    </gc-mat-select>
+                                </div>
+                                <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+
+                        </div> -->
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <!-- <div class="left-btn"> -->
+                                    <button class="btn btn-add professional-btn mt-2 mr-1"
+                                        (click)="searchDischarge(itemSearch)">
+                                        <mat-icon class="btn-icon">search</mat-icon>
+                                        <span translate> Common.Search</span>
+                                    </button>
+                                    <!--  <button class="btn btn-primary mt-2 mr-1" (click)="clearAll()">
+                                        <span translate> Common.Clear</span>
+                                    </button> -->
+                                    <button type="button" class="btn btn-add professional-btn addbtn mt-2"
+                                        (click)="create()">
+                                        <mat-icon class="btn-icon">add</mat-icon>
+                                        <span class="font-weight-bold" class="mt-0 margin-bottom"
+                                            translate>Common.AddNew</span>
+                                    </button>
+                                    <!-- </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="AdmissionList.AdmissionNo" bind="code" orderBy="code" serviceName="ipdServiceODataUrl"
+        controllerRoute="/directadmission" filterExtraCondition="AdmissionStatus != 'Admitted'" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.PatientName" bind="patientName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentList.AgeGender" bind="gender" isFilterAllowed="false"
+        [isDefaultColumn]="false" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionList.DateOfAdmission" bind="dateAdmission" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.LocationWardBed" bind="combineName" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.DischargeDate" bind="dischargeDate" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.AdmissionStatus" bind="admissionStatus" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.AdmittingConsultant" bind="admittingConsultantName" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.Name" isFilterAllowed="false" bind="crNumber" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.EDOD" bind="edod" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Serviceslist.Eligibility" bind="eligibility" [visible]=true>
+    </gc-text-column>
+
+</gc-mat-table>

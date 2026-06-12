@@ -1,0 +1,217 @@
+<div class="row">
+    <perfect-scrollbar class="h-78">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <form [formGroup]="itemadddrugformGroup" class="needs-validation" novalidate>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="itemadddrugformGroup.controls['Name']"
+                                        [fieldText]="'name'" (onTextValueChange)="onTextValueChange($event)"
+                                        [fieldValue]="item.name" [lableinputmask]="'Drug.DrugName'" [maxLength]="50"
+                                        [inputType]="'text'" name="addMediacations_Name'" [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <label class="asterisk_input" translate>addMediacations.DrugForm</label>
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+
+                                    <input #instance="ngbTypeahead" formControlName="DrugForm"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="formCodeName" [ngbTypeahead]="searchformCode" [(ngModel)]="formCode"
+                                        [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                                        [ngClass]="{'is-invalid': submitted && f.DrugForm.errors }"
+                                        (selectItem)="onDrugFormSelection($event)" />
+
+                                    <div *ngIf="submitted && f.DrugForm.errors" class="invalid-feedback">
+                                        <div *ngIf="f.DrugForm.errors.required">
+                                            <label translate> Common.Required </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <label class="asterisk_input" translate>addMediacations.ROA</label>
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+
+                                    <input #instance="ngbTypeahead" formControlName="Roa"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="Roa" [ngbTypeahead]="onRoaSearch" [inputFormatter]="formatter"
+                                        [ngClass]="{'is-invalid': submitted && f.Roa.errors }" [resultTemplate]="rt"
+                                        maxlength="500" (selectItem)="onRoaSelection($event)" />
+                                    <div *ngIf="submitted && f.Roa.errors" class="invalid-feedback">
+                                        <div *ngIf="f.Roa.errors.required">
+                                            <label translate> Common.Required </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <label class="asterisk_input" translate>addMediacations.TrackUom</label>
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <input #instance="ngbTypeahead" formControlName="TrackUomCode"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="TrackUomCode" [ngbTypeahead]="TrackUomCodeSearch"
+                                        [(ngModel)]="trackUomCodedisplay" [inputFormatter]="formatter"
+                                        [ngClass]="{'is-invalid': submitted && f.TrackUomCode.errors }"
+                                        [resultTemplate]="rt" maxlength="500"
+                                        (selectItem)="onTrackUomCodeSelection($event)" />
+                                    <div *ngIf="submitted && f.TrackUomCode.errors" class="invalid-feedback">
+                                        <div *ngIf="f.TrackUomCode.errors.required">
+                                            <label translate> Common.Required </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <label class="asterisk_input" translate>Drug.RequestingUom</label>
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <input #instance="ngbTypeahead" formControlName="RequestingUom"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="RequestingUom" [ngbTypeahead]="RequestingUomSearch"
+                                        [(ngModel)]="requestingUomDisplayData" [inputFormatter]="formatter"
+                                        [ngClass]="{'is-invalid': submitted && f.RequestingUom.errors }"
+                                        [resultTemplate]="rt" maxlength="500"
+                                        (selectItem)="onReqUOMSelection($event)" />
+                                    <div *ngIf="submitted && f.RequestingUom.errors" class="invalid-feedback">
+                                        <div *ngIf="f.RequestingUom.errors.required">
+                                            <label translate> Common.Required </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <div class="position-relative form-group mt-3">
+                                    <label for="CombinationDrug" translate></label>
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="combinationDrug" class="custom-control-input"
+                                            (change)="ondruggenericStatusChange(item,'CombinationDrug')"
+                                            [checked]="item.combinationDrug" /><label for="combinationDrug"
+                                            class="custom-control-label form-check-label"
+                                            translate>Drug.CombinationDrug</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-row drug-genericdestail">
+                                <div class="col-md-12">
+                                    <gc-mat-inline-editable-table class="drug-section"
+                                        (onRowEditClick)="Edititem($event)" (onRowEditBind)="editDataBind($event)"
+                                        (onRowDeleteClick)="Deleteitem($event)" #drugGenericList [createButton]="true"
+                                        (onCreateClick)="Additem()">
+
+                                        <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineWidth"
+                                            column-title="DrugGeneric.Title"
+                                            [fControl]="itemadddrugformGroup.controls['DrugGenericId']" disable="true"
+                                            bind="genericCode">
+                                            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{ row.genericCodeDisplayName }}
+                                                </span>
+                                                <div *ngIf="editMode">
+                                                    <ng-template #rt let-r="result" let-t="term">
+                                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                                    </ng-template>
+                                                    <input #instance="ngbTypeahead"
+                                                        placeholder="{{translationService.translate('DrugGeneric.Title')}}"
+                                                        (focus)="focus$.next($event.target.value)"
+                                                        [formControl]="fControl"
+                                                        (click)="click$.next($event.target.value)" type="text"
+                                                        class="form-control" id="drugGenericId" [ngbTypeahead]="search"
+                                                        [(ngModel)]="row.genericCode"
+                                                        (selectItem)="onDrugGenericIdSelection($event,row)"
+                                                        [inputFormatter]="formatter" [resultTemplate]="rt"
+                                                        maxlength="500" />
+                                                    <div *ngIf="itemadddrugformGroup.controls['DrugGenericId'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+
+                                        <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineWidth"
+                                            column-title="DrugGeneric.Strength"
+                                            [fControl]="itemadddrugformGroup.controls['Strength']" bind="strength">
+                                            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{row.strength}} </span>
+                                                <div *ngIf="editMode">
+                                                    <input *ngIf="editMode" class="form-control" type="number" min="1"
+                                                        value="1" [(ngModel)]="row.strength" [formControl]="fControl"
+                                                        name="row_strength" [formControl]="fControl">
+                                                    <div *ngIf="itemadddrugformGroup.controls['Strength'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+
+                                        <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineWidth"
+                                            [fControl]="itemadddrugformGroup.controls['UOM']"
+                                            column-title="DrugGeneric.UOM" bind="strengthUom">
+                                            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{row.strengthUomDisplayName}} </span>
+                                                <div *ngIf="editMode">
+
+                                                    <ng-template #rt let-r="result" let-t="term">
+                                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                                    </ng-template>
+                                                    <input #instance="ngbTypeahead" placeholder="{{
+            translationService.translate('DrugGeneric.UOM')
+          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                                                        class="form-control" id="DrugGenericUOM"
+                                                        [ngbTypeahead]="searchUOM" [formControl]="fControl"
+                                                        [inputFormatter]="formatter" [(ngModel)]="row.strengthUom"
+                                                        [resultTemplate]="rt" [formControl]="fControl" maxlength="500"
+                                                        (selectItem)="onDrugGenericUOMSelection($event,row)" />
+                                                    <div *ngIf="itemadddrugformGroup.controls['UOM'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+                                    </gc-mat-inline-editable-table>
+                                </div>
+                            </div>
+                        </div>
+                        <!--   <div class="card-footer mt-10">
+                            <div class="form-row">
+                                <div class="col-md-12 align-right">
+                                    <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                                        <label translate> Common.Save</label>
+                                    </button>
+                                    <gc-general-cancel-button [formGroup]="itemadddrugformGroup" [label]="'Cancel'"
+                                        (onCancelSelect)="onBackClick()">
+                                    </gc-general-cancel-button>
+                                </div>
+                            </div>
+                        </div> -->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>

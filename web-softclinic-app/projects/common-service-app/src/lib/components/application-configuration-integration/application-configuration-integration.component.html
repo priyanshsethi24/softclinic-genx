@@ -1,0 +1,317 @@
+<general-page-title heading="ApplicationConfigurationIntegration.Title" [formGroup]="formGroup">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <mat-accordion class="example-headers-align" [multi]="true">
+            <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header #panelH (click)="panelH._toggle()" header style="background: whitesmoke;">
+                    <mat-panel-title translate>
+                        ApplicationConfiguration.WebhookSetting
+                    </mat-panel-title>
+                    <button *ngIf="saveHidewb" class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                        (click)="save($event,'Webhook')">
+                        <label translate> Common.Save</label>
+                    </button>
+
+                    <button *ngIf="cancelHidewb" class="edit-button btn btn-secondary mr-2" type="submit"
+                        (click)="cancelButtonwb($event)">
+                        <label translate> ApplicationConfigurations.cancel</label>
+                    </button>
+                    <button *ngIf="!editHidewb" class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                        (click)="EditButtonwb($event)">
+                        <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                        <label translate> Common.Edit</label>
+                    </button>
+                </mat-expansion-panel-header>
+                <div [ngClass]="webhookSettingDetail?'disableDiv':null">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['url']" [fieldText]="'url'"
+                                        (onTextValueChange)="onTextValueChange($event)" [inputType]="'text'"
+                                        [lableinputmask]="'ApplicationConfiguration.Url'" name="IntegrationSetting_URL"
+                                        [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-status name="status" [formGroup]="formGroup"
+                                        (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                                    </gc-status>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['username']" [fieldText]="'userName'"
+                                        (onTextValueChange)="onTextValueChange($event)" [inputType]="'text'"
+                                        [lableinputmask]="'ApplicationConfiguration.UserName'"
+                                        name="IntegrationSetting_UserName" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['password']" [fieldText]="'Password'"
+                                        (onTextValueChange)="onTextValueChange($event)" [inputType]="'text'"
+                                        [lableinputmask]="'ApplicationConfiguration.Password'"
+                                        name="IntegrationSetting_Password" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textarea [fControl]="formGroup.controls['details']" [fieldText]="'Details'"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ApplicationConfiguration.Details'"
+                                        name="IntegrationSetting_Details" [isRequired]="false">
+                                    </gc-mat-textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header #pane2H (click)="pane2H._toggle()" header style="background: whitesmoke;">
+                    <mat-panel-title translate>
+                        ApplicationConfiguration.SMSGatewaySetting
+                    </mat-panel-title>
+                    <button *ngIf="saveHidesms" class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                        (click)="save($event,'SMS')">
+                        <label translate> Common.Save</label>
+                    </button>
+
+                    <button *ngIf="cancelHidesms" class="edit-button btn btn-secondary mr-2" type="submit"
+                        (click)="cancelButtonsms($event)">
+                        <label translate> ApplicationConfigurations.cancel</label>
+                    </button>
+                    <button *ngIf="!editHidesms" class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                        (click)="EditButtonsms($event)">
+                        <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                        <label translate> Common.Edit</label>
+                    </button>
+                </mat-expansion-panel-header>
+                <div [ngClass]="smsSettingDetail?'disableDiv':null">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8 col-sm-8 col-xl-6">
+                                <mat-radio-group #radiostyleGroup="matRadioGroup" name="matRadioGroupsms">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <mat-radio-button (change)="radioChange('SystemDefault','SMS')"
+                                                value="SystemDefault"
+                                                [checked]="itemsms?.communicationType == 'SystemDefault'">
+                                                <label class="form-details button-margin" translate>
+                                                    ApplicationConfiguration.SystemDefault
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-5">
+                                            <mat-radio-button (change)="radioChange('UserDefine','SMS')"
+                                                value="UserDefine"
+                                                [checked]="itemsms?.communicationType == 'UserDefine'">
+                                                <label class="form-details button-margin" translate>
+                                                    ApplicationConfiguration.UserDefine
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </div>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['smsurl']" [fieldText]="'url'"
+                                        [fieldValue]="itemsms?.url" (onTextValueChange)="onTextValueChangeSMS($event)"
+                                        [inputType]="'text'" [lableinputmask]="'ApplicationConfiguration.Url'"
+                                        name="IntegrationSetting_URL" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['apikey']" [fieldText]="'apiKey'"
+                                        [fieldValue]="itemsms?.apiKey"
+                                        (onTextValueChange)="onTextValueChangeSMS($event)" [inputType]="'text'"
+                                        [lableinputmask]="'ApplicationConfiguration.APIKey'"
+                                        name="IntegrationSetting_ApiKey" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header #pane3H (click)="pane3H._toggle()" header style="background: whitesmoke;">
+                    <mat-panel-title translate>
+                        ApplicationConfiguration.WhatsappSetting
+                    </mat-panel-title>
+                    <button *ngIf="saveHidewa" class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                        (click)="save($event,'WhatsApp')">
+                        <label translate> Common.Save</label>
+                    </button>
+
+                    <button *ngIf="cancelHidewa" class="edit-button btn btn-secondary mr-2" type="submit"
+                        (click)="cancelButtonwa($event)">
+                        <label translate> ApplicationConfigurations.cancel</label>
+                    </button>
+                    <button *ngIf="!editHidewa" class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                        (click)="EditButtonwa($event)">
+                        <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                        <label translate> Common.Edit</label>
+                    </button>
+                </mat-expansion-panel-header>
+                <div [ngClass]="waSettingDetail?'disableDiv':null">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8 col-sm-8 col-xl-6">
+                                <mat-radio-group #radiostyleGroup="matRadioGroup" name="matRadioGroupwa">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <mat-radio-button (change)="radioChange('SystemDefault','WhatsApp')"
+                                                value="SystemDefault"
+                                                [checked]="itemwh?.communicationType == 'SystemDefault'">
+                                                <label class="form-details button-margin" translate>
+                                                    ApplicationConfiguration.SystemDefault
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-5">
+                                            <mat-radio-button (change)="radioChange('UserDefine','WhatsApp')"
+                                                value="UserDefine"
+                                                [checked]="itemwh?.communicationType == 'UserDefine'">
+                                                <label class="form-details button-margin" translate>
+                                                    ApplicationConfiguration.UserDefine
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </div>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['waurl']" [fieldText]="'url'"
+                                        [fieldValue]="itemwh?.url" (onTextValueChange)="onTextValueChangewh($event)"
+                                        [inputType]="'text'" [lableinputmask]="'ApplicationConfiguration.Url'"
+                                        name="IntegrationSetting_URL" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['waapikey']" [fieldText]="'ApiKey'"
+                                        [fieldValue]="itemwh?.apiKey" (onTextValueChange)="onTextValueChangewh($event)"
+                                        [inputType]="'text'" [lableinputmask]="'ApplicationConfiguration.APIKey'"
+                                        name="IntegrationSetting_ApiKey" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['appid']" [fieldText]="'appId'"
+                                        [fieldValue]="itemwh?.appId" (onTextValueChange)="onTextValueChangewh($event)"
+                                        [inputType]="'text'" [lableinputmask]="'ApplicationConfiguration.AppID'"
+                                        name="IntegrationSetting_AppID" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header #pane4H (click)="pane4H._toggle()" header style="background: whitesmoke;">
+                    <mat-panel-title translate>
+                        ApplicationConfiguration.EmailSetting
+                    </mat-panel-title>
+                    <button *ngIf="saveHideemail" class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                        (click)="save($event,'Email')">
+                        <label translate> Common.Save</label>
+                    </button>
+
+                    <button *ngIf="cancelHideemail" class="edit-button btn btn-secondary mr-2" type="submit"
+                        (click)="cancelButtonemail($event)">
+                        <label translate> ApplicationConfigurations.cancel</label>
+                    </button>
+                    <button *ngIf="!editHideemail" class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                        (click)="EditButtonemail($event)">
+                        <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                        <label translate> Common.Edit</label>
+                    </button>
+                </mat-expansion-panel-header>
+                <div [ngClass]="emailSettingDetail?'disableDiv':null">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8 col-sm-8 col-xl-6">
+                                <mat-radio-group #radiostyleGroup="matRadioGroup" name="matRadioGroupemail">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <mat-radio-button (change)="radioChange('SystemDefault','Email')"
+                                                value="SystemDefault"
+                                                [checked]="itememail?.communicationType == 'SystemDefault'">
+                                                <label class="form-details button-margin" translate>
+                                                    ApplicationConfiguration.SystemDefault
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-5">
+                                            <mat-radio-button (change)="radioChange('UserDefine','Email')"
+                                                value="UserDefine"
+                                                [checked]="itememail?.communicationType == 'UserDefine'">
+                                                <label class="form-details button-margin" translate>
+                                                    ApplicationConfiguration.UserDefine
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </div>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['emailurl']" [fieldText]="'url'"
+                                        [fieldValue]="itememail?.url"
+                                        (onTextValueChange)="onTextValueChangeEmail($event)" [inputType]="'text'"
+                                        [lableinputmask]="'ApplicationConfiguration.Url'" name="IntegrationSetting_URL"
+                                        [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['emailapikey']"
+                                        [fieldText]="'ApiKey'" [fieldValue]="itememail?.apiKey"
+                                        (onTextValueChange)="onTextValueChangeEmail($event)" [inputType]="'text'"
+                                        [lableinputmask]="'ApplicationConfiguration.APIKey'"
+                                        name="IntegrationSetting_ApiKey" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+</div>

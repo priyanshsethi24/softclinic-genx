@@ -1,0 +1,777 @@
+<div>
+
+    <div class="row">
+
+        <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+            <gc-mat-select #filterType cssClass="form-control" [fControl]="formGroup.controls['filterType']"
+                [selected]="filtertype" [dataSource]="filterTypeData" [isRequired]="false"
+                (selectionChange)="onFilterValueChange($event)" value="id" title="displayName" name="name"
+                [showSelectOption]="true" [lableinputmask]="'MISReports.FilterType'">
+            </gc-mat-select>
+        </div>
+
+        <!-- 
+        <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+            <gc-mat-select #hospital cssClass="form-control" [dataSource]="facilityData" [selected]="item.facilityId"
+                (selectionChange)="selectChangehospital($event)" [fControl]="formGroup.controls['Hospital']" value="id"
+                title="name" [showSelectOption]="true" [lableinputmask]="'Facility.FacilityName'" [isRequired]="true">
+            </gc-mat-select>
+        </div> -->
+
+        <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+            <gc-mat-select #FacilityName [selected]="item.facilityId" value="id" title="displayName"
+                (selectionChange)="selectChangeHandler($event)" cssClass="form-control" [showSelectOption]=false
+                [fControl]="formGroup.controls['Hospital']" [lableinputmask]="'Facility.FacilityName'"
+                [isRequired]="true">
+            </gc-mat-select>
+        </div>
+
+        <!-- <div>
+            <button class="btn btn-primary mt-2 mr-1">
+                <label translate> AppointmentOutPatient.show</label>
+            </button>
+        </div> -->
+
+        <div class="dashboard-tile-wrapper">
+            <div class="dashboard-tile" (click)="openAppointmentDialog($event)">
+                <span class="tile-title">{{appointmentName}}</span>
+                <span class="tile-value">{{ appointmentCount || 0 }}</span>
+            </div>
+            <div class="dashboard-tile" (click)="openPatientDialog($event)">
+                <span class="tile-title">{{patinetName}}</span>
+                <span class="tile-value">{{ patienttCount || 0 }}</span>
+            </div>
+            <div class="dashboard-tile" (click)="openPharmacyDialog($event)">
+                <span class="tile-title">{{pharmacyName}}</span>
+                <span class="tile-value">{{ pharmacyCount || 0 }}</span>
+            </div>
+            <div class="dashboard-tile" (click)="openLaboratoryDialog($event)">
+                <span class="tile-title">{{laboratoryName}}</span>
+                <span class="tile-value">{{ laboratoryCount || 0 }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="col-md-12 col-sm-12 col-xl-3">
+        <a class="navbar-brand"
+            style="color: #295094;">{{translationService.translate('Common.AppointmentAnalytics')}}</a>
+    </div>
+</nav>
+
+
+<div class="dashboard">
+    <div class="row g-3" cdkDropList [cdkDropListData]="widgets" (cdkDropListDropped)="onDrop($event)"
+        cdkDropListOrientation="horizontal">
+        <div class="col-md-4" *ngFor="let widget of widgets; let i = index" cdkDrag [cdkDragData]="widget">
+            <div class="appTiles">
+
+                <!-- Patient Widget -->
+                <div *ngIf="widget === 'patient'">
+                    <div class="title-box">
+                        <h5 class="title-text">{{ PatientRegistrationName }}</h5>
+                        <i class="fi fi-bs-expand icon-style" *ngIf="hasChartData(patientchartStatus)"
+                            (click)="patientChartModalOpen(patientchartStatus,PatientRegistrationName)"></i>
+                    </div>
+                    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="patientStatuswiseSpinner"
+                        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                    <div *ngIf="!hasChartData(patientchartStatus)" class="no-data-message">
+                        <p>{{noDataMessage}}</p>
+                    </div>
+                    <div *ngIf="hasChartData(patientchartStatus)">
+                        <ngx-charts-bar-vertical-2d [view]="[chartWidth, chartHeight]" [scheme]="barChartColorScheme"
+                            [results]="patientchartStatus" [legend]="showLegend" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                            [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [legendTitle]="legendTitle"
+                            [legendPosition]="legendPosition" [barPadding]="barPadding" [groupPadding]="groupPadding"
+                            (select)="onChartSelectPatientDetail($event)">
+                        </ngx-charts-bar-vertical-2d>
+                    </div>
+                </div>
+
+                <!-- Pharmacy Widget -->
+                <div *ngIf="widget === 'pharmacy'">
+                    <div class="title-box">
+                        <h5 class="title-text">{{ PharmacyNamechart }}</h5>
+                        <i class="fi fi-bs-expand icon-style" *ngIf="hasChartData(pharmacychartdata)"
+                            (click)="pharmacyAnalyticsModalOpen(pharmacychartdata,PharmacyNamechart)"></i>
+                    </div>
+                    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="Pharmacy&LaboratorySpinner"
+                        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                    <div *ngIf="!hasChartData(pharmacychartdata)" class="no-data-message">
+                        <p>{{noDataMessage}}</p>
+                    </div>
+                    <div *ngIf="hasChartData(pharmacychartdata)">
+                        <ngx-charts-bar-vertical-2d [view]="[chartWidth, chartHeight]" [scheme]="barChartColorScheme"
+                            [results]="pharmacychartdata" [legend]="showLegend" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                            [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [legendTitle]="legendTitle"
+                            [legendPosition]="legendPosition" [barPadding]="barPadding" [groupPadding]="groupPadding"
+                            (select)="onChartSelectPharmacyDetail($event)">
+                        </ngx-charts-bar-vertical-2d>
+                    </div>
+                </div>
+
+                <!-- Laboratory Widget -->
+                <div *ngIf="widget === 'laboratory'">
+                    <div class="title-box">
+                        <h5 class="title-text">{{ laboratoryNamechart }}</h5>
+                        <i class="fi fi-bs-expand icon-style" *ngIf="hasChartData(LaboratoryChartdata)"
+                            (click)="investigationAnalyticsModalOpen(LaboratoryChartdata,laboratoryNamechart)"></i>
+                    </div>
+                    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="laboratorySpinner"
+                        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                    <div *ngIf="!hasChartData(LaboratoryChartdata)" class="no-data-message">
+                        <p>{{noDataMessage}}</p>
+                    </div>
+                    <div *ngIf="hasChartData(LaboratoryChartdata)">
+                        <ngx-charts-bar-vertical-2d [view]="[chartWidth, chartHeight]" [scheme]="barChartColorScheme"
+                            [results]="LaboratoryChartdata" [legend]="showLegend" [xAxis]="showXAxis"
+                            [yAxis]="showYAxis" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel"
+                            [legendTitle]="legendTitle" [legendPosition]="legendPosition" [barPadding]="barPadding"
+                            [groupPadding]="groupPadding" (select)="onChartSelectInvestigationDetail($event)">
+                        </ngx-charts-bar-vertical-2d>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="dashboard">
+    <svg style="position: absolute; width: 0; height: 0;">
+        <defs>
+            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="6" dy="6" stdDeviation="3" flood-color="rgba(34, 33, 33, .6)" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="row" cdkDropList [cdkDropListData]="row2Widgets" (cdkDropListDropped)="onDropRow2($event)"
+        cdkDropListOrientation="horizontal">
+        <div class="col-md-4" *ngFor="let widget of row2Widgets; let i = index" cdkDrag [cdkDragData]="widget">
+
+
+            <div *ngIf="widget === 'doctors'" class="appTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{ Top5DoctorsName }}</h5>
+                    <i class="fi fi-bs-expand icon-style" *ngIf="appointmentbyDoctor?.length > 0"
+                        (click)="doctorModalOpen(appointmentbyDoctor,Top5DoctorsName)"></i>
+                </div>
+                <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="doctorwiseAppointmentSpinner"
+                    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                <div *ngIf="appointmentbyDoctor?.length === 0" class="no-data-message">
+                    <p>{{noDataMessage}}</p>
+                </div>
+                <div class="pie-chart-container" *ngIf="appointmentbyDoctor?.length > 0;">
+                    <ngx-charts-pie-chart class="pie-chart" [view]="view" [scheme]="barChartColorScheme"
+                        [results]="appointmentbyDoctor" [legendTitle]="legendTitle" [legend]="showLegend"
+                        [legendPosition]="legendPosition" (select)="onChartSelectTop5Doctors($event)">
+                    </ngx-charts-pie-chart>
+                </div>
+            </div>
+
+            <div *ngIf="widget === 'status'" class="appTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{ AppointmentStatusName }}</h5>
+                    <i class="fi fi-bs-expand icon-style" *ngIf="appointmentbyStatus?.length > 0"
+                        (click)="appoinmentStatusModalOpen(appointmentbyStatus,AppointmentStatusName)"></i>
+                </div>
+                <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="appointmentStatuswiseSpinner"
+                    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                <div *ngIf="appointmentbyStatus?.length === 0" class="no-data-message">
+                    <p>{{noDataMessage}}</p>
+                </div>
+                <div class="pie-chart-container" *ngIf="appointmentbyStatus?.length > 0">
+                    <ngx-charts-pie-chart class="pie-chart" [view]="view" [scheme]="pieChartColorScheme"
+                        [legend]="showLegend" [results]="appointmentbyStatus" [legendTitle]="legendTitle"
+                        [legendPosition]="legendPosition" (select)="onChartSelectAppointmentStatus($event)">
+                    </ngx-charts-pie-chart>
+                </div>
+            </div>
+
+            <div *ngIf="widget === 'reffereddoctors'" class="appTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{ RefferalsName }}</h5>
+                    <i class="fi fi-bs-expand icon-style" *ngIf="RefferelsData?.length > 0"
+                        (click)="referalModalOpen(RefferelsData,RefferalsName)"></i>
+                </div>
+                <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="reffereddoctorsSpinner"
+                    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                <div *ngIf="RefferelsData?.length === 0" class="no-data-message">
+                    <p>{{noDataMessage}}</p>
+                </div>
+                <div class="pie-chart-container" *ngIf="RefferelsData?.length > 0;">
+                    <ngx-charts-pie-chart class="pie-chart" [view]="view" [scheme]="pieChartColorScheme"
+                        [results]="RefferelsData" [legendTitle]="legendTitle" [legend]="showLegend"
+                        [legendPosition]="legendPosition" (select)="onChartSelectRefferal($event)">
+                    </ngx-charts-pie-chart>
+                </div>
+                <div class="radio-buttons-container" style="margin-top: -8px;">
+                    <label><input type="radio" name="referralType" value="ReferredbyHospital"
+                            (change)="onReferralTypeChange('ReferredbyHospital')" checked> Hospital</label>
+                    <label><input type="radio" name="referralType" value="ReferredbyDoctor"
+                            (change)="onReferralTypeChange('ReferredbyDoctor')"> Doctor</label>
+                    <label><input type="radio" name="referralType" value="ReferredbyOther"
+                            (change)="onReferralTypeChange('ReferredbyOther')"> Other</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="dashboard">
+    <div class="row" cdkDropList [cdkDropListData]="row3Widgets" (cdkDropListDropped)="onDropRow3($event)"
+        cdkDropListOrientation="horizontal">
+        <div class="col-md-4" *ngFor="let widget of row3Widgets; let i = index" cdkDrag [cdkDragData]="widget">
+
+            <div *ngIf="widget === 'booked'" class="appTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{ BookedAppointmentsName }}</h5>
+                    <i class="fi fi-bs-expand icon-style" *ngIf="hasChartData(bookedAppointmentsData)"
+                        (click)="bookedAppoinmentModalOpen(bookedAppointmentsData,BookedAppointmentsName)"></i>
+                </div>
+                <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="bookedAppointmentsSpinner"
+                    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                <div *ngIf="!hasChartData(bookedAppointmentsData)" class="no-data-message">
+                    <p>{{noDataMessage}}</p>
+                </div>
+                <div *ngIf="hasChartData(bookedAppointmentsData)">
+                    <ngx-charts-bar-vertical-2d [view]="[chartWidth, chartHeight]" [scheme]="barChartColorScheme"
+                        [results]="bookedAppointmentsData" [legend]="showLegend" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                        [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [legendTitle]="legendTitle"
+                        [legendPosition]="legendPosition" [barPadding]="barPadding" [groupPadding]="groupPadding"
+                        (select)="onChartSelectBookAppointment1($event)">
+                    </ngx-charts-bar-vertical-2d>
+                </div>
+            </div>
+
+            <div *ngIf="widget === 'admission'" class="appTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{ AdmissionandDischargeName }}</h5>
+                    <i class="fi fi-bs-expand icon-style" *ngIf="hasChartData(admissionDischargedata)"
+                        (click)="addmissionModalOpen(admissionDischargedata,AdmissionandDischargeName)"></i>
+                </div>
+                <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="addmissionSpinner"
+                    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+                <div *ngIf="!hasChartData(admissionDischargedata)" class="no-data-message">
+                    <p>{{noDataMessage}}</p>
+                </div>
+                <div *ngIf="hasChartData(admissionDischargedata)">
+                    <ngx-charts-bar-vertical-2d [view]="[chartWidth, chartHeight]" [scheme]="barChartColorScheme"
+                        [results]="admissionDischargedata" [legend]="showLegend" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                        [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [legendTitle]="legendTitle"
+                        [legendPosition]="legendPosition" [barPadding]="barPadding" [groupPadding]="groupPadding"
+                        (select)="onChartSelectadmissionDischargedata($event)">
+                    </ngx-charts-bar-vertical-2d>
+                </div>
+            </div>
+
+            <div *ngIf="widget === 'collection'" class="textTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{loadIPCollectionName}}</h5>
+                </div>
+                <div class="ip-widget-layout">
+                    <div class="ip-top-row">
+                        <div class="widget"
+                            (click)="OpenIPDepositDetails('',translationService.translate('Laboratory.TotalDeposit'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.TotalDeposit')}}</span>
+                            <span class="widget-value">{{totalIPDipositesCount || 0}}</span>
+                        </div>
+                        <div class="widget"
+                            (click)="OpenIPRefundDetails('',translationService.translate('Laboratory.TotalIPRefund'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.TotalIPRefund')}}</span>
+                            <span class="widget-value">{{totalIPRefundsCount || 0}}</span>
+                        </div>
+                    </div>
+                    <div class="ip-bottom-row">
+                        <div class="widget aligned-left"
+                            (click)="OpenIPRefundDetails('',translationService.translate('Laboratory.TotalIPReceipts'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.TotalIPReceipts')}}</span>
+                            <span class="widget-value">{{ totalIPRecepitsCount || 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="dashboard">
+    <div class="row" cdkDropList [cdkDropListData]="row4Widgets" (cdkDropListDropped)="onDropRow4($event)"
+        cdkDropListOrientation="horizontal">
+        <div class="col-md-4" *ngFor="let widget of row4Widgets; let i = index" cdkDrag [cdkDragData]="widget">
+
+            <div *ngIf="widget === 'bill'" class="textTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{loadIPBillDetailsName}}</h5>
+                </div>
+                <div class="ip-widget-layout">
+                    <div class="ip-top-row">
+                        <div class="widget"
+                            (click)="OpenIPBillCountDetails('',translationService.translate('Laboratory.BillCount'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.BillCount')}}</span>
+                            <span class="widget-value">{{totalBillCount || 0}}</span>
+                        </div>
+                        <div class="widget"
+                            (click)="OpenIPBillTotalDetails('TotalBillAmount',translationService.translate('Laboratory.BillAmount'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.BillAmount')}}</span>
+                            <span class="widget-value">{{totalBillAmountCount || 0}}</span>
+                        </div>
+                    </div>
+                    <div class="ip-bottom-row">
+                        <div class="widget aligned-left"
+                            (click)="OpenIPReceiptsDetails('',translationService.translate('Laboratory.Sattled'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.Sattled')}}</span>
+                            <span class="widget-value">{{ totalBillSattled || 0 }}</span>
+                        </div>
+                        <div class="widget aligned-left"
+                            (click)="OpenIPReceiptsDetails('',translationService.translate('Laboratory.UnSattled'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.UnSattled')}}</span>
+                            <span class="widget-value">{{totalBillUnSattled || 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="widget === 'oplab'" class="textTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{loadOPandLabCollectionName}}</h5>
+                </div>
+                <div class="ip-widget-layout">
+                    <div class="ip-top-row">
+                        <div class="widget"
+                            (click)="OpenOPReceiptsDetails('OUTPATIENT,LABORATORY',translationService.translate('Laboratory.OPReceipts'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.OPReceipts')}}</span>
+                            <span class="widget-value">{{totalOPRecepitsCount || 0}}</span>
+                        </div>
+                        <div class="widget"
+                            (click)="OpenOPDepositDetails('OUTPATIENT',translationService.translate('Laboratory.OPDeposit'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.OPDeposit')}}</span>
+                            <span class="widget-value">{{totalOPDipositesCount || 0}}</span>
+                        </div>
+                    </div>
+                    <div class="ip-bottom-row">
+                        <div class="widget aligned-left"
+                            (click)="OpenIPReceiptsDetails('',translationService.translate('Laboratory.OPRefund'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.OPRefund')}}</span>
+                            <span class="widget-value">{{ totalIPRecepitsCount || 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="widget === 'pharmacy'" class="textTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{loadPharmacyIPandOPName}}</h5>
+                </div>
+                <div class="ip-widget-layout">
+                    <div class="ip-top-row">
+                        <div class="widget"
+                            (click)="OpenIPPharmacyCountDetails($event,'',translationService.translate('Laboratory.PharmacyIPcount'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.PharmacyIPcount')}}</span>
+                            <span class="widget-value">{{PharmacyIPCount || 0}}</span>
+                        </div>
+                        <div class="widget"
+                            (click)="OpenIPPharmacyAmountDetails($event,'',translationService.translate('Laboratory.PharmacyIPAmount'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.PharmacyIPAmount')}}</span>
+                            <span class="widget-value">{{PharmacyIPAmount || 0}}</span>
+                        </div>
+                    </div>
+                    <div class="ip-bottom-row">
+                        <div class="widget aligned-left"
+                            (click)="OpenOPPharmacyCountDetails($event,'OUTPATIENT', translationService.translate('Laboratory.PharmacyOPcount'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.PharmacyOPcount')}}</span>
+                            <span class="widget-value">{{ PharmacyOPcount || 0 }}</span>
+                        </div>
+                        <div class="widget aligned-left"
+                            (click)="OpenOPPharmacyAmountDetails($event,'OUTPATIENT', translationService.translate('Laboratory.PharmacyOPAmount'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.PharmacyOPAmount')}}</span>
+                            <span class="widget-value">{{ PharmacyOPAmount || 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<div class="dashboard">
+    <div class="row" cdkDropList [cdkDropListData]="row5Widgets" (cdkDropListDropped)="onDropRow5($event)"
+        cdkDropListOrientation="horizontal">
+        <div class="col-md-4" *ngFor="let widget of row5Widgets; let i = index" cdkDrag [cdkDragData]="widget">
+
+            <div *ngIf="widget === 'inventory'" class="textTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{loadInventoryName}}</h5>
+                </div>
+                <div class="ip-widget-layout">
+                    <div class="ip-top-row">
+                        <div class="widget"
+                            (click)="OpenPurchaseAmountDetails($event,'',translationService.translate('Laboratory.PurchaseCount'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.PurchaseCount')}}</span>
+                            <span class="widget-value">{{PurchaseOrderCount || 0}}</span>
+                        </div>
+                        <div class="widget"
+                            (click)="OpenPurchaseAmountDetails($event,'',translationService.translate('Laboratory.PurchaseAmount'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.PurchaseAmount')}}</span>
+                            <span class="widget-value">{{PurchaseOrderAmount || 0}}</span>
+                        </div>
+                    </div>
+                    <div class="ip-bottom-row">
+                        <div class="widget aligned-left"
+                            (click)="OpenGRNAmountDetails($event,translationService.translate('Laboratory.GRNCount'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.GRNCount')}}</span>
+                            <span class="widget-value">{{ GRNCount || 0 }}</span>
+                        </div>
+                        <div class="widget aligned-left"
+                            (click)="OpenGRNAmountDetails($event,translationService.translate('Laboratory.GRNAmount'))">
+                            <span class="widget-title">{{translationService.translate('Laboratory.GRNAmount')}}</span>
+                            <span class="widget-value">{{ GRNAmount || 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="widget === 'bed'" class="textTiles">
+                <div class="title-box">
+                    <h5 class="title-text">{{loadBedAndAdmitted}}</h5>
+                </div>
+                <div class="ip-widget-layout">
+                    <div class="ip-top-row">
+                        <div class="widget" (click)="OpenTatalBedDetails($event)">
+                            <span class="widget-title">{{translationService.translate('Laboratory.TotalBed')}}</span>
+                            <span class="widget-value">{{totalBedCount || 0}}</span>
+                        </div>
+                        <div class="widget"
+                            (click)="onDischarge('TotalDischarge',translationService.translate('Laboratory.TotalDischarge'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.TotalDischarge')}}</span>
+                            <span class="widget-value">{{totalDischargeCount || 0}}</span>
+                        </div>
+                    </div>
+                    <div class="ip-bottom-row">
+                        <div class="widget aligned-left"
+                            (click)="onChartadmissionDischargedata('',translationService.translate('Laboratory.TotalAdmitted'))">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.TotalAdmitted')}}</span>
+                            <span class="widget-value">{{ totalAdmittedCount || 0 }}</span>
+                        </div>
+                        <div class="widget aligned-left">
+                            <span
+                                class="widget-title">{{translationService.translate('Laboratory.Totalmaintenance')}}</span>
+                            <span class="widget-value">{{ 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #appointmentmodelcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Appointment.AppointmentCount</label>
+
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-appointment-detail [fromDate]="fromDate" [toDate]="toDate" [facilityId]="item.facilityId"
+                [appointmentCount]="appointmentCount" [timezoneData]="timezoneData"
+                [convertToTimeZone]="convertToTimeZone">
+            </widget-appointment-detail>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #patientmodalctn let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Patient.Patient</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar>
+            <widget-patient-detail [fromDate]="fromDate" [toDate]="toDate" [patientCount]="patienttCount"
+                [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-patient-detail>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #pharmacymodalctn let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Laboratory.Pharmacy</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-pharmacydetail [fromDate]="fromDate" [toDate]="toDate" [pharmacyCount]="pharmacyCount"
+                [serviceGroupName]="servicegroupname" [timezoneData]="timezoneData"
+                [convertToTimeZone]="convertToTimeZone">
+            </widget-pharmacydetail>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #laboratorymodalctn let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Laboratory.Laboratory</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-laboratory [fromDate]="fromDate" [toDate]="toDate" [serviceGroupName]="servicegroupname"
+                [laboratoryCount]="laboratoryCount" [timezoneData]="timezoneData"
+                [convertToTimeZone]="convertToTimeZone">
+            </widget-laboratory>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #bookedappointmentmodalctn let-modalContext=" modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Laboratory.BookAppointment</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-book-appointmentdetail [fromDate]="fromDate" [toDate]="toDate" [servicegroupname]="servicegroupname"
+                [facilityId]="item.facilityId" [selectedDoctorValue]="selectedDoctorValue" [timezoneData]="timezoneData"
+                [convertToTimeZone]="convertToTimeZone">
+            </widget-book-appointmentdetail>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #top5doctorsdeteailsmodalctn let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Laboratory.Top5Doctors</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-top5doctorsdetails [fromDate]="fromDate" [toDate]="toDate" [doctorId]="doctorId"
+                [selectedDoctorValue]="selectedDoctorValue" [facilityId]="item.facilityId" [timezoneData]="timezoneData"
+                [convertToTimeZone]="convertToTimeZone">
+            </widget-top5doctorsdetails>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+
+<ng-template #refaraldeteailsmodalctn let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Laboratory.Top5Doctors</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-appoiment-referal-details [fromDate]="fromDate" [toDate]="toDate" [refferedId]="refferedId"
+                [facilityId]="item.facilityId" [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-appoiment-referal-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #admissionDischargedatactn let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-admission-discharge-details [fromDate]="fromDate" [toDate]="toDate"
+                [serviceGroupName]="servicegroupname" [selecteddischargeValue]="selecteddischargeValue"
+                [facilityId]="item.facilityId" [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-admission-discharge-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalbeddetailscnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Laboratory.TotalBed</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-bed-details [facilityId]="item.facilityId">
+            </widget-bed-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPOPDepositcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <!--  <label class="modal-title" translate>Laboratory.TotalDeposit</label> -->
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-ipopdeposit-details [VisitType]="VisitType" [fromDate]="fromDate" [toDate]="toDate"
+                [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-ipopdeposit-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPOPRefundcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <!--  <label class="modal-title" translate>Laboratory.TotalIPRefund</label> -->
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-ipoprefund-details [VisitType]="VisitType" [timezoneData]="timezoneData"
+                [convertToTimeZone]="convertToTimeZone">
+            </widget-ipoprefund-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPOPReceiptscnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-ipopreceiptsdatils [fromDate]="fromDate" [toDate]="toDate" [VisitType]="VisitType"
+                [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-ipopreceiptsdatils>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPBillCountscnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-ipbillcountdetails [fromDate]="fromDate" [toDate]="toDate" [VisitType]="VisitType"
+                [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-ipbillcountdetails>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPUnsetlledcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-ipunsettled [fromDate]="fromDate" [toDate]="toDate" [VisitType]="VisitType">
+            </widget-ipunsettled>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPPharmacycnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-pharmacy-ipopcount-details [VisitType]="VisitType" [FacilityId]="item.facilityId">
+            </widget-pharmacy-ipopcount-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPPharmacyAmountcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-pharmacy-ipopamount-details [VisitType]="VisitType" [FacilityId]="item.facilityId">
+            </widget-pharmacy-ipopamount-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPPurchaseAmountcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-purchase-amount-details [fromDate]="fromDate" [toDate]="toDate" [FacilityId]="item.facilityId"
+                [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-purchase-amount-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+<ng-template #totalIPGRNAmountcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{servicegroupTitle}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <widget-grnamountt-details [fromDate]="fromDate" [toDate]="toDate" [FacilityId]="item.facilityId"
+                [timezoneData]="timezoneData" [convertToTimeZone]="convertToTimeZone">
+            </widget-grnamountt-details>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

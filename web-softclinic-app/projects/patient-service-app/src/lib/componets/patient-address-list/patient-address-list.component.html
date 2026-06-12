@@ -1,0 +1,37 @@
+<!-- (click)="addAddressOnClick(modalContentAddress)" -->
+<button type="button" class="btn btn-primary" (click)="addAddressOnClick(modalContentAddress)">
+    <label translate>PatientOrder.AddAddress</label>
+</button>
+
+<gc-mat-table #listTable [showLinkColumn]="true" [showActionColumn]="false" (onItemSelected)="onAddressSelect($event)"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.HouseNumber" bind="encryptedAddressOne" orderBy="gender" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="EmployeeContact.Street" bind="encryptedAddressTwo" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Location" bind="encryptedAddressThree" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Country" bind="countryName" orderBy="country" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="EmployeeContact.StateName" bind="stateName" orderBy="state" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.City" bind="cityName" orderBy="gender" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="EmployeeContact.PIN" bind="pincode" [visible]=true>
+        <!-- [isDetailColumn]=true -->
+        <!-- detailColumnClass="col-md-2" -->
+    </gc-text-column>
+</gc-mat-table>
+
+<ng-template #modalContentAddress let-close="close" let-d="dismiss">
+    <div class="modal-header">
+        <h5 class="modal-title">Add New Address</h5>
+        <button type="button" class="close close-ap-cross" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <psa-contactdetails [item]="PatientAddressDetail" [submitted]="submitted" (CallBackOnSave)="closeModal($event)">
+    </psa-contactdetails>
+
+</ng-template>

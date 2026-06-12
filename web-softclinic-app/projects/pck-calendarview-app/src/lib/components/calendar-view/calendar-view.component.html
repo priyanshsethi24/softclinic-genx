@@ -1,0 +1,279 @@
+<mat-menu #samplemenu="matMenu">
+    <ng-template matMenuContent let-item="item">
+        <button class="mat-menu-item" (click)="editAppointmentEvent($event,item)"
+            translate>calendarview.EDITAPPOINTMENT</button>
+        <button class="mat-menu-item" (click)="rescheduleAppointmentEvent($event,item)"
+            translate>calendarview.RESCHEDULE</button>
+        <button class="mat-menu-item" (click)="cancelAppointmentEvent($event,item)"
+            translate>calendarview.CANCELAPPOINTMENT</button>
+        <button *ngIf="item.eventstatus == 'CONSULTATIONINPROGRESS'" class="mat-menu-item" id="consStart"
+            [disabled]="item.color.secondary==='#FFA2A6' ? true : false" (click)="onSoapNotesClick($event,item)"
+            translate>calendarview.ContinueConsultation
+        </button>
+        <button *ngIf="item.eventstatus == 'CONSULTATIONCOMPLETED' || item.eventstatus == 'VISITCLOSED'; else "
+            class="mat-menu-item" id="consStart" [disabled]="item.color.secondary==='#FFA2A6' ? true : false"
+            (click)="onSoapNotesClick($event,item)" translate>calendarview.ViewConsultation
+        </button>
+        <button *ngIf="item.eventstatus == 'BOOKED'" class="mat-menu-item" id="consStart"
+            [disabled]="item.color.secondary==='#FFA2A6' ? true : false" (click)="onSoapNotesClick($event,item)"
+            translate>calendarview.STARTCONSULTANTAION
+        </button>
+        <button class="mat-menu-item" [disabled]="item.color.secondary==='#FFA2A6' ? true : false"
+            (click)="onBillingClick($event,item)" translate>calendarview.BILLING</button>
+    </ng-template>
+</mat-menu>
+
+<ng-template #dayEventTemplate let-dayEvent="dayEvent" let-tooltipPlacement="tooltipPlacement"
+    let-eventClicked="eventClicked">
+    <div class="cal-event" [style.backgroundColor]="dayEvent.event.color?.secondary"
+        [style.borderColor]="dayEvent.event.color?.primary" [style.color]="dayEvent.event.color?.textcolor"
+        [class.cal-starts-within-day]="!dayEvent.startsBeforeDay" [class.cal-ends-within-day]="!dayEvent.endsAfterDay"
+        [ngClass]="dayEvent.event?.cssClass" [mwlCalendarTooltip]="true" [tooltipEvent]="dayEvent"
+        [tooltipTemplate]="cellTooltipTemplate" [tooltipPlacement]="tooltipPlacement"
+        [matMenuTriggerFor]="dayEvent.event.color?.secondary==='#CC0000'? '' : samplemenu"
+        [matMenuTriggerData]="{item:dayEvent.event}">
+        <mwl-calendar-event-title [event]="dayEvent.event" view="day" (click)="eventClicked.emit()">
+        </mwl-calendar-event-title>
+        <mwl-calendar-event-actions [event]="dayEvent.event"></mwl-calendar-event-actions>
+    </div>
+</ng-template>
+<ng-template #weekEventTemplate let-weekEvent="weekEvent" let-tooltipPlacement="tooltipPlacement"
+    let-eventClicked="eventClicked">
+    <div class="cal-event" [style.backgroundColor]="weekEvent.event.color?.secondary"
+        [style.borderColor]="weekEvent.event.color?.primary" [style.color]="weekEvent.event.color?.textcolor"
+        [class.cal-starts-within-day]="!weekEvent.startsBeforeDay" [class.cal-ends-within-day]="!weekEvent.endsAfterDay"
+        [ngClass]="weekEvent.event?.cssClass" [mwlCalendarTooltip]="true" [tooltipEvent]="weekEvent"
+        [tooltipTemplate]="cellTooltipTemplate" [tooltipPlacement]="tooltipPlacement"
+        [tooltipPlacement]="tooltipPlacement"
+        [matMenuTriggerFor]="weekEvent.event.color?.secondary==='#CC0000'? '' : samplemenu"
+        [matMenuTriggerData]="{item:weekEvent.event}">
+        <mwl-calendar-event-title [event]="weekEvent.event" view="week" (click)="eventClicked.emit()">
+        </mwl-calendar-event-title>
+        <mwl-calendar-event-actions [event]="weekEvent.event"></mwl-calendar-event-actions>
+    </div>
+</ng-template>
+<ng-template #cellTooltipTemplate let-event="event">
+    <div class="cal-tooltip">
+        <div class="cal-tooltip-arrow"></div>
+        <div class="cal-tooltip-inner" [style.backgroundColor]="event.event.color?.secondary"
+            [style.borderColor]="event.event.color?.secondary" [style.color]="event.event.color?.textcolor">
+            {{event.event.title }}
+        </div>
+    </div>
+</ng-template>
+
+<div class="form-row custom-form appointment-custom-form" *ngIf="!dashboard">
+
+    <div class="col-sm-12 col-12 col-md-12 col-lg-2">
+        <div class="bg-color-blue mt-nine">
+            <label class="text-center " *ngIf="doctorName!=''"><label translate>
+                    AppointmentCalendar.CalendarFor </label>
+                {{doctorName}} </label>
+            <label class="text-center " *ngIf="doctorName==''" translate>
+                AppointmentCalendar.Calendar </label>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-12 col-md-12 col-lg-6">
+        <div class="form-inline ">
+            <div class="col-sm-12 col-12 col-md-12 col-lg-9 padding-0">
+                <div class="form-group">
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-4 date-control custom-control-date">
+                        <gc-mask-date-input #DateControlCalenderDate [inputvalue]="viewDate"
+                            [fControl]="formGroup.controls['viewDate']"
+                            (onDateValueChange)="onDateChange($event,'viewDate')"
+                            (blur)="IsValidDate(viewDate,'viewDate')">
+                        </gc-mask-date-input>
+                        <div *ngIf="formGroup.controls['viewDate'].errors" class="invalid-feedback showerror">
+                            <div *ngIf="formGroup.controls['viewDate'].errors.incorrect">
+                                <label translate>Common.InvalideDate</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-3">
+                        <div class="arrow-wrpaer">
+                            <div class="btn  arrow-left" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+                                (viewDateChange)="closeOpenMonthViewDay()" [daysInWeek]="daysCount">
+                                <label translate>Common.Previous</label>
+                            </div>
+                            <div class="btn  arrow-right" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+                                (viewDateChange)="closeOpenMonthViewDay()" [daysInWeek]="daysCount">
+                                <label translate>Common.Next</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-5 set-view">
+                        <div class="btn btn-primary btn-tap" (click)="setView(CalendarView.Day)"
+                            [class.active]="view === CalendarView.Day">
+                            <label translate class="calType">Common.Day</label>
+                        </div>
+                        <div class="btn btn-primary btn-tap" (click)="setView(CalendarView.Week)"
+                            [class.active]="view === CalendarView.Week">
+                            <label translate class="calType">Common.Week</label>
+                        </div>
+                        <div class="btn btn-primary btn-tap" (click)="setView(CalendarView.Month)"
+                            [class.active]="view === CalendarView.Month">
+                            <label translate class="calType">Common.Month</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-12 col-md-12 col-lg-3">
+        <div class="form-inline">
+            <div class="col-sm-12 col-12 col-md-12 col-lg-12">
+                <div class=" row justify-content-end">
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-4 mt-2  position-relative custom-control-days"
+                        [style.visibility]="IsVisibility ? 'visible' : 'hidden'">
+                        <gc-mat-select [selected]="daysCount" value="id" title="name"
+                            (selectionChange)="dayCountChange($event)" cssClass="form-control form-control-top-header"
+                            [fControl]="formGroup.controls['Day']" [dataSource]="dayList"
+                            [lableinputmask]="'AppointmentCalendar.DaysCount'" name="AppointmentCalendar_DaysCount"
+                            [isRequired]="false" [canDisable]="IsDisabledDays">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-6 position-relative mt-3 ml-3">
+                        <!-- <mat-radio-group class="mrr" [(ngModel)]="showAllDayArea" #radioGroup="matRadioGroup"
+                            [ngModelOptions]="{ standalone: true }">
+                            <mat-radio-button [value]="true" (change)="OnShowAllDay()">
+                                <label translate>AppointmentCalendar.ShowAllDays</label>
+                            </mat-radio-button>
+                            <mat-radio-button [value]="false" (change)="OnShowWorkTime()">
+                                <label translate>AppointmentCalendar.ShowWorkTime</label>
+                            </mat-radio-button>
+                        </mat-radio-group> -->
+
+                        <div class="position-relatives witch">
+                            <bSwitch id="status" [ngModelOptions]="{ standalone: true }" [switch-size]="'small'"
+                                [switch-on-text]="translationServicefuc('AppointmentCalendar.ShowAllDays')"
+                                [switch-off-text]="translationServicefuc('AppointmentCalendar.ShowWorkTime')"
+                                [switch-on-color]="'success'" [switch-off-color]="'success'"
+                                [(ngModel)]="showAllDayArea" (changeState)="onShowSelection()"></bSwitch>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="form-row custom-form custom-dashboard" *ngIf="dashboard">
+    <div class="col-sm-12 col-12 col-md-12 col-lg-7">
+        <div class="form-inline ">
+            <div class="col-sm-12 col-12 col-md-12 col-lg-12 padding-0">
+                <div class="form-group">
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-4 date-control custom-control-date">
+                        <gc-mask-date-input #DateControlCalenderDate [inputvalue]="viewDate"
+                            [fControl]="formGroup.controls['viewDate']"
+                            (onDateValueChange)="onDateChange($event,'viewDate')"
+                            (blur)="IsValidDate(viewDate,'viewDate')">
+                        </gc-mask-date-input>
+                        <div *ngIf="formGroup.controls['viewDate'].errors" class="invalid-feedback showerror">
+                            <div *ngIf="formGroup.controls['viewDate'].errors.incorrect">
+                                <label translate>Common.InvalideDate</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-2">
+                        <div class="arrow-wrpaer">
+                            <div class="btn  arrow-left" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+                                (viewDateChange)="closeOpenMonthViewDay()" [daysInWeek]="daysCount">
+                                <label translate>Common.Previous</label>
+                            </div>
+                            <div class="btn  arrow-right" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+                                (viewDateChange)="closeOpenMonthViewDay()" [daysInWeek]="daysCount">
+                                <label translate>Common.Next</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12 set-view">
+                        <div class="btn btn-primary btn-tap" (click)="setView(CalendarView.Day)"
+                            [class.active]="view === CalendarView.Day">
+                            <label translate class="calType">Common.Day</label>
+                        </div>
+                        <div class="btn btn-primary btn-tap" (click)="setView(CalendarView.Week)"
+                            [class.active]="view === CalendarView.Week">
+                            <label translate class="calType">Common.Week</label>
+                        </div>
+                        <div class="btn btn-primary btn-tap" (click)="setView(CalendarView.Month)"
+                            [class.active]="view === CalendarView.Month">
+                            <label translate class="calType">Common.Month</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 col-12 col-md-12 col-lg-5 pl-0">
+        <div class="form-inline">
+            <div class="col-sm-12 col-12 col-md-12 col-lg-12">
+                <div class=" row justify-content-end">
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-4 mt-2  position-relative custom-control-days"
+                        [style.visibility]="IsVisibility ? 'visible' : 'hidden'">
+                        <gc-mat-select [selected]="daysCount" value="id" title="name"
+                            (selectionChange)="dayCountChange($event)" cssClass="form-control form-control-top-header"
+                            [fControl]="formGroup.controls['Day']" [dataSource]="dayList"
+                            [lableinputmask]="'AppointmentCalendar.DaysCount'" name="AppointmentCalendar_DaysCount"
+                            [isRequired]="false" [canDisable]="IsDisabledDays">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-sm-12 col-12 col-md-12 col-lg-8 position-relative mt-3 mat-calendra-row">
+                        <!-- <mat-radio-group class="mrr" [(ngModel)]="showAllDayArea" #radioGroup="matRadioGroup"
+                            [ngModelOptions]="{ standalone: true }">
+                            <mat-radio-button class="mr-2" [value]="true" (change)="OnShowAllDay()">
+                                <label translate>AppointmentCalendar.ShowAllDays</label>
+                            </mat-radio-button>
+                            <mat-radio-button [value]="false" (change)="OnShowWorkTime()">
+                                <label translate>AppointmentCalendar.ShowWorkTime</label>
+                            </mat-radio-button>
+                        </mat-radio-group> -->
+                        <div class="position-relative switch">
+                            <bSwitch id="status" [ngModelOptions]="{ standalone: true }" [switch-size]="'small'"
+                                [switch-on-text]="translationServicefuc('AppointmentCalendar.ShowAllDays')"
+                                [switch-off-text]="translationServicefuc('AppointmentCalendar.ShowWorkTime')"
+                                [switch-on-color]="'success'" [switch-off-color]="'success'"
+                                [(ngModel)]="showAllDayArea" (changeState)="onShowSelection()"></bSwitch>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="form-row" *ngIf="false">
+    <div class="col-md-12">
+        <div class="bg-color-blue my-five">
+            <label class="text-center" *ngIf="doctorName!=''"><label translate> AppointmentCalendar.CalendarFor </label>
+                {{doctorName}} </label>
+            <label class="text-center" *ngIf="doctorName==''" translate> AppointmentCalendar.Calendar </label>
+        </div>
+    </div>
+</div>
+
+<perfect-scrollbar [ngSwitch]="view" class="scroll-container" #scrollContainer>
+    <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
+        [refresh]="refresh" [activeDayIsOpen]="false" (dayClicked)="changeDay($event.day.date)" [locale]="locale"
+        [weekStartsOn]="weekStartsOn">
+    </mwl-calendar-month-view>
+    <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="events"
+        [refresh]="refresh" (dayHeaderClicked)="changeDay($event.day.date)" [daysInWeek]="daysCount"
+        [weekStartsOn]="weekStartsOn" (hourSegmentClicked)="handleEvent('Clicked', $event)"
+        [dayStartHour]="dayStartHour" [dayEndHour]="dayEndHour" [hourSegments]="hourSegments" [locale]="locale"
+        [eventTemplate]="weekEventTemplate" (beforeViewRender)="beforeWeekViewRender($event)">
+    </mwl-calendar-week-view>
+    <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events" [refresh]="refresh"
+        [eventTemplate]="weekEventTemplate" (hourSegmentClicked)="handleEvent('Clicked', $event)"
+        [dayStartHour]="dayStartHour" [dayEndHour]="dayEndHour" [hourSegments]="hourSegments" [locale]="locale"
+        (dayHeaderClicked)="changeDay($event.day.date)" (beforeViewRender)="beforeDayViewRender($event)">
+    </mwl-calendar-day-view>
+    <!-- <mwl-calendar-week-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events" [refresh]="refresh"
+        (hourSegmentClicked)="handleEvent('Clicked', $event)" [dayStartHour]="dayStartHour" [dayEndHour]="dayEndHour"
+        [weekStartsOn]="weekStartsOn" [hourSegments]="hourSegments" [locale]="locale" [daysInWeek]="weekcount"
+        (dayHeaderClicked)="changeDay($event.day.date)" (beforeViewRender)="beforeDayViewRender($event)">
+    </mwl-calendar-week-view> -->
+</perfect-scrollbar>

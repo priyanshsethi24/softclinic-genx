@@ -1,0 +1,63 @@
+<perfect-scrollbar class="h-78">
+  <div class="col-md-12 col-sm-12 col-xl-12 pb-2 d-flex justify-content-end" *ngIf="!FormAdd">
+    <button type="button" class="btn btn-add professional-btn" (click)="AddGroup()">
+      <mat-icon class="btn-icon">add</mat-icon>
+      <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+  </div>
+
+  <div class="col-sm-12 col-xl-12 d-flex formfield" *ngIf="FormAdd">
+    <div class="col-md-10 col-sm-12 col-xl-6 d-flex">
+      <div class="col-md-6 col-sm-6 col-xl-6 pt-3">
+        <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="staticMasterFG"
+          (statusChange)="onStatusChange($event)" [disbleForm]="false">
+        </gc-status>
+      </div>
+      <div class="col-md-6 col-sm-6 col-xl-6 pt-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="staticMasterFG.controls['value']" [fieldText]="'value'" [fieldValue]="item.value"
+            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'MachineType.Name'"
+            name="Common_ShortName" [isRequired]="true">
+          </gc-mat-textbox>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2 col-sm-12 col-xl-2 d-flex justify-content-end align-items-center">
+      <div class="position-relative form-group">
+        <button type="button" class="btn btn-add professional-btn mr-2" [disabled]="isSubmitted"
+          (click)="saveStaticMaster()">
+          <span class="font-weight-bold" translate>Common.Save</span>
+        </button>
+        <button class="btn btn-secondary" (click)="onCancelClick()">
+          <label translate> Common.Cancel</label>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-12 col-sm-12 col-xl-12" *ngIf="!FormAdd">
+    <gc-mat-table #listTable [showActionFilter]="true" [actionColumnsList]="actionColumns" [showPagination]="true"
+      [showActionColumn]="true" (onFilterSelected)="onFilterSelect($event)"
+      tableMaxHeight="{{ FormAdd ? 'calc(100vh - 340px)' : 'calc(100vh - 250px)' }}" [listName]="tableListName">
+      <gc-text-column column-title="Common.Code" bind="code" [visible]=true [isDefaultColumn]="true" orderBy="code"
+        isFilterAllowed="true" columnWidth="100px">
+      </gc-text-column>
+      <gc-text-column column-title="Common.Name" bind="value" [visible]=true [isDefaultColumn]="true" orderBy="value"
+        isFilterAllowed="true" columnWidth="150px">
+      </gc-text-column>
+      <gc-text-column column-title="Common.Status" bind="status" [visible]=true [isDefaultColumn]="true"
+        orderBy="status" isFilterAllowed="false" columnWidth="100px">
+      </gc-text-column>
+    </gc-mat-table>
+  </div>
+</perfect-scrollbar>
+
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3">
+      <button class="btn text-white mr-2 cancelButton" type="button" (click)="onBackClick()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

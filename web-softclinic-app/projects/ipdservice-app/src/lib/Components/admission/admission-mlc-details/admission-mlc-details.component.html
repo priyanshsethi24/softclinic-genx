@@ -1,0 +1,305 @@
+<div class="col-md-12" *ngIf="item && formGroup">
+  <form [formGroup]="formGroup" class="needs-validation" novalidate>
+
+    <!-- ===== Basic MLC Information ===== -->
+    <div class="section-header">
+      <span class="mtextbox"><i class="fa fa-info-circle mr-1"></i> Basic MLC Information</span>
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-sm-12 col-xl-3" style="margin-top: 10px;">
+        <div class="position-relative form-group">
+          <gc-maskinput [module]="'ADMISSIONMLCDETAILS'" [code]="mlcCodeForMaskInput" [formGroup]="formGroup" [submitted]="submitted"
+            serviceName="ipdServiceUrl" [lableinputmask]="'AdmissionList.MLCID'" name="MLC_ID"
+            (onCodeValueChange)="onMLCCodeChange($event)" controllerRoute="/tenantcodeconfiguraton">
+          </gc-maskinput>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['mlcNo']" [fieldText]="'mlcNo'" [fieldValue]="item.mlcNo"
+            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AdmissionList.MLCNo'" name="MLC_No"
+            [isRequired]="true" [patternValidationMsg]="'Common.OnlyNumeric'">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mask-date-input [inputvalue]="item.noticeDate" [fControl]="formGroup.controls['noticeDate']"
+            (onDateValueChange)="onDateChange($event,'noticeDate')" [lableinputmask]="'AdmissionList.NoticeDate'"
+            name="Notice_Date" [isRequired]="true">
+          </gc-mask-date-input>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-time [fControl]="formGroup.controls['noticeTime']" [fieldText]="'noticeTime'"
+            [fieldValue]="item.noticeTime" (onTimeValueChange)="onTimeValueChange($event,'noticeTime')"
+            [lableinputmask]="'AdmissionList.NoticeTime'" name="Notice_Time" [isRequired]="true">
+          </gc-mat-time>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['firNo']" [fieldText]="'firNo'" [fieldValue]="item.firNo"
+            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AdmissionList.FIRNo'" name="FIR_No"
+            [isRequired]="true" [patternValidationMsg]="'Common.OnlyNumeric'">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['esicInsuranceNo']" [fieldText]="'esicInsuranceNo'"
+            [fieldValue]="item.esicInsuranceNo" (onTextValueChange)="onTextValueChange($event)"
+            [lableinputmask]="'AdmissionList.ESICInsuranceNo'" name="ESIC_Insurance_No" [isRequired]="false"
+            [patternValidationMsg]="'Common.OnlyNumeric'">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['absentDays']" [fieldText]="'absentDays'"
+            [fieldValue]="item.absentDays != null ? item.absentDays.toString() : ''"
+            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AdmissionList.AbsentDays'"
+            name="Absent_Days" [isRequired]="true" [maxLength]="3" [patternValidationMsg]="'Common.OnlyNumeric'">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mask-date-input [inputvalue]="item.returnJoiningDate" [fControl]="formGroup.controls['returnJoiningDate']"
+            (onDateValueChange)="onDateChange($event,'returnJoiningDate')"
+            [lableinputmask]="'AdmissionList.ReturnJoiningDate'" name="Return_Joining_Date" [isRequired]="true">
+          </gc-mask-date-input>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['place']" [fieldText]="'place'" [fieldValue]="item.place"
+            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AdmissionList.PlaceOfAccident'"
+            name="Place" [isRequired]="true">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['accompaniedByPC']" [fieldText]="'accompaniedByPC'"
+            [fieldValue]="item.accompaniedByPC" (onTextValueChange)="onTextValueChange($event)"
+            [lableinputmask]="'AdmissionList.AccompaniedByPC'" name="Accompanied_By_PC" [isRequired]="false">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-select [fControl]="formGroup.controls['informedToPolice']" [selected]="toYesNo(item.informedToPolice)"
+            (selectionChange)="onSelectChange($event,'informedToPolice')" [dataSource]="yesNoOptions" value="id"
+            title="name" cssClass="form-control" [lableinputmask]="'AdmissionList.InformedToPolice'"
+            name="Informed_To_Police" [isRequired]="true" [showSelectOption]="true">
+          </gc-mat-select>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-select [fControl]="formGroup.controls['declarationRequired']"
+            [selected]="toYesNo(item.declarationRequired)"
+            (selectionChange)="onSelectChange($event,'declarationRequired')" [dataSource]="yesNoOptions" value="id"
+            title="name" cssClass="form-control" [lableinputmask]="'AdmissionList.DeclarationRequired'"
+            name="Declaration_Required" [isRequired]="true" [showSelectOption]="true">
+          </gc-mat-select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Examination Details ===== -->
+    <div class="section-header">
+      <span class="mtextbox"><i class="fa fa-stethoscope mr-1"></i> Examination Details</span>
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mask-date-input [inputvalue]="item.examinationDate" [fControl]="formGroup.controls['examinationDate']"
+            (onDateValueChange)="onDateChange($event,'examinationDate')"
+            [lableinputmask]="'AdmissionList.ExaminationDate'" name="Examination_Date" [isRequired]="true">
+          </gc-mask-date-input>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-time [fControl]="formGroup.controls['examinationTime']" [fieldText]="'examinationTime'"
+            [fieldValue]="item.examinationTime" (onTimeValueChange)="onTimeValueChange($event,'examinationTime')"
+            [lableinputmask]="'AdmissionList.ExaminationTime'" name="Examination_Time" [isRequired]="true">
+          </gc-mat-time>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Injury Details ===== -->
+    <div class="section-header">
+      <span class="mtextbox"><i class="fa fa-heartbeat mr-1"></i> Injury Details</span>
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-sm-12 col-xl-6">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['causeOfAccident']" [fieldText]="'causeOfAccident'"
+            [fieldValue]="item.causeOfAccident" (onTextValueChange)="onTextValueChange($event)"
+            [lableinputmask]="'AdmissionList.CauseOfAccident'" name="Cause_Of_Accident" [isRequired]="true">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-6">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['natureOfInjury']" [fieldText]="'natureOfInjury'"
+            [fieldValue]="item.natureOfInjury" (onTextValueChange)="onTextValueChange($event)"
+            [lableinputmask]="'AdmissionList.NatureOfInjury'" name="Nature_Of_Injury" [isRequired]="true">
+          </gc-mat-textbox>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Police Information ===== -->
+    <div class="section-header">
+      <span class="mtextbox"><i class="fa fa-shield mr-1"></i> Police Information</span>
+    </div>
+
+    <div class="form-row">
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['policeStation']" [fieldText]="'policeStation'"
+            [fieldValue]="item.policeStation" (onTextValueChange)="onTextValueChange($event)"
+            [lableinputmask]="'AdmissionList.PoliceStation'" name="Police_Station" [isRequired]="true">
+          </gc-mat-textbox>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <gc-mat-select [fControl]="formGroup.controls['broughtBy']" [selected]="item.broughtBy"
+            (selectionChange)="onSelectChange($event,'broughtBy')" [dataSource]="broughtByOptions" value="id"
+            title="name" cssClass="form-control" [lableinputmask]="'AdmissionList.BroughtBy'" name="Brought_By"
+            [isRequired]="true" [showSelectOption]="true">
+          </gc-mat-select>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 col-xl-6">
+        <div class="position-relative form-group">
+          <gc-mat-textbox [fControl]="formGroup.controls['policeDetails']" [fieldText]="'policeDetails'"
+            [fieldValue]="item.policeDetails" (onTextValueChange)="onTextValueChange($event)"
+            [lableinputmask]="'AdmissionList.PoliceDetails'" name="Police_Details" [isRequired]="false">
+          </gc-mat-textbox>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Wound Details ===== -->
+    <div class="section-header">
+      <span class="mtextbox"><i class="fa fa-medkit mr-1"></i> Wound Details</span>
+    </div>
+
+    <div class="form-row mb-2">
+      <div class="col-md-12">
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="addWoundRow()">
+          <i class="fa fa-plus mr-1"></i> Add Wound Detail
+        </button>
+      </div>
+    </div>
+
+    <div class="form-row" *ngIf="item.woundDetails && item.woundDetails.length > 0">
+      <div class="col-md-12">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover table-sm">
+            <thead class="thead-light">
+              <tr>
+                <th>Description of Wound</th>
+                <th>Dimensions</th>
+                <th>Age of Wound</th>
+                <th>Causative Weapon</th>
+                <th>Simple / Grievous</th>
+                <th style="width:60px;" class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let wound of item.woundDetails; let i = index">
+                <td>
+                  <input type="text" class="form-control form-control-sm"
+                    [ngClass]="{'is-invalid': submitted && isAlphaValueInvalid(wound.descriptionOfWound)}"
+                    [(ngModel)]="wound.descriptionOfWound" [ngModelOptions]="{standalone: true}"
+                    (keypress)="allowOnlyAlphaKeyPress($event)" (paste)="onWoundPasteAlpha($event)"
+                    (ngModelChange)="onWoundFieldChange(wound, 'descriptionOfWound', $event)" placeholder="Description" />
+                  <small class="text-danger" *ngIf="submitted && isAlphaValueInvalid(wound.descriptionOfWound)">
+                    Only characters are allowed.
+                  </small>
+                </td>
+                <td>
+                  <input type="text" class="form-control form-control-sm"
+                    [ngClass]="{'is-invalid': submitted && isNumericValueInvalid(wound.dimension)}"
+                    [(ngModel)]="wound.dimension" [ngModelOptions]="{standalone: true}"
+                    inputmode="numeric" pattern="[0-9]*"
+                    (keypress)="allowOnlyNumericKeyPress($event)" (paste)="onWoundPasteNumeric($event)"
+                    (ngModelChange)="onWoundFieldChange(wound, 'dimension', $event)" placeholder="Dimension" />
+                  <small class="text-danger" *ngIf="submitted && isNumericValueInvalid(wound.dimension)">
+                    Only numbers are allowed.
+                  </small>
+                </td>
+                <td>
+                  <input type="text" class="form-control form-control-sm"
+                    [ngClass]="{'is-invalid': submitted && isNumericValueInvalid(wound.ageOfWound)}"
+                    [(ngModel)]="wound.ageOfWound" [ngModelOptions]="{standalone: true}"
+                    inputmode="numeric" pattern="[0-9]*"
+                    (keypress)="allowOnlyNumericKeyPress($event)" (paste)="onWoundPasteNumeric($event)"
+                    (ngModelChange)="onWoundFieldChange(wound, 'ageOfWound', $event)" placeholder="Age Of Wound" />
+                  <small class="text-danger" *ngIf="submitted && isNumericValueInvalid(wound.ageOfWound)">
+                    Only numbers are allowed.
+                  </small>
+                </td>
+                <td>
+                  <input type="text" class="form-control form-control-sm"
+                    [ngClass]="{'is-invalid': submitted && isAlphaValueInvalid(wound.causativeWeapon)}"
+                    [(ngModel)]="wound.causativeWeapon" [ngModelOptions]="{standalone: true}"
+                    (keypress)="allowOnlyAlphaKeyPress($event)" (paste)="onWoundPasteAlpha($event)"
+                    (ngModelChange)="onWoundFieldChange(wound, 'causativeWeapon', $event)" placeholder="Weapon" />
+                  <small class="text-danger" *ngIf="submitted && isAlphaValueInvalid(wound.causativeWeapon)">
+                    Only characters are allowed.
+                  </small>
+                </td>
+                <td>
+                  <select class="form-control form-control-sm" [(ngModel)]="wound.simpleGrievous"
+                    [ngModelOptions]="{standalone: true}">
+                    <option value="">-- Select --</option>
+                    <option value="Simple">Simple</option>
+                    <option value="Grievous">Grievous</option>
+                  </select>
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn btn-danger btn-sm" (click)="removeWoundRow(i)" title="Remove">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </form>
+</div>

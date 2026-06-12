@@ -1,0 +1,244 @@
+<general-page-title class="mobile-title-head" [heading]="tm('SubMenu.FormBuilder', 'Form Builder')"
+  [createButton]="false"></general-page-title>
+
+<div class="fb-master-layout" [ngClass]="{ 'fb-master-layout--page': isPageMode }">
+  <div class="fb-master-left" *ngIf="!isPageMode">
+    <div class="d-flex justify-content-end mb-3">
+      <button type="button" class="btn btn-add professional-btn" (click)="navigateToCreate()" aria-label="Add">
+        <mat-icon class="btn-icon" aria-hidden="true">add</mat-icon>
+        <span class="font-weight-bold">{{ tm('FeedbackForm.AddButton', 'Add') }}</span>
+      </button>
+    </div>
+
+    <div class="fb-card" [class.fb-card--loading]="isLoading">
+      <div class="fb-loading-overlay" *ngIf="isLoading" aria-live="polite" aria-busy="true">
+        <div class="fb-loading-spinner"></div>
+        <span class="fb-loading-text">{{ tm('FeedbackForm.LoadingForms', 'Loading forms…') }}</span>
+      </div>
+
+      <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [listName]="'FormBuilderList'"
+        [showActionFilter]="true" [showSrNoColumn]="true" [showActionColumn]="true" [actionColumnsList]="actionColumns"
+        [actionalign]="'center'" [showPagination]="true" noDataFoundString="No feedback forms found." rowHeight="40px">
+        <gc-text-column column-title="PF_FormNameHeader" bind="formNameDisplay" orderBy="formNameDisplay"
+          [columnWidth]="'260px'" [isDefaultColumn]="true" [visible]="true">
+        </gc-text-column>
+        <gc-text-column column-title="Common.CreateAt" bind="createdDateDisplay" orderBy="createdDateDisplay"
+          [columnWidth]="'170px'" [isDefaultColumn]="true" [visible]="true" textAlign="center">
+        </gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [columnWidth]="'120px'"
+          [isDefaultColumn]="true" [visible]="true" textAlign="center">
+        </gc-text-column>
+      </gc-mat-table>
+    </div>
+  </div>
+
+  <!-- ==================== Add/Edit Feedback Form Modal ==================== -->
+  <div class="fb-master-right">
+    <div class="fb-modal-overlay" *ngIf="showFormModal" [ngClass]="{ 'fb-modal-overlay--page': isPageMode }"
+      (click)="!isPageMode && closeModal()" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title">
+      <div class="fb-modal" [ngClass]="{ 'fb-modal--page': isPageMode }" (click)="$event.stopPropagation()">
+
+        <!-- Modal Header -->
+        <div class="fb-modal-header">
+          <span class="fb-modal-title" id="fb-modal-title">
+            {{
+            viewMode
+            ? tm('Common.Preview', 'Preview')
+            : (isEditMode
+            ? (tm('Common.Edit', 'Edit') + ' ' + tm('FeedbackForm.ModalTitle', ''))
+            : tm('FeedbackForm.ModalTitle', ''))
+            }}
+          </span>
+          <ng-container *ngIf="!viewMode">
+            <div class="fb-header-field">
+              <gc-mat-textbox [fControl]="modalFormGroup.controls['FormName']" [fieldText]="'FormName'"
+                [lableinputmask]="'PF_FormNameHeader'" [isRequired]="true" [showError]="false"
+                [fieldValue]="modalFormGroup.controls['FormName'].value">
+              </gc-mat-textbox>
+              <div class="invalid-feedback" role="alert" *ngIf="isFormNameInvalid()">
+                {{ tm('FeedbackForm.FormNameRequired', 'Form name is required.') }}
+              </div>
+            </div>
+            <div class="fb-lang-group">
+              <label for="fb-language-select">{{ tm('FeedbackForm.SelectLanguage', 'Select language') }}</label>
+              <select id="fb-language-select" class="form-control" [ngModel]="formLanguageCode"
+                (ngModelChange)="onFormLanguageSelected($event)" aria-label="Select language">
+                <option *ngFor="let lang of projectLanguages" [ngValue]="lang.code">
+                  {{ (lang.englishName || lang.code) + (lang.baseLanguage ? (' ' + lang.baseLanguage) : '') }}
+                </option>
+              </select>
+            </div>
+            <div class="fb-status-field">
+              <gc-status name="status" [selected]="modalFormGroup.controls['Status'].value" [formGroup]="modalFormGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+
+          </ng-container>
+          <ng-container *ngIf="viewMode">
+            <p class="fb-preview-desc">{{ tm('FeedbackForm.PreviewDesc', 'View how the form will appear to patients
+              before distributing.') }}</p>
+          </ng-container>
+          <button class="fb-close-btn" (click)="closeModal()" aria-label="Close modal">&times;</button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="fb-modal-body">
+          <div class="fb-builder-layout">
+
+            <!-- Left Panel — Controls (hidden in Preview) -->
+            <div class="fb-controls-panel" *ngIf="!viewMode" role="complementary" aria-label="Question types">
+              <div class="fb-panel-title">{{ tm('FeedbackForm.QuestionTypes', 'Question Types') }}</div>
+              <div class="fb-control-item" *ngFor="let ctrl of controlTypes" (click)="addQuestion(ctrl)" role="button"
+                tabindex="0" [attr.aria-label]="'Add ' + getControlLabel(ctrl.type, ctrl.label) + ' question'"
+                (keydown.enter)="addQuestion(ctrl)" (keydown.space)="addQuestion(ctrl)">
+                <i [class]="ctrl.icon" aria-hidden="true"></i>
+                <span>{{ getControlLabel(ctrl.type, ctrl.label) }}</span>
+              </div>
+            </div>
+
+            <!-- Right Panel — Builder Canvas -->
+            <div class="fb-canvas-panel" role="main" aria-label="Form canvas">
+
+              <div class="fb-canvas-empty" *ngIf="questions.length === 0" aria-live="polite">
+                <i class="pe-7s-plus fb-empty-icon" aria-hidden="true"></i>
+                <p>{{ tm('FeedbackForm.EmptyHint', 'Click a question type on the left to start building your form') }}
+                </p>
+              </div>
+
+              <div class="fb-questions-list" cdkDropList (cdkDropListDropped)="onQuestionDrop($event)"
+                *ngIf="questions.length > 0">
+                <div class="fb-question-card" *ngFor="let q of questions; let qi = index; trackBy: trackByUid" cdkDrag
+                  [attr.aria-label]="'Question ' + (qi + 1)">
+
+                  <!-- Question Header -->
+                  <div class="fb-q-header">
+                    <div class="fb-q-left">
+                      <i class="fa fa-grip-vertical fb-drag-handle" aria-hidden="true"></i>
+                      <span class="fb-q-badge">
+                        <i [class]="getControlIcon(q.type)" aria-hidden="true"></i>
+                        {{ qi + 1 }}. {{ getControlLabel(q.type, q.type) }}
+                      </span>
+                    </div>
+                    <div class="fb-q-right" *ngIf="!viewMode">
+                      <label class="fb-required-label" [for]="'req-' + qi">
+                        <input type="checkbox" [id]="'req-' + qi" [(ngModel)]="q.required"
+                          [attr.aria-label]="'Mark question ' + (qi+1) + ' as required'" />
+                        {{ tm('FeedbackForm.RequiredLabel', 'Required') }}
+                      </label>
+                      <button class="delete-q-btn" (click)="removeQuestion(qi)"
+                        [attr.aria-label]="'Delete question ' + (qi + 1)">
+                        <mat-icon aria-hidden="true">delete</mat-icon>
+                      </button>
+                    </div>
+                    <span *ngIf="viewMode && q.required" class="fb-required-badge">{{ tm('FeedbackForm.RequiredLabel',
+                      'Required') }}</span>
+                  </div>
+
+                  <!-- Question Text -->
+                  <div class="fb-q-text">
+                    <input type="text" class="form-control form-control-sm" [id]="'q-text-' + qi"
+                      [class.is-invalid]="!viewMode && isQuestionInvalid(q)" [(ngModel)]="q.question"
+                      [readonly]="viewMode"
+                      [placeholder]="tm('FeedbackForm.EnterQuestionText', 'Enter question text *')"
+                      [attr.aria-label]="'Question ' + (qi + 1) + ' text'" aria-required="true"
+                      [attr.aria-invalid]="!viewMode && isQuestionInvalid(q)" />
+                    <div class="invalid-feedback" role="alert" *ngIf="!viewMode && isQuestionInvalid(q)">
+                      {{ tm('FeedbackForm.QuestionTextRequired', 'Question text is required.') }}
+                    </div>
+                  </div>
+
+                  <!-- Options (Dropdown / Radio / Multiple Choice / Checkbox / Yes/No) -->
+                  <div class="fb-q-options" *ngIf="hasOptions(q.type)" role="list"
+                    [attr.aria-label]="'Options for question ' + (qi + 1)">
+
+                    <div class="fb-option-row" role="listitem"
+                      *ngFor="let opt of q.options; let oi = index; trackBy: trackByUid">
+                      <i class="fa fa-grip-vertical fb-drag-handle-sm" *ngIf="!viewMode" aria-hidden="true"></i>
+                      <span *ngIf="viewMode" class="fb-option-dot"></span>
+                      <label class="fb-default-label" [for]="'def-' + qi + '-' + oi" *ngIf="!viewMode">
+                        <input type="checkbox" [id]="'def-' + qi + '-' + oi" [(ngModel)]="opt.isDefault"
+                          [attr.aria-label]="'Set option ' + (oi+1) + ' as default'" />
+                        {{ tm('FeedbackForm.DefaultLabel', 'Default') }}
+                      </label>
+                      <div class="fb-option-input-wrap">
+                        <input type="text" class="form-control" [id]="'opt-' + qi + '-' + oi"
+                          [class.is-invalid]="!viewMode && isOptionInvalid(opt)" [(ngModel)]="opt.text"
+                          [readonly]="viewMode"
+                          [placeholder]="tm('FeedbackForm.EnterOptionText', 'Enter option text *')"
+                          [attr.aria-label]="'Option ' + (oi + 1) + ' text'" aria-required="true"
+                          [attr.aria-invalid]="isOptionInvalid(opt)" />
+                        <div class="invalid-feedback" role="alert" *ngIf="!viewMode && isOptionInvalid(opt)">
+                          {{ tm('FeedbackForm.OptionTextRequired', 'Option text is required.') }}
+                        </div>
+                      </div>
+                      <button class="remove-opt-btn" *ngIf="!viewMode" (click)="removeOption(qi, oi)"
+                        [class.disabled-opt]="q.options.length <= 1" [attr.aria-label]="'Remove option ' + (oi + 1)"
+                        [attr.aria-disabled]="q.options.length <= 1">
+                        <mat-icon aria-hidden="true">remove_circle</mat-icon>
+                      </button>
+                    </div>
+
+                    <div class="fb-option-row fb-option-row--add" *ngIf="!viewMode">
+                      <button class="fb-add-option-btn" (click)="addOption(qi)"
+                        [attr.aria-label]="'Add option to question ' + (qi + 1)">
+                        <mat-icon aria-hidden="true">add_circle</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                </div><!-- /fb-question-card -->
+              </div><!-- /fb-questions-list -->
+            </div><!-- /fb-canvas-panel -->
+          </div><!-- /fb-builder-layout -->
+
+          <!-- Share form link (Preview mode): SMS, Email, WhatsApp with auto-populated link -->
+          <div class="fb-share-section" *ngIf="viewMode && editFormId">
+            <h3 class="fb-share-title">{{ tm('FeedbackForm.ShareTitle', 'Share form link') }}</h3>
+            <p class="fb-share-desc">{{ tm('FeedbackForm.ShareDesc', 'Distribute this link via SMS, Email, or WhatsApp.
+              The link is auto-populated for the selected channel.') }}</p>
+            <div class="fb-share-link-row">
+              <input type="text" class="form-control fb-share-link-input" [value]="getFormShareLink()" readonly />
+              <button type="button" class="btn-fb-copy" (click)="copyFormLink()" aria-label="Copy link">
+                {{ tm('Common.Copy', 'Copy') }}
+              </button>
+            </div>
+            <div class="fb-share-buttons">
+              <button type="button" class="btn-fb-share btn-fb-share-sms" (click)="shareViaSMS()"
+                aria-label="Share via SMS">
+                {{ tm('Common.SMS', 'SMS') }}
+              </button>
+              <button type="button" class="btn-fb-share btn-fb-share-email" (click)="shareViaEmail()"
+                aria-label="Share via Email">
+                {{ tm('Common.Email', 'Email') }}
+              </button>
+              <button type="button" class="btn-fb-share btn-fb-share-whatsapp" (click)="shareViaWhatsApp()"
+                aria-label="Share via WhatsApp">
+                {{ tm('Common.WhatsApp', 'WhatsApp') }}
+              </button>
+            </div>
+          </div>
+        </div><!-- /fb-modal-body -->
+
+        <!-- Modal Footer -->
+        <div class="fb-modal-footer">
+          <div class="fb-form-validation-text" *ngIf="!viewMode && validationErrorText" role="alert">
+            {{ validationErrorText }}
+          </div>
+          <button class="btn-fb-cancel" *ngIf="!viewMode" (click)="closeModal()" aria-label="Cancel">
+            {{ tm('Common.Cancel', 'Cancel') }}
+          </button>
+          <button class="btn-fb-save" *ngIf="!viewMode" (click)="saveForm()" [disabled]="isSaving"
+            aria-label="Save form" [attr.aria-busy]="isSaving">
+            <mat-icon aria-hidden="true">save</mat-icon>
+            {{ isSaving ? tm('Common.Saving', 'Saving…') : tm('Common.Save', 'Save') }}
+          </button>
+          <button class="btn-fb-close-preview" *ngIf="viewMode" (click)="closeModal()" aria-label="Close preview">
+            {{ tm('Common.Close', 'Close') }}
+          </button>
+        </div>
+
+      </div><!-- /fb-modal -->
+    </div><!-- /fb-modal-overlay -->
+  </div><!-- /fb-master-right -->
+</div><!-- /fb-master-layout -->

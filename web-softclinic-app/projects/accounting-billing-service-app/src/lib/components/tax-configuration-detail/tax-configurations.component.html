@@ -1,0 +1,28 @@
+<general-page-title class="mobile-title-head" heading="TaxConfiguration.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [showActionColumn]="true" [showLinkColumn]="false" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" isFilterAllowed="true" bind="code" orderBy="code"
+        serviceName="accountingserviceodataurl" controllerRoute="/taxconfigurations" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Name" isFilterAllowed="false" bind="facilityName" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+
+    <!-- <gc-text-column column-title="Common.Name" isFilterAllowed="true" bind="facilityName" filterFieldName="displayName"
+    serviceName="commonserviceodataurl" controllerRoute="/facilities" [isDefaultColumn]=true [visible]=true>
+</gc-text-column> -->
+
+    <gc-text-column column-title="Common.Status" isFilterAllowed="true" bind="status" orderBy="status"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

@@ -1,0 +1,100 @@
+<perfect-scrollbar class="h-78">
+  <form [formGroup]="formGroup">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xl-2 p-3">
+        <gc-status name="Status" [selected]="item.status" [formGroup]="formGroup"
+          (statusChange)="onStatusChange($event)" [disbleForm]="false">
+        </gc-status>
+      </div>
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+          <label>{{resourceTranslationService.translate('assetManagement.AssetName')}}</label>
+          <asset-info-search [assetDTO]="assetDTO" [assetId]="assetDTO.assetId"
+            (CallBackVehicleInfo)="CallBackVehicleInfo($event)" [isDisabled]="modelPreventiveId ? true : false">
+          </asset-info-search>
+          <!-- <input formControlName="assetId" type="text" #instance="ngbTypeahead"
+            placeholder="{{resourceTranslationService.translate('assetManagement.AssetName')}}"
+            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" class=" form-control"
+            id="assetId" [ngbTypeahead]="search" [inputFormatter]="formatter" maxlength="50" [resultTemplate]="rt"
+            [(ngModel)]="invName" (selectItem)="onItemChange($event)" /> -->
+        </div>
+        <ng-template #rt let-r="result" let-t="term">
+          <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+        </ng-template>
+      </div>
+      <!-- <div class="col-md-12 col-sm-12 col-xl-4 p-3">
+        <maintenance-searchable-select [fControl]="formGroup.controls['manufacturerId']" [dataSource]="manufacturerData"
+          [lableinputmask]="'MaintenaneManagement.Manufacturer'" [label]="'displayName'" [value]="'id'"
+          [placeholder]="'MaintenaneManagement.Manufacturer'" (selectionChange)="onModelChange($event)">
+        </maintenance-searchable-select>
+      </div> -->
+    </div>
+  </form>
+  <mat-accordion #accordion>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title style="color: rgba(0, 0, 0, 0.87);">
+          Preventive Maintenance Details
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="m-3">
+        <gc-mat-inline-editable-table #pmDetailsTable [showActionColumn]=true [editButton]=true [deleteButton]="false"
+          (onSelectAllCheckBox)="onSelectAllCheckBox($event)" [showFooterRow]="true" footerFontColor="#46990F">
+          <gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.Code" bind="selectAll"
+            [enableCheckBox]="true">
+            <ng-template let-row="row">
+              <mat-checkbox [checked]="row.selectAll" (change)="onSelectFilterCheckbox($event,row)">
+              </mat-checkbox>
+            </ng-template>
+          </gc-mat-inline-editable-table-custom-column>
+          <gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Task" bind="maintenanceTaskName"
+            [isEditable]="false">
+          </gc-mat-inline-editable-table-text-column>
+          <gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.Value" bind="freqValue">
+            <ng-template let-row="row" let-editMode="editMode">
+              <span *ngIf="!editMode">{{row.freqValue}} </span>
+              <div appearance="outline" *ngIf="editMode">
+                <input [ngModelOptions]="{standalone: true}" class="form-control" *ngIf="editMode" name="freqValue"
+                  [(ngModel)]="row.freqValue" type="number" name="row_freqValue">
+              </div>
+            </ng-template>
+          </gc-mat-inline-editable-table-custom-column>
+          <gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.Type" bind="freqTypeId">
+            <ng-template let-row="row" let-editMode="editMode">
+              <span *ngIf="!editMode">{{ getFreqType(row.freqTypeId) }}</span>
+              <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.freqTypeId" name="row_freqTypeId">
+                  <mat-option *ngFor="let data of freqData" [value]="data.id">
+                    {{data.displayName}} </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </ng-template>
+          </gc-mat-inline-editable-table-custom-column>
+          <gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.Grace" bind="grace">
+            <ng-template let-row="row" let-editMode="editMode">
+              <span *ngIf="!editMode">{{row.grace}} </span>
+              <div appearance="outline" *ngIf="editMode">
+                <input [ngModelOptions]="{standalone: true}" class="form-control" *ngIf="editMode" name="grace"
+                  [(ngModel)]="row.grace" type="number" name="row_freqValue">
+              </div>
+            </ng-template>
+          </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</perfect-scrollbar>
+
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3">
+      <button *ngIf="!isView" id="new" class="btn btn-add professional-btn saveButton mr-2" type="button"
+        [disabled]="isSubmitted" (click)="onSave()">
+        <label translate> Common.Save</label>
+      </button>
+      <button class="btn btn-secondary" (click)="redirectToListingScreen()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<form [formGroup]="patientDeathDetailformGroup" class="needs-validation" *ngIf="item">
+  <div class="form-row mt-15">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input type="checkbox" id="deceased" class="custom-control-input" (change)="isdeceasedChanged(item)"
+            (change)="isdeathdisabledChanged(item,'deceased')" [checked]="item.checkedDeceased" /><label for="deceased"
+            class="custom-control-label form-check-label" translate>PatientDeathDetail.IsDeceased</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlDateOfDeath [disabled]="deathdisabled" [inputvalue]="item.deceasedDatetime"
+          [fControl]="patientDeathDetailformGroup.controls['DateOfDeath']"
+          [showError]="submitted  && patientDeathDetailformGroup.controls['DateOfDeath'].errors"
+          (onDateValueChange)="onDateChange($event,'DateOfDeath')" [lableinputmask]="'PatientDeathDetail.DateOfDeath'"
+          name="PatientDeathDetail_DateOfDeath" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-11">
+      <div class="position-relative form-group">
+        <label for="deathReason" [ngClass]="{'asterisk_input': !deathdisabled}"
+          translate>PatientDeathDetail.DeathReason</label>
+        <input [attr.disabled]="deathdisabled ? '' : null" formControlName="DeathReason" type="text"
+          class="form-control" id="deathReason" [ngClass]="{
+            'is-invalid': submitted && f.DeathReason.errors
+          }" placeholder="{{
+            translationService.translate('PatientRegistration.DeathReasonPH')
+          }}" [(ngModel)]="item.deathReason" maxlength="200" name="item_deathReason" />
+        <div *ngIf="submitted && f.DeathReason.errors" class="invalid-feedback">
+          <div *ngIf="f.DeathReason.errors.required">
+            <label translate>Common.Required</label>
+          </div>
+        </div>
+        <div *ngIf="patientDeathDetailformGroup.get('DeathReason').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(patientDeathDetailformGroup.get("DeathReason").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

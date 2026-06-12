@@ -1,0 +1,138 @@
+<general-page-title class="mobile-title-head" heading="ReactionMaster.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ReactionName']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'ReactionMaster.Name'" [maxLength]="50" [inputType]="'text'"
+                                    name="ReactionMaster_Name'" [isRequired]="true">
+                                </gc-mat-textbox>
+                                <!-- <label for="allergen" class="asterisk_input" translate>ReactionMaster.Name</label>
+                                <input autofocus formControlName="ReactionName" type="text" class="form-control"
+                                    id="allergen" [ngClass]="{
+                    'is-invalid': submitted && f.ReactionName.errors
+                  }" [(ngModel)]="item.name" placeholder="{{translationService.translate('ReactionMaster.NamePH')}}"name="item.name" placeholder="{{translationService.translate('ReactionMaster_NamePH')}}"
+                                    maxlength="50" />
+
+
+                                <div *ngIf="submitted && f.ReactionName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ReactionName.errors.required">
+                                        <label translate> ReactionMaster.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ReactionName').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ReactionName").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <!-- <label for="allergen" class="asterisk_input"
+                                    translate>ReactionMaster.ReactionDescription</label>
+                                <textarea formControlName="ReactionDiscription" maxlength="1000" type="text"
+                                    class="form-control" [ngClass]="{
+                                  'is-invalid': submitted && f.ReactionDiscription.errors
+                                }" [(ngModel)]="item.reactionDescription"name="item_reactionDescription"
+                                    placeholder="{{translationService.translate('ReactionMaster.ReactionDescription')}}"></textarea>
+
+
+                                <div *ngIf="submitted && f.ReactionDiscription.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ReactionDiscription.errors.required">
+                                        <label translate> ReactionMaster.ReactionDescriptionReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ReactionDiscription').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ReactionDiscription").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textarea [fControl]="formGroup.controls['ReactionDiscription']"
+                                    [fieldText]="'reactionDescription'" [fieldValue]="item.reactionDescription"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'ReactionMaster.ReactionDescription'"
+                                    name="ReactionMaster_ReactionDescription" [maxLength]="1000" [isRequired]="true">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #terminologyDDL #terminologylist [selected]="item.terminologyId"
+                                    value="id" title="name" (selectionChange)="onterminologySelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Terminology']"
+                                    [showError]="submitted" [lableinputmask]="'ReactionMaster.TerminologyId'"
+                                    name="ReactionMaster_TerminologyId" [isRequired]="false">
+                                </gc-mat-select>
+                                <!-- <label for="terminology" translate>ReactionMaster.TerminologyId</label>
+                                <gc-mat-select #terminologyDDL [selected]="item.terminologyId" value="id" title="name"
+                                    (selectionChange)="onterminologySelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Terminology']" [showError]="submitted"
+                                    [dataSource]="terminologylist">
+                                </gc-mat-select> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['TerminologyCode']"
+                                    [fieldText]="'terminologyCode'" [fieldValue]="item.terminologyCode"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'ReactionMaster.TerminologyCode'"
+                                    name="ReactionMaster_TerminologyCode" [maxLength]="50" [inputType]="'text'"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="terminologycode" translate>ReactionMaster.TerminologyCode</label>
+                                <input type="text" disabled formControlName="TerminologyCode" class="form-control"
+                                    id="terminologycode" [(ngModel)]="item.terminologyCode"name="item_terminologyCode"
+                                    placeholder="{{translationService.translate('ReactionMaster.TerminologyCode')}}" /> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

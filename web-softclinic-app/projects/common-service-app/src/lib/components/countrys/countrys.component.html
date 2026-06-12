@@ -1,0 +1,30 @@
+<general-page-title class="mobile-title-head" heading="Country.Title" [ImportHeading]="'CountryMaster'"
+    [importButton]="true" [exportButton]="true" (onExportClick)="ExportCSV($event)" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Country.Code" bind="code" orderBy="code" serviceName="commonserviceodataurl"
+        controllerRoute="/countries" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Country.Name" bind="displayName" filterFieldName="displayName"
+        serviceName="commonserviceodataurl" controllerRoute="/countries" orderBy="displayName" [isDefaultColumn]=true
+        [visible]=true> </gc-text-column>
+    <gc-text-column column-title="Country.ShortName" bind="shortName" orderBy="shortName" [isDefaultColumn]=false
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Country.TelephoneCode" bind="telephoneCode" orderBy="telephoneCode"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>
+
+<!-- <sc-table -->
+<!-- #listTable -->
+<!-- [dataSource]="dataSource" -->
+<!-- [columnInfo]="infodetailColumns" -->
+<!-- (onRowClick)="redirectToEdit($event)" -->
+<!-- [actionColumnsList]="actionColumns" -->
+<!-- [showActionFilter]="false" -->
+<!-- > -->
+<!-- </sc-table> -->

@@ -1,0 +1,161 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-color mb-0" translate><strong>WalletDetails.Title</strong></h2>
+    <button type="button" (click)="onAddBalance()" class="btn btn-add professional-btn">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span translate>WalletDetails.AddBalance</span>
+    </button>
+</div>
+
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="row">
+            <div class="col-md-4">
+                <mat-card class="main-card mb-3">
+                    <mat-card-header class="card-header">
+                        <mat-card-title class="text-color" translate><strong>WalletDetails.BillingDetails</strong></mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="card-body">
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <mat-form-field class="example-full-width">
+                                    <mat-label translate>Common.Code</mat-label>
+                                    <input type="text" matInput [disabled]="true" placeholder="code" [(ngModel)]="item.code"
+                                        [required]="false">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ClientName']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'WalletDetails.Name'" name="WalletDetails_Name" [isRequired]="false"
+                                    [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <gc-mat-textbox [fControl]="formGroup.controls['PhoneNumber']" [fieldText]="'phone'"
+                                    [fieldValue]="item.phone" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'WalletDetails.PhoneNumber'" name="WalletDetails_PhoneNumber"
+                                    [isRequired]="false" [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Email']" [fieldText]="'email'"
+                                    [fieldValue]="item.email" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'WalletDetails.EmailAddress'" name="WalletDetails_Email"
+                                    [isRequired]="false" [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <gc-mat-textarea [fControl]="formGroup.controls['Address']" [fieldText]="'address'"
+                                    [fieldValue]="item.address" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'WalletDetails.Address'" name="WalletDetails_Address"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <gc-mat-textbox [fControl]="formGroup.controls['State']" [fieldText]="'state'"
+                                    [fieldValue]="item.state" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'WalletDetails.State'" name="WalletDetails_State" [isRequired]="false"
+                                    [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-6">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Country']" [fieldText]="'country'"
+                                    [fieldValue]="item.country" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'WalletDetails.Country'" name="WalletDetails_Country"
+                                    [isRequired]="false" [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="col-md-8">
+                <mat-card class="main-card mb-3 AvailableBalance">
+                    <mat-card-content class="card-body text-center">
+                        <h4 class="text-white mb-2" translate>WalletDetails.AvailableBalance</h4>
+                        <h2 class="text-white mb-3">₹{{currentAvibaleBalance}}</h2>
+                        <button type="button" (click)="onAddBalance()" class="btn btn-add professional-btn">
+                            <mat-icon class="btn-icon">add</mat-icon>
+                            <span translate>WalletDetails.AddBalance</span>
+                        </button>
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card class="main-card mb-3">
+                    <mat-card-header class="card-header">
+                        <mat-card-title class="text-color" translate>WalletDetails.CurrentMonthUsage</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="border-count-box p-3">
+                                    <h6 class="text-color mb-2" translate>WalletDetails.Prescriptions</h6>
+                                    <h4 class="text-color mb-0"><strong>{{countItem.totalPrescriptionsCount}}</strong></h4>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="border-count-box p-3">
+                                    <h6 class="text-color mb-2" translate>WalletDetails.LabBill</h6>
+                                    <h4 class="text-color mb-0"><strong>{{countItem.totaLabBillCount}}</strong></h4>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="border-count-box p-3">
+                                    <h6 class="text-color mb-2" translate>WalletDetails.PharmacyBill</h6>
+                                    <h4 class="text-color mb-0"><strong>{{countItem.totalPharmacyBillCount}}</strong></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="border-count-box p-3">
+                                    <h6 class="text-color mb-2" translate>WalletDetails.SMS</h6>
+                                    <h4 class="text-color mb-0"><strong>{{countItem.totalSMSCount}}</strong></h4>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="border-count-box p-3">
+                                    <h6 class="text-color mb-2" translate>WalletDetails.Email</h6>
+                                    <h4 class="text-color mb-0"><strong>{{countItem.totalEmailCount}}</strong></h4>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="border-count-box p-3">
+                                    <h6 class="text-color mb-2" translate>WalletDetails.WhatsAppMsg</h6>
+                                    <h4 class="text-color mb-0"><strong>{{countItem.totalWhatsAppMsgCount}}</strong></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+                <mat-card class="main-card">
+                    <mat-card-header class="card-header">
+                        <mat-card-title class="text-color" translate><strong>WalletDetails.BillingHistory</strong></mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h6 class="text-color mb-2" translate><strong>WalletDetails.LastRecharge</strong></h6>
+                                <p class="mb-0">
+                                    <span class="text-color">{{countItem.lastrechargeAmount}}</span>
+                                    <span class="text-color ml-2" translate>WalletDetails.CreditAsOn</span>
+                                    <span class="text-color">{{countItem.lastRechargeDate}}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

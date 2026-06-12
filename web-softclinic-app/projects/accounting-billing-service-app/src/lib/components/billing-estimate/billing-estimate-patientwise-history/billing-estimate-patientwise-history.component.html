@@ -1,0 +1,51 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <gc-mask-date-input [fControl]="HistoryformGroup.controls['fromdate']"
+            (onDateValueChange)="onDateChange($event , 'FromDate')" [inputvalue]="fromdate"
+            [lableinputmask]="'ResourceCalendar.fromDate'" [showError]="false" name="patientList_fromdate"
+            [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <gc-mask-date-input id="todate" [fControl]="HistoryformGroup.controls['todate']"
+            (onDateValueChange)="onDateChange($event , 'ToDate')" [inputvalue]="todate"
+            [lableinputmask]="'ResourceCalendar.toDate'" [showError]="false" name="patientList_todate"
+            [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+
+    <button type="button" class="btn-add professional-btnmt-2" (click)="searchPatientwiseEstimate()">
+        <label translate> Common.Search</label>
+    </button>
+    <button class="btn-add professional-btnmt-2" (click)="clearsearchPatientwiseEstimate()">
+        <label translate> Common.Clear</label>
+    </button>
+</div>
+
+
+
+
+<gc-mat-table #listTable [showActionColumn]="true" [actionColumnsList]="actionColumns" [listName]="tableListName">
+
+    <gc-text-column column-title="BillingEstimate.EstimateNo" [columnWidth]="'90px'" isFilterAllowed="true"
+        [isDefaultColumn]=true orderBy="code" bind="code">
+    </gc-text-column>
+
+    <gc-text-column column-title="BillingEstimate.EstimateDate" [columnWidth]="'110px'" isFilterAllowed="false"
+        [isDefaultColumn]=false orderBy="createdAt" bind="createdAt">
+    </gc-text-column>
+
+    <gc-text-column column-title="BillingEstimate.EstimateAmount" [columnWidth]="'100px'" isFilterAllowed="false"
+        [isDefaultColumn]=false bind="estimateamount">
+    </gc-text-column>
+
+    <gc-text-column column-title="BillingEstimate.CreatedBy" [columnWidth]="'200px'" isFilterAllowed="false"
+        [isDefaultColumn]=false bind="userNames">
+    </gc-text-column>
+
+</gc-mat-table>
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

@@ -1,0 +1,307 @@
+<form class="form-row" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <label class="form-radios" style="margin-top: 15px;" translate>Insurance.DefinationType
+                    </label>
+                    <mat-radio-group class="form-radios" style="margin-top: 10px; margin-left: 15px;"
+                        #radioGroup="matRadioGroup" name="item_type">
+                        <mat-radio-button value="ISINCLUDE" [checked]="true" class="form-details">
+                            <label translate> Package.Include </label>
+                        </mat-radio-button>
+                        <mat-radio-button value="ISEXLUDE" class="form-details form-radios">
+                            <label translate> Package.Exclude </label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <gc-mat-select class="dropdown" #sponser value="id2" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['visitType']"
+                        [lableinputmask]="'SubMenu.ApplicableVisitTypeMaster'" name="insurance_visitType"
+                        [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <gc-mat-select class="dropdown" #sponser value="groups" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['itemType']" [lableinputmask]="'PriceList.ItemType'"
+                        name="insurance_itemType" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="form-row">
+                        <div class="custom-checkbox custom-control">
+                            <input type="checkbox" id="checkdiscount" />
+                            <label class="form-radios" translate>AccGeneralInformation.DiscountApplicable</label>
+                        </div>
+                        <button class="btn btn-primary mb-2 form-checks" style="width: 70px;" disabled>
+                            <label translate> Insurance.OverRide</label>
+                        </button>
+                    </div>
+                    <div class="form-row">
+                        <div class="custom-checkbox custom-control">
+                            <input type="checkbox" id="checkapplicable" checked="true" />
+                            <label class="form-radios" translate>Insurance.CoPaymentApplicable</label>
+                        </div>
+                        <button class="btn btn-primary mb-2 form-button" style="width: 70px;" disabled>
+                            <label translate> Insurance.OverRide</label>
+                        </button>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <gc-mat-textbox class="form-text" style="width: 200px;"
+                                [fControl]="formGroup.controls['minimum']" [lableinputmask]="'Insurance.MinAmount'"
+                                name="Insurance_minimum" [isRequired]="false">
+                            </gc-mat-textbox>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-5">
+                            <gc-mat-textbox class="form-text" style="margin-left: 10px;"
+                                [fControl]="formGroup.controls['maximum']" [lableinputmask]="'Insurance.MaxAmount'"
+                                name="Insurance_maximum" [isRequired]="false">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <gc-mat-textarea [fControl]="formGroup.controls['consolidateInfo']"
+                                [lableinputmask]="'Insurance.ConsolidateInfo'" name="Insurance_consolidateInfo"
+                                [maxLength]="1000" [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <button class="btn btn-primary mb-2" style="margin-left: 20%;" disabled>
+                        <label translate> Insurance.AddMoreVisit</label>
+                    </button>
+                    <button class="btn btn-primary mb-2 form-radios" disabled>
+                        <label translate> Insurance.RemoveVisit</label>
+                    </button>
+                </div>
+                <div class="form-row" style="margin-top: 13%;">
+                    <div class="custom-checkbox custom-control" style="width: 65%;">
+                        <input type="checkbox" id="checkdiscount" />
+                        <label class="form-radios" translate>Insurance.PatientAmt</label>
+                    </div>
+                    <button class="btn btn-primary mb-2" disabled>
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div class="custom-checkbox custom-control" style="width: 65%;">
+                        <input type="checkbox" id="checkPreAuth" />
+                        <label class="form-radios" translate>Insurance.LimitsApplicable</label>
+                    </div>
+                    <button class="btn btn-primary mb-2" disabled>
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div class="custom-checkbox custom-control" style="width: 65%;">
+                        <input type="checkbox" id="checkPreAuth" />
+                        <label class="form-radios" translate>Medicationdetails.PreAuthorization</label>
+                    </div>
+                    <button class="btn btn-primary mb-2" disabled>
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                    <button class="btn btn-primary mb-2 ml-2">
+                        <label translate> Common.AddNew</label>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<perfect-scrollbar class="h-150">
+    <div class="row">
+        <gc-mat-inline-editable-table class="col-md-12" #tableComponent [deleteButton]="false" [editButton]="false"
+            [showActionColumn]="true" [actionColumnsList]="actionColumns">
+            <gc-mat-inline-editable-table-text-column column-title="PriceList.ItemType" bind="ItemType"
+                [columnWidth]="common.maxWidth">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-custom-column [columnWidth]="common.nameWidth"
+                column-title="Insurance.DiscApplicable" bind="DiscApplicable">
+                <ng-template let-row="row">
+                    <mat-checkbox [checked]="true">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Insurance.DiscOverRide" bind="DiscOverride"
+                [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <button class="btn btn-primary mb-2" style="width: 70px;" (click)="discountOverride()">
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Insurance.CoPayApplicable" bind="CoPayApplicable"
+                [columnWidth]="common.maxWidth">
+                <ng-template let-row="row">
+                    <mat-checkbox [checked]="true">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Insurance.CoPay" bind="CopayOverride">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <button class="btn btn-primary mb-2" style="width: 70px;" (click)="paymentOverride()">
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-text-column column-title="Insurance.Min" bind="Minimim">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-text-column column-title="Insurance.Max" bind="Maximum">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-custom-column [columnWidth]="common.nameWidth"
+                column-title="Insurance.AmountApplicable" bind="AmountApplicable">
+                <ng-template let-row="row">
+                    <mat-checkbox [checked]="true">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Insurance.AuthoAmount" bind="AuthoAmount">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <button class="btn btn-primary mb-2" style="width: 70px;" (click)="amountOverride()">
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Insurance.PreAuthReq" bind="PreAuthReq">
+                <ng-template let-row="row">
+                    <mat-checkbox [checked]="true">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Insurance.PreAutho" bind="PreAuthoDef">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <button class="btn btn-primary mb-2" style="width: 70px;" (click)="preAuthOverride()">
+                        <label translate> Insurance.OverRide</label>
+                    </button>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-text-column [columnWidth]="common.maxWidth"
+                column-title="Insurance.ConsolidateInfo" bind="ConsolidateInfo">
+            </gc-mat-inline-editable-table-text-column>
+
+        </gc-mat-inline-editable-table>
+    </div>
+</perfect-scrollbar>
+
+<ng-template class="modal-content" #ModelOpen let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Insurance.DiscountOverride</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <ins-service-discount-override></ins-service-discount-override>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Ok</label>
+                </button>
+                <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template class="modal-content" #ModalContentpayment let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Insurance.PaymentOverride</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <ins-service-copay-override></ins-service-copay-override>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnokId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Ok</label>
+                </button>
+                <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template class="modal-content" #ModelOpenTem let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Insurance.AuthorizationDef</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <ins-service-amount-authorization></ins-service-amount-authorization>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnokId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Ok</label>
+                </button>
+                <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template class="modal-content" #ModalContentPreAuth let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Insurance.PreAuthReqDef</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <ins-service-preauth-def></ins-service-preauth-def>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnokId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Ok</label>
+                </button>
+                <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</ng-template>

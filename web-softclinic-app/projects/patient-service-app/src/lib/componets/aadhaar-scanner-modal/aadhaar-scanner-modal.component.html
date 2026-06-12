@@ -1,0 +1,72 @@
+<div class="modal-header">
+  <h4 class="modal-title">Scan Aadhaar QR Code</h4>
+  <button type="button" class="close" (click)="close()">
+    <span>&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <div *ngIf="!scannedData" class="scanner-container">
+    <div *ngIf="scanning" class="video-container">
+      <video #video autoplay playsinline></video>
+      <canvas #canvas style="display: none;"></canvas>
+      <div class="scanner-overlay">
+        <div class="scanner-frame"></div>
+      </div>
+    </div>
+    
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <div *ngIf="scannedData" class="scanned-data">
+    <div class="alert alert-success">
+      <i class="fa fa-check-circle"></i> Aadhaar scanned successfully!
+    </div>
+
+    <div class="form-group">
+      <label>Name:</label>
+      <p>{{ scannedData.name }}</p>
+    </div>
+
+    <div class="form-group">
+      <label>Date of Birth:</label>
+      <p>{{ scannedData.dob }}</p>
+    </div>
+
+    <div class="form-group">
+      <label>Age:</label>
+      <p>{{ scannedData.age }} years</p>
+    </div>
+
+    <div class="form-group">
+      <label>Gender:</label>
+      <p>{{ scannedData.gender }}</p>
+    </div>
+
+    <div class="form-group">
+      <label>Address:</label>
+      <p>{{ scannedData.address }}</p>
+    </div>
+
+    <div class="form-group" *ngIf="scannedData.aadhaarNumber">
+      <label>Aadhaar Number:</label>
+      <p>{{ scannedData.aadhaarNumber }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button *ngIf="!scannedData" type="button" class="btn btn-secondary" (click)="close()">
+    Cancel
+  </button>
+  
+  <button *ngIf="scannedData" type="button" class="btn btn-secondary" (click)="scanAgain()">
+    <i class="fa fa-refresh"></i> Scan Again
+  </button>
+  
+  <button *ngIf="scannedData" type="button" class="btn btn-primary" (click)="useThisData()">
+    <i class="fa fa-check"></i> Use This Data
+  </button>
+</div>

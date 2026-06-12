@@ -1,0 +1,16 @@
+<general-page-title heading="ServicePerformingLocation.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="ServicePerformingLocation.FacilityName" bind="facilityType" orderBy="facilityType"
+        serviceName="commonserviceodataurl" controllerRoute="/serviceperforminglocations" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="ServicePerformingLocation.DepartmentName" bind="departmentName"
+        serviceName="commonserviceodataurl" controllerRoute="/serviceperforminglocations" orderBy="departmentName"
+        [isDefaultColumn]=true [visible]=true> </gc-text-column>
+    <gc-text-column column-title="ServicePerformingLocation.ServiceCenterType" bind="serviceCenterType"
+        orderBy="serviceCenterType" [isDefaultColumn]=false [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.IsActive" bind="isActive" orderBy="isActive" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>

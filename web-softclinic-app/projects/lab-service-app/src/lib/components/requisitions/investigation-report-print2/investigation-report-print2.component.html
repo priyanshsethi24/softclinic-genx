@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en" style="margin-top: -10% !important">
+
+<head>
+  <title>invoice</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+</head>
+<div class="labreport">
+
+  <div #labHeader>
+    <table width="100%">
+      <tr>
+        <td align='center' valign='middle'>
+          <table class="summary-table" width="100%" border="0" align="center" cellpadding="0" cellspacing="0"
+            style="margin-top: 10px;">
+            <tr>
+              <td height="45" align="center" valign="middle" style="border: transparent !important;">
+                <table width="100%" border="0" align="" cellpadding="3" cellspacing="0"
+                  style="border: 0px solid #e3e3e3;border-collapse: collapse;"
+                  style=" border-top: transparent !important;margin-top: 5px;">
+                  <tr>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0px; width:110px;">
+                      <strong style="font-weight:bold;font-size: 14px;">
+                        <label translate>Common.PatientName</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle"
+                      style="border: transparent !important; padding-left: 0;position: relative;right: 15px;">
+                      :</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0; width:220px;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      {{patientdetail.firstName+" " + patientdetail.middleName +"
+                      "+patientdetail.lastName}}
+                    </td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; width:135px;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      <strong style="font-weight:bold;font-size: 14px;">
+                        <label translate>Requisitions.LabID</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle"
+                      style="border: transparent !important; padding-left: 0;position: relative;right: 15px;font-family: 'Open Sans', sans-serif;color: #333;font-size: 13px;font-weight: bold;line-height: normal;">
+                      :</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      {{visitNumberId}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0px;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      <strong style="font-weight:bold;font-size: 14px;">
+                        <label translate> PatientRegistration.AgeGender</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="border: transparent !important;     padding-left: 0;font-family: 'Open Sans', sans-serif;color: #333;font-size: 13px;font-weight: bold;line-height: normal;position: relative;
+               right: 15px;">:</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important;  padding-left: 0;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      {{patientdetail.dob | titlecase}}</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      <strong style="font-weight:bold;font-size: 14px;">
+                        <label>Registration On</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="border: transparent !important;     padding-left: 0;font-family: 'Open Sans', sans-serif;color: #333;font-size: 13px;font-weight: bold;line-height: normal;
+               position: relative;
+               right: 15px;">:</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      {{registrationOn}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0px;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      <strong style="font-weight:bold;font-size: 14px;">
+                        <label>Reg No/UHID</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="border: transparent !important;     padding-left: 0;font-family: 'Open Sans', sans-serif;color: #333;font-size: 13px;font-weight: bold;line-height: normal;position: relative;
+               right: 15px;">:</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important;  padding-left: 0;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      {{registrationNumber}}</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      <strong style="font-weight:bold;font-size: 14px;">
+                        <label>Collection On</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="border: transparent !important;     padding-left: 0;font-family: 'Open Sans', sans-serif;color: #333;font-size: 13px;font-weight: bold;line-height: normal;
+               position: relative;
+               right: 15px;">:</td>
+                    <td align="left" valign="middle"
+                      style="border: transparent !important; padding-left: 0;font-family: sans-serif;color: #333;font-size: 13px;font-weight: 200;">
+                      {{collectionOn}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0px;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px;">
+                        <label>Bed No.</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ patientBedNo }}
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px">
+                        <label>Approved On</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ approvedOn }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0px;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px;">
+                        <label>Doctor Name</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ doctorName || doctor }}
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px">
+                        <label>Print On</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ curDate }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0px;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px;">
+                        <label>Referred By</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ doctor }}
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px">
+                        <label>Certified By</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ footerItem?.reportedBy || '' }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0px;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      <strong style="font-weight: bold; font-size: 14px;">
+                        <label>Visit Type</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: 'Open Sans', sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: bold;
+                          line-height: normal;
+                          position: relative;
+                          right: 15px;
+                        ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+                          border: transparent !important;
+                          padding-left: 0;
+                          font-family: sans-serif;
+                          color: #333;
+                          font-size: 13px;
+                          font-weight: 200;
+                        ">
+                      {{ visitType }}
+                    </td>
+                    <td colspan="3"></td>
+                  </tr>
+                  <tr *ngIf="generalorderno">
+                    <td align="left" valign="middle" style="
+        border: transparent !important;
+        padding-left: 0px;
+        font-family: sans-serif;
+        color: #333;
+        font-size: 13px;
+        font-weight: 200;
+      ">
+                      <strong style="font-weight: bold; font-size: 14px;">
+                        <label>Order No</label>
+                      </strong>
+                    </td>
+                    <td align="center" valign="middle" style="
+        border: transparent !important;
+        padding-left: 0;
+        font-family: 'Open Sans', sans-serif;
+        color: #333;
+        font-size: 13px;
+        font-weight: bold;
+        line-height: normal;
+        position: relative;
+        right: 15px;
+      ">
+                      :
+                    </td>
+                    <td align="left" valign="middle" style="
+        border: transparent !important;
+        padding-left: 0;
+        font-family: sans-serif;
+        color: #333;
+        font-size: 13px;
+        font-weight: 200;
+      ">
+                      {{ orderNo }}
+                    </td>
+                    <td colspan="3"></td>
+                  </tr>
+                </table>
+              </td>
+              <td>
+                <div *ngIf="jsonvalue">
+                  <gc-general-qrcode [QRJson]="jsonvalue" style="margin-right: 15px">
+                  </gc-general-qrcode>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <!-- !item.isTextFile && !item.isTemplate -->
+        <td align='center' valign='middle'>
+          <table width='100%' border='0' align='center' cellpadding='3' cellspacing='0' class='grid_title'>
+            <tr style="font-family: 'Open Sans', sans-serif; color: #333;font-size: 14px;font-weight: bold;">
+              <td width='25%' height='23' align='left' valign='middle'>
+                Test
+              </td>
+              <td width='15%' height='23' align='left' valign='middle'>
+                Result
+              </td>
+              <td width='10%' height='23' align='left' valign='middle'>
+                Unit
+              </td>
+              <td width='50%' height='23' align='left' valign='middle'>
+                Biological Reference
+                Range
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+
+  <div #printelement *ngIf="mainItem" class="gc-printpreview-embedded-root"
+    style="margin-top: -10% !important; padding: 0">
+    <style type="text/css">
+      @media print {
+        .gc-printpreview-embedded-root {
+          box-sizing: border-box !important;
+          padding-top: 4mm !important;
+          padding-bottom: 30mm !important;
+        }
+
+        .gc-printpreview-embedded-footer {
+          position: fixed !important;
+          bottom: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          box-sizing: border-box !important;
+          text-align: center !important;
+          padding: 2mm 4mm 3mm !important;
+          border-top: 1px solid #ddd !important;
+          background: #fff !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .gc-printpreview-embedded-footer img {
+          width: 100% !important;
+          max-width: none !important;
+          height: 90px !important;
+          max-height: none !important;
+          object-fit: fill !important;
+          object-position: center center !important;
+          margin: 0 !important;
+          display: block !important;
+        }
+      }
+    </style>
+    <table width="100%">
+      <div id="pageDiv"
+        [ngStyle]="{'page-break-before': (j > 0 && item.sectionName !== mainItem[j-1].sectionName) ? 'always' : 'auto'}"
+        *ngFor="let item of mainItem; let j = index">
+        <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+          <tr>
+            <td height="45" align="center" valign="middle">
+              <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0"
+                style="border: 0px solid #e3e3e3; border-collapse: collapse;">
+                <tr>
+                  <td style="width: 100%; padding: 5px 0">
+                    <div style="
+                          display: flex;
+                          justify-content: space-between;
+                          width: 100%;
+                        ">
+                      <!-- Left -->
+                      <div style="
+                            text-align: left;
+                            font-family: 'Open Sans', sans-serif;
+                            color: #333;
+                            font-size: 11px;
+                          ">
+                        <span *ngIf="item.specimenSempleName">
+                          Specimen: {{ item.specimenSempleName }}
+                        </span>
+                      </div>
+
+                      <!-- Center -->
+                      <div style="
+                            text-align: center;
+                            flex-grow: 1;
+                            margin-bottom: 10px;
+                            margin-right: 100px;
+                          ">
+                        <div *ngIf="item.labSpecialtyName">
+                          <span style="
+                                text-transform: uppercase;
+                                display: block;
+                                margin-top: 5px;
+                              ">
+                            {{ item.labSpecialtyName }}
+                          </span>
+                        </div>
+                        <span *ngIf="j === 0 || item.sectionName !== mainItem[j-1].sectionName" style="
+                              font-family: Arial, Helvetica, sans-serif;
+                              color: #333;
+                              font-size: 19px;
+                              font-weight: bold;
+                            ">
+                          {{ item.sectionName }}
+                        </span>
+                        <br />
+                        <span style="
+                              font-family: Arial, Helvetica, sans-serif;
+                              color: #333;
+                              font-size: 16px;
+                              font-weight: bold;
+                            ">
+                          {{ item.investigationName }}
+                        </span>
+                      </div>
+
+                      <!-- Right (optional if you need something later) -->
+                      <div style="
+                            text-align: right;
+                            font-size: 11px;
+                            color: #333;
+                          ">
+                        <!-- e.g., Report ID / Date -->
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td align="" valign="middle">
+                    <table width="100%" border="0" align="center" cellpadding="3" cellspacing="0">
+                      <ng-container *ngIf="
+                            item.investigationType == 'investigationDirect'
+                          ">
+                        <ng-container *ngIf="item.isTextFile">
+                          <div style="width: 100%" [innerHTML]="item.data[0].result"></div>
+                        </ng-container>
+                        <ng-container *ngIf="item.isTemplate">
+                          <div style="width: 100%" [innerHTML]="item.data[0].result"></div>
+                        </ng-container>
+                        <div *ngIf="!item.isTextFile && !item.isTemplate">
+                          <ng-container *ngFor="let ChildResultEntry of item.data">
+                            <tr style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                "></tr>
+                            <tr style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                " *ngIf="
+                                  ChildResultEntry.result &&
+                                  ChildResultEntry.certified
+                                ">
+                              <td width="25%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  ">
+                                {{ ChildResultEntry.dataName }}
+                              </td>
+                              <td [attr.width]="isLongText(ChildResultEntry) ? '75%' : '15%'"
+                                [attr.colspan]="isLongText(ChildResultEntry) ? 3 : 1" height="17" align="left"
+                                valign="top" [ngStyle]="
+                                    ChildResultEntry.rangeMode === 'H' ||
+                                    ChildResultEntry.rangeMode === 'L'
+                                      ? {
+                                          'font-family':
+                                            'Open Sans, sans-serif',
+                                          'font-weight': 'bold',
+                                          color: '#333',
+                                          'font-size': '13px',
+                                          'white-space': isLongText(ChildResultEntry) ? 'normal' : 'nowrap'
+                                        }
+                                      : {
+                                          'font-family':
+                                            'Open Sans, sans-serif',
+                                          color: '#333',
+                                          'font-size': '13px',
+                                          'white-space': isLongText(ChildResultEntry) ? 'normal' : 'nowrap'
+                                        }
+                                  ">
+                                <span class="text-danger">{{
+                                  ChildResultEntry.rangeMode
+                                  ? ChildResultEntry.rangeMode
+                                  : "\u00A0\u00A0"
+                                  }}</span>&nbsp;{{ ChildResultEntry.result }}
+                              </td>
+                              <td *ngIf="!isLongText(ChildResultEntry)" width="10%" height="17" align="left"
+                                valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  ">
+                                {{ ChildResultEntry.units }}
+                              </td>
+                              <td *ngIf="!isLongText(ChildResultEntry)" width="50%" height="17" align="left"
+                                valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  ">
+                                <ng-container *ngIf="ChildResultEntry.freeText">
+                                  <span [innerHTML]="ChildResultEntry.freeText"></span>
+                                </ng-container>
+                                <ng-container *ngIf="ChildResultEntry.rangeLoop">
+                                  <ng-container *ngFor="
+                                        let ranges of ChildResultEntry.rangeLoop
+                                      ">
+                                    <span class="titlecase" *ngIf="
+                                          ranges?.gender &&
+                                          ranges.gender != '' &&
+                                          ranges.gender != 'BOTH' &&
+                                          ranges.gender !=
+                                            '00000000-0000-0000-0000-000000000000'
+                                        ">
+                                      {{ ranges.gender }}&nbsp;:&nbsp;
+                                    </span>
+                                    <!--<span
+                                               *ngIf="ranges.ageTo != '' && ranges.ageTo != 0">
+                                               {{ranges.ageFrom}}-{{ranges.ageTo}}&nbsp;:&nbsp;
+                                               </span>-->
+                                    <span [innerHTML]="ranges.rangeFrom"></span>
+                                    <span *ngIf="ranges.rangeFrom && ranges.rangeTo">-</span>
+                                    <span [innerHTML]="ranges.rangeTo"></span>
+                                    <br />
+                                  </ng-container>
+                                  <!--{{ChildResultEntry.rangeFrom}}&nbsp;-&nbsp;{{ChildResultEntry.rangeTo}}-->
+                                </ng-container>
+                              </td>
+                            </tr>
+                            <tr *ngIf="ChildResultEntry.entryRemarks" style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                              <td width="25%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                    font-style: italic;
+                                    ">
+                                (<label translate>InvestigationResult.Remarks</label>
+                                &nbsp; - &nbsp;{{ ChildResultEntry.entryRemarks }})
+
+                              </td>
+                              <!-- <td width="75%" height="17" align="left" valign="top" colspan="3" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                                {{ ChildResultEntry.entryRemarks }}
+                              </td> -->
+                            </tr>
+                          </ng-container>
+                        </div>
+                      </ng-container>
+                      <ng-container *ngIf="item.investigationType == 'parameter'">
+                        <ng-container *ngFor="let ChildResultEntry of item.data">
+                          <tr style="
+                                font-family: 'Open Sans', sans-serif;
+                                color: #333;
+                                font-size: 13px;
+                              "></tr>
+                          <tr style="
+                                font-family: 'Open Sans', sans-serif;
+                                color: #333;
+                                font-size: 13px;
+                              ">
+                            <td width="25%" height="17" align="left" valign="top" style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                " [ngStyle]="
+                                  ChildResultEntry.resultType === 'DISPLAY' ||
+                                  !ChildResultEntry.result
+                                    ? {
+                                        'font-weight': 'bold',
+                                        'text-decoration': 'underline'
+                                      }
+                                    : {}
+                                ">
+                              {{ ChildResultEntry.dataName }}
+                            </td>
+                            <td [attr.width]="isLongText(ChildResultEntry) ? '75%' : '15%'"
+                              [attr.colspan]="isLongText(ChildResultEntry) ? 3 : 1" height="17" align="left"
+                              valign="top" [ngStyle]="
+                                  ChildResultEntry.rangeMode === 'H' ||
+                                  ChildResultEntry.rangeMode === 'L'
+                                    ? {
+                                        'font-family': 'Open Sans, sans-serif',
+                                        'font-weight': 'bold',
+                                        color: '#333',
+                                        'font-size': '13px',
+                                        'white-space': isLongText(ChildResultEntry) ? 'normal' : 'nowrap'
+                                      }
+                                    : {
+                                        'font-family': 'Open Sans, sans-serif',
+                                        color: '#333',
+                                        'font-size': '13px',
+                                        'white-space': isLongText(ChildResultEntry) ? 'normal' : 'nowrap'
+                                      }
+                                ">
+                              <span *ngIf="ChildResultEntry.rangeMode" class="text-danger">{{ ChildResultEntry.rangeMode
+                                }}&nbsp;</span>{{ ChildResultEntry.result }}
+                            </td>
+                            <td *ngIf="!isLongText(ChildResultEntry)" width="10%" height="17" align="left" valign="top"
+                              style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                              {{ ChildResultEntry.units }}
+                            </td>
+                            <td *ngIf="!isLongText(ChildResultEntry)" width="50%" height="17" align="left" valign="top"
+                              style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                              <ng-container *ngIf="ChildResultEntry.freeText">
+                                <span [innerHTML]="ChildResultEntry.freeText"></span>
+                              </ng-container>
+                              <ng-container *ngIf="ChildResultEntry?.rangeLoop">
+                                <ng-container *ngFor="
+                                      let ranges of ChildResultEntry.rangeLoop
+                                    ">
+                                  <span class="titlecase" *ngIf="
+                                        ranges?.gender &&
+                                        ranges.gender != '' &&
+                                        ranges.gender != 'BOTH' &&
+                                        ranges.gender !=
+                                          '00000000-0000-0000-0000-000000000000'
+                                      ">
+                                    {{ ranges.gender }}&nbsp;:&nbsp;
+                                  </span>
+                                  <!--<span
+                                            *ngIf="ranges.ageTo != '' && ranges.ageTo != 0">
+                                            {{ranges.ageFrom}}-{{ranges.ageTo}}&nbsp;:&nbsp;
+                                            </span>-->
+                                  <span *ngIf="!ranges.printReferenceRange"><span [innerHTML]="ranges.rangeFrom"></span>
+                                    <span *ngIf="ranges.rangeFrom && ranges.rangeTo">-</span>
+                                    <span [innerHTML]="ranges.rangeTo"></span>
+                                  </span>
+                                  <span *ngIf="ranges.printReferenceRange" [innerHTML]="ranges.printReferenceRange">
+                                  </span>
+                                  <br />
+                                </ng-container>
+                                <!--{{ChildResultEntry.rangeFrom}}&nbsp;-&nbsp;{{ChildResultEntry.rangeTo}}-->
+                              </ng-container>
+                            </td>
+                          </tr>
+                          <tr *ngIf="ChildResultEntry.entryRemarks" style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                            <td width="25%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                              (<label translate>InvestigationResult.Remarks</label>
+                              &nbsp; - &nbsp;{{ ChildResultEntry.entryRemarks }})
+                            </td>
+                            <!-- <td width="75%" height="17" align="left" valign="top" colspan="3" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                              {{ ChildResultEntry.entryRemarks }}
+                            </td> -->
+                          </tr>
+                          <tr style="
+                                font-family: 'Open Sans', sans-serif;
+                                color: #333;
+                                font-size: 13px;
+                              ">
+                            <td width="25%" height="17" align="left" valign="top" *ngIf="ChildResultEntry.method"
+                              [ngStyle]="
+                                  ChildResultEntry.method
+                                    ? {
+                                        'font-style': 'italic',
+                                        'font-size': '11px'
+                                      }
+                                    : {}
+                                ">
+                              (<label translate>InvestigationResult.Method</label>
+                              &nbsp; - &nbsp;{{ ChildResultEntry.method }})
+                            </td>
+                          </tr>
+                        </ng-container>
+                      </ng-container>
+                      <ng-container *ngIf="item.investigationType == 'profile'">
+                        <ng-container *ngFor="let ChildResultEntry of item.data">
+                          <ng-container *ngIf="
+                                !ChildResultEntry.parameterChildData ||
+                                ChildResultEntry.parameterChildData.length === 0
+                              ">
+                            <ng-container *ngIf="
+                                  ChildResultEntry.result &&
+                                  ChildResultEntry.certified
+                                ">
+                              <tr style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  "></tr>
+                              <tr style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  ">
+                                <td width="25%" height="17" align="left" valign="top" style="
+                                      font-family: 'Open Sans', sans-serif;
+                                      color: #333;
+                                      font-size: 13px;
+                                    ">
+                                  {{ ChildResultEntry.dataName }}
+                                </td>
+                                <td [attr.width]="isLongText(ChildResultEntry) ? '75%' : '15%'"
+                                  [attr.colspan]="isLongText(ChildResultEntry) ? 3 : 1" height="17" align="left"
+                                  valign="top" [ngStyle]="
+                                      ChildResultEntry.rangeMode === 'H' ||
+                                      ChildResultEntry.rangeMode === 'L'
+                                        ? {
+                                            'font-family':
+                                              'Open Sans, sans-serif',
+                                            'font-weight': 'bold',
+                                            color: '#333',
+                                            'font-size': '13px'
+                                          }
+                                        : {
+                                            'font-family':
+                                              'Open Sans, sans-serif',
+                                            color: '#333',
+                                            'font-size': '13px'
+                                          }
+                                    ">
+                                  <span *ngIf="ChildResultEntry.rangeMode" class="text-danger">{{
+                                    ChildResultEntry.rangeMode }}&nbsp;</span>{{ ChildResultEntry.result }}
+                                </td>
+                                <td *ngIf="!isLongText(ChildResultEntry)" width="10%" height="17" align="left"
+                                  valign="top" style="
+                                      font-family: 'Open Sans', sans-serif;
+                                      color: #333;
+                                      font-size: 13px;
+                                    ">
+                                  {{ ChildResultEntry.units }}
+                                </td>
+                                <td *ngIf="!isLongText(ChildResultEntry)" width="50%" height="17" align="left"
+                                  valign="top" style="
+                                      font-family: 'Open Sans', sans-serif;
+                                      color: #333;
+                                      font-size: 13px;
+                                    ">
+                                  <ng-container *ngIf="ChildResultEntry.freeText">
+                                    <span [innerHTML]="ChildResultEntry.freeText"></span>
+                                  </ng-container>
+                                  <ng-container *ngIf="ChildResultEntry.rangeFrom">
+                                    <ng-container *ngFor="
+                                          let ranges of ChildResultEntry.rangeLoop
+                                        ">
+                                      <span class="titlecase" *ngIf="
+                                            ranges?.gender &&
+                                            ranges.gender != '' &&
+                                            ranges.gender != 'BOTH' &&
+                                            ranges.gender !=
+                                              '00000000-0000-0000-0000-000000000000'
+                                          ">
+                                        {{ ranges.gender }}&nbsp;:&nbsp;
+                                      </span>
+                                      <!--<span
+                                                  *ngIf="ranges.ageTo != '' && ranges.ageTo != 0">
+                                                  {{ranges.ageFrom}}-{{ranges.ageTo}}&nbsp;:&nbsp;
+                                                  </span>-->
+                                      <span [innerHTML]="ranges.rangeFrom"></span>
+                                      <span *ngIf="ranges.rangeFrom && ranges.rangeTo">-</span>
+                                      <span [innerHTML]="ranges.rangeTo"></span>
+                                      <br />
+                                    </ng-container>
+                                    <!--{{ChildResultEntry.rangeFrom}}&nbsp;-&nbsp;{{ChildResultEntry.rangeTo}}-->
+                                  </ng-container>
+                                </td>
+                              </tr>
+                              <tr *ngIf="ChildResultEntry.entryRemarks" style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                                <td width="25%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                                  (<label translate>InvestigationResult.Remarks</label>
+                                  &nbsp; - &nbsp;{{ ChildResultEntry.entryRemarks }})
+                                </td>
+                                <!-- <td width="75%" height="17" align="left" valign="top" colspan="3" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                                  {{ ChildResultEntry.entryRemarks }}
+                                </td> -->
+                              </tr>
+                            </ng-container>
+                          </ng-container>
+                          <ng-container *ngIf="
+                                ChildResultEntry.parameterChildData &&
+                                ChildResultEntry.parameterChildData.length > 0
+                              ">
+                            <tr style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                              <td width="25%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 14px;
+                                    font-weight: bold;
+                                  ">
+                                {{ ChildResultEntry.dataName }}
+                              </td>
+                              <td width="15%" height="17" align="left" valign="top"></td>
+                              <td width="10%" height="14" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  " style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  "></td>
+                              <td width="50%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 13px;
+                                  "></td>
+                            </tr>
+                            <ng-container *ngFor="
+                                  let parameterChildData of ChildResultEntry.parameterChildData
+                                ">
+                              <ng-container *ngIf="
+                                    parameterChildData.result &&
+                                    parameterChildData.certified
+                                  ">
+                                <tr style="
+                                      font-family: 'Open Sans', sans-serif;
+                                      color: #333;
+                                      font-size: 13px;
+                                    "></tr>
+                                <tr style="
+                                      font-family: 'Open Sans', sans-serif;
+                                      color: #333;
+                                      font-size: 13px;
+                                    ">
+                                  <td width="25%" height="17" align="left" valign="top" style="
+                                        font-family: 'Open Sans', sans-serif;
+                                        color: #333;
+                                        font-size: 13px;
+                                      ">
+                                    {{ parameterChildData.dataName }}
+                                  </td>
+                                  <td [attr.width]="isLongText(parameterChildData) ? '75%' : '15%'"
+                                    [attr.colspan]="isLongText(parameterChildData) ? 3 : 1" height="17" align="left"
+                                    valign="top" [ngStyle]="
+                                        ChildResultEntry.rangeMode === 'H' ||
+                                        ChildResultEntry.rangeMode === 'L'
+                                          ? {
+                                              'font-family':
+                                                'Open Sans, sans-serif',
+                                              'font-weight': 'bold',
+                                              color: '#333',
+                                              'font-size': '13px'
+                                            }
+                                          : {
+                                              'font-family':
+                                                'Open Sans, sans-serif',
+                                              color: '#333',
+                                              'font-size': '13px'
+                                            }
+                                      ">
+                                    <span *ngIf="parameterChildData.rangeMode" class="text-danger">{{
+                                      parameterChildData.rangeMode }}&nbsp;</span>{{ parameterChildData.result }}
+                                  </td>
+                                  <td *ngIf="!isLongText(parameterChildData)" width="10%" height="17" align="left"
+                                    valign="top" style="
+                                        font-family: 'Open Sans', sans-serif;
+                                        color: #333;
+                                        font-size: 13px;
+                                      ">
+                                    {{ parameterChildData.units }}
+                                  </td>
+                                  <td *ngIf="!isLongText(parameterChildData)" width="50%" height="17" align="left"
+                                    valign="top" style="
+                                        font-family: 'Open Sans', sans-serif;
+                                        color: #333;
+                                        font-size: 13px;
+                                      ">
+                                    <ng-container *ngIf="parameterChildData.freeText">
+                                      <span [innerHTML]="
+                                            parameterChildData.freeText
+                                          "></span>
+                                    </ng-container>
+                                    <ng-container *ngIf="parameterChildData.rangeFrom">
+                                      <ng-container *ngFor="
+                                            let ranges of parameterChildData.rangeLoop
+                                          ">
+                                        <span class="titlecase" *ngIf="
+                                              ranges?.gender &&
+                                              ranges.gender != '' &&
+                                              ranges.gender != 'BOTH' &&
+                                              ranges.gender !=
+                                                '00000000-0000-0000-0000-000000000000'
+                                            ">
+                                          {{ ranges.gender }}&nbsp;:&nbsp;
+                                        </span>
+                                        <!--<span
+                                                     *ngIf="ranges.ageTo != '' && ranges.ageTo != 0">
+                                                     {{ranges.ageFrom}}-{{ranges.ageTo}}&nbsp;:&nbsp;
+                                                     </span>-->
+                                        <span [innerHTML]="ranges.rangeFrom"></span>
+                                        <span *ngIf="ranges.rangeFrom && ranges.rangeTo">-</span>
+                                        <span [innerHTML]="ranges.rangeTo"></span>
+                                        <br />
+                                      </ng-container>
+                                      <!--{{parameterChildData.rangeFrom}}&nbsp;-&nbsp;{{parameterChildData.rangeTo}}-->
+                                    </ng-container>
+                                  </td>
+                                </tr>
+                                <tr *ngIf="ChildResultEntry.entryRemarks" style="
+                                  font-family: 'Open Sans', sans-serif;
+                                  color: #333;
+                                  font-size: 13px;
+                                ">
+                                  <td width="25%" height="17" align="left" valign="top" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                                    (<label translate>InvestigationResult.Remarks</label>
+                                    &nbsp; - &nbsp;{{ ChildResultEntry.entryRemarks }})
+                                  </td>
+                                  <!-- <td width="75%" height="17" align="left" valign="top" colspan="3" style="
+                                    font-family: 'Open Sans', sans-serif;
+                                    color: #333;
+                                    font-size: 11px;
+                                  ">
+                                    {{ ChildResultEntry.entryRemarks }}
+                                  </td> -->
+                                </tr>
+                              </ng-container>
+                            </ng-container>
+                          </ng-container>
+                        </ng-container>
+                      </ng-container>
+                    </table>
+                  </td>
+                </tr>
+                <tr style="
+                      font-family: 'Open Sans', sans-serif;
+                      color: #333;
+                      font-size: 13px;
+                    "></tr>
+                <tr height="14" style="
+                      font-family: 'Open Sans', sans-serif;
+                      color: #333;
+                      font-size: 13px;
+                    "></tr>
+                <tr height="14" style="
+                      font-family: 'Open Sans', sans-serif;
+                      color: #333;
+                      font-size: 13px;
+                    "></tr>
+                <!-- <tr *ngIf="item.method">
+                                    <td height="30" align="left" valign="middle">
+                                        <strong><label translate>InvestigationResult.Method</label>:
+                                            &nbsp;</strong>{{item.method}}
+                                    </td>
+                                </tr> -->
+                <tr *ngIf="item.description">
+                  <td height="30" align="left" valign="middle">
+                    <span [innerHTML]="item.description"></span>
+                  </td>
+                </tr>
+                <div *ngIf="item.resultTypeSelection">
+                  <tr>
+                    <td>
+                      <!-- <br>HH: Very High, H: High, L: Low, LL: Very Low -->
+                    </td>
+                  </tr>
+                </div>
+
+                <tr style="
+                      font-family: 'Open Sans', sans-serif;
+                      color: #333;
+                      font-size: 13px;
+                    ">
+                  <td height="16" align="center" valign="middle" colspan="4">
+                    ---------- End Of Report ----------
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+
+      <div #footersignature class="printpage-footer-signature" *ngIf="facilityPrintRecord && footerItem"
+        style="margin-top: 80px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="border: transparent">
+          <tr>
+            <!-- TECHNICIAN - LEFT -->
+            <td width="50%" valign="top" style="padding: 10px">
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="text-align: left">
+                    <div [ngStyle]="{
+                            'margin-top':
+                              footerItem?.SignatureTechnicianImageSing
+                                ? '0'
+                                : '60px'
+                          }">
+                      <img *ngIf="footerItem?.SignatureTechnicianImageSing"
+                        [src]="footerItem?.SignatureTechnicianImageSing" alt="Technician Signature" style="
+                              display: block;
+                              max-width: 150px;
+                              height: 50px;
+                              margin: 0 0 6px 0;
+                            " />
+                    </div>
+
+                    <div *ngIf="footerItem?.SignatureTechnician" style="
+                            font-family: sans-serif;
+                            font-size: 13px;
+                            font-weight: 600;
+                            color: #333;
+                          ">
+                      {{ footerItem?.SignatureTechnician }}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+
+            <!-- DOCTOR/REPORTED BY - RIGHT -->
+            <td width="50%" valign="top" style="padding: 10px">
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="text-align: right">
+                    <img *ngIf="footerItem?.SignatureImageSing" [src]="footerItem?.SignatureImageSing"
+                      alt="Doctor Signature" style="
+                            display: block;
+                            max-width: 150px;
+                            height: 50px;
+                            margin: 0 0 6px auto;
+                          " />
+
+                    <div *ngIf="footerItem?.reportedBy" style="
+                            font-family: sans-serif;
+                            font-size: 14px;
+                            font-weight: 700;
+                            color: #333;
+                            text-align: right;
+                            margin-right: 6px;
+                          ">
+                      {{ footerItem?.reportedBy }}
+                    </div>
+
+                    <div *ngIf="
+                            footerItem?.doctorDegree ||
+                            footerItem?.specialityName ||
+                            footerItem?.registrationNo ||
+                            footerItem?.designationName
+                          " style="
+                            font-family: sans-serif;
+                            font-size: 12px;
+                            font-weight: 400;
+                            color: #666;
+                            text-align: right;
+                            margin-top: 2px;
+                          ">
+                      <div *ngIf="footerItem?.doctorDegree">
+                        <strong>{{ footerItem?.doctorDegree }}</strong>
+                        <span *ngIf="footerItem?.specialityName">
+                          ({{ footerItem?.specialityName }})</span>
+                      </div>
+                      <div *ngIf="footerItem?.registrationNo">
+                        <strong>REG. NO. -
+                          {{ footerItem?.registrationNo }}</strong>
+                      </div>
+                      <div *ngIf="footerItem?.designationName">
+                        <strong>{{ footerItem?.designationName }}</strong>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+    </table>
+    <div *ngIf="footerImage" class="gc-printpreview-embedded-footer"
+      style="display:block;width:100%;box-sizing:border-box;text-align:center;padding:8px 0 10px;border-top:1px solid #ddd;">
+      <img [src]="footerImage" alt=""
+        style="display:block;width:100%;height:90px;object-fit:fill;object-position:center center;margin:0;padding:0;border:0;" />
+    </div>
+  </div>
+
+  <div #printreportheader *ngIf="facilityPrintRecord" class="hide">
+    <div class="page-header" style="text-align: center; margin: auto 0">
+      <table width="100%">
+        <tr>
+          <td align="center" valign="middle">
+            <table *ngIf="!facilityImage" width="99%" border="0" align="center" cellpadding="0" cellspacing="0"
+              style="padding-right: 5px" class="##HeaderTextSectionClass##">
+              <tr>
+                <td width="14%" rowspan="2" align="left" valign="middle">
+                  <img *ngIf="facilityPrintRecord.facilityLogo" [src]="facilityPrintRecord.facilityLogo" class="logo"
+                    style="height: 90px; width: 150px; float: left" />
+                </td>
+                <td width="86%" align="right">
+                  <span style="
+                        font-size: 22px;
+                        font-weight: 700;
+                        margin-right: 2px;
+                      ">{{ facilityPrintRecord.displayName }}</span>
+                </td>
+              </tr>
+              <tr>
+                <td align="right">
+                  <span *ngIf="
+                        facilityPrintRecord.facilityAddress['addressLine1']
+                      ">
+                    {{ facilityPrintRecord.facilityAddress["addressLine1"] }}
+                    {{ facilityPrintRecord.facilityAddress["addressLine2"] }}
+                    {{ facilityPrintRecord.city | titlecase }},
+                    {{ facilityPrintRecord.state }},
+                    {{ facilityPrintRecord.country }}</span><br />
+                  <span>Phone:
+                    {{ facilityPrintRecord.facilityAddress["phoneNumber1"] }},
+                    Email:
+                    {{ facilityPrintRecord.facilityAddress["emailId"] }}</span>
+                </td>
+              </tr>
+            </table>
+            <img *ngIf="facilityImage" [src]="facilityImage" class="fitin logo"
+              style="height: 90px; width: 100%; float: left" />
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- <div *ngIf="facilityImage">
+            <div class="logo"><img [src]="facilityImage" style="height: 90px;width:100%;float:left" />
+            </div>
+        </div>
+        <div *ngIf="!facilityImage">
+            <div style="float: left;">
+                <div class="logo" *ngIf="facilityPrintRecord.facilityLogo"><img [src]="facilityPrintRecord.facilityLogo"
+                        style="height: 90px;width:150px;float:left" />
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="!facilityImage" style="float:right; width:60%; text-align:right;line-height: 20px;font-size: 15px;">
+            <span style="font-size: 25px;font-weight: 700;">{{facilityPrintRecord.displayName}}</span><br>
+
+            <span *ngIf="facilityPrintRecord.facilityAddress['addressLine1']">
+                {{facilityPrintRecord.facilityAddress['addressLine1']}}
+                {{facilityPrintRecord.facilityAddress['addressLine2']}} {{facilityPrintRecord.city |
+                titlecase }}, {{facilityPrintRecord.state}}, {{facilityPrintRecord.country}}</span><br>
+            <span>Phone: {{facilityPrintRecord.facilityAddress['phoneNumber1']}}, Email:
+                {{facilityPrintRecord.facilityAddress['emailId']}}</span>
+        </div> -->
+  </div>
+
+  <div #printreportfooter class="printpage-footer" *ngIf="facilityPrintRecord">
+    <!--   {{mainItem | json}} -->
+    <table height="100px" width="950" border="0" align="center">
+      <!--  <tr>
+                <td align="left">
+                    <p align="left" style="font-family: Arial, Helvetica, sans-serif; font-size:12px;">
+                        Printed from
+                        SoftClinic GenX by {{printBy}} at {{currentdate}}</p>
+                </td>
+            </tr>
+ -->
+      <tr *ngIf="footerImage">
+        <td>
+          <div class="logo" style="height: 60px; width: 100%; float: left">
+            <img [src]="footerImage" style="height: 60px; width: 100%; float: left" />
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+</html>

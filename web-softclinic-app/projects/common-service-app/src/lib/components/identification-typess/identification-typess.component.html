@@ -1,0 +1,19 @@
+<general-page-title class="mobile-title-head" heading="IdentificationTypes.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="commonserviceodataurl"
+        controllerRoute="/identificationtypes" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="IdentificationTypes.Types" bind="types" orderBy="displayName"
+        serviceName="commonserviceodataurl" controllerRoute="/identificationtypes" filterFieldName="displayName"
+        [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="IdentificationTypes.DisplaySequence" bind="displaySequence" orderBy="displaySequence"
+        [isDefaultColumn]=false [visible]=true> </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <cmn-identification-typess-detail [item]="item" (closeModal)="OnModalContentClose()">
+    </cmn-identification-typess-detail>
+</ng-template>

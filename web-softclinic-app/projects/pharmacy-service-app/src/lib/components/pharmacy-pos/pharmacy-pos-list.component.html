@@ -1,0 +1,104 @@
+<general-page-title heading="PharmacyRequisition.Title"> </general-page-title>
+<div class="row" id="billingmainclass">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <!-- <div id="generalcontent" class="accounts-mainbilling"> -->
+      <div class="card-body">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+          <acc-cmn-billing-field #cmnbill (onGetdata)="searchAppointment($event)" (onExportdata)="ExportToCSV($event)"
+            (CallBackPatientInfo)="CallBackPatientInfo($event)" (selectedfacilityid)="selectedfacilityid($event)"
+            (selectedstoreid)="selectedstoreid($event)" (selectedinvtype)="selectedinvtype($event)" [isPharmacy]="'1'"
+            [isPharmacy1]="'1'" [isVisitTypeDataFilter]="1" [hideOrderNumber]="true">
+            <button type="button" class="btn professional-btn btn-add mr-2 ml-2" (click)="create()">
+              <mat-icon>add</mat-icon>
+              <span class="font-weight-bold" translate>Common.AddNew</span>
+            </button>
+          </acc-cmn-billing-field>
+        </form>
+      </div>
+      <!--<div class="form-row h-20">
+                        <div class="col-md-12">
+                            <label class="title-visit" for="visitList" translate>BillingMain.VisitList</label>
+                        </div>
+                    </div>-->
+      <!-- <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-10"> </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <general-page-title class=" mobile-title-head" heading="SubMenu.LabRequisitions"
+                        [createButton]="false" [exportButton]="false" (onCreateClick)="create()">
+                    </general-page-title>
+                </div>
+            </div> -->
+      <!-- <div class="form-row"> -->
+      <div id="generalcontent" class="form-row class card-body">
+        <div class="col-md-12">
+          <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+            [actionColumnsList]="actionColumns" [listName]="tableListName">
+            <gc-text-column column-title="BillingMain.CRNO" [columnWidth]="'100px'" bind="CrNo" [isDefaultColumn]="true"
+              [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="AdmissionList.AdmissionNo" [columnWidth]="'100px'" bind="AdmissionNo"
+              [isDefaultColumn]="false" [visible]="false">
+            </gc-text-column>
+            <gc-text-column column-title="Common.PatientName" [columnWidth]="'130px'" bind="name"
+              [isDefaultColumn]="true" [visible]="true" isFilterAllowed="true" serviceName="patientserviceurl"
+              filterFieldName="firstName" controllerRoute="/patientregistration/getencpatientlist">
+            </gc-text-column>
+            <gc-text-column column-title="PharmacyRequisition.RequestNumber" [columnWidth]="'100px'"
+              bind="RequestNumber" [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="PharmacyRequisition.RequestDate" [columnWidth]="'130px'" bind="RequestDate"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="PharmacyRequisition.RequestTime" [columnWidth]="'130px'" bind="RequestTime"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="BillingMain.Age" [columnWidth]="'100px'" bind="ageCalculation"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" [columnWidth]="'100px'" bind="statusType"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="BillingMain.VisitType" [columnWidth]="'100px'" bind="visitType"
+              [isDefaultColumn]="false" [visible]="false">
+            </gc-text-column>
+            <gc-text-column column-title="BillingMain.VisitDate" [columnWidth]="'100px'" bind="appointmentDate"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="mainBilling.DispenseType" bind="dispenseType" [columnWidth]="'130px'"
+              [isDefaultColumn]="true" [visible]="false">
+            </gc-text-column>
+            <gc-text-column column-title="Common.VisitNumber" [columnWidth]="'100px'" bind="visitNumber"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="BillingMain.Ward" bind="departmentId" [columnWidth]="'130px'"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.Location" bind="clinicId" [columnWidth]="'130px'"
+              [isDefaultColumn]="false" [visible]="false">
+            </gc-text-column>
+            <gc-text-column column-title="mainBilling.ConsultantName" bind="consultantName" [columnWidth]="'130px'"
+              [isDefaultColumn]="true" [visible]="false">
+            </gc-text-column>
+
+            <gc-text-column column-title="Payment.billId" bind="inoviceCode" [columnWidth]="'130px'"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="mainBilling.Properblity" bind="doctorName" orderBy="doctorId"
+              [columnWidth]="'100px'" [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="mainBilling.EntryFrom" bind="entryFrom" orderBy="doctorId"
+              [columnWidth]="'100px'" [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+          </gc-mat-table>
+        </div>
+        <!-- </div> -->
+        <!-- </div> -->
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="pdfSrc">
+  <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf" (onCloseClick)="onCloseprintpreviewClick($event)">
+  </gc-pdf-viewer>
+</div>

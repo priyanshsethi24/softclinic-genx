@@ -1,0 +1,98 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("HolidayMaster.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0 mt-10">
+    <form [formGroup]="formGroup" class="needs-validation">
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                        serviceName="hrserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                        controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'" name="Common_Code">
+                    </gc-maskinput>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-status name="status" *ngIf="item?.status" [selected]="item?.status" [formGroup]="formGroup"
+                    (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status>
+            </div>
+        </div>
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['holidayName']" [fieldText]="'holidayName'"
+                        [fieldValue]="item?.holidayName" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'HolidayMaster.HolidayName'" [maxLength]="50" [inputType]="'text'"
+                        name="Common_Name'" [isRequired]="true">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input [inputvalue]="item.holidayDate" [fControl]="formGroup.controls['holidayDate']"
+                        [showError]="submitted" (onDateValueChange)="onDateChange($event)"
+                        [lableinputmask]="'HolidayMaster.HolidayDate'" name="holidayDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-4 mt-3">
+                <div class="position-relative form-group">
+                    <mat-checkbox [checked]="item.optionalHoliday" (change)="Oncheck($event,'optionalHoliday')"
+                        name="optionalHoliday">
+                        <label for="optionalHoliday" translate>HolidayMaster.OptionalHoliday</label>
+                    </mat-checkbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4 mt-3">
+                <div class="position-relative form-group">
+                    <mat-checkbox [checked]="item.recurringHoliday" (change)="Oncheck($event,'recurringHoliday')"
+                        name="recurringHoliday">
+                        <label for="recurringHoliday" translate>HolidayMaster.RecurringHoliday</label>
+                    </mat-checkbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4 mt-3">
+                <div class="position-relative form-group">
+                    <mat-checkbox [checked]="item.holidayPayApplicable"
+                        (change)="Oncheck($event,'holidayPayApplicable')" name="holidayPayApplicable">
+                        <label for="holidayPayApplicable" translate>HolidayMaster.HolidayPayApplicable</label>
+                    </mat-checkbox>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['description']" [fieldText]="'description'"
+                        [fieldValue]="item?.description" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Description'" name="description" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div> -->
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="d-flex">
+  <div class="header-btn-lg pr-0">
+    <div class="widget-content p-0">
+      <div class="widget-content-wrapper uesr-logon">
+        <div class="widget-content-left">
+          <div class="btn-group" ngbDropdown placement="bottom-right">
+            <button type="button" class="user-dropdown-btn" ngbDropdownToggle aria-label="User menu">
+              <span class="user-icon">
+                <i class="fa fa-user-circle" style="font-size: 28px; color: #1e3c72;"></i>
+              </span>
+              <span class="separator"></span>
+              <span class="dropdown-arrow"></span>
+            </button>
+            <!-- <button type="button" class="btn btn-link p-0 mr-2" ngbDropdownToggle>
+              <span>
+                <div class="icon-wrapper icon-wrapper-alt rounded-circle">
+                  <img width="42" src="./assets/images/avatars/user.png" alt="" class="rounded-circle circle-gradient">
+                </div>
+              </span>
+            </button> -->
+            <div class="dropdown-menu-lg" ngbDropdownMenu
+              style="border: 1px solid #ddd; border-radius: 8px; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-height: none; overflow: visible;">
+              <!-- Header -->
+              <div class="p-3" style="background: #1e3c72; border-bottom: 1px solid #ddd;">
+                <div class="d-flex align-items-center">
+                  <div class="d-flex align-items-center justify-content-center rounded-circle"
+                    style="width: 50px; height: 50px; background: #fff; border: 2px solid #fff;">
+                    <i class="fa fa-user" style="font-size: 24px; color: #1e3c72;"></i>
+                  </div>
+                  <div class="ml-3 flex-grow-1">
+                    <h6 class="mb-0 text-white" [textContent]="fullName"></h6>
+                    <small class="text-white-50">{{email}}</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Menu -->
+              <div class="py-2">
+                <a routerLink="/user/changepassword" class="d-block px-3 py-2 text-dark text-decoration-none"
+                  style="transition: background 0.2s;" onmouseover="this.style.background='#f5f5f5'"
+                  onmouseout="this.style.background='transparent'">
+                  <i class="fa fa-key mr-2" style="color: #1e3c72; width: 20px;"></i>
+                  <span translate>About.ChangePassword</span>
+                </a>
+
+                <a (click)="create()" class="d-block px-3 py-2 text-dark text-decoration-none cursor-pointer"
+                  style="transition: background 0.2s;" onmouseover="this.style.background='#f5f5f5'"
+                  onmouseout="this.style.background='transparent'">
+                  <i class="fa fa-cog mr-2" style="color: #1e3c72; width: 20px;"></i>
+                  <span translate>About.UserPreferences</span>
+                </a>
+
+                <a (click)="createMywallet()" class="d-block px-3 py-2 text-dark text-decoration-none cursor-pointer"
+                  style="transition: background 0.2s;" onmouseover="this.style.background='#f5f5f5'"
+                  onmouseout="this.style.background='transparent'">
+                  <i class="fas fa-wallet mr-2" style="color: #1e3c72; width: 20px;"></i>
+                  <span translate>About.Mywallet</span>
+                </a>
+
+                <hr class="my-2">
+
+                <a (click)="logout()" class="d-block px-3 py-2 text-danger text-decoration-none cursor-pointer"
+                  style="transition: background 0.2s;" onmouseover="this.style.background='#f5f5f5'"
+                  onmouseout="this.style.background='transparent'">
+                  <i class="fa fa-power-off mr-2" style="width: 20px;"></i>
+                  <span>Logout</span>
+                </a>
+
+                <div class="px-3 py-2 mt-2" style="background: #f9f9f9; border-top: 1px solid #ddd;">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted" translate>About.Version <span
+                        class="badge badge-primary">{{versionNo}}</span></small>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="widget-content-left ml-3 header-user-info">
+          <div class="widget-heading" [textContent]="fullName"> </div>
+          <div class="widget-subheading">Nurse</div>
+        </div> -->
+        <!-- <div class="widget-content-right header-user-info ml-3">
+          <button type="button" class="btn btn-shadow p-1 btn-info btn-sm" placement="bottom"
+            ngbTooltip="Tooltip Example!">
+            <fa name="calendar" class="mr-1 ml-1"></fa>
+          </button>
+        </div> -->
+      </div>
+    </div>
+  </div>
+
+
+  <ng-template #modalContent let-close="close">
+    <app-userpreferencess [item]="item" (closeModal)=" OnModalContentClose()"></app-userpreferencess>
+  </ng-template>

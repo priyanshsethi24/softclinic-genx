@@ -1,0 +1,25 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+        <mat-tab-group (selectedTabChange)="onTabClick($event)" disablePagination="true" class="multiline">
+            <mat-tab label="{{stockTransfer}}">
+                <invt-stock-transfer-general [item]='item' [formGroup]="formGroup"></invt-stock-transfer-general>
+            </mat-tab>
+            <mat-tab label="{{itemTab}}">
+                <invt-stock-transfer-item-list #itemDetail [allitem]="item" [item]="item.stockTransferItemDetail">
+                </invt-stock-transfer-item-list>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button *ngIf="showSubmitButton" id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

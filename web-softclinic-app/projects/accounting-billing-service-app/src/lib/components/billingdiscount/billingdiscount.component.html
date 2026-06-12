@@ -1,0 +1,95 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="form-row met-tap-wrpaeer discounttab">
+
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="currencyId" [fControl]="formGroup.controls['DiscountTypeId']"
+                    #DiscounttypeDDL [showError]="submitted" [selected]="itemDiscout.discountType"
+                    (selectionChange)="ondiscounttypeidSelectedChange($event)" value="id" title="name" name="currencyId"
+                    [showSelectOption]=true [dataSource]="Discounttype" [lableinputmask]="'ModeOfPayment.Discounttype'"
+                    name="ModeOfPayment_Discounttype" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="currencyId"
+                    [fControl]="formGroup.controls['DiscountMethodId']" #DiscountmethodDDL [showError]="submitted"
+                    [selected]="itemDiscout.discountMethod" (selectionChange)="ondiscountmethodidSelectedChange($event)"
+                    value="id" title="name" name="currencyId" [showSelectOption]=true [dataSource]="Discountmethod"
+                    [lableinputmask]="'ModeOfPayment.Discountmethod'" name="ModeOfPayment_Discountmethod"
+                    [isRequired]="false">
+                </gc-mat-select>
+
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group" *ngIf="showpercentage">
+                <gc-mat-textbox [fControl]="formGroup.controls['DiscountValue']" [fieldText]="'discountValue'"
+                    [CustomErrorValidationMsg]="'Common.PercentageValidation'"
+                    [MaxLengthValidationMsg]="'Common.PercentageValidation'" [fieldValue]="itemDiscout.discountValue"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ModeOfPayment.DiscountValue'"
+                    name="ModeOfPayment_DiscountValue" [inputType]="'number'" [maxLength]="3" [minLength]="0"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+            <div class="position-relative form-group" *ngIf="showperAmount">
+                <gc-mat-textbox [fControl]="formGroup.controls['DiscountAmount']"
+                    [CustomErrorValidationMsg]="'Billing.DiscountAmountNotMatch'" [fieldText]="'discountAmount'"
+                    [fieldValue]="itemDiscout.discountAmount" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'ModeOfPayment.DiscountAmount'" name="ModeOfPayment_DiscountAmount"
+                    [inputType]="'number'" [minLength]="0" [isRequired]="false">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['TotalBillAmount']" [fieldText]="'totalBillAmount'"
+                    [canDisable]="true" [fieldValue]="itemDiscout.discountAmount"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ModeOfPayment.TotalBillAmount'"
+                    name="ModeOfPayment_TotalBillAmount" [inputType]="'number'" [minLength]="0" [isRequired]="false">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="recommendedBy"
+                    [fControl]="formGroup.controls['RecommendedBy']" #recommendedbyDDL [showError]="submitted"
+                    [selected]="itemDiscout.recommendedBy" (selectionChange)="ondrecommendedbySelectedChange($event)"
+                    value="id" title="name" name="recommendedBy" [showSelectOption]=true
+                    [dataSource]="RecommendedByData" [lableinputmask]="'ModeOfPayment.RecommendedBy'"
+                    name="ModeOfPayment_RecommendedBy" [isRequired]="false">
+                </gc-mat-select>
+
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="authorizedBy" [fControl]="formGroup.controls['AuthorizedBy']"
+                    #AuthorizedByDDL [showError]="submitted" [selected]="itemDiscout.authorizedBy"
+                    (selectionChange)="ondauthorizedbySelectedChange($event)" value="id" title="name"
+                    name="authorizedBy" [showSelectOption]=true [dataSource]="RecommendedByData"
+                    [lableinputmask]="'ModeOfPayment.AuthorizedBy'" name="ModeOfPayment_AuthorizedBy"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-6">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['DiscountReason']" [fieldText]="'discountReason'"
+                    [fieldValue]="itemDiscout.discountReason" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'ModeOfPayment.DiscountReason'" name="ModeOfPayment_DiscountReason"
+                    [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+
+    </div>
+</form>

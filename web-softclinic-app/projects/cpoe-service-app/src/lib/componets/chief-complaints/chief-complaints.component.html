@@ -1,0 +1,37 @@
+<general-page-title class="mobile-title-head" heading="ChiefComplaints.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/chiefcomplaints" [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/chiefcomplaints" orderBy="name" [isDefaultColumn]=true [visible]=true
+        filterFieldName="displayName" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="ChiefComplaints.Speciality" bind="speciality" serviceName="commonserviceodataurl"
+        controllerRoute="/employeespecialities" orderBy="speciality" filterFieldName="displayName"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ChiefComplaints.Terminology" bind="terminology" serviceName="commonserviceodataurl"
+        controllerRoute="/terminologycodificationsmasters" orderBy="terminology" filterFieldName="displayName"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ChiefComplaints.TerminologyCode" bind="terminologyCode"
+        serviceName="cpoeserviceodataurl" controllerRoute="/chiefcomplaints" orderBy="terminologycode"
+        [isDefaultColumn]=false [visible]=true filterFieldName="terminologyCode">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+
+</gc-mat-table>

@@ -1,0 +1,303 @@
+<general-page-title heading="Item.Title" [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation manufacturevendors-detail-section" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="inventoryserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Item.Code'" name="Item_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['HsnCode']" [fieldText]="'hsnCode'"
+                                    [fieldValue]="item.hsnCode" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Item.HSNCode'" name="Item_HSNCode" [maxLength]="20"
+                                    [isRequired]="false" [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Item.ItemName'" name="Item_ItemName" [maxLength]="200">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DisplayName']"
+                                    [fieldText]="'displayName'" [fieldValue]="item.displayName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.DisplayName'" name="Item_DisplayName" [maxLength]="200">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <label for="AccountCode" translate>Item.AccountCategoryCode</label>
+                                        <ng-select formControlName="accountCategoryCode"
+                                            [items]="AccountCategoryCodeData" bindLabel="displayName"
+                                            [(ngModel)]="item.itemAccountCategoryTenentId" name="accountCategoryCode"
+                                            bindValue="id" (change)="onaccountCodeSelection($event)" [required]="false"
+                                            [ngClass]="{'is-invalid': submitted && formGroup.controls['accountCategoryCode'].errors}">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['ItemDescription']"
+                                    [fieldText]="'itemDescription'" [fieldValue]="item.itemDescription"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'"
+                                    [MaxLengthValidationMsg]="'Common.MaxLengthValidation200'"
+                                    [lableinputmask]="'Item.ItemDiscription'" name="Item_ItemDiscription"
+                                    [maxLength]="300" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ItemTypeDDL [selected]="item.itemType" [dataSource]="ItemTypeData"
+                                    value="name" title="displayName" (selectionChange)="onitemTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ItemType']"
+                                    [showError]="submitted" [lableinputmask]="'Item.ItemType'" name="Item_ItemType">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <gc-mat-select #ItemTypeDDL [selected]="item.itemClass"
+                                            [dataSource]="ItemClassData" value="id" title="name" cssClass="form-control"
+                                            (selectionChange)="onitemClassSelection($event)"
+                                            [fControl]="formGroup.controls['Class']" [showError]="submitted"
+                                            [lableinputmask]="'Item.Class'" name="Item_Class" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="hideAlltabs">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <mat-accordion class="example-headers-align item-detail-section">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>Item.AccgeneralInformation</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <invt-item-general-information *ngIf="item && item.itemstockstorage"
+                                    [item]="item.itemuomaccount" [formGroup]="formGroup" [mainItem]="item"
+                                    [itemuomaccountformGroup]="itemuomaccountformGroup" [submitted]="submitted"
+                                    [itemAlternate]="itemAlternate">
+                                </invt-item-general-information>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>Item.AccStockingParameter</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <invt-item-stock #itemStocking *ngIf="item && item.itemstockstorage"
+                                    [item]="item.itemstockstorage" [formGroup]="formGroup"
+                                    [itemstockstorageformGroup]="itemstockstorageformGroup" [submitted]="submitted">
+                                </invt-item-stock>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>Item.AccPurchaseAndSales</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <invt-item-purchase-sales #itemPurchaseSales
+                                    *ngIf="item && item.itemuomaccount && item.itemfacility"
+                                    [item]="item.itemuomaccount" [data]="item.itemfacility"
+                                    [itemuomaccountformGroup]="itemuomaccountformGroup" [submitted]="submitted">
+                                </invt-item-purchase-sales>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="step === 4" (opened)="setStep(4)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>Item.AccAlternateItems</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <invt-item-alternate-items #itemAlternate
+                                    *ngIf="item && item.itemuomaccount && item.itemalternate && item.itemalternate"
+                                    [Alternatedata]="item.itemalternate" [masterdata]="item.itemstockstorage"
+                                    [itemUOMData]="item.itemuomaccount"
+                                    [itemalternateitemformGroup]="itemalternateitemformGroup" [submitted]="submitted">
+                                </invt-item-alternate-items>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="step === 5" (opened)="setStep(5)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>Item.AccSupplier</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <invt-item-supplier #itemSupplier *ngIf="item && item.itemsupplier"
+                                    [data]="item.itemsupplier">
+                                </invt-item-supplier>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="step === 6" (opened)="setStep(6)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>BillingMain.Tax</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-select [dataSource]="facilityData"
+                                                [selected]="item.itemtax.facilityId" value="id" title="name"
+                                                [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                                name="AppointmentOutPatient_Hospital"
+                                                (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                                                [isRequired]="false"
+                                                [fControl]="itemtaxformGroup.controls['facilityId']">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-select cssClass="form-control"
+                                                [fControl]="itemtaxformGroup.controls['taxStructureId']"
+                                                [selected]="item.itemtax.taxStructureId" [dataSource]="taxData"
+                                                (selectionChange)="onChangeTaxStructure($event)" value="id" title="name"
+                                                name="taxStructureId" [showSelectOption]=true
+                                                [lableinputmask]="'Procurement.TaxStructure'" [canDisable]="disableTax"
+                                                [isRequired]="true">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-textbox [fControl]="itemtaxformGroup.controls['standardTaxValue']"
+                                                [fieldText]="'standardTaxValue'"
+                                                [fieldValue]="item.itemtax.standardTaxValue"
+                                                (onTextValueChange)="onTextValueChangeTax($event)"
+                                                [lableinputmask]="'Procurement.StandardTax'"
+                                                (keydown)="numberOnly($event)" [canDisable]="disableTax"
+                                                [isRequired]="true" name="standardTaxValue">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <div class="custom-checkbox custom-control form-group form-check">
+                                                <input type="checkbox" [disabled]="disableAddTax" id="changeTax"
+                                                    class="custom-control-input" [checked]="item.itemtax.changeTax"
+                                                    (change)="onChangeTaxCheck($event)" /><label for="changeTax"
+                                                    class="custom-control-label form-check-label"
+                                                    translate>GoodsReceipt.ChangeTax</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="tabDisable == false" [expanded]="step === 7" (opened)="setStep(7)"
+                            hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>SubMenu.Drug</mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div>
+                                <invt-item-drug-add #itemDrug [itemNameDisplayData]="itemNameDisplayData"
+                                    [itemadddrugformGroup]="itemadddrugformGroup" [item]="item.itemDrugAdd"
+                                    (drgugGenericEvent)="fetchData($event)" [categoryData]="item.itemuomaccount">
+                                </invt-item-drug-add>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Footer section -->
+<div class="card-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate>Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

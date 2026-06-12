@@ -1,0 +1,47 @@
+<form>
+    <gc-mat-inline-editable-table #serviceEquipmentDetails [createButton]="true" (onCreateClick)="additem()">
+        <gc-mat-inline-editable-table-custom-column column-title="ServiceEquipmentDetail.FacilityName"
+            bind="facilityId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getFacilityName(row.facilityId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.facilityId"
+                        name="row_facilityId">
+                        <mat-option *ngFor="let data of facilityData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="ServiceEquipmentDetail.EquipmentGroupName"
+            bind="equipmentType">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getEquipmentGroupName(row.equipmentType)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.equipmentType"
+                        name="row_equipmentType">
+                        <mat-option *ngFor="let data of equipmentTypeenumData" [value]="equipmentTypeData[data]">
+                            {{equipmentTypeData[data]}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="ServiceEquipmentDetail.EquipmentType"
+            bind="equipmentGroupId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{geEquipmentName(row.equipmentGroupId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.equipmentGroupId"
+                        name="row_equipmentGroupId">
+                        <mat-option *ngFor="let data of equipmentGroupData" [value]="data.id">
+                            {{data.name}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+</form>

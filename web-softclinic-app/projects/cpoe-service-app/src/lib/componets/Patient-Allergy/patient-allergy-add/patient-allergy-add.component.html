@@ -1,0 +1,394 @@
+<div class="col-md-6">
+    <div class="position-relative form-group">
+        <label for="noKnowAllergies" translate></label>
+        <div class="custom-checkbox custom-control form-group form-check m-2">
+            <input type="checkbox" id="noKnowAllergies" class="custom-control-input"
+                (change)="onnoKnowAllergies($event,item)" [checked]="item.noKnowAllergies" /><label
+                for="noKnowAllergies" class="custom-control-label form-check-label"
+                translate>PatientAllergyMaster.noKnowAllergies</label>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 p-0" [style.visibility]="showContent ?  'visible' : 'hidden'"
+    [style.display]="showContent ?  'block' : 'none'">
+    <div class="main-card mb-3 card patient-allergy-section">
+        <perfect-scrollbar class="h-270 h-55vh">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div [ngClass]="{'disableDiv': item.isResolved}">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-5">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="position-relative form-group">
+                                    <label for="allergenname" class="asterisk_input"
+                                        translate>PatientAllergyMaster.allergen</label>
+                                    <input #instance="ngbTypeahead" formControlName="Allergen" placeholder="{{
+                                                     translationService.translate('PatientAllergyMaster.allergen')
+                                                     }}"
+                                        [ngClass]="{'is-invalid': submitted && formGroup.get('Allergen').errors }"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="allergenname" [ngbTypeahead]="searchAllergen"
+                                        [ngModel]="selectedAllergenName" [inputFormatter]="formatterAllergen"
+                                        [resultTemplate]="rt" maxlength="50" (selectItem)="onAllergenchange($event)"
+                                        (blur)="onAllergenBlur($event)" (dblclick)="openAllergen(content)" />
+                                    <div *ngIf="submitted && formGroup.controls['Allergen'].errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="formGroup.get('Allergen').errors.required">
+                                            <label translate> Common.Required</label>
+                                        </div>
+                                        <div *ngIf="formGroup.get('Allergen').errors.mustMatch">
+                                            <label translate> PatientAllergyMaster.ValidallergenName </label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="formGroup.get('Allergen').errors?.serverError" class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("Allergen").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <div class="position-relative form-group mt-3">
+                                    <label for="freetext" translate></label>
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="freetext" class="custom-control-input"
+                                            (change)="onFreeTextChange(item)" formControlName="freetext"
+                                            [disabled]="false" [checked]="item.freeText" />
+                                        <label for="freetext" class="custom-control-label form-check-label"
+                                            translate>DiagnosisDetail.FreeText</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-5">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="position-relative form-group">
+                                    <label for="reactionname" class="asterisk_input"
+                                        translate>PatientAllergyMaster.reactions</label>
+                                    <input #instance="ngbTypeahead" formControlName="Reaction" placeholder="{{
+                         translationService.translate('PatientAllergyMaster.reactions')
+                         }}" [ngClass]="{'is-invalid': submitted && formGroup.get('Reaction').errors }"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="reactionname" [ngbTypeahead]="search" [ngModel]="selectedReactionName"
+                                        [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                                        (selectItem)="onReactionchange($event)" (blur)="onReactionBlur($event)"
+                                        (dblclick)="openReaction()" />
+                                    <div *ngIf="submitted && formGroup.controls['Reaction'].errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="formGroup.get('Reaction').errors.required">
+                                            <label translate> Common.Required </label>
+                                        </div>
+                                        <div *ngIf="formGroup.get('Reaction').errors.mustMatch">
+                                            <label translate> Common.Required</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="formGroup.get('Reaction').errors?.serverError" class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("Reaction").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-6 customeTop">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #severityDDL #severitylist [selected]="item.severity" value="id"
+                                        title="name" (selectionChange)="onSeveritySelection($event)"
+                                        cssClass="form-control" [fControl]="formGroup.controls['Severity']"
+                                        [showError]="submitted" [lableinputmask]="'PatientAllergyMaster.severity'"
+                                        name="PatientAllergyMaster_severity" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-6 customeTop">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #ondiagnosisStatusDDL [selected]="item.diagnosisStatus" value="id"
+                                        title="name" (selectionChange)="diagnosisStatusSelection($event)"
+                                        cssClass="form-control" [fControl]="formGroup.controls['DiagnosisStatus']"
+                                        [showError]="submitted" [dataSource]="DiagnosisStatus"
+                                        [lableinputmask]="'Common.Status'" name="Common_Status" [isRequired]="true">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div [@animationOption1]="isOpen ? 'open': 'close'">
+                            <div class="form-row">
+                                <!-- <div class="col-md-6 customeTop">
+                      <div class="position-relative form-group">
+                          <gc-mat-select #allergyCategoryDDL #allergyCategorylist
+                              [selected]="item.allergyCategory" value="id" title="name"
+                              (selectionChange)="selectChange($event)" cssClass="form-control"
+                              [fControl]="formGroup.controls['AllergyCategory']" [showError]="submitted"
+                              [lableinputmask]="'PatientAllergyMaster.allergyCategory'" name="PatientAllergyMaster_allergyCategory"
+                              [isRequired]="true">
+                          </gc-mat-select>
+                      </div>
+                      </div> -->
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textarea [fControl]="formGroup.controls['addedReactions']"
+                                            [fieldText]="'addedReactions'" [fieldValue]="item.addedReactions"
+                                            (onTextValueChange)="onTextAreaValueChange($event)"
+                                            [lableinputmask]="'PatientAllergyMaster.addedReactions'"
+                                            name="PatientAllergyMaster_addedReactions" [maxLength]="1000"
+                                            [isRequired]="false">
+                                        </gc-mat-textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #onSetDateTypeDDL [selected]="item.onSetDateType" value="id"
+                                            title="name" (selectionChange)="onSetDateTypeSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['OnSetDateType']"
+                                            [showError]="submitted" [dataSource]="onsetDateTypeData"
+                                            [lableinputmask]="'PatientAllergyMaster.onSetDateType'"
+                                            name="PatientAllergyMaster_onSetDateType" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #informationSourceDDL [selected]="item.informationSource"
+                                            value="id" title="name"
+                                            (selectionChange)="informationSourceSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['informationSource']"
+                                            [showError]="submitted" [dataSource]="informationSourcelist"
+                                            [lableinputmask]="'PatientAllergyMaster.informationSource'"
+                                            name="PatientAllergyMaster_informationSource" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox #TextBoxNumberControl [fControl]="formGroup.controls['OnSet']"
+                                            [fieldText]="'onSet'" [fieldValue]="item.onSet"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PatientAllergyMaster.onSet'" [inputType]="'number'"
+                                            name="'PatientAllergyMaster_onSet'" [isRequired]="setAtDurationRequied"
+                                            (focusout)="onsetFocusOut($event,'onSet')">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #durationDDL [selected]="item.duration" value="id" title="name"
+                                            (selectionChange)="onduration($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['Duration']" [showError]="submitted"
+                                            [dataSource]="durationData"
+                                            [lableinputmask]="'PatientAllergyMaster.duration'"
+                                            name="PatientAllergyMaster_duration" [isRequired]="itemDurationRequried">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input #OnsetDateControl [inputvalue]="item.onsetdate"
+                                            [fControl]="formGroup.controls['onsetdate']" [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event,'onsetdate')"
+                                            [lableinputmask]="'PatientAllergyMaster.onsetDate'"
+                                            name="PatientAllergyMaster_onsetDate" [isRequired]="onsetDateReuired"
+                                            [disabled]="setAtDurationRequied"
+                                            (focusout)="onsetFocusOut($event, 'onsetdate')">
+                                            [lableinputmask]="'PatientAllergyMaster.onSet'"
+                                            [isRequired]="onsetDateReuired" [disabled]="setAtDurationRequied">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #recoredbyDDL [selected]="item.recoredby" value="id" title="name"
+                                            (selectionChange)="RecoredbySelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['Recoredby']" [showError]="submitted"
+                                            [dataSource]="recoredbylist"
+                                            [lableinputmask]="'PatientAllergyMaster.recoredby'"
+                                            name="PatientAllergyMaster_recoredby" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input #RecorderBYDateControl
+                                            [inputvalue]="item.recorededByDateTime"
+                                            [fControl]="formGroup.controls['RecorededByDateTime']"
+                                            [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event,'recorededByDateTime')"
+                                            [lableinputmask]="'PatientAllergyMaster.recorededByDateTime'"
+                                            name="PatientAllergyMaster_recorededByDateTime" [isRequired]="true"
+                                            [disabled]="disableAll">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-time [fControl]="formGroup.controls['RecorededByTime']"
+                                            [fieldText]="'recorededByTime'" [fieldValue]="item.recorededByTime"
+                                            (onTimeValueChange)="onTimeValueChange($event)"
+                                            [lableinputmask]="'PatientAllergyMaster.recorededByTime'"
+                                            name="PatientAllergyMaster_recorededByTime" [isRequired]="true">
+                                        </gc-mat-time>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #modifiedByDDL [selected]="item.modifiedBy" value="id"
+                                            title="name" (selectionChange)="modifiedBySelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['ModifiedBy']"
+                                            [showError]="submitted" [dataSource]="modifiedBylist"
+                                            [lableinputmask]="'PatientAllergyMaster.modifiedBy'"
+                                            name="PatientAllergyMaster_modifiedBy" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input #ModifiyBYDateControl [inputvalue]="item.modifiedDateTime"
+                                            [fControl]="formGroup.controls['ModifiedDateTime']" [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event,'modifiedDateTime')"
+                                            [lableinputmask]="'PatientAllergyMaster.modifiedDateTime'"
+                                            name="PatientAllergyMaster_modifiedDateTime" [isRequired]="false"
+                                            [disabled]="disableAll">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-time [fControl]="formGroup.controls['ModifiedTime']"
+                                            [fieldText]="'modifiedTime'" [fieldValue]="item.modifiedTime"
+                                            (onTimeValueChange)="onTimeValueChange($event)"
+                                            [lableinputmask]="'PatientAllergyMaster.modifiedTime'"
+                                            name="PatientAllergyMaster_modifiedTime" [isRequired]="false">
+                                        </gc-mat-time>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-8 customeTopComment">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textarea [fControl]="formGroup.controls['CommentorRemarks']"
+                                            [fieldText]="'commentorRemarks'" [fieldValue]="item.commentorRemarks"
+                                            (onTextValueChange)="onTextAreaValueChange($event)"
+                                            [lableinputmask]="'PatientAllergyMaster.commentorRemarks'"
+                                            name="PatientAllergyMaster_commentorRemarks" [maxLength]="1000"
+                                            [isRequired]="false">
+                                        </gc-mat-textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input #resolvedDateDateControl [inputvalue]="item.resolvedDate"
+                                            [fControl]="formGroup.controls['ResolvedDate']" [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event,'ResolvedDate')"
+                                            [lableinputmask]="'PatientAllergyMaster.resolvedDate'"
+                                            name="PatientAllergyMaster_resolvedDate" [isRequired]="resoveDateReuired"
+                                            [disabled]="disableAll">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group customeOnSetDateTop">
+                                        <gc-mat-select [selected]="item.onSetType" value="id" title="name"
+                                            (selectionChange)="onSetTypeSelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['OnDateType']" [showError]="submitted"
+                                            [dataSource]="onSetTypeDDL"
+                                            [lableinputmask]="'PatientAllergyMaster.OnsetType'"
+                                            name="PatientAllergyMaster_OnsetType" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <button type="button"
+                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right mb-2"
+                                    (click)="save($event, false,false)">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="javascript: void(0);" (click)="changeState()">
+                        <p align="right">{{translationService.translate(moreField)}}</p>
+                    </a>
+
+                </form>
+                <cpoe-patient-allergy-details #AllergyTableComponent [finalList]="latestItemList"
+                    (onAllergyEdit)="getEditData($event)" (onAllergyView)="disableForm($event)"
+                    (onAllergyResolved)="resolvedAction($event)" (onAllergyDelete)="deleteAction()">
+                </cpoe-patient-allergy-details>
+            </div>
+        </perfect-scrollbar>
+        <ng-template #contentReaction let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>ReactionMaster.Title</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class='h-60'>
+                    <cpoe-reactionmaster (onReactionSelect)="onReactionSelect($event)" [showActionColumn]="false"
+                        [showLinkColumn]="true" [showCreateButton]="false">
+                    </cpoe-reactionmaster>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+        <ng-template #content let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>AllergenMaster.Title</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="p-r10">
+                    <cpoe-allergenmaster [showActionColumn]="false" [showLinkColumn]="true" [showCreateButton]="false"
+                        (onAllergenSelect)="onAllergenSelect($event)" [activeData]="true">
+                    </cpoe-allergenmaster>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+    </div>
+    <!-- <cpoe-patient-allergy-details #AllergyTableComponent [finalList]="latestItemList"
+    (onAllergyEdit)="getEditData($event)" (onAllergyView)="disableForm($event)"
+    (onAllergyResolved)="resolvedAction($event)" (onAllergyDelete)="deleteAction()">
+    </cpoe-patient-allergy-details> -->
+</div>
+<!-- <div class=" card-footer footerAlign">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="saveAndAdd()">
+                <label translate>Common.SaveAndAdd</label>
+            </button>
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="saveAndClose()">
+                <label translate>Common.SaveAndClose</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div> -->
+<div class="col-md-12" *ngIf="isViewEnable === false">
+    <gc-footer-button [saveAndNextButton]=true [saveCloseButton]="false" [saveAddButton]="false"
+        (saveAndNextClick)="save($event,false,true)" (cancelClick)="onBackClick()" [cancelBtnCss]="'btn btn-secondary'"
+        [formGroup]="formGroup">
+    </gc-footer-button>
+</div>
+<div class="col-md-12" *ngIf="isViewEnable === true">
+    <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false" [saveCloseLbl]="false"
+        (cancelClick)="onBackClick()" [formGroup]="formGroup" [cancelBtnCss]="'btn btn-secondary'"
+        [saveAndNextButton]=false>
+    </gc-footer-button>
+</div>

@@ -1,0 +1,57 @@
+<form [formGroup]="smsFormGroup" class="needs-validation" novalidate>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="itemDetail.smsType" value="id" title="name"
+                        (selectionChange)="smsTypeChange($event)" cssClass="form-control" [dataSource]="smsTypeData"
+                        [fControl]="smsFormGroup.controls['SmsType']" [isRequired]="true" [showError]="submitted"
+                        [lableinputmask]="'Notification.SmsType'" name="Notification_SmsType">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <mat-form-field class="example-full-width">
+                        <mat-label translate>Notification.Body</mat-label>
+                        <textarea matInput [formControl]="smsFormGroup.controls['Body']" type="text"
+                            [(ngModel)]="itemDetail.body" [required]="true" name="itemDetail_body"
+                            [required]="true"></textarea>
+                        <mat-hint>{{itemDetail.body.length}} out of 160</mat-hint>
+                        <mat-error *ngIf="smsFormGroup.controls['Body'].errors?.required" translate>Common.Required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="smsFormGroup.controls['DltId']" [fieldText]="'dltId'"
+                        [fieldValue]="itemDetail.dltId" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Notification.DltId'" name="Notification_DltId" [maxLength]="50"
+                        [isRequired]="true">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <label for="StatusSmsData" translate>Common.Status</label>
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="StatusSmsData" class="custom-control-input"
+                            (change)="onStatusChange($event)" [checked]="itemDetail.status == 'ACTIVE' ? true : false"
+                            [ngClass]="{'is-invalid': submitted && f.Status.errors}" />
+                        <label for="StatusSmsData" class="custom-control-label form-check-label"
+                            translate>Common.IsActive</label>
+                    </div>
+
+                </div>
+                <!-- <gc-status name="status" *ngIf="itemDetail.status" [selected]="itemDetail.status"
+                    [formGroup]="smsFormGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status> -->
+            </div>
+        </div>
+    </div>
+</form>

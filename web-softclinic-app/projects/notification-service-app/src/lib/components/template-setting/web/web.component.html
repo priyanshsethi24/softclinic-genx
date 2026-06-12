@@ -1,0 +1,45 @@
+<form [formGroup]="webFormGroup" class="needs-validation" novalidate>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="webFormGroup.controls['Title']" [fieldText]="'title'"
+                        [fieldValue]="itemDetail.title" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Notification.TitleLable'" name="Notification_TitleLable" [maxLength]="50"
+                        [isRequired]="true">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="body" translate>Notification.Body</label>
+                    <angular-editor [ngModelOptions]="{standalone: true}" name="body" [(ngModel)]="itemDetail.body"
+                        name="itemDetail_body" [config]="config">
+                    </angular-editor>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="StatusWebData" translate>Common.Status</label>
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="StatusWebData" class="custom-control-input"
+                            (change)="onStatusChange($event)" [checked]="itemDetail.status == 'ACTIVE'"
+                            [ngClass]="{'is-invalid': submitted && f.Status.errors}" />
+                        <label for="StatusWhaData" class="custom-control-label form-check-label"
+                            translate>Common.IsActive</label>
+                    </div>
+                    <div *ngIf="webFormGroup.get('Status').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(webFormGroup.get("Status").errors?.serverError)}}</label>
+                    </div>
+                </div>
+                <!-- <gc-status name="status" *ngIf="itemDetail.status" [selected]="itemDetail.status"
+                    [formGroup]="webFormGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status> -->
+            </div>
+        </div>
+    </div>
+</form>

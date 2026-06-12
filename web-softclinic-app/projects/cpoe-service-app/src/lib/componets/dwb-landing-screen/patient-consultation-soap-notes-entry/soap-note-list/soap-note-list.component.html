@@ -1,0 +1,197 @@
+<mat-card class="mb-3">
+  <mat-card-content>
+    <div class="row">
+
+      <div class="col-md-12">
+        <form class="needs-validation" novalidate [formGroup]="soapNotesFormGroup">
+
+          <!-- ROW 1: Hospital, From, To, Age Group, (optional) Age From/To -->
+          <div class="form-row align-items-end">
+            <!-- Hospital -->
+            <div class="col-lg-2 col-md-4 col-sm-6">
+              <gc-mat-select [selected]="filter.facilityId" value="id" title="name"
+                [lableinputmask]="'AppointmentOutPatient.hospital'" name="SoapNotes_Hospital" [showSelectOption]="false"
+                (selectionChange)="onFacilitySelection($event)" cssClass="form-control" [dataSource]="facilityData"
+                [isRequired]="false" [fControl]="soapNotesFormGroup.controls['facilityId']">
+              </gc-mat-select>
+            </div>
+
+            <!-- From Date -->
+            <div class="col-lg-2 col-md-4 col-sm-6">
+              <gc-mask-date-input id="startDate" #dateControlstartDate
+                [fControl]="soapNotesFormGroup.controls['fromdate']"
+                (onDateValueChange)="onDateChange($event, 'startDate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+                name="soapNotes_startDate" [isRequired]="false">
+              </gc-mask-date-input>
+            </div>
+
+            <!-- To Date -->
+            <div class="col-lg-2 col-md-4 col-sm-6">
+              <gc-mask-date-input id="endDate" #dateControlendDate [fControl]="soapNotesFormGroup.controls['todate']"
+                (onDateValueChange)="onDateChange($event, 'endDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                name="soapNotes_endDate" [isRequired]="false">
+              </gc-mask-date-input>
+            </div>
+
+            <!-- Age Group -->
+            <div class="col-lg-2 col-md-4 col-sm-6">
+              <gc-mat-select [selected]="filter.ageGroup" value="value" title="label"
+                [lableinputmask]="'AppointmentOutPatient.AgeGroup'" name="SoapNotes_AgeGroup" [showSelectOption]="true"
+                (selectionChange)="onAgeGroupSelection($event)" cssClass="form-control" [dataSource]="ageGroupData"
+                [isRequired]="false" [fControl]="soapNotesFormGroup.controls['ageGroup']">
+              </gc-mat-select>
+            </div>
+
+            <!-- (Optional) Age From / Age To shown inline when Custom -->
+            <ng-container *ngIf="showCustomAgeInputs">
+              <div class="col-lg-1 col-md-2 col-sm-3">
+                <div class="form-group mb-0">
+                  <label style="font-size: 12px;">From</label>
+                  <input type="number" class="form-control" formControlName="ageFrom" placeholder="0" min="0" max="150"
+                    style="font-size: 12px;">
+                </div>
+              </div>
+
+              <div class="col-lg-1 col-md-2 col-sm-3">
+                <div class="form-group mb-0">
+                  <label style="font-size: 12px;">To</label>
+                  <input type="number" class="form-control" formControlName="ageTo" placeholder="150" min="0" max="150"
+                    style="font-size: 12px;">
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- ROW 2: Patient Type, Patient Search, Search/Clear/Export buttons -->
+          <div class="form-row align-items-end mt-2">
+            <!-- Patient Type -->
+            <div class="col-lg-2 col-md-3 col-sm-6">
+              <gc-mat-select [selected]="filter.patientTypeId" value="id" title="displayName"
+                [lableinputmask]="'PatientRegistration.PatientType'" name="SoapNotes_PatientType"
+                [showSelectOption]="true" (selectionChange)="onPatientTypeSelection($event)" cssClass="form-control"
+                [dataSource]="patientTypeData" [isRequired]="false"
+                [fControl]="soapNotesFormGroup.controls['patientTypeId']">
+              </gc-mat-select>
+            </div>
+
+            <!-- Patient Search -->
+            <div class="col-lg-4 col-md-5 col-sm-6 d-flex align-items-end">
+              <lib-patientinfo-search class="patientInfo-search1 w-100" [item]="patientInfo" [text]="text"
+                (CallBackPatientInfo)="CallBackPatientInfo($event)" [IsLoadAppointmentList]="false"
+                [IsVisibilityVisit]="false" [HideVisibilityAddPatient]="true" (ClearData)="clearSelection('clearCard')"
+                [IsVisibilitySelectPatient]="false">
+              </lib-patientinfo-search>
+            </div>
+
+            <!-- Search, Clear and Export Buttons -->
+            <div class="col-auto align-items-center">
+              <button class="btn btn-add professional-btn mr-2" (click)="searchSoapNotes()">
+                <label translate>Common.Search</label>
+              </button>
+              <button class="btn btn-secondary professional-btn mr-2" (click)="clearFilter()">
+                <label translate>Common.Clear</label>
+              </button>
+              <button class="btn btn-add professional-btn" (click)="ExportCSV($event)">
+                <i class="fa fa-file-excel-o"></i> Export to CSV
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<div id="generalcontent">
+  <!-- Settings Section -->
+  <div class="d-flex justify-content-end mb-2 position-relative">
+    <div class="icon-wrapper-alt rounded-circle" (click)="showColumnSelection()" title="Column Settings"
+      style="cursor: pointer;">
+      <i class="pe-7s-settings" style="font-size: 1.0rem !important;"></i>
+    </div>
+
+    <!-- Column Settings Popup -->
+    <div class="settings-popup" *ngIf="showColumnSettings">
+      <div class="settings-popup-content">
+        <div class="settings-scroll-area">
+          <div class="settings-item" *ngFor="let column of columns">
+            <label class="settings-checkbox">
+              <input type="checkbox" [checked]="isColumnVisible(column.fieldName)"
+                [disabled]="isDefaultColumn(column.fieldName)"
+                (change)="onColumnVisibilityChange(column.fieldName, $event.target.checked)">
+              <span class="checkmark"></span>
+              <span class="column-label" [class.disabled-label]="isDefaultColumn(column.fieldName)">{{
+                column.displayName }}</span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-buttons">
+          <button class="btn btn-primary btn-sm mr-2" (click)="onApplyColumn()">Apply</button>
+          <button class="btn btn-secondary btn-sm" (click)="onClearColumn()">{{ getToggleButtonText() }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mat-elevation-z8" *ngIf="dataSource">
+    <div class="tablecontainer" [style.max-height]="tableMaxHeight">
+      <table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+        <ng-container *ngFor="let column of columns" [matColumnDef]="column.fieldName">
+          <th class="font-weight-bold" mat-header-cell *matHeaderCellDef>
+            {{ column.displayName }}
+            <mat-icon
+              *ngIf="column.fieldName === 'provisionalDiagnosis' || column.fieldName === 'differentialDiagnosis' || column.fieldName === 'finalDiagnosis' || column.fieldName === 'mobileNo'"
+              class="filter-icon" [matMenuTriggerFor]="diagnosisMenu"
+              (click)="$event.stopPropagation(); setActiveFilter(column.fieldName)">filter_list</mat-icon>
+          </th>
+          <td mat-cell *matCellDef="let row">
+            <div class="ellipsis" [style.padding-right]="'5px'" [style.width]="'180px'"
+              matTooltip={{row[column.fieldName]}}>
+              {{row[column.fieldName]}}</div>
+          </td>
+        </ng-container>
+
+        <mat-menu #diagnosisMenu="matMenu" (closed)="onFilterMenuClosed()">
+          <div class="filter-menu" (click)="$event.stopPropagation()">
+            <input type="text" class="form-control" [(ngModel)]="activeFilterValue" placeholder="Search..."
+              (keyup)="applyColumnFilter()" (input)="$event.stopPropagation()">
+          </div>
+        </mat-menu>
+
+        <ng-container matColumnDef="actions" stickyEnd>
+          <th class="font-weight-bold" mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="onReportClick(row)">
+                <span>Report</span>
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="example-element-row"
+          (dblclick)="onRowDoubleClick(row)"></tr>
+      </table>
+
+      <div class="no-record-found" *ngIf="dataSource.data.length === 0 && !isLoading">No records found</div>
+
+      <div class="text-center" *ngIf="isLoading">
+        <div class="spinner-border" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <mat-paginator #paginator *ngIf="showPagination" [length]="totalCount" [pageSize]="filter.perPage"
+      [pageIndex]="filter.page - 1" [pageSizeOptions]="[10, 20, 50, 100, 200]" [showFirstLastButtons]="true"
+      [hidePageSize]="false" [disabled]="isLoading" (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+</div>

@@ -1,0 +1,171 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("Procurement.MainTitle")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <div class="col-sm-12 col-xl-12" style="margin-top:10px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <mat-tab-group (selectedTabChange)="onTabClick($event)" disablePagination="true" class="multiline">
+                <mat-tab label="{{taxGeneral}}">
+                    <div class="form-row mt-10">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-mat-select [dataSource]="facilityData" [selected]="item.facilityId" value="id"
+                                title="name" [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                name="AppointmentOutPatient_Hospital" (selectionChange)="onFacilitySelection($event)"
+                                cssClass="form-control" [isRequired]="true"
+                                [fControl]="formGroup.controls['facilityId']">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="form-row">
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                    [disbleForm]="false">
+                                </gc-status>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6 col-sm-6 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" [fControl]="formGroup.controls['taxStructureId']"
+                                    [selected]="item.taxStructureId" [dataSource]="taxData"
+                                    (selectionChange)="onChangeTaxStructure($event)" value="id" title="name"
+                                    name="taxStructureId" [showSelectOption]=true
+                                    [lableinputmask]="'Procurement.TaxStructure'" name="Procurement_TaxStructure"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" [fControl]="formGroup.controls['applicableTo']"
+                                    [selected]="item.applicableTo" [dataSource]="applicableData"
+                                    (selectionChange)="selectCondition($event)" value="id" title="name"
+                                    name="applicableTo" [showSelectOption]=true
+                                    [lableinputmask]="'Procurement.ApplicableTo'" name="Procurement_ApplicableTo"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xl-4">
+                            <div class="position-relative form-group">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-6 col-sm-6 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+                                    [fControl]="formGroup.controls['fromDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'fromDate')"
+                                    [lableinputmask]="'TaxConfiguration.FromDate'" name="TaxConfiguration_FromDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xl-2">
+                            <div class="position-relative form-group" style="margin-top:10px; margin-left:30px;">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="toDateCheck" name="toDateCheck"
+                                        [checked]="item.toDateCheck" (change)="toDateCheck($event)"
+                                        class="custom-control-input">
+                                    <label for="toDateCheck" class="custom-control-label form-check-label"
+                                        translate>ResourceCalendar.toDate</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input #dateControlFromDate [inputvalue]="item.toDate"
+                                    [fControl]="formGroup.controls['toDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'toDate')"
+                                    [lableinputmask]="'TaxConfiguration.TromDate'" name="TaxConfiguration_FromDate"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab label="{{taxConfig}}">
+
+                    <gc-mat-inline-editable-table id="investigationResultCertifiedEntry" #InvestigationTable
+                        class="col-md-12" (onRowEditClick)="onRowEdit($event)" [deleteButton]="false"
+                        [showActionColumn]="false" [editButton]="false" [downloadButton]="false">
+
+                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                            column-title="Procurement.TaxComponent" bind="taxComponentName" [isEditable]=false>
+                        </gc-mat-inline-editable-table-text-column>
+
+
+                        <gc-mat-inline-editable-table-custom-column class="col-md-1"
+                            column-title="Procurement.Applicable" bind="applicable">
+                            <ng-template let-row="row">
+                                <input type="checkbox" (click)="returnFunction($event,row)"
+                                    [checked]="row.applicable" />
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+
+
+                        <!-- <gc-mat-inline-editable-table-custom-column column-title="Procurement.StandardTax"
+                            bind="standardTaxValue">
+                            <ng-template let-row="row" let-rowNumber="rowNumber">
+                                <div appearance="outline">
+                                    <input type="text" [ngModelOptions]="{standalone: true}" class="form-control"
+                                        type="text" (keydown)="numberOnly($event)" [(ngModel)]="row.standardTaxValue"
+                                        name="row_standardTaxValue" />
+                                </div>
+                            </ng-template>
+
+
+                        </gc-mat-inline-editable-table-custom-column> -->
+
+                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                            column-title="Procurement.TaxComponent" bind="standardTaxValue" [isEditable]=false>
+                        </gc-mat-inline-editable-table-text-column>
+
+                    </gc-mat-inline-editable-table>
+
+                </mat-tab>
+                <mat-tab label="{{taxItem}}">
+                    <invt-procurement-tax-items *ngIf="item.facilityId" [facilityId]="item.facilityId"
+                        [item]='item.taxStructureApplicableItem'>
+                    </invt-procurement-tax-items>
+                </mat-tab>
+            </mat-tab-group>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

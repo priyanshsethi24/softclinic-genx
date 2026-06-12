@@ -1,0 +1,53 @@
+<table class="bottomBorder" width="100%" *ngIf="medicationPrintData?.length > 0">
+    <tr class="align-center">
+        <!-- <th class="align-left" width="5%" translate>Medicationdetails.Sr</th> -->
+        <th width="35%" style="text-align: left !important;" align="left" translate>Medicationdetails.MedicineName </th>
+        <th width="25%" align="center" valign="middle" translate>Medicationdetails.Dosage</th>
+        <th width="18%" align="center" valign="middle" translate>Medicationdetails.Instruction</th>
+        <th width="16%" align="center" valign="middle" translate>Medicationdetails.Duration</th>
+        <th width="9%" align="center" valign="middle" translate *ngIf="ShowTotalPrescription || totalQuantity">
+            Medicationdetails.Total</th>
+    </tr>
+    <tr *ngFor=" let medi of medicationPrintData let j=index">
+        <!-- <td> {{j+1}}.</td> -->
+        <td style="font-weight:bold;"> {{medi.drugFormDisplayName}} {{medi.MedicationName}}
+            <br>
+            <span class="font-small">
+                <i>
+                    {{medi.drugGenDipsplay}}
+                </i>
+            </span>
+            <span class="font-small" *ngIf="!medi.freeText">
+                <i>
+                    {{medi.specialInstructions}}
+                </i>
+            </span>
+        </td>
+        <td align="center"><span *ngIf="!medi.freeText">
+                <!-- {{medi.intakeUnit}} {{medi.dosage}} -->
+                <!-- {{medi.intakeUnit}} {{medi.drugFormDisplayName}} {{medi.frequencyDisplayName}} -->
+                {{medi.frequencyDisplayName}}</span></td>
+        <td align="center">
+            <span *ngIf="!medi.freeText"> <span>{{medi.routeOfAdministrationDisplayName}}
+                </span><span *ngIf="medi.routeOfAdministrationDisplayName && medi.directionsDisplayName">,
+                </span>{{medi.directionsDisplayName}} {{medi.startDateAndTime}}
+            </span>
+            <span *ngIf="medi.freeText"> <span>{{medi?.freeTextSig}}</span></span>
+        </td>
+        <td align="center"><span *ngIf="!medi.freeText">{{medi.durationDisplayName}}</span></td>
+        <td align="center" valign="middle" *ngIf="ShowTotalPrescription || totalQuantity">
+            <span>{{medi.totalQuantity}}</span>
+        </td>
+    </tr>
+</table>
+<!-- <div class='table-responsive' style='margin-top: 30px;' *ngIf="maxDurationDays > 0">
+    <table width='100%' border='0' cellspacing='0' cellpadding='0'>
+        <tr>
+            <td>
+                <div style='font-family: sans-serif ; padding:10px 0px 0 10px;font-size:16px;'>Note:
+                    This
+                    prescription is valid for {{maxDurationDays}} days from the date of the prescription.</div>
+            </td>
+        </tr>
+    </table>
+</div> -->

@@ -1,0 +1,27 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+        <!-- <form [formGroup]="formGroup" class="needs-validation" novalidate> -->
+        <mat-tab-group (selectedTabChange)="onTabClick($event)" disablePagination="true" class="multiline">
+            <mat-tab label="{{stockAdjustmentTab}}">
+                <invt-stock-adjustment-general [item]='item' [formGroup]="formGroup"></invt-stock-adjustment-general>
+            </mat-tab>
+            <mat-tab label="{{itemTab}}">
+                <invt-stock-adjustment-item-list #itemDetail [allitem]="item" [item]="item.stockAdjustmentDetail">
+                </invt-stock-adjustment-item-list>
+            </mat-tab>
+        </mat-tab-group>
+        <!-- </form> -->
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button *ngIf="showSubmitButton" id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

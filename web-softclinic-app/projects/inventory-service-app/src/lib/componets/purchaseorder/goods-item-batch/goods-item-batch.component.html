@@ -1,0 +1,185 @@
+<div class="col-md-12 mt-15">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['batchNumber']" [fieldText]="'batchNumber'"
+                        [fieldValue]="batchStock.batchNumber" (onTextValueChange)="onTextValueChangeBatch($event)"
+                        [lableinputmask]="'OpeningStock.BatchNumber'" [isRequired]="isItemBatchTracked"
+                        name="OpeningStock_BatchNumber" [maxLength]="50" [canDisable]="isDisabled">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input id="expiryDate" [inputvalue]="batchStock.expiryDate"
+                        [fControl]="formGroup.controls['expiryDate']" (onDateValueChange)="onDateChange($event)"
+                        [lableinputmask]="'OpeningStock.ExpiryDate'" name="OpeningStock_ExpiryDate"
+                        [isRequired]="isItemBatchTracked">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['batchQuantity']" [fieldText]="'batchQuantity'"
+                        [fieldValue]="batchStock.batchQuantity" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Drug.Quantity'" [inputType]="'number'" [isRequired]="true"
+                        name="batchStock_batchQuantity" [maxLength]="10" [patternValidationMsg]="'Common.OnlyNumeric'"
+                        [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['batchRate']" [fieldText]="'batchRate'"
+                        [fieldValue]="batchStock.batchRate" (onTextValueChange)="onRateValueChange($event)"
+                        [lableinputmask]="'GoodsReceipt.PurchaseRate'" [isRequired]="true" name="batchStockbatchRate"
+                        [maxLength]="10" [minLength]="0" [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                        [patternValidationMsg]="'OpeningStock.InvalidAmount'" [canDisable]="isBatchRateDisable"
+                        [CustomErrorValidationMsg]="'OpeningStock.InvalidAmount'" [inputType]="'number'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['batchMrp']" [fieldText]="'batchMrp'"
+                        [fieldValue]="batchStock.batchMrp" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'GoodsReceipt.MRP'" [isRequired]="true" name="batchMrp" [maxLength]="10"
+                        [minLength]="0" [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                        [patternValidationMsg]="'OpeningStock.InvalidAmount'"
+                        [CustomErrorValidationMsg]="'OpeningStock.InvalidAmount'" [canDisable]="isSameBatch"
+                        [inputType]="'number'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['batchSellingPrice']"
+                        [fieldText]="'batchSellingPrice'" [fieldValue]="batchStock.batchSellingPrice"
+                        (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'AccPurchaseSales.SellingPrice'" [isRequired]="true"
+                        name="batchStockbatchRate" [maxLength]="10" [minLength]="0"
+                        [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                        [patternValidationMsg]="'OpeningStock.InvalidAmount'"
+                        [CustomErrorValidationMsg]="'OpeningStock.InvalidAmount'" [inputType]="'number'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [dataSource]="discountMethodData" [selected]="batchStock.discountType" value="id"
+                        title="name" [lableinputmask]="'GoodsReceipt.DiscountType'"
+                        name="AppointmentOutPatient_Hospital" (selectionChange)="onDiscountType($event)"
+                        cssClass="form-control" [isRequired]="false" [fControl]="formGroup.controls['discountType']">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['discountAmount']" [fieldText]="'discountAmount'"
+                        [fieldValue]="batchStock.discountAmount" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'GoodsReceipt.Discount'" [inputType]="'number'" [isRequired]="false"
+                        name="batchStock_discountAmount" [maxLength]="10" [patternValidationMsg]="'Common.OnlyNumeric'"
+                        [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                    </gc-mat-textbox>
+                </div>
+            </div> -->
+        </div>
+        <div class="form-row mat-card p-2">
+            <div class="col-md-12 col-md-12 col-xl-12">
+                <div class="form-row " style="margin-left:1px;">
+                    <span translate>GoodsReceipt.DiscountOne</span>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountPer']" [fieldText]="'discountPer'"
+                                [fieldValue]="batchStock.discountPer" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.DiscountPer'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DiscountPer"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountAmount']"
+                                [fieldText]="'discountAmount'" [fieldValue]="batchStock.discountAmount"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Cancellation.DiscountAmount'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DiscountAmount" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row mat-card p-2">
+            <div class="col-md-12 col-md-12 col-xl-12">
+                <div class="form-row " style="margin-left:1px;">
+                    <span translate>GoodsReceipt.DiscountTwo</span>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountPerTwo']"
+                                [fieldText]="'discountPerTwo'" [fieldValue]="batchStock.discountPerTwo"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.DiscountPer'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DiscountPerTwo"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountAmountTwo']"
+                                [fieldText]="'discountAmountTwo'" [fieldValue]="batchStock.discountAmountTwo"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Cancellation.DiscountAmount'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DiscountAmountTwo" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="" style="text-align: right;">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" (click)="save($event)" [disabled]="isAddButtonEnable">
+                <label translate> Common.Add</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" (click)="onClearClick()">
+                <label translate> Common.Clear</label>
+            </button>
+        </div>
+    </div>
+</div>
+<gc-mat-table #listTable [showPagination]="false" [actionColumnsList]="actionColumns" [showActionFilter]="true"
+    [listName]="tableListName">
+    <gc-text-column column-title="OpeningStock.BatchNumber" bind="batchNumber" [columnWidth]="common.mediumWidth"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.ExpiryDate" bind="expiryDateShow" [columnWidth]="common.maxWidth"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Drug.Quantity" bind="batchQuantity" [columnWidth]="common.mediumWidth" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="OpeningStock.RateUnit" [columnWidth]="common.mediumWidth" bind="batchRate"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.MRP" [columnWidth]="common.mediumWidth" bind="batchMrp" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AccPurchaseSales.SellingPrice" [columnWidth]="common.mediumWidth"
+        bind="batchSellingPrice" [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

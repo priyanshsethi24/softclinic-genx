@@ -1,0 +1,253 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BedClass.Definition")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <div class="col-sm-12 col-xl-12" style="margin-top:10px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                            [submitted]="submitted" serviceName="ipdServiceurl"
+                            (onCodeValueChange)="onCodeChange($event)" [lableinputmask]="'Common.Code'"
+                            name="Common_Code" controllerRoute="/tenantcodeconfiguraton">
+                        </gc-maskinput>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="form-row">
+                        <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                            (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                        </gc-status>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-5">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-5">
+                            <mat-radio-group #radiotariffGroup="matRadioGroup" name="classtype"
+                                [(ngModel)]="item.classType" [ngModelOptions]="{ standalone: true }">
+                                <div class="form-row">
+                                    <mat-radio-button value="IPD" (change)="radioChange('IPD')">
+                                        <label class="form-details button-margin" translate>
+                                            Pharmacy.IPD
+                                        </label>
+                                    </mat-radio-button>
+                                    &nbsp;
+                                    <mat-radio-button value="OPD" (change)="radioChange('OPD')">
+                                        <label class="form-details button-margin" translate>
+                                            Pharmacy.OPD
+                                        </label>
+                                    </mat-radio-button>
+                                </div>
+                            </mat-radio-group>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4 mt-1">
+                            <div class="position-relative form-group">
+                                <mat-checkbox (change)="oncheckClick('isbaseClass')"
+                                    [checked]="item.isBaseClass == true">
+                                    <label for="isbaseClass" translate>BedClass.BaseClass</label>
+                                </mat-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #facilitytypeDDL [selected]="item?.facilityId" id="facilityId" value="id"
+                            title="name" cssClass="form-control" (selectionChange)="onFacilityIdSelection($event)"
+                            [fControl]="formGroup.controls['facilityId']" [lableinputmask]="'BedClass.FacilityName'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select autofocus #currencytypeDDL [selected]="item?.currencyId" id="currencyId"
+                            value="id" title="name" name="Facility_FacilityName" cssClass="form-control"
+                            (selectionChange)="onbaseCurrencyIdSelection($event)"
+                            [fControl]="formGroup.controls['currencyId']" [lableinputmask]="'BedClass.BaseCurrency'"
+                            [canDisable]="true">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                            [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'BedClass.Name'" [maxLength]="250" [inputType]="'text'" [maxLength]="250"
+                            [isRequired]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['minDepositAmount']"
+                            [fieldText]="'minDepositAmount'" [fieldValue]="item.minDepositAmount"
+                            (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'BedClass.minDepositAmount'" [inputType]="'text'"
+                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                            [CustomErrorValidationMsg]="'Common.maxvalidation'" [isRequired]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="oncheckClick('isPatientsFinancialBillingClass')"
+                            [checked]="item.isPatientsFinancialBillingClass">
+                            <label for="isPatientsFinancialBillingClass" translate>BedClass.BillingClass</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="item.sequenceNumber" value="id" title="name" cssClass="form-control"
+                            [dataSource]="sequenceList" [fControl]="formGroup.controls['sequenceNumber']"
+                            (selectionChange)="selectChangeHandler($event)" [isRequired]="false" [showError]="submitted"
+                            [lableinputmask]="'BedClass.Sequence'" name="Bedclass_sequenceNumber">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onDepositCalculationChange(item)"
+                            [checked]="item.depositCalculationPerDay">
+                            <label for="depositCalculationPerDay" translate>BedClass.DepositCalculation</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <!-- <input type="number" class="form-control" id="depositAmountPerDay" [(ngModel)]="item.depositAmountPerDay"
+                            name="item_depositAmountPerDay" [disabled]="!item.depositCalculationPerDay" />-->
+                        <gc-mat-textbox [fControl]="formGroup.controls['depositAmountPerDay']"
+                            [fieldText]="'depositAmountPerDay'" [fieldValue]="item.depositAmountPerDay"
+                            (onTextValueChange)="onTextValueChange($event)" [canDisable]="depositCalculationdisabled"
+                            [lableinputmask]="'BedClass.depositAmountPerDay'"
+                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                            [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                        </gc-mat-textbox>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6 ">
+                    <label for="DailyCharge" class="greybox" translate>BedClass.ServiceCharger</label>
+                    <div class="position-relative form-group mt-border">
+                        <mat-checkbox (change)="oncheckClick('dailyBedCharge')" [checked]="item.dailyBedCharge">
+                            <label for="IsDischargeSummaryPrepared" translate>BedClass.dailyBedCharge</label>
+                        </mat-checkbox>
+
+                        <!--<div class="mt-top">
+                            <input type="checkbox" id="dailyBedCharge" class="" [checked]="item.dailyBedCharge"
+                                (change)="oncheckClick('dailyBedCharge')" />
+                            <label for="dailyBedCharge" class=" form-check-label"
+                                translate>BedClass.dailyBedCharge</label>
+                        </div>-->
+
+
+                        <div class="position-relative form-group">
+                            <mat-checkbox (change)="oncheckClick('dailyConsumable')" [checked]="item.dailyConsumable">
+                                <label for="IsDischargeSummaryPrepared" translate>BedClass.dailyConsumable</label>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6 ">
+                    <label for="DailyCharge" class="greybox" translate>BedClass.HourlyServiceCharger</label>
+                    <div class="position-relative form-group mt-border">
+                        <div class="mt-top">
+                            <div class="position-relative form-group">
+                                <mat-checkbox (change)="oncheckClick('hourlyCharges')" [checked]="item.hourlyCharges">
+                                    <label for="hourlyCharges" translate>BedClass.hourlyCharges</label>
+                                </mat-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4 mt-4 ">
+                    <table class="serviceDiv">
+                        <tr class="tablerow">
+                            <td><label for="DailyCharge" class="heading" translate>BedClass.ServiceCharger</label></td>
+                        </tr>
+                        <tr>
+                            <td>
+
+                                <div class="position-relative form-group">
+                                    <input type="checkbox" id="dailyBedCharge" class="" [checked]="item.dailyBedCharge"
+                                        (change)="oncheckClick('dailyBedCharge')" />
+                                    <label for="dailyBedCharge" class=" form-check-label"
+                                        translate>BedClass.dailyBedCharge</label>
+                                </div>
+                                <div class="position-relative form-group">
+                                    <input type="checkbox" id="dailyConsumable" class=""
+                                        [checked]="item.dailyConsumable" (change)="oncheckClick('dailyConsumable')" />
+                                    <label for="dailyConsumable" class=" form-check-label"
+                                        translate>BedClass.dailyConsumable</label>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4 mt-4 ">
+                    <table class="serviceDiv">
+                        <tr class="tablerow">
+                            <td><label for="DailyCharge" class="heading" translate>BedClass.HourlyServiceCharger</label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+
+                                <div class="position-relative form-group">
+                                    <input type="checkbox" (change)="oncheckClick('hourlyCharges')" id="hourlyCharges"
+                                        class="" [checked]="item.hourlyCharges" />
+                                    <label for="hourlyCharges" class=" form-check-label"
+                                        translate>BedClass.hourlyCharges</label>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>-->
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <!-- <button class="btn btn-secondary" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button> -->
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

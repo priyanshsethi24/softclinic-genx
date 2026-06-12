@@ -1,0 +1,40 @@
+<perfect-scrollbar class="h-60">
+    <gc-mat-inline-editable-table #Profile [createButton]="true" (onCreateClick)="additem()"
+        HeaderText="Investigation.InvestigationName" (onRowEditClick)="Edititem($event)"
+        (onRowEditBind)="editDataBind($event)">
+        <!-- <gc-mat-inline-editable-table-custom-column column-title="Common.SrNo" bind="sequence"
+            [fControl]="formGroup.controls['Sequence']" [columnWidth]="common.lowWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ row.sequence }} </span>
+                <div *ngIf="editMode">
+                    <mat-form-field appearance="outline" class="ageNumericWidth">
+                        <input matInput name="sequence" [(ngModel)]="row.sequence" type="number"
+                            [formControl]="fControl" name="row_sequence" type="number" [formControl]="fControl">
+                    </mat-form-field>
+                    <div *ngIf="formGroup.controls['Sequence'].errors?.required" class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column> -->
+        <gc-mat-inline-editable-table-custom-column column-title="InvestigationProfile.Investigation"
+            bind="childInvestigation">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getInvestigationName(row.childInvestigation)}} </span>
+                <div *ngIf="editMode">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <input #instance="ngbTypeahead" placeholder="{{
+   translationService.translate('InvestigationProfile.Investigation')
+ }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                        class="form-control" id="drugGenericId" [ngbTypeahead]="search"
+                        [(ngModel)]="row.childInvestigation" (selectItem)="onInvestigationNameSelection($event,row)"
+                        [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500" />
+                </div>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+
+
+</perfect-scrollbar>

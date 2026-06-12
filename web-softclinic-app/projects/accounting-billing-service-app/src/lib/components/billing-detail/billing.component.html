@@ -1,0 +1,123 @@
+<div id="generalcontent" class="accounts-mainbilling">
+    <div class="card-body">
+        <acc-cmn-billing-field #cmnbill (onGetdata)="searchAppointment($event)"
+            (Getvisittypedata)="Getvisittypedata($event)" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+            [isVisitype]="isVisitype" [isStatus]="isStatus" [isPharmacy]="isPharmacy" [isConsultant]="isConsultant">
+            <button class="btn btn btn-add professional-btn ml-2 mr-2" (click)="ExportCSV($event, 'summary')">
+                <i class="fa fa-file-excel-o mr-1"></i>
+                <span translate>Common.ExportToCSV</span>
+            </button>
+            <!-- <div class="dropdown"> -->
+            <button type="button" class="btn btn-add professional-btn dropdown-toggle" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-file-pdf-o mr-1"></i>
+                <span translate>Common.GenerateReport</span>
+            </button>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" (click)="generateReport($event, 'summary')" style="cursor: pointer;">
+                    <span translate>Common.GenerateSummaryReport</span>
+                </a>
+                <a class="dropdown-item" (click)="generateReport($event, 'details')" style="cursor: pointer;">
+                    <span translate>Common.GenerateDetailsReport</span>
+                </a>
+            </div>
+            <!--  </div> -->
+        </acc-cmn-billing-field>
+    </div>
+    <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="false">
+    </general-page-title>
+</div>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" (onRowClick)="onTableRowClick($event)"
+    [actionColumnsList]="actionColumns" [showActionFilter]="true" [showFooterRow]="true" [actionalign]="'right'"
+    footerFontColor="#c52e2e" footerBgColor="#EEFAE6" [listName]="tableListName" [showExpandableRows]="false"
+    (onRowExpanded)="handleRowExpanded($event)" (onRowCollapsed)="handleRowCollapsed($event)">
+
+    <gc-text-column column-title="mainBilling.Invoiceno" bind="inoviceCode" orderBy="code" isFilterAllowed="true"
+        filterFieldName="code" [isDefaultColumn]="true" serviceName="accountingserviceodataurl"
+        controllerRoute="/invoicemasters" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.OrderNumber" bind="orderNumber" [columnWidth]="common.maxWidth"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Date" bind="invoiceDateDisplay" [isDefaultColumn]="false"
+        orderBy="invoiceDatetime" isFilterAllowed="false" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.patientname" bind="firstName" isFilterAllowed="true"
+        serviceName="patientserviceurl" [isDefaultColumn]=true filterFieldName="firstName"
+        controllerRoute="/patientregistration/getencpatientlist" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.doctorName" bind="doctorName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth" serviceName="hrserviceodataurl" controllerRoute="/employeemasters"
+        filterFieldName="displayName">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Status" bind="status" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" isFilterAllowed="false" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentList.Mo" [columnWidth]="common.maxWidth" bind="mobileNo"
+        [isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="patientserviceurl"
+        filterFieldName="name" controllerRoute="/patientregistration/getpatientcodename">
+    </gc-text-column>
+    <gc-text-column column-title="Notification.RefDoctor" [columnWidth]="common.maxWidth" bind="referalName"
+        [isDefaultColumn]="false" [visible]=true isFilterAllowed="false" serviceName="patientserviceurl"
+        filterFieldName="name">
+    </gc-text-column>
+    <gc-text-column column-title="Billing.ServiceGroupName" [columnWidth]="common.maxWidth" bind="serviceName"
+        [isDefaultColumn]="false" [visible]=true isFilterAllowed="false" serviceName="patientserviceurl"
+        filterFieldName="name">
+    </gc-text-column>
+    <gc-text-column column-title="Billing.ServiceGroup" bind="serviceGroupDisplay" [isDefaultColumn]="true"
+        [visible]=true [columnWidth]="common.maxWidth" [textAlign]="'left'">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.total" bind="serviceAmount" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" isFilterAllowed="false" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Tax" bind="inoviceTax" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Discount" bind="inoviceDiscount" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Net" bind="inoviceNetAmount" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Paid" bind="inovicePaidAmount" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Due" bind="inoviceDueAmount" [isDefaultColumn]="false" [visible]=true
+        [textAlign]="'center'" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentList.PaymentMode" bind="paymentMode" [isDefaultColumn]="false"
+        [textAlign]="'start'" [visible]=true isFilterAllowed="false" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Properblity" bind="preparedBy" orderBy="preparedBy"
+        [isDefaultColumn]="true" filterFieldName="displayName" [visible]=true [columnWidth]="common.maxWidth"
+        [textAlign]="'left'">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Visittype" bind="visitType" isFilterAllowed="true"
+        [isDefaultColumn]="true" [visible]=true [columnWidth]="common.maxWidth" [textAlign]="'left'">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentList.PatientIdentification" bind="patientIdentification"
+        orderBy="patientIndentification" isFilterAllowed="true" [isDefaultColumn]="true" serviceName="patientserviceurl"
+        [columnWidth]="common.nameWidth" filterFieldName="name"
+        controllerRoute="/patientregistration/getpatientcodename">
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.Remark" bind="remark" [isDefaultColumn]="false" [textAlign]="'center'"
+        [visible]=true isFilterAllowed="false" [columnWidth]="common.maxWidth" filterFieldName="name">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="mainBilling.billingStatusType" bind="billingStatusType"
+           [isDefaultColumn]="false" [visible]=false [textAlign]="'center'" isFilterAllowed="false" [columnWidth]="common.maxWidth" filterFieldName="name">
+       </gc-text-column> -->
+
+</gc-mat-table>
+<div class="hide">
+    <acc-invoice-print [jsonvalue]="jsonvalue" #printinvoiceorder></acc-invoice-print>
+</div>
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+
+<gc-printpreview #preview *ngIf="showPreview && contentdata" (onCloseClick)="onCloseprintpreviewClick($event)"
+    [ToUserMail]="ToUserMail" [fileNameOfPdf]="fileNameOfPdf" [content]="contentdata" [footerImage]="footerImage"
+    [header]="htmlHeaderData" [defaultfooter]="defaultfooter" [data]="'billing'" [labHeader]="labHeader">
+</gc-printpreview>

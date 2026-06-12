@@ -1,0 +1,41 @@
+<br />
+
+<gc-mat-inline-editable-table #stateTable [deleteButton]="false">
+    <gc-mat-inline-editable-table-text-column column-title="RegistrationType.PatientRegistrationFeature"
+        bind="patientRegistrationFeatureDisplay" [isEditable]=false [columnWidth]="common.inlineMaxDoubleWidth">
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.EnableFeature" bind="enableDisplay"
+        [columnWidth]="common.inlineLargeWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.enableDisplay}} </span>
+
+            <mat-checkbox *ngIf="editMode" [(ngModel)]="row.enable" (change)="bindEnable(row,'enable')"
+                name="row_enable">Is Enable
+            </mat-checkbox>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.ExpandFeature" bind="expandDisplay"
+        [columnWidth]="common.inlineLargeWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.expandDisplay}} </span>
+
+            <mat-checkbox *ngIf="editMode" [(ngModel)]="row.expand" (change)="bindEnable(row,'expand')"
+                name="row_expand" (change)="bindEnable(row,'expand')">Is Expand
+            </mat-checkbox>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.ApplicableVisitTypeFeature"
+        bind="applicableVisitType" [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getApplicableVisitTypeName(row.applicableVisitType)}} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.applicableVisitType" name="row_applicableVisitType">
+                    <mat-option *ngFor="let visitType of applicableVisitTypeList" [value]="visitType.id">
+                        {{visitType.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

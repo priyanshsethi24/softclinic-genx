@@ -1,0 +1,140 @@
+<general-page-title class="mobile-title-head" *ngIf="!bankName" heading="Bank.Title" [backButton]="true"
+    [formGroup]="formGroup" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="accountingserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox autofocus [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" name="Common_Name" [maxLength]="50">
+                                </gc-mat-textbox>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="shortName" translate>Common.ShortName</label>
+                                <input formControlName="ShortName" type="text" maxlength="25" class="form-control"
+                                    id="shortName" [ngClass]="{
+                                          'is-invalid': submitted && f.ShortName.errors
+                                        }" [(ngModel)]="item.shortName"name="item_shortName"
+                                    placeholder="{{translationService.translate('Common.ShortName')}}" /> -->
+                                <gc-mat-textbox [fControl]="formGroup.controls['ShortName']" [fieldText]="'shortName'"
+                                    [fieldValue]="item.shortName" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.ShortName'" name="Common_ShortName" [maxLength]="25">
+                                </gc-mat-textbox>
+                                <div *ngIf="formGroup.get('ShortName').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ShortName").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isFacility" class="custom-control-input"
+                                        (change)="onIsFacilityChange(item)" [checked]="item.isFacility" /><label
+                                        for="isFacility" class="custom-control-label form-check-label"
+                                        translate>Bank.IsFacility</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false"
+                            [style.visibility]="
+                showBranchDetail ? 'visible' : 'hidden'
+              " [ngClass]="showBranchDetail ? 'd-block' : 'd-none'">
+
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Bank.BranchDetails
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class=" form-row">
+                                    <div class="col-md-12">
+                                        <button type="button"
+                                            class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right mb-2"
+                                            (click)="openContact(content)">
+                                            <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                            Add New
+                                        </button>
+                                    </div>
+                                </div>
+                                <acc-branch-detail-table #branchDetailTableComponent
+                                    (onBranchEdit)="onBranchDetailEdit($event)" *ngIf="item && item.branchDetail"
+                                    [item]="item.branchDetail">
+                                </acc-branch-detail-table>
+
+                                <div class="card-body">
+                                    <ng-template #content let-c="close" let-d="dismiss">
+                                        <div class="modal-header">
+                                            <label class="modal-title" translate>Bank.BranchDetails</label>
+                                            <button type="button" class="close" aria-label="Close"
+                                                (click)="d('Cross click')">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <perfect-scrollbar class="h-60">
+                                                <acc-branch-detail (onNewRowAdd)="onNewRowAddinDetail($event)"
+                                                    (onCloseModel)="onCloseModelPopup($event)" [mainitem]="item"
+                                                    [item]="item.branchDetail">
+                                                </acc-branch-detail>
+                                            </perfect-scrollbar>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right mb-3">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

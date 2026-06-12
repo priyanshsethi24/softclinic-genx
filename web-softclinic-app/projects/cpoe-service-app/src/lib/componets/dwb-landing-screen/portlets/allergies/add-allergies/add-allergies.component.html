@@ -1,0 +1,12 @@
+<div *ngIf="isViewEnable === false">
+    <button [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'" ngbDropdown>
+        <mat-icon>arrow_drop_down</mat-icon></button>
+    <mat-menu #menu="matMenu">
+        <div mat-menu-item *ngFor="let item of sections">
+            <button (click)="onSelectItemClick(item)" id="dropbtn"
+                style="width: inline-block;border:none">{{item.displayName}}</button>
+        </div>
+    </mat-menu>
+</div>
+<cpoe-patient-allergy-add #AllergiesAddComponent [latestItemList]="latestItem" (onCloseClick)="onCloseClick($event)">
+</cpoe-patient-allergy-add>

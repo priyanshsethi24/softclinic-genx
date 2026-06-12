@@ -1,0 +1,49 @@
+<general-page-title class="mobile-title-head" heading="ResourceCalendar.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="ResourceCalendar.ScheduleNo" bind="code" orderBy="code" [isDefaultColumn]="true"
+        [columnWidth]="common.nameWidth" [visible]="true" serviceName="cpoeserviceodataurl"
+        controllerRoute="/resourcecalendars">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="ResourceCalendar.calendarForId" bind="CalendarForId" orderBy="CalendarForId"
+        [isDefaultColumn]="true" [visible]="true" serviceName="cpoeserviceodataurl"
+        controllerRoute="/resourcecalendars">
+    </gc-text-column> -->
+    <!-- <gc-text-column column-title="ResourceCalendar.calendarForId" bind="calendarForId" orderBy="calendarForId"
+        [columnWidth]="common.nameWidth" serviceName="cpoeserviceurl"
+        controllerRoute="/general/enumsbytype/ResourceEntityType" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ResourceCalendar.facilityId" bind="facilityName" serviceName="commonserviceodataurl"
+        controllerRoute="/facilities" isFilterAllowed="true" [isDefaultColumn]="false" [visible]="true"
+        [columnWidth]="common.mediumWidth" filterFieldName="displayName"></gc-text-column> -->
+
+    <gc-text-column column-title="ResourceCalendar.departmentId" bind="department" isFilterAllowed="true"
+        [columnWidth]="common.maxWidth" filterFieldName="displayName" [isDefaultColumn]="false" [visible]="true"
+        serviceName="commonserviceodataurl" controllerRoute="/departments">
+    </gc-text-column>
+
+    <gc-text-column column-title="ResourceCalendar.clinicOTLabId" bind="clinicName" isFilterAllowed="true"
+        [columnWidth]="common.nameWidth" [isDefaultColumn]="false" [visible]="true"></gc-text-column>
+
+    <gc-text-column column-title="ResourceCalendar.consultantId" bind="consultant" isFilterAllowed="true"
+        [columnWidth]="common.maxWidth" [isDefaultColumn]="false" [visible]="true"></gc-text-column>
+
+    <gc-text-column column-title="ResourceCalendar.fromDate" bind="fromDate" orderBy="fromDate" isFilterAllowed="true"
+        [isDefaultColumn]="true" [visible]="true" [columnWidth]="common.maxWidth"></gc-text-column>
+
+    <gc-text-column column-title="ResourceCalendar.toDate" bind="toDate" orderBy="toDate" isFilterAllowed="true"
+        [columnWidth]="common.maxWidth" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [columnWidth]="common.mediumWidth" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+</gc-mat-table>

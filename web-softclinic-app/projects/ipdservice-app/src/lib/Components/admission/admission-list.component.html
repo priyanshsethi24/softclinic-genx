@@ -1,0 +1,1578 @@
+<general-page-title [style.display]="isFilter ? 'block' : 'none'" heading="AdmissionList.Title" [createButton]="false"
+  (onCreateClick)="create()">
+</general-page-title>
+
+<mat-card class="mb-3">
+  <mat-card-content>
+    <!--  <div class="form-row">
+      <div class="col-md-11"></div>
+
+    </div> -->
+
+
+    <div class="row" [style.display]="isFilter ? 'block' : 'none'">
+      <div class="col-md-12">
+        <form class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <gc-mat-select #hospital [selected]="itemSearch.facilityId" value="id" title="name"
+                    [lableinputmask]="'AppointmentOutPatient.hospital'" [showSelectOption]="false"
+                    name="AppointmentOutPatient_Hospital" (selectionChange)="onFacilitySelection($event)"
+                    cssClass="form-control" [isRequired]="false" [fControl]="formGroup.controls['facilityId']">
+                  </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <gc-mat-select #Ward cssClass="form-control" [fControl]="formGroup.controls['wardId']"
+                    [selected]="itemSearch.wardId" (selectionChange)="selectCondition($event)" value="id" title="name"
+                    name="wardId" [showSelectOption]="true" [dataSource]="wardData"
+                    [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward" [isRequired]="false">
+                  </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <gc-mask-date-input [inputvalue]="itemSearch.fromDate" [fControl]="formGroup.controls['fromDate']"
+                    (onDateValueChange)="onDateChange($event, 'FromDate')"
+                    [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                    [isRequired]="IsDischargeFilter">
+                  </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <gc-mask-date-input [inputvalue]="itemSearch.toDate" [fControl]="formGroup.controls['toDate']"
+                    (onDateValueChange)="onDateChange($event, 'ToDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                    name="ResourceCalendar_toDate" [isRequired]="IsDischargeFilter">
+                  </gc-mask-date-input>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <div class="position-relative form-group" style="line-height: 0.75">
+                    <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName </label><span
+                      class="required-asterisk">*</span>
+                    <!--   <gc-mat-select #Doctor cssClass="form-control" [selected]="itemSearch.consultantId"
+                                [fControl]="formGroup.controls['consultantId']"
+                                (selectionChange)="selecAdmittingDoctor($event)" value="id" title="name"
+                                [isRequired]="false" [showSelectOption]=true
+                                [lableinputmask]="'AdmissionList.AdmittingConsultant'">
+                            </gc-mat-select>
+ -->
+                    <ng-select #Doctor [items]="doctorData" [(ngModel)]="itemSearch.consultantId"
+                      bindLabel="displayName" placeholder="Select Doctor" name="primary" bindValue="id"
+                      cssClass="form-control" (ngModelChange)="selecAdmittingDoctor($event)" [required]="true">
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <gc-mat-select #admissionStatus cssClass="form-control" [selected]="itemSearch.admissionstatus"
+                    [fControl]="formGroup.controls['admissionStatus']" (selectionChange)="selectAdmissionstatus($event)"
+                    value="id" title="name" [isRequired]="false" [showSelectOption]="true"
+                    [lableinputmask]="'AdmissionList.AdmissionStatus'">
+                  </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <!-- <div class="col-md-12 col-sm-12 col-xl-4"> -->
+                  <div class="position-relative form-group">
+                    <psa-patientinfo-search #patientInfoComponent class="patientInfo-search1" [item]="patientInfo"
+                      [IsVisibilitySelectPatient]="true" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                      [IsVisibilityCRVisit]="true" [HideVisibilityAddPatient]="true" [text]="text"
+                      [IsDisabledVisitTypeId]="false" [IsDisabledvisitNumberId]="false" [canDisable]="false"
+                      (ClearData)="clearSelection('clearCard')" [IsVisibilityVisit]="false" [patientType]="patientType"
+                      [IsLoadAppointmentList]="true">
+                    </psa-patientinfo-search>
+                  </div>
+                  <!-- </div> -->
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <!-- <div class="left-btn"> -->
+                  <button class="btn btn-add professional-btn mr-1" (click)="searchAdmission(itemSearch)">
+                    <mat-icon class="btn-icon">search</mat-icon>
+                    <span translate> Common.Search</span></button>
+                  <button class="btn btn-add professional-btn  mr-1" (click)="clearAll()">
+                    <mat-icon class="btn-icon">clear</mat-icon>
+                    <span translate> Common.Clear</span>
+                  </button>
+                  <button type="button" [style.display]="isFilter ? 'block' : 'none'"
+                    class="btn btn-add professional-btn" (click)="create()">
+                    <mat-icon class="btn-icon">add</mat-icon>
+                    <span class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</span>
+                  </button>
+                  <!-- </div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<ng-template #barcodeModalContent let-close="close" let-d="dismiss">
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div id="Admission list">
+    <div class="page">
+      <table cellpadding="0" cellspacing="0" width="100%" class="print-table responsive-table" style="
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 10px;
+          line-height: 20px;
+          color: #333;
+          max-width: 100%;
+          margin: 20px;
+        ">
+        <div style="width: 100%; position: relative; top: 40px; padding: 0px">
+          <h5 style="text-align: center">
+            <b>{{ admissionData.facility2 }}</b>
+          </h5>
+          <div class="no-space">
+            <h6 style="text-align: center">{{ admissionData.address1 }}</h6>
+            <h6 style="text-align: center">{{ admissionData.address2 }}</h6>
+            <h6 style="text-align: center">{{ admissionData.city2 }}</h6>
+          </div>
+          <h5 style="text-align: center"><b> ADMISSION FORM</b></h5>
+          <div style="border: 1px solid black">
+            <table width="100%" style="margin: auto">
+              <br />
+              <tr>
+                <th width="90" align="right" valign="middle" style="
+                    border: transparent !important;
+                    font-size: 9pt;
+                    font-size: 9pt;
+                    position: relative;
+                    left: 10px;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  CR.Number
+                </th>
+                <td width="25" align="center" valign="middle" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    position: relative;
+                    right: 15px;
+                  ">
+                  :
+                </td>
+                <td width="30" align="right" valign="right" style="
+                    border: transparent !important;
+                    font-size: 9pt;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  {{ admissionData.crNumber }}
+                </td>
+                <th width="100" align="right" valign="right" style="
+                    border: transparent !important;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    line-height: 16px;
+                    margin: 0px;
+                    min-width: 120px !important;
+                    position: relative;
+                    left: 10px;
+                  ">
+                  Adm.Date
+                </th>
+                <td width="10" align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    position: relative;
+                    right: 15px;
+                  ">
+                  :
+                </td>
+                <td width="120" align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    line-height: 16px;
+                    margin: 0px;
+                  ">
+                  {{ admissionData.admDate }}
+                </td>
+                <th width="300" align="left" valign="left" style="
+                    border: transparent !important;
+                    font-size: 9pt;
+                    position: relative;
+                    left: 10px;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    line-height: 16px;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  Discharge Date &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+                </th>
+                <td width="120" align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    line-height: 16px;
+                    margin: 0px;
+                  ">
+                  {{ admissionData.discDate }}
+                </td>
+              </tr>
+              <tr>
+                <th align="right" valign="middle" style="
+                    border: transparent !important;
+                    position: relative;
+                    left: 11px;
+                    padding-left: 0px;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    line-height: 16px;
+                    margin: 0px;
+                  ">
+                  Admission No.
+                </th>
+                <td align="center" valign="middle" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    position: relative;
+                    right: 15px;
+                  ">
+                  :
+                </td>
+                <td align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    font-size: 9pt;
+                    line-height: 16px;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  {{ admissionData.code }}
+                </td>
+                <th align="left" valign="middle" style="
+                    border: transparent !important;
+                    position: relative;
+                    left: 10px;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    line-height: 16px;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  Adm.Time
+                </th>
+                <td align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    position: relative;
+                    right: 15px;
+                  ">
+                  :
+                </td>
+                <td align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    line-height: 16px;
+                    margin: 0px;
+                  ">
+                  {{ admissionData.admTime }}
+                </td>
+                <th align="left" valign="left" style="
+                    border: transparent !important;
+                    position: relative;
+                    left: 10px;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    line-height: 16px;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  Discharge Time &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+                </th>
+                <td align="right" valign="right" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    line-height: 16px;
+                    margin: 0px;
+                  ">
+                  {{ admissionData.discTime }}
+                </td>
+              </tr>
+              <tr>
+                <th align="right" valign="middle" style="
+                    border: transparent !important;
+                    font-size: 9pt;
+                    font-size: 9pt;
+                    position: relative;
+                    left: 10px;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    font-weight: bold;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  Admission Type
+                </th>
+                <td align="center" valign="middle" style="
+                    border: transparent !important;
+                    padding-left: 0;
+                    position: relative;
+                    right: 15px;
+                  ">
+                  :
+                </td>
+                <td align="right" valign="right" style="
+                    border: transparent !important;
+                    font-size: 9pt;
+                    font-size: 9pt;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-style: normal;
+                    margin: 0px;
+                    min-width: 120px !important;
+                  ">
+                  {{ admissionData.admissionTypeName }}
+                </td>
+              </tr>
+            </table>
+            <tr>
+              <td style="font-size: 10pt">
+                <b><u>
+                    <div style="
+                        position: relative;
+                        left: 10px;
+                        position: relative;
+                        top: 15px;
+                        position: relative;
+                        bottom: 15px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                      ">
+                      PATIENT'S DETAILS
+                    </div>
+                  </u></b><br />
+                <table width="100%" style="margin: auto">
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Patient's Name
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td colspan="4" width="557" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.patientName }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Address
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td colspan="4" width="557" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.address }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      City
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="150" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.city }}
+                    </td>
+                    <th width="70" align="middle" valign="middle" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Pin Code
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="200" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.pincode }}
+                    </td>
+                    <th width="100" align="left" valign="left" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Country
+                    </th>
+                    <td width="10" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="206" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.countryName }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Tel No. (Res.)
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="206" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.landHomePhoneNo }}
+                    </td>
+                    <th width="70" align="middle" valign="middle" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Office
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="200" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.landOfficePhoneNo }}
+                    </td>
+                    <th width="100" align="left" valign="left" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Mobile
+                    </th>
+                    <td width="10" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="206" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.mobileno }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Gender
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="150" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.genders }}
+                    </td>
+                    <th width="70" align="middle" valign="" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Marital Status
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="200" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.maritalStatus }}
+                    </td>
+                    <th width="173" align="left" valign="left" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Current Age
+                    </th>
+                    <td width="10" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="100" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.age }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Occupation
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="150" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.occupation }}
+                    </td>
+                    <th width="70" align="middle" valign="middle" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Religion
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="200" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.religion }}
+                    </td>
+                    <th width="206" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 20;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Date Of Birth
+                    </th>
+                    <td width="10" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="100" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.dob }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Passport No.
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="150" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.identification }}
+                    </td>
+                    <th width="70" align="middle" valign="middle" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Nationality
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="200" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.nationality }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="160" align="left" valign="middle" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Email ID
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="150" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.emailId }}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size: 10pt">
+                <b><u>
+                    <div style="
+                        position: relative;
+                        left: 10px;
+                        position: relative;
+                        top: 15px;
+                        position: relative;
+                        bottom: 15px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                      ">
+                      TREATING/ADMITTING DOCTOR DETAILS
+                    </div>
+                  </u></b><br />
+                <table width="100%" style="margin: auto">
+                  <tr>
+                    <th width="500" align="right" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Admitting Doc Name
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="557" align="right" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.admittingConsultantName }}
+                    </td>
+                    <th width="350" align="left" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Admitting Doc.Speciality
+                    </th>
+                    <td width="70" align="right" style="border: transparent !important; padding-left: 0">
+                      :
+                    </td>
+                    <td width="80" align="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.admittingdrspeciality }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="500" align="right" valign="middle" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Attending Doc Name
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="557" align="right" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.attendingdocname }}
+                    </td>
+                    <th width="350" align="left" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Attending Doc. Speciality
+                    </th>
+                    <td width="70" align="right" style="border: transparent !important; padding-left: 0">
+                      :
+                    </td>
+                    <td width="80" align="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.attendingdrspeciality }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="500" align="right" valign="middle" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Allotted Class
+                    </th>
+                    <td width="36" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="557" align="right" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.bed }}
+                    </td>
+                    <th width="350" align="right" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Bed No
+                    </th>
+                    <td width="70" align="left" style="border: transparent !important; padding-left: 0">
+                      :
+                    </td>
+                    <td width="80" align="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.bedName }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="500" align="right" valign="middle" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Allotted Facility
+                    </th>
+                    <td width="40" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="557" align="right" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.facility }}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size: 10pt">
+                <b><u>
+                    <div style="
+                        position: relative;
+                        left: 10px;
+                        position: relative;
+                        top: 15px;
+                        position: relative;
+                        bottom: 15px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                      ">
+                      PAYMENT RELATED INFORMAION
+                    </div>
+                  </u></b><br />
+                <table width="100%" style="margin: auto">
+                  <tr>
+                    <th width="190" align="right" valign="right" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Company Name
+                    </th>
+                    <td width="29" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                        margin: 0;
+                      ">
+                      :
+                    </td>
+                    <td width="550" align="right" valign="right" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.organisationName }}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr *ngIf="admissionData.PersonName">
+              <td style="font-size: 10pt">
+                <b><u>
+                    <div style="
+                        position: relative;
+                        left: 10px;
+                        position: relative;
+                        top: 15px;
+                        position: relative;
+                        bottom: 15px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                      ">
+                      NEXT OF KIN INFORMATION
+                    </div>
+                  </u></b><br />
+                <table width="100%" style="margin: auto">
+                  <tr>
+                    <th width="300" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        position: relative;
+                        left: 10px;
+                      ">
+                      Name of Next Of Kin
+                    </th>
+                    <td width="25" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td colspan="4" width="" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.PersonName }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="300" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Address
+                    </th>
+                    <td width="25" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td colspan="4" width="557" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.Address }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="300" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Relation
+                    </th>
+                    <td width="25" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="557" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.relationshipname }}
+                    </td>
+                    <th width="120" align="left" valign="left" style="
+                        border: transparent !important;
+                        font-size: 9pt;
+                        position: relative;
+                        left: 10px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Tel No (Res.)
+                    </th>
+                    <td width="20" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="50" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.HomePhone }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="300" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Office
+                    </th>
+                    <td width="25" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="557" align="left" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      {{ admissionData.OfficePhone }}
+                    </td>
+                    <th width="120" align="left" valign="left" style="
+                        border: transparent !important;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                        min-width: 120px !important;
+                      ">
+                      Mobile
+                    </th>
+                    <td width="20" align="center" valign="middle" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        position: relative;
+                        right: 15px;
+                      ">
+                      :
+                    </td>
+                    <td width="50" align="left" valign="left" style="
+                        border: transparent !important;
+                        padding-left: 0;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      {{ admissionData.MobilePhone }}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size: 10pt">
+                <b><u>
+                    <div style="
+                        position: relative;
+                        left: 10px;
+                        position: relative;
+                        top: 15px;
+                        position: relative;
+                        bottom: 15px;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                      ">
+                      Patient's Diagnosis
+                    </div>
+                  </u></b><br />
+                <table width="100%" style="margin: auto">
+                  <tr>
+                    <th width="70" align="right" valign="right" style="
+                        border: transparent !important;
+                        padding-left: 0px;
+                        position: relative;
+                        left: 10px;
+                        font-size: 9pt;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-style: normal;
+                        font-weight: bold;
+                        line-height: 16px;
+                        margin: 0px;
+                      ">
+                      Diagnosis &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                      &nbsp; &nbsp; &nbsp; :
+                    </th>
+                  </tr>
+                </table>
+                <br />
+              </td>
+            </tr>
+          </div>
+        </div>
+      </table>
+      <div style="
+          text-align: right;
+          font-weight: bold;
+          position: relative;
+          right: 50px;
+          position: relative;
+          top: 150px;
+          position: relative;
+          font-family: Arial, Helvetica, sans-serif;
+          font-style: normal;
+        ">
+        Signature of Relative / Guardian
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-5"></div>
+    <div class="col-md-2">
+      <button type="button" class="btn sign-button" (click)="print()" id="printBtn">
+        Print
+      </button>
+    </div>
+  </div>
+</ng-template><gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [showActionFilter]="true" (onMenuClick)="onMenuClick($event)" [listName]="tableListName">
+  <gc-text-column column-title="AdmissionList.AdmissionNo" bind="code" orderBy="code" serviceName="ipdServiceODataUrl"
+    controllerRoute="/directadmission" filterFieldName="code" [isDefaultColumn]="true" [visible]="true"
+    isFilterAllowed="true" [columnWidth]="commonmethod.maxWidth">
+  </gc-text-column>
+  <gc-text-column column-title="PatientRegistration.Name" isFilterAllowed="true" bind="crNumber" [visible]="true"
+    [columnWidth]="commonmethod.maxWidth">
+  </gc-text-column>
+  <gc-text-column column-title="AdmissionList.PatientName" bind="patientName" [isDefaultColumn]="true" [visible]="true">
+  </gc-text-column>
+  <gc-text-column column-title="AppointmentList.AgeGender" bind="gender" [isDefaultColumn]="false" [visible]="true"
+    [columnWidth]="commonmethod.maxWidth">
+  </gc-text-column>
+  <gc-text-column column-title="AdmissionList.DateOfAdmission" bind="dateAdmission" [isDefaultColumn]="true"
+    orderBy="admissionDate" [visible]="true" isFilterAllowed="true">
+  </gc-text-column>
+  <gc-text-column column-title="PatientDischarge.DischargeDateTime" bind="displaydischargeDate" [isDefaultColumn]="true"
+    orderBy="dischargeDate" [visible]="true" isFilterAllowed="true">
+  </gc-text-column>
+  <!-- <gc-text-column column-title="AdmissionList.LocationWardBed" bind="combineName" [visible]=true>
+    </gc-text-column> -->
+  <gc-text-column column-title="AdmissionList.Ward" bind="wardName" [visible]="true"
+    [columnWidth]="commonmethod.maxWidth">
+  </gc-text-column>
+  <gc-text-column column-title="AdmissionList.Bed" bind="bedName" [visible]="true" isFilterAllowed="true"
+    filterFieldName="displayName" [columnWidth]="commonmethod.maxWidth" serviceName="ipdServiceODataUrl"
+    controllerRoute="/bedslist">
+  </gc-text-column>
+  <gc-text-column column-title="AdmissionList.AdmissionStatus" bind="admissionStatus" orderBy="admissionStatus"
+    [isDefaultColumn]="true" serviceName="ipdServiceUrl" controllerRoute="/general/enumsbytype/AdmissionStatus"
+    isFilterAllowed="true" [visible]="true" [columnWidth]="commonmethod.maxWidth">
+  </gc-text-column>
+  <gc-text-column column-title="AdmissionList.AdmittingConsultant" bind="admittingConsultantName" [visible]="true">
+  </gc-text-column>
+  <!-- <gc-text-column column-title="AdmissionList.EDOD" bind="edod" [visible]=true>
+    </gc-text-column> -->
+  <gc-text-column column-title="Insurance.TPI" bind="tpaName" [visible]="true" filterFieldName="displayName"
+    [isDefaultColumn]="true" serviceName="insuranceserviceodataurl" controllerRoute="/tpiMaster" isFilterAllowed="true">
+  </gc-text-column>
+  <gc-text-column column-title="AdmissionType.AdtType" bind="admissionTypeName" [visible]="true"
+    filterFieldName="displayName" [columnWidth]="commonmethod.maxWidth" serviceName="ipdServiceODataUrl"
+    controllerRoute="/admissions" isFilterAllowed="true">
+  </gc-text-column>
+</gc-mat-table>
+<div *ngIf="pdfSrc">
+  <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+    (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+<div *ngIf="pdfSrc">
+  <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+    (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

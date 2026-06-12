@@ -1,0 +1,182 @@
+// ============================================================
+// Patient Relationship Management — Shared Design Tokens
+// Matches the Pharmacy Requisitions / global app style
+// ============================================================
+
+// --- Colours (mirror app theme) ---
+$pfm-primary:      #2a5298;
+$pfm-primary-dark: #1e3d7a;
+$pfm-accent:       #4a90d9;
+$pfm-danger:       #e53935;
+$pfm-success:      #2e7d32;
+
+$pfm-bg-card:      #ffffff;
+$pfm-bg-panel:     #f0f4fa;
+$pfm-bg-row-alt:   #f8fafc;
+$pfm-border:       #dce3ef;
+$pfm-text-main:    #2c3e50;
+$pfm-text-muted:   #6b7a99;
+
+// --- Sizing ---
+$pfm-input-height:   32px;   // matches gc-mat-textbox / gc-mat-select rendered height
+$pfm-label-size:     12px;
+$pfm-input-size:     13px;
+$pfm-btn-height:     32px;
+$pfm-radius:         4px;
+$pfm-radius-card:    4px;
+$pfm-shadow:         0 1px 4px rgba(0,0,0,0.08);
+$pfm-transition:     all 0.18s ease;
+
+// ============================================================
+// Filter / toolbar row — identical to acc-cmn-billing-field
+// ============================================================
+%pfm-filter-wrap {
+  padding: 10px 12px 6px;
+  background: $pfm-bg-card;
+  border: 1px solid $pfm-border;
+  border-radius: $pfm-radius-card;
+  margin-bottom: 12px;
+}
+
+%pfm-label {
+  display: block;
+  font-size: $pfm-label-size;
+  font-weight: 600;
+  color: $pfm-text-muted;
+  margin-bottom: 3px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+%pfm-form-control {
+  height: $pfm-input-height;
+  font-size: $pfm-input-size;
+  color: $pfm-text-main;
+  border: 1px solid $pfm-border;
+  border-radius: $pfm-radius;
+  padding: 0 8px;
+  background: $pfm-bg-card;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    border-color: $pfm-accent;
+    box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.15);
+    outline: none;
+  }
+
+  &::placeholder { color: #aab4c8; }
+}
+
+// ============================================================
+// Buttons — match .btn-add.professional-btn from global app
+// ============================================================
+%pfm-btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: $pfm-btn-height;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: $pfm-radius;
+  border: none;
+  cursor: pointer;
+  transition: $pfm-transition;
+  white-space: nowrap;
+
+  mat-icon, i {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+  }
+}
+
+%pfm-btn-primary {
+  @extend %pfm-btn-base;
+  background: $pfm-primary;
+  color: #fff;
+  &:hover { background: $pfm-primary-dark; }
+}
+
+%pfm-btn-secondary {
+  @extend %pfm-btn-base;
+  background: $pfm-bg-panel;
+  color: $pfm-text-main;
+  border: 1px solid $pfm-border;
+  &:hover { border-color: $pfm-accent; color: $pfm-primary; }
+}
+
+// ============================================================
+// Table — matches gc-mat-table header + row style
+// ============================================================
+%pfm-table-header {
+  background: linear-gradient(180deg, $pfm-primary 0%, $pfm-primary-dark 100%) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 8px 10px !important;
+  vertical-align: middle !important;
+  border: none !important;
+  white-space: nowrap;
+}
+
+%pfm-table-row-hover {
+  &:hover { background: rgba(42, 82, 152, 0.05) !important; }
+  &:nth-child(even) { background: $pfm-bg-row-alt; }
+}
+
+%pfm-table-cell {
+  font-size: 13px;
+  padding: 6px 10px;
+  vertical-align: middle;
+  color: $pfm-text-main;
+  border-top: none !important;
+  border-bottom: 1px solid #eef1f7;
+}
+
+// ============================================================
+// Pagination — matches gc-mat-table paginator
+// ============================================================
+%pfm-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-top: 1px solid $pfm-border;
+  font-size: 12px;
+  color: $pfm-text-muted;
+  gap: 8px;
+  background: #fafbfd;
+}
+
+// ============================================================
+// KPI card — shared across all PFM sub-pages
+// ============================================================
+%pfm-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: $pfm-bg-card;
+  border: 1px solid $pfm-border;
+  border-radius: $pfm-radius-card;
+  box-shadow: $pfm-shadow;
+  transition: $pfm-transition;
+  &:hover { border-color: $pfm-accent; }
+}
+
+%pfm-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: $pfm-radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  mat-icon { font-size: 24px; width: 24px; height: 24px; color: #fff; }
+}

@@ -1,0 +1,184 @@
+<div id="generalcontent">
+
+  <mat-card class="mb-3">
+    <mat-card-content>
+      <div class="row">
+        <!-- Hospital -->
+        <div class="col-md-2 mb-2">
+          <gc-mat-select [selected]="item.facilityIdForFilter" value="id" title="name"
+            [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+            [showSelectOption]=false (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+            [dataSource]="facilityData" [isRequired]="false" [fControl]="patientListformGroup.controls['facilityId']">
+          </gc-mat-select>
+        </div>
+
+        <!-- From Date -->
+        <div class="col-md-2 mb-2">
+          <gc-mask-date-input [inputvalue]="fromdate" id="startDate" #dateControlstartDate
+            [fControl]="patientListformGroup.controls['fromdate']"
+            (onDateValueChange)="onDateChange($event, 'startDate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+            name="patientList_startDate" [isRequired]="false">
+          </gc-mask-date-input>
+        </div>
+
+        <!-- To Date -->
+        <div class="col-md-2 mb-2">
+          <gc-mask-date-input [inputvalue]="todate" id="endDate" #dateControlendDate
+            [fControl]="patientListformGroup.controls['todate']" (onDateValueChange)="onDateChange($event, 'endDate')"
+            [lableinputmask]="'ResourceCalendar.toDate'" name="patientList_endDate" [isRequired]="false">
+          </gc-mask-date-input>
+        </div>
+
+        <div class="col-md-2 mb-2">
+          <gc-mask-date-input [inputvalue]="dob" id="birthDate" #dateControlBirthDate
+            [fControl]="patientListformGroup.controls['birthDate']"
+            (onDateValueChange)="onDateChange($event, 'birthDate')" [lableinputmask]="'PatientRegistration.BirthDate'"
+            name="patientList_birthDate" [isRequired]="false">
+          </gc-mask-date-input>
+        </div>
+
+        <!-- All Buttons -->
+        <div class="col-md-6 mb-2">
+          <div class="primary-button-group">
+            <button type="button" class="btn btn-add professional-btn" (click)="searchPatient()"
+              [disabled]="!isSearchDataValid()" *ngIf="showSearchButton">
+              <mat-icon class="btn-icon">search</mat-icon>
+              <span translate>Common.Search</span>
+            </button>
+            <button type="button" class="btn btn-add professional-btn" (click)="clearFilter()"
+              [disabled]="!hasFiltersApplied()" *ngIf="showClearButton">
+              <mat-icon class="btn-icon">clear</mat-icon>
+              <span translate>Common.Clear</span>
+            </button>
+            <button type="button" class="btn btn-add professional-btn" (click)="create()">
+              <mat-icon class="btn-icon">add</mat-icon>
+              <span translate>Common.Add</span>
+            </button>
+            <!--  <button type="button" class="btn btn-clear professional-btn btn-md" *ngIf="!IsModal" (click)="importData()">
+              <mat-icon class="btn-icon">upload</mat-icon>
+              <span translate>Common.Import</span>
+            </button>
+            <button type="button" class="btn btn-clear professional-btn btn-md" *ngIf="!IsModal"
+              (click)="ExportCSV($event)">
+              <mat-icon class="btn-icon">download</mat-icon>
+              <span translate>Common.Export</span>
+            </button> -->
+            <general-page-title class="mobile-title-head d-inline-block  mt-2" *ngIf="!IsModal"
+              [ImportHeading]="'PatientMaster'" [importButton]="true" [exportButton]="true"
+              heading="PatientRegistration.Title" [createButton]="false" (onExportClick)="ExportCSV($event)"
+              (onCreateClick)="create()">
+            </general-page-title>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="table-container" [class.loading]="isTableLoading">
+    <div class="sc-loader-overlay" *ngIf="isTableLoading">
+      <div class="sc-loader-container">
+        <div class="sc-loader-spinner"></div>
+        <div class="sc-loader-text">Loading data...</div>
+        <div class="sc-loader-subtext">Please wait while we fetch the records</div>
+      </div>
+    </div>
+
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showPagination]="true"
+      [actionColumnsList]="actionColumns" [actionalign]="'center'" [listName]="tableListName">
+      <gc-text-column column-title="PatientRegistration.CrNumber" bind="code" orderBy="code" isFilterAllowed="true"
+        [isDefaultColumn]="false" [visible]="checkColumnVisibility('crNumber')" serviceName="patientserviceodataurl"
+        [columnWidth]="common. width" controllerRoute="/patientregistrations">
+      </gc-text-column>
+      <gc-text-column column-title="Common.PatientName" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]="false" [visible]="checkColumnVisibility('displayName')" serviceName="patientserviceurl"
+        controllerRoute="/patientregistration/getencpatientlist" [columnWidth]="common.nameWidth">
+      </gc-text-column>
+      <gc-text-column column-title="PatientRegistration.AgeGender" bind="gender" isFilterAllowed="true"
+        [columnWidth]="common.maxWidth" serviceName="patientserviceurl" [isDefaultColumn]=false
+        [visible]="checkColumnVisibility('gender')">
+      </gc-text-column>
+      <gc-text-column column-title="PatientRegistration.ContactNo" bind="contactNo" serviceName="patientserviceurl"
+        [isDefaultColumn]=false [visible]="checkColumnVisibility('contactNo')" [columnWidth]="common.maxWidth"
+        serviceName="patientserviceurl" controllerRoute="/patientregistration/getpatientmobile">
+      </gc-text-column>
+      <gc-text-column column-title="Common.City" bind="cityName" serviceName="commonserviceodataurl"
+        isFilterAllowed="true" filterFieldName="displayName" controllerRoute="/cities" [columnWidth]="common.maxWidth"
+        [isDefaultColumn]=false [visible]="checkColumnVisibility('city')">
+      </gc-text-column>
+      <gc-text-column column-title="Common.Village" bind="village" isFilterAllowed="true"
+        [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="checkColumnVisibility('village')">
+      </gc-text-column>
+      <gc-text-column column-title="PatientRegistration.RegistrationType" bind="registrationtype"
+        [filterUrl]="filterUrl" orderBy="registrationtypeId" isFilterAllowed="true" [isDefaultColumn]="false"
+        [columnWidth]="common.maxWidth" [visible]="checkColumnVisibility('registrationtype')">
+      </gc-text-column>
+      <gc-text-column column-title="PatientRegistration.RegistrationDate" bind="registrationDate"
+        orderBy="registrationDate" [columnWidth]="common.largeWidth" isFilterAllowed="false" [isDefaultColumn]="false"
+        [visible]="checkColumnVisibility('registrationDate')">
+      </gc-text-column>
+      <gc-text-column column-title="PatientRegistration.Dob" bind="dob" [columnWidth]="common.largeWidth" orderBy="dob"
+        isFilterAllowed="false" [isDefaultColumn]="false" [visible]="checkColumnVisibility('dob')">
+      </gc-text-column>
+      <gc-text-column column-title="AppointmentList.PatientType" bind="patientType" [columnWidth]="common.largeWidth"
+        orderBy="patienttypeId" isFilterAllowed="false" [isDefaultColumn]="false"
+        [visible]="checkColumnVisibility('patientType')">
+      </gc-text-column>
+      <gc-text-column column-title="PatientRegistration.PatientIdentificationNo" bind="patientIdentificationNo"
+        [columnWidth]="common.largeWidth" orderBy="dob" isFilterAllowed="true" [isDefaultColumn]="false"
+        filterFieldName="displayName" serviceName="patientserviceurl"
+        [visible]="checkColumnVisibility('patientIdentificationNo')"
+        controllerRoute="/patientregistration/getpatientcodename">
+      </gc-text-column>
+      <gc-text-column column-title="Common.EmailId" bind="emailId" [columnWidth]="common.largeWidth" orderBy="emailId"
+        isFilterAllowed="false" [isDefaultColumn]="false">
+      </gc-text-column>
+
+      <gc-text-column column-title="EmployeeMoreInfo.BloodGroup" bind="bloodGroup" [columnWidth]="common.largeWidth"
+        orderBy="bloodGroup" isFilterAllowed="false" [isDefaultColumn]="false">
+      </gc-text-column>
+
+      <gc-text-column column-title="AppointmentMetaData.ReferredBy" bind="referedBy" isFilterAllowed="false"
+        [isDefaultColumn]="false" [visible]="true" [columnWidth]="common.largeWidth">
+      </gc-text-column>
+
+      <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" isFilterAllowed="false"
+        [columnWidth]="common.lowWidth" [isDefaultColumn]="false" [visible]="checkColumnVisibility('statusString')">
+      </gc-text-column>
+
+
+    </gc-mat-table>
+  </div>
+</div>
+<ng-template #modalContent let-close="close">
+  <psa-patientregistrations-detail [routeid]="routeid" [item]="item" 
+    [IsPatientModal]="IsPatientModal"
+    (closeModal)="OnModalContentClose()" 
+    (CallBackOnSubmit)="OnPatientSubmit($event)" 
+    (CallBackOnCancel)="OnModalContentClose()">
+  </psa-patientregistrations-detail>
+</ng-template>
+
+<div *ngIf="pdfSrc">
+  <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+    (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+
+<ng-template #barcodeModalContent let-close="close" let-d="dismiss">
+  <div id="barcode-container">
+    <!-- The container for the barcode -->
+    <div class="barcodeDiv">
+      <p class="barTextTopName">Name: {{ patientData.displayName }}
+      </p>
+      <p class="barTextTop">DOB: {{ patientRegistrationData.dob | date:'dd MMM yyyy'}} {{"(" +
+        patientData.gender.split('/')[1].trim()[0] + ")"}} Age: {{
+        calculateAge(patientData.gender)
+        }}
+      </p>
+      <p class="barTextTop" *ngIf="patientIdentificationData[0] != undefined">
+        {{patientIdentificationData[0].identificationTypeName + ": " + patientIdentificationData[0].identificationNo }}
+      </p>
+      <svg id="barcode"></svg>
+    </div>
+  </div>
+  <button (click)="printBarcode()" id="printBtn">Print</button>
+</ng-template>

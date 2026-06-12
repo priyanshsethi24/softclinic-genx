@@ -1,0 +1,193 @@
+<mat-card class="mb-3">
+  <mat-card-content>
+
+    <!-- KPI Cards -->
+    <div class="fdb-kpi-row">
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--total">
+          <mat-icon>forum</mat-icon>
+        </div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ analyticsLoading ? '—' : totalFeedbacksKpi }}</span>
+          <span class="fdb-kpi-label">Total Feedbacks</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--rating">
+          <mat-icon>star</mat-icon>
+        </div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ analyticsLoading ? '—' : averageRatingKpi }}</span>
+          <span class="fdb-kpi-label">Average Rating</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--rate">
+          <mat-icon>reply</mat-icon>
+        </div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ analyticsLoading ? '—' : responseRateKpi }}</span>
+          <span class="fdb-kpi-label">Response Rate</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--positive">
+          <mat-icon>thumb_up</mat-icon>
+        </div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ analyticsLoading ? '—' : positiveFeedbacksKpi }}</span>
+          <span class="fdb-kpi-label">Positive Feedbacks</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Filters -->
+    <div class="fdb-filters">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <div class="form-group mb-0">
+            <gc-mat-select cssClass="form-control" [dataSource]="triggerEvents" value="id" title="displayName"
+              [fControl]="filtersForm.controls['TriggerEventId']"
+              [selected]="filtersForm.controls['TriggerEventId'].value" [canSelectFirstOne]="false"
+              [showSelectOption]="true" [lableinputmask]="'PF_TriggerEventLabel'" [isRequired]="false"
+              (selectionChange)="onTriggerEventSelected($event)">
+            </gc-mat-select>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <div class="form-group mb-0">
+            <gc-mat-select cssClass="form-control" [dataSource]="feedbackForms" value="id" title="displayName"
+              [fControl]="filtersForm.controls['FeedbackFormId']"
+              [selected]="filtersForm.controls['FeedbackFormId'].value" [canSelectFirstOne]="false"
+              [showSelectOption]="true" [lableinputmask]="'PF_FormNameLabel'" [isRequired]="false"
+              (selectionChange)="onFeedbackFormSelected($event)">
+            </gc-mat-select>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <div class="form-group mb-0">
+            <gc-mat-select cssClass="form-control" [dataSource]="durationOptions" value="id" title="displayName"
+              [fControl]="filtersForm.controls['Duration']" [selected]="filtersForm.controls['Duration'].value"
+              [canSelectFirstOne]="false" [showSelectOption]="false" [lableinputmask]="'FDB_DurationLabel'"
+              [isRequired]="false" (selectionChange)="onDurationSelected($event)">
+            </gc-mat-select>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <div class="form-group mb-0">
+            <gc-mask-date-input [inputvalue]="filtersForm.controls['StartDate'].value"
+              [fControl]="filtersForm.controls['StartDate']" [showError]="false" [lableinputmask]="'PF_StartDateLabel'"
+              [isRequired]="false" (onDateValueChange)="onStartDateValueChange()">
+            </gc-mask-date-input>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <div class="form-group mb-0">
+            <gc-mask-date-input [inputvalue]="filtersForm.controls['EndDate'].value"
+              [fControl]="filtersForm.controls['EndDate']" [showError]="false" [lableinputmask]="'PF_EndDateLabel'"
+              [isRequired]="false" (onDateValueChange)="onEndDateValueChange()">
+            </gc-mask-date-input>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <div class="form-group mb-0">
+            <gc-mat-textbox [fControl]="filtersForm.controls['SearchPatientName']"
+              [lableinputmask]="'PF_SearchPatientNameLabel'" [isRequired]="false"
+              (onTextValueChange)="onPatientNameTextChange($event)">
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto mb-2 d-flex align-items-end justify-content-end fdb-btn-row ml-md-auto">
+          <button class="btn btn-add professional-btn" type="button" (click)="clearFilters()">
+            <mat-icon class="btn-icon">clear</mat-icon>
+            <span>Clear</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="fdb-charts-row">
+      <div class="fdb-chart-card">
+        <h3 class="fdb-chart-title">Trigger Event Wise Rating</h3>
+        <div class="fdb-chart-wrap">
+          <ngx-charts-bar-vertical [view]="chartView" [results]="barChartData" [scheme]="barChartColorScheme"
+            [xAxis]="true" [yAxis]="true" [showGridLines]="true" [legend]="false" [showDataLabel]="true"
+            [animations]="false" [yScaleMax]="5" [roundDomains]="true" [trimXAxisTicks]="false" [trimYAxisTicks]="false"
+            [rotateXAxisTicks]="true" [maxXAxisTickLength]="64" [noBarWhenZero]="false" [showXAxisLabel]="true"
+            [showYAxisLabel]="true" xAxisLabel="Form" yAxisLabel="Rating">
+          </ngx-charts-bar-vertical>
+        </div>
+      </div>
+      <div class="fdb-chart-card">
+        <h3 class="fdb-chart-title">Rating Distribution</h3>
+        <div class="fdb-chart-wrap">
+          <ngx-charts-pie-chart [view]="chartView" [results]="donutChartData" [scheme]="pieChartColorScheme"
+            [legend]="true" legendPosition="below" [doughnut]="true" [labels]="true" [trimLabels]="false"
+            [maxLabelLength]="48" [animations]="false">
+          </ngx-charts-pie-chart>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Data Section -->
+    <div class="fdb-data-section">
+      <h2 class="fdb-section-title">Feedback Data</h2>
+      <p class="fdb-section-desc">Detailed view of all patient feedback.</p>
+
+      <div class="fdb-card" [class.fdb-card--loading]="isLoading">
+        <div class="fdb-loading-overlay" *ngIf="isLoading" aria-live="polite" aria-busy="true">
+          <div class="fdb-loading-spinner"></div>
+          <span class="fdb-loading-text">Loading…</span>
+        </div>
+        <div class="tablecontainer fdb-table-wrap">
+          <table class="fdb-table" role="grid">
+            <thead>
+              <tr class="fdb-table-header-row">
+                <th class="fdb-th-no">No.</th>
+                <th class="fdb-th-name">{{ resolveLabel('PF_PatientNameHeader', 'Patient Name') }}</th>
+                <th class="fdb-th-name">{{ resolveLabel('PF_FormNameHeader', 'Form Name') }}</th>
+                <th class="fdb-th-rating">{{ resolveLabel('FDB_RatingHeader', 'Rating') }}</th>
+                <th class="fdb-th-event">{{ resolveLabel('PF_TriggerEventHeader', 'Trigger Event') }}</th>
+                <th class="fdb-th-date">{{ resolveLabel('FDB_SubmittedDateHeader', 'Submitted Date') }}</th>
+                <th class="fdb-th-status">{{ resolveLabel('PF_StatusHeader', 'Status') }}</th>
+                <th class="fdb-th-channel">{{ resolveLabel('PF_ChannelHeader', 'Channel') }}</th>
+                <th class="fdb-th-action">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of tableData; let i = index" class="fdb-table-row">
+                <td class="text-center fdb-td-no">{{ fromRecord + i }}</td>
+                <td class="fdb-td-name">{{ row.patientName }}</td>
+                <td class="fdb-td-name">{{ row.formName }}</td>
+                <td class="text-center fdb-td-rating">{{ row.ratingDisplay }}</td>
+                <td class="fdb-td-event">{{ row.triggerEventName }}</td>
+                <td class="text-center fdb-td-date">{{ row.sendDateDisplay }}</td>
+                <td class="text-center fdb-td-status">{{ row.sentStatus }}</td>
+                <td class="text-center fdb-td-channel">{{ row.channel }}</td>
+                <td class="text-center fdb-td-action">
+                  <button type="button" class="fdb-action-btn" *ngIf="row.feedbackLink" (click)="openFeedbackLink(row)"
+                    matTooltip="View" aria-label="View">
+                    <mat-icon>message</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="no-record-found fdb-no-records" *ngIf="totalCount === 0 && !isLoading">No Records Found</div>
+        </div>
+        <div class="fdb-pagination" *ngIf="totalCount > 0">
+          <span class="fdb-pagination-label">{{ fromRecord }} to {{ toRecord }} of {{ totalCount }}</span>
+          <div class="fdb-pagination-controls">
+            <button type="button" class="fdb-page-btn" [disabled]="pageIndex === 0" (click)="prevPage()"
+              aria-label="Previous">Prev</button>
+            <span class="fdb-page-info">Page {{ pageIndex + 1 }} of {{ totalPages }}</span>
+            <button type="button" class="fdb-page-btn" [disabled]="pageIndex >= totalPages - 1" (click)="nextPage()"
+              aria-label="Next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </mat-card-content>
+</mat-card>

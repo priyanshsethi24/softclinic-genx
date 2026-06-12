@@ -1,0 +1,30 @@
+<general-page-title class="mobile-title-head" heading="AppointmentCategoryMaster.Title" [exportButton]=false
+    (onExportClick)="ExportCSV($event)" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" isFilterAllowed="true" [isDefaultColumn]=true
+        [visible]=true serviceName="cpoeserviceodataurl" [columnWidth]="common.mediumWidth"
+        controllerRoute="/appointmentcategorymaster">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="cpoeserviceodataurl" [columnWidth]="common.inlineMaxWidth"
+        controllerRoute="/appointmentcategorymaster">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentCategoryMaster.applicableGender" bind="applicableGender"
+        orderBy="applicableGender" isFilterAllowed="true" [columnWidth]="common.largeWidth" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentCategoryMaster.IsDefault" bind="isDefault" orderBy="IsDefault"
+        isFilterAllowed="true" [columnWidth]="common.mediumWidth" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" isFilterAllowed="true"
+        [columnWidth]="common.mediumWidth" [isDefaultColumn]=true [visible]=true></gc-text-column>
+</gc-mat-table>

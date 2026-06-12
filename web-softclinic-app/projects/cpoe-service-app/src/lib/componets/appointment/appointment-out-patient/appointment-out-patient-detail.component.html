@@ -1,0 +1,89 @@
+<div class="row appointment-out-patient-detail-section">
+  <div class="col-md-12">
+    <mat-card class="mb-3">
+      <mat-card-content>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-lg-10 mb-1">
+            <!--  <div class="form-inline"> -->
+            <div class="row seven-cols">
+              <div class="col-md-1">
+                <gc-mat-select #hospital cssClass="form-control" #hospitalDDL [selected]="item.hospital"
+                  [fControl]="formGroup.controls['Hospital']" [dataSource]="facilityData" [showSelectOption]="false"
+                  (selectionChange)="selectChangehospital($event, false)" value="id" title="name"
+                  [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_hospital"
+                  [isRequired]="true">
+                </gc-mat-select>
+              </div>
+              <div class="col-md-1">
+                <gc-mat-select #departmentlist cssClass="form-control" #departmentIdDDL [selected]="item.departmentId"
+                  [fControl]="formGroup.controls['Department']" (selectionChange)="selectChangeDepartmentId($event)"
+                  value="id" title="name" [showSelectOption]="true"
+                  [lableinputmask]="'AppointmentOutPatient.departmentId'" name="AppointmentOutPatient_departmentId"
+                  [isRequired]="true">
+                </gc-mat-select>
+              </div>
+              <div class="col-md-1">
+                <gc-mat-select #clinclist cssClass="form-control" [selected]="item.clinicId"
+                  [fControl]="formGroup.controls['Clinic']" (selectionChange)="selectChangeclinicId($event)"
+                  value="clinicId" title="name" [showSelectOption]="true"
+                  [lableinputmask]="'AppointmentOutPatient.clinicId'" name="AppointmentOutPatient_clinicId"
+                  [isRequired]="true">
+                </gc-mat-select>
+              </div>
+
+              <div class="col-md-1">
+                <div class="position-relative form-group" style="line-height: 0.75">
+                  <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName </label><span
+                    class="required-asterisk">*</span>
+                  <!--   <gc-mat-select cssClass="form-control" #primaryDDL [selected]="item.primaryConsultant"
+                                [fControl]="formGroup.controls['Primary']"
+                                (selectionChange)="selecprimaryConsultant($event)" [dataSource]="primaryConsultantData"
+                                value="id" title="name" name="primary" [showSelectOption]=true
+                                [lableinputmask]="'AppointmentOutPatient.Dcotor'" name="AppointmentOutPatient_Dcotor">
+                            </gc-mat-select> -->
+
+                  <ng-select #primaryDDL [items]="primaryConsultantData" [(ngModel)]="item.primaryConsultant"
+                    bindLabel="displayName" placeholder="Select Doctor" name="primary" bindValue="id"
+                    cssClass="form-control" (ngModelChange)="selecprimaryConsultant($event)" [required]="true">
+                  </ng-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-1" *ngIf="isSlot">
+              <bSwitch [switch-size]="'small'" [(ngModel)]="listView" [ngModelOptions]="{ standalone: true }"
+                [switch-on-text]="
+                translationServicefuc(
+                  'Appointmentdetail.AppointmentDisplayList'
+                )
+              " [switch-off-text]="
+                translationServicefuc(
+                  'Appointmentdetail.AppointmentDisplayCalendar'
+                )
+              " [switch-on-color]="'success'" [switch-off-color]="'success'" (changeState)="switchToListView()">
+              </bSwitch>
+            </div>
+            <!-- </div> -->
+          </div>
+          <div class="col-md-12 col-sm-12 col-lg-2 mb-1 mt-2">
+            <!--    <div class="wpaer-btn"> -->
+            <button class="btn btn-add professional-btn mr-2" type="button">
+              <mat-icon class="btn-icon">search</mat-icon>
+              <span translate (click)="searchData(item)">Common.Search</span>
+            </button>
+            <button class="btn btn-add professional-btn" (click)="createAppointment(item)" title="Alt+Shift+A">
+              <!-- <fa-icon [icon]="faPlus" class="mr-2"></fa-icon> -->
+              <mat-icon class="btn-icon">add</mat-icon>
+              <span translate>Common.AddNew</span>
+            </button>
+            <!-- </div> -->
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <div class="col-md-12 padding-0 appointment-calendar-form">
+      <psa-appointment-calendar #appointmentCalendar [OutPatientItem]="item" [callBackRequired]="dashboard"
+        (OutPatientChange)="SetValidation($event)" (childComponentRefresh)="ChildComponentRefresh($event)">
+      </psa-appointment-calendar>
+    </div>
+  </div>
+</div>

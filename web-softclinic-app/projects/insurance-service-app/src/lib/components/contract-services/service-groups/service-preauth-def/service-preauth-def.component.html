@@ -1,0 +1,165 @@
+<form class="form-row" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <gc-mat-textbox [fControl]="formGroup.controls['ServiceGroup']"
+                    [lableinputmask]="'Insurance.ServiceGroup'" name="insurance_ServiceGroup" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <label class="form-details" translate>Insurance.DefinitionForVisit</label>
+    </div>
+    <div class="col-md-12  col-sm-12 col-xl-9">
+        <div class="form-row form-groups">
+            <div class="custom-checkbox form-group">
+                <input type="checkbox" id="checkitem" checked="true" />
+                <label translate>Insurance.ApplyMaximumAuth</label>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row form-checks">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <gc-mat-select class="dropdown" value="visitType" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['visitType']" [lableinputmask]="'Package.ApplicableVisitType'"
+                    name="insurance_visitType" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+
+    <perfect-scrollbar class="h-150">
+        <div class="form-row">
+            <gc-mat-inline-editable-table #tableComponent [deleteButton]="false" [editButton]="false"
+                [showActionColumn]="false">
+                <gc-mat-inline-editable-table-custom-column bind="IsChecked">
+                    <ng-template let-row="row">
+                        <mat-checkbox [checked]="true">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="Visit.VisitType" bind="VisitType">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.VisitAmount" bind="VisitAmount">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:130px !important;">
+                            <input type="text" style="text-align: center !important;" matInput
+                                name="insurance_VisitAmount">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.AnnualAmount" bind="AnnualAmount">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:130px !important;">
+                            <input type="text" style="text-align: center !important;" matInput
+                                name="insurance_AnnualAmount">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.TermsYears" bind="TearmsYears">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:130px !important;">
+                            <input type="text" style="text-align: center !important;" matInput
+                                name="insurance_TermsYears">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.TermsAmount" bind="TearmsAmount">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:130px !important;">
+                            <input type="text" style="text-align: center !important;" matInput
+                                name="insurance_TermsAmount">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </perfect-scrollbar>
+
+    <div class="col-md-12">
+        <div class="form-row form-groups">
+            <label class="form-details" translate>Insurance.ServiceLevel</label>
+        </div>
+    </div>
+    <div class="col-md-12  col-sm-12 col-xl-9">
+        <div class="form-row form-groups">
+            <div class="custom-checkbox form-group">
+                <input type="checkbox" id="checkitems" checked="true" />
+                <label translate>Insurance.ApplyMaximumAuth</label>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row form-checks">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <gc-mat-select class="dropdown" value="visitTypes" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['visitTypes']" [lableinputmask]="'Package.ApplicableVisitType'"
+                    name="insurance_visitType" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <perfect-scrollbar class="h-150">
+            <div class="form-row">
+                <gc-mat-inline-editable-table #limitTableComponent [deleteButton]="false" [editButton]="false"
+                    [showActionColumn]="false">
+                    <gc-mat-inline-editable-table-custom-column bind="IsChecked">
+                        <ng-template let-row="row">
+                            <mat-checkbox [checked]="true">
+                            </mat-checkbox>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-text-column column-title="Visit.VisitType" bind="VisitType">
+                    </gc-mat-inline-editable-table-text-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.VisitAmount" bind="VisitAmount">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_VisitAmount">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.AnnualAmount"
+                        bind="AnnualAmount">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_AnnualAmount">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.TermsYears" bind="TearmsYears">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_TermsYears">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.TermsAmount"
+                        bind="TearmsAmount">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_TermsAmount">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </perfect-scrollbar>
+    </div>
+</form>

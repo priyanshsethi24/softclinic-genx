@@ -1,0 +1,497 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("Serviceslist.SampleCollection")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-82">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="sampleCollectionFormGroup" class="needs-validation">
+                    <div class="form-row labrequisitions-sample-colum">
+                        <div class="col-md-12 col-md-12 col-xl-5">
+                            <psa-patientinfo-search *ngIf="item" #patientInfoComponent
+                                class="position-relative form-group patientInfo-search" [item]="item"
+                                [IsVisibilityCRVisit]="true" [HideVisibilityAddPatient]="false" [text]="text"
+                                (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                                (CallBackGetCrNo)="CallBackGetCrNo($event)"
+                                (CallBackGetVisitNumber)="onVisitNumberchange($event)" [canDisable]="oneditDisabled"
+                                [IsLoadAppointmentList]="true" [IsVisibilityVisit]="false">
+                            </psa-patientinfo-search>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-12">
+                            <gc-patient-info [item]="item">
+                            </gc-patient-info>
+                        </div>
+                    </div>
+                    <div class="form-row ">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <mat-tab-group class="multiline" [selectedIndex]="step">
+                                <mat-tab label="{{requisitioninvestigation}}">
+                                    <div class="col-md-12">
+                                        <div class="form-row labrequisitions-sample-colum">
+                                            <!--<div class="col-md-12 col-md-12 col-xl-3">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox [fControl]="fGroup.controls['orderId']"
+                                                        [isRequired]="false" [fieldText]="'orderId'"
+                                                        [fieldValue]="this.sampleCollectionItem.orderId"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [lableinputmask]="'Requisitions.OrderId'"
+                                                        name="Requisitions_OrderId" [maxLength]="300"
+                                                        [inputType]="'text'" [canDisable]="true">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>-->
+                                            <div class="col-md-12 col-md-12 col-xl-12">
+                                                <div class="row">
+                                                    <gc-mat-inline-editable-table id="investigationResultCertifiedEntry"
+                                                        #InvestigationTable [showActionColumn]="true" class="col-md-12"
+                                                        [deleteButton]="false" [editButton]="false" [viewButton]="true"
+                                                        (onViewClick)="onViewClick($event, parameterModel)"
+                                                        (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+                                                        <!-- <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                                                            [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column> -->
+                                                        <gc-mat-inline-editable-table-custom-column bind="sampleGenerated"
+                                                            [isEditable]=false [enableCheckBox]="true">
+                                                            <ng-template let-row="row" let-rowNumber="rowNumber">
+                                                                <mat-checkbox [checked]="row.sampleGenerated"
+                                                                    [disabled]="validateCheckbox(row,rowNumber)"
+                                                                    (change)="onCheckboxChange(row, rowNumber)"
+                                                                    [matTooltip]="tooltip">
+                                                                </mat-checkbox>
+                                                            </ng-template>
+                                                        </gc-mat-inline-editable-table-custom-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="PointOfSale.Profile" bind="profileName"
+                                                            orderBy="profileName" [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-2"
+                                                            column-title="InvestigationProfile.Investigation"
+                                                            bind="investigationName" orderBy="investigationName"
+                                                            [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="Specimen.Type" bind="specimen"
+                                                            orderBy="specimen" [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <!--<gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="PointOfSale.SampleNo" bind="sampleNo"
+                                                            orderBy="SampleNo" [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>-->
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="Medicationdetails.Priority"
+                                                            bind="displaypriority" [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="PatientPackageDetail.OrderDate"
+                                                            bind="orderdate" [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="PointOfSale.PrescribedBy" bind="referredBy"
+                                                            [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <!-- <gc-mat-inline-editable-table-text-column class="col-md-2"
+                                                            column-title="InvestigationProfile.Parameter"
+                                                            bind="parameterName" orderBy="parameterName"
+                                                            [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column> -->
+                                                    </gc-mat-inline-editable-table>
+                                                </div>
+                                            </div>
+                                            <ng-template #parameterModel let-c="close" id="mainform" let-d="dismiss">
+                                                <div class="modal-header">
+                                                    <label class="modal-title"
+                                                        translate>InvestigationProfile.ParameterList</label>
+                                                    <button type="button" class="close" aria-label="Close"
+                                                        (click)="modalClose()">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <lab-parameter-list *ngIf="parameterData && parameterData != null"
+                                                        [parmeterData]="parameterData"></lab-parameter-list>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                        <div class="form-row mt-25 labrequisitions-sample-colum">
+                                            <div class="col-md-12 col-md-12 col-xl-12">
+                                                <div class="position-relative form-group">
+                                                    <lable translate>Requisitions.SpecimenCollectionDetails</lable>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row labrequisitions-sample-colum">
+
+                                            <div class="col-md-12 col-md-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mask-date-input #dateControlSampleCollection
+                                                        [inputvalue]="sampleCollectionItem.sampleCollectionDate"
+                                                        [fControl]="fGroup.controls['CollectionDate']"
+                                                        [showError]="submitted"
+                                                        (onDateValueChange)="onDateChange($event)"
+                                                        [lableinputmask]="'Serviceslist.CollectionDate'"
+                                                        name="Serviceslist_CollectionDate">
+                                                    </gc-mask-date-input>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-md-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-time [fControl]="fGroup.controls['CollectionTime']"
+                                                        [fieldText]="'collectionTime'"
+                                                        [fieldValue]="sampleCollectionItem.collectionTime"
+                                                        (onTimeValueChange)="onTimeValueChange($event)"
+                                                        name="Serviceslist_CollectionTime"
+                                                        [lableinputmask]="'Serviceslist.CollectionTime'"
+                                                        [isRequired]="true">
+                                                    </gc-mat-time>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row labrequisitions-sample-colum">
+
+                                            <div class="col-md-12 col-md-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select #collectionModeComponent [dataSource]="collectionModeData" value="id"
+                                                        [selected]="sampleCollectionItem.collectionMode" title="name"
+                                                        cssClass="form-control"
+                                                        [lableinputmask]="'Requisitions.CollectedMode'"
+                                                        name="Requisitions_CollectedMode" [isRequired]="false"
+                                                        (selectionChange)="onModeChange($event)"
+                                                        [fControl]="fGroup.controls['collectionMode']"
+                                                        [showError]="submitted">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12 col-md-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <div *ngIf="!isHome">
+                                                        <gc-mat-select #collectionCenterComponent [dataSource]="locationDataList" value="id"
+                                                            [selected]="sampleCollectionItem.collectionId" title="name"
+                                                            cssClass="form-control"
+                                                            [lableinputmask]="'Requisitions.CollectingLocation'"
+                                                            name="Requisitions_CollectingLocation" [isRequired]="false"
+                                                            (selectionChange)="onLocationSelection($event)"
+                                                            [fControl]="fGroup.controls['collectionCenter']"
+                                                            [showError]="submitted">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                    <div *ngIf="isHome">
+                                                        <gc-mat-textbox
+                                                            [fControl]="fGroup.controls['SampleCollectionHome']"
+                                                            [fieldText]="'collectionText'"
+                                                            [fieldValue]="sampleCollectionItem.collectionText"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Requisitions.CollectingLocation'"
+                                                            name="Requisitions_CollectingLocation" [maxLength]="500"
+                                                            [inputType]="'text'">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-md-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select #collectedByComponent [dataSource]="Employees" value="id"
+                                                        [selected]="sampleCollectionItem.collectedBy" title="name"
+                                                        cssClass="form-control" [isRequired]="true"
+                                                        [lableinputmask]="'Requisitions.CollectedBy'"
+                                                        name="Requisitions_CollectedBy"
+                                                        (selectionChange)="onCollectedBySelection($event)"
+                                                        [fControl]="fGroup.controls['collectedBy']"
+                                                        [showError]="submitted">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row labrequisitions-sample-colum">
+                                            <div class="col-md-12 col-md-12 col-xl-4 mt-10">
+                                                <div class="position-relative form-group">
+                                                    <div class="custom-checkbox custom-control form-group form-check">
+                                                        <input (change)="checkTick(item,'printSpecimen')"
+                                                            type="checkbox" id="printSpecimen"
+                                                            class="custom-control-input"
+                                                            [checked]="this.sampleCollectionItem.printSpecimen" />
+                                                        <label for="printSpecimen"
+                                                            class="custom-control-label form-check-label"
+                                                            translate>Requisitions.PrintSpecimen</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-md-12 col-xl-4 mt-10">
+                                                <div class="position-relative form-group">
+                                                    <div class="custom-checkbox custom-control form-group form-check">
+                                                        <input
+                                                            (change)="checkTick(this.sampleCollectionItem,'externalLabSpecimen')"
+                                                            type="checkbox" id="externalLabSpecimen"
+                                                            class="custom-control-input"
+                                                            [checked]="this.sampleCollectionItem.externalLabSpecimen" />
+                                                        <label for="externalLabSpecimen"
+                                                            class="custom-control-label form-check-label"
+                                                            translate>Requisitions.ExternalLabSample</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <div class="position-relative form-group extLab">
+                                                    <label translate>Requisitions.ExternalLaboratory</label> <span
+                                                        *ngIf="extlab" style="color:red">*</span>
+
+                                                    <!--<gc-general-ng-select [items]="ExternalLabs"
+                                                        [selected]="sampleCollectionItem.externalLaboratory"
+                                                        (selectionChange)="selectLaboratory($event)"
+                                                        (addNewClick)="addCustomUser($event)"
+                                                        [fControl]="fGroup.controls['externalLaboratory']">
+                                                    </gc-general-ng-select>
+                                                    <button id="btnopen" class="btn btn-primary hide"
+                                                        (click)="openLarge(content)"></button>-->
+
+                                                    <ng-select [readonly]="externalLab" [addTag]="addLabFn"
+                                                        formControlName="externalLaboratory" [items]="ExternalLabs"
+                                                        bindLabel="name"
+                                                        [(ngModel)]="sampleCollectionItem.externalLaboratory"
+                                                        name="sampleCollectionItem_externalLaboratory"
+                                                        bindValue="externalLaboratory"
+                                                        (change)="selectLaboratory($event)"
+                                                        [ngClass]="{'is-invalid': submitted && fGroup.controls['externalLaboratory'].errors}">
+                                                    </ng-select>
+
+                                                    <div *ngIf="fGroup.controls['externalLaboratory'] && fGroup.controls['externalLaboratory'].errors"
+                                                        class="invalid-feedback showerror">
+                                                        <div
+                                                            *ngIf="fGroup.controls['externalLaboratory'].errors.required">
+                                                            <label translate>Requisitions.ExternalLaboratoryReq</label>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="fGroup.get('externalLaboratory').errors?.serverError"
+                                                        class="invalid-feedback">
+                                                        <label>{{translationService.translate(fGroup.get("externalLaboratory").errors?.serverError)}}</label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <!--<div class="col-md-12 col-md-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox [fControl]="fGroup.controls['externalLaboratory']"
+                                                        [fieldText]="'externalLaboratory'" [isRequired]="false"
+                                                        [fieldValue]="this.sampleCollectionItem.externalLaboratory"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [lableinputmask]="'Requisitions.ExternalLaboratory'" name="Requisitions_ExternalLaboratory"
+                                                        [maxLength]="300" [canDisable]="true" [inputType]="'text'">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>-->
+                                        </div>
+                                        <div class="form-row labrequisitions-sample-colum">
+                                            <div class="position-relative">
+                                                <lable translate>Requisitions.SpecimenDetails</lable>
+                                            </div>
+                                            <div class="col-md-12 col-md-12 col-xl-12">
+                                                <div class="position-relative form-group ">
+                                                    <gc-mat-inline-editable-table #Speciment [showActionColumn]="false"
+                                                        [createButton]="false" (onCreateClick)="additem()"
+                                                        id="investigationResultCertifiedEntry" class="col-md-12"
+                                                        (onRowEditClick)="onRowEdit($event)" [deleteButton]="false">
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                                                            [isEditable]=true>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="Requisitions.Speciment" bind="sampleName"
+                                                            orderBy="sampleName" [isEditable]=true>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="SubMenu.ContainerType"
+                                                            bind="containerTypeName" orderBy="containerTypeName"
+                                                            [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="VitalSignChartConfiguration.Volume"
+                                                            bind="specimenResult" orderBy="specimenResult"
+                                                            [isEditable]=true>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="PointOfSale.Uom" bind="uomName"
+                                                            orderBy="uomName" [isEditable]=true>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="Requisitions.SpecimenId" bind="specimenTest"
+                                                            orderBy="specimen" [isEditable]=true>
+                                                        </gc-mat-inline-editable-table-text-column>
+                                                        <!-- <gc-mat-inline-editable-table-custom-column class="col-md-1"
+                                                            column-title="Requisitions.RePrint" bind="entered"
+                                                            orderBy="entered">
+                                                            <ng-template let-row="row">
+                                                                <input type="checkbox" [disabled]="true"
+                                                                    (click)="returnFunction()"
+                                                                    [checked]="row.entered" />
+                                                            </ng-template>
+                                                        </gc-mat-inline-editable-table-custom-column>
+                                                        <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                            column-title="PointOfSale.EntryRemarks" bind="entryRemarks"
+                                                            orderBy="entryRemarks" [isEditable]=false>
+                                                        </gc-mat-inline-editable-table-text-column> -->
+                                                        <!-- <gc-mat-inline-editable-table-custom-column
+                                    </div>
+
+                                    <div class="form-row labrequisitions-sample-colum">
+                                        <div class="col-md-12 col-md-12 col-xl-4 mt-10">
+                                            <div class="position-relative form-group">
+                                                <lable translate>Requisitions.SpecimenDetails</lable>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row labrequisitions-sample-colum">
+                                        <div class="col-md-12 col-md-12 col-xl-12">
+                                            <div class="position-relative form-group ">
+                                                <gc-mat-inline-editable-table #Speciment [showActionColumn]="false"
+                                                    [createButton]="false" (onCreateClick)="additem()"
+                                                    id="investigationResultCertifiedEntry" class="col-md-12"
+                                                    (onRowEditClick)="onRowEdit($event)" [deleteButton]="false">
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                                                        [isEditable]=true>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="Requisitions.Speciment" bind="sampleName"
+                                                        orderBy="sampleName" [isEditable]=true>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="SubMenu.ContainerType" bind="containerTypeName"
+                                                        orderBy="containerTypeName" [isEditable]=false>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="VitalSignChartConfiguration.Volume"
+                                                        bind="specimenResult" orderBy="specimenResult"
+                                                        [isEditable]=true>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="PointOfSale.Uom" bind="uomName" orderBy="uomName"
+                                                        [isEditable]=true>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="Requisitions.SpecimenId" bind="specimenTest"
+                                                        orderBy="specimen" [isEditable]=true>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                    <gc-mat-inline-editable-table-custom-column class="col-md-1"
+                                                        column-title="Requisitions.RePrint" bind="entered"
+                                                        orderBy="entered">
+                                                        <ng-template let-row="row">
+                                                            <input type="checkbox" [disabled]="true"
+                                                                (click)="returnFunction()" [checked]="row.entered" />
+                                                        </ng-template>
+                                                    </gc-mat-inline-editable-table-custom-column>
+                                                    <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                                        column-title="PointOfSale.EntryRemarks" bind="entryRemarks"
+                                                        orderBy="entryRemarks" [isEditable]=false>
+                                                    </gc-mat-inline-editable-table-text-column>
+                                                  <gc-mat-inline-editable-table-custom-column
+                                                            column-title="PointOfSale.EntryRemarks" bind="entryRemarks">
+                                                            <ng-template let-row="row" let-rowNumber="rowNumber">
+                                                                <div appearance="outline">
+                                                                    <textarea class="form-control" type="text"
+                                                                        [(ngModel)]="row.entryRemarks"name="row_entryRemarks"></textarea>
+                                                                </div>
+                                                            </ng-template>
+                                                        </gc-mat-inline-editable-table-custom-column> -->
+                                                    </gc-mat-inline-editable-table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row labrequisitions-sample-colum">
+                                            <div class="col-md-12 col-md-12 col-xl-12">
+                                                <div
+                                                    class="position-relative form-group labrequisitions-sample-collection">
+                                                    <gc-mat-textarea class="textareaCustom" [isRequired]="false"
+                                                        [fControl]="fGroup.controls['specimenDescription']"
+                                                        [fieldText]="'specimenDescription'"
+                                                        [fieldValue]="this.sampleCollectionItem.specimenDescription"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [lableinputmask]="'Requisitions.SpecimenDescription'"
+                                                        name="Requisitions_SpecimenDescription" [maxLength]="300">
+                                                    </gc-mat-textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab label="{{sendto}}">
+                                    <div class="form-row labrequisitions-sample-colum">
+                                        <div class="col-md-12 col-md-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-select [dataSource]="SendToData" value="id"
+                                                    [selected]="sampleCollectionItem.sendToDetail?.sendTo" title="name"
+                                                    cssClass="form-control" [lableinputmask]="'Requisitions.SendTolbl'"
+                                                    name="Requisitions_SendTolbl" [isRequired]="extlab"
+                                                    (selectionChange)="onsendToSelection($event)"
+                                                    [fControl]="fGroup.controls['sendTo']" [showError]="submitted">
+                                                </gc-mat-select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-md-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mask-date-input #dateControlSampleCollection
+                                                    [inputvalue]="sampleCollectionItem.sendToDetail?.sendDate"
+                                                    [fControl]="fGroup.controls['sendDate']" [showError]="submitted"
+                                                    (onDateValueChange)="onDateChangeSend($event)"
+                                                    [lableinputmask]="'Serviceslist.SendDate'"
+                                                    name="Serviceslist_SendDate" [isRequired]="sendtodatecheck">
+                                                </gc-mask-date-input>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-md-12 col-xl-3">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-time [fControl]="fGroup.controls['sendTime']"
+                                                    [fieldText]="'collectionTime'"
+                                                    [fieldValue]="sampleCollectionItem.sendToDetail?.sendTime"
+                                                    (onTimeValueChange)="onTimeValueChangesend($event)"
+                                                    name="Serviceslist_SendTime"
+                                                    [lableinputmask]="'Serviceslist.SendTime'"
+                                                    [isRequired]="sendtodatecheck">
+                                                </gc-mat-time>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row labrequisitions-sample-colum">
+                                        <div class="col-md-12 col-md-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-select #sendByComponent [dataSource]="Employees" value="id"
+                                                    [selected]="sampleCollectionItem.sendToDetail?.sendBy" title="name"
+                                                    cssClass="form-control" [lableinputmask]="'Requisitions.SendBy'"
+                                                    name="Requisitions_SendBy" [isRequired]="extlab"
+                                                    (selectionChange)="onsendBySelection($event)"
+                                                    [fControl]="fGroup.controls['sendBy']" [showError]="submitted">
+                                                </gc-mat-select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button [disabled]="hideSave" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="sampleCollectionFormGroup" [label]="'Cancel'"
+                (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

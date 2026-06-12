@@ -1,0 +1,84 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="POSummatyReportSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="modal-header">
+    <div class="modal-title">
+        <label translate>PurchaseReturn.SelectGRN</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="close()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="col-md-12 mt-15">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="col-md-12 mt-15" id="generalcontent">
+                    <gc-mat-inline-editable-table #listTable [showActionColumn]="false"
+                        (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+                        <gc-mat-inline-editable-table-custom-column column-title="" bind="select"
+                            [enableCheckBox]="true">
+                            <ng-template let-row="row">
+                                <mat-checkbox [checked]="row.select" (change)="selectcheck($event,row)">
+                                </mat-checkbox>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.InvoiceNo"
+                            bind="invoiceNo" [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.ItemName" bind="itemName"
+                            [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.BatchId"
+                            bind="batchNumber" [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-text-column column-title="GoodsReceipt.ExpiryDate"
+                            bind="displayexpiryDate" [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.RentableQuantity"
+                            bind="returnableQuantity" [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-custom-column class="col-md-1" [columnWidth]="common.mediumWidth"
+                            column-title="PharmacyReturn.ReturnQuantity" bind="returnedQuantity">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                <mat-form-field appearance="outline" [formGroup]="formGroup">
+                                    <input matInput [disabled]="!row.select" name="codeDigit" maxlength="20"
+                                        name="row_codeDigit" [(ngModel)]="row.returnedQuantity"
+                                        [ngModelOptions]="{standalone: true}" (blur)="saveData(row)"
+                                        (keydown)="numberOnly($event)">
+                                </mat-form-field>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.Rate" bind="rate"
+                            [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-text-column column-title="Billing.Discount" bind="discount"
+                            [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                        <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.Amount"
+                            bind="finalamount" [columnWidth]="common.mediumWidth">
+                        </gc-mat-inline-editable-table-text-column>
+                    </gc-mat-inline-editable-table>
+                </div>
+                <mat-paginator #paginator [pageSize]="20" [pageSizeOptions]="[10, 20, 50,100,200]" [length]="Count">
+                </mat-paginator>
+            </form>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn sign-button mr-2 addntn" type="submit" (click)="save()"
+                [disabled]="isSaveDisabled">
+                <label translate> DefineChild.OK</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="close()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

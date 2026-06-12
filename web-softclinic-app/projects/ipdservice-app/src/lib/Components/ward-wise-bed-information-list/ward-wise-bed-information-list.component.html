@@ -1,0 +1,111 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="DoctorWiseAdmissionListReport"
+    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="form-row">
+
+            <!-- <div class="col-md-2 column1-5 col-xl-3">
+        <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+            [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="fromDate"
+            (onDateValueChange)="onDateChange($event,'FromDate')" name="BillingMain_FromDate" [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-2 column1-5 col-xl-3">
+        <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+            [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="toDate" name="BillingMain_ToDate"
+            (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="true">
+        </gc-mask-date-input>
+    </div> -->
+            <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+        <gc-mat-select #Doctor cssClass="form-control" [selected]="doctorid"
+            [fControl]="formGroup.controls['DoctorName']" (selectionChange)="selecAdmittingDoctor($event)" value="id"
+            title="name" [isRequired]="false" [showSelectOption]=true [lableinputmask]="'Common.DoctorName'">
+        </gc-mat-select>
+    </div> -->
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mat-select cssClass="form-control" id="wardId" [fControl]="formGroup.controls['wardId']"
+                    [selected]="wardId" (selectionChange)="onWardSelection($event)" [dataSource]="wardData" value="id"
+                    title="name" name="wardId" [showSelectOption]=false [lableinputmask]="'AdmissionList.Ward'"
+                    name="AdmissionList_Ward" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+            <!-- <div class="col-md-2 column1-5 col-xl-3">
+        <div class="position-relative form-group">
+            <gc-mat-select value="id" title="display" [selected]="admissionstatus" cssClass="form-control"
+                [fControl]="formGroup.controls['AdmissionStatus']" (selectionChange)="selectAdmissionstatus($event)"
+                [dataSource]="AdmissionStatus" [lableinputmask]="'Common.AdmissionStatus'" name="StoreMaster_Name"
+                [isRequired]="true">
+            </gc-mat-select>
+        </div>
+    </div> -->
+            <div class="col-xm-1">
+                <div class="pull-right ">
+                    <button class="btn btn-add professional-btn mt-1" (click)="search()">
+                        <mat-icon class="btn-icon">search</mat-icon>
+                        <span translate> Common.Search</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-xm-1">
+                <div class="pull-right ">
+                    <button class="btn btn-add professional-btn mt-1" (click)="clearData()">
+                        <mat-icon class="btn-icon">clear</mat-icon>
+                        <span translate> Common.Clear</span>
+                    </button>
+                </div>
+            </div>
+            <div style="margin-top: 3px;">
+                <general-page-title class="mobile-title-head export-button" heading="mainBilling.Title"
+                    [exportButton]="true" (onExportClick)="ExportCSV($event)" [createButton]="false">
+                </general-page-title>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<gc-mat-table #listTable [showActionFilter]="true" [showActionColumn]="false" [actionColumnsList]="false"
+    [listName]="tableListName">
+
+    <gc-text-column column-title="DoctorWiseAdmissionList.AdmissionNumber" bind="admissionNumber"
+        [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <!-- <gc-text-column column-title="DoctorWiseAdmissionList.DoctorCode" bind="doctorCode"
+        [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column> -->
+
+    <gc-text-column column-title="Pharmacy.DoctorName" bind="doctorName" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Deposit.PatientCrNo" bind="crno" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionList.PatientName" bind="patientName" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionList.AdmissionDate" bind="admissionDate"
+        [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.WardName" bind="wardName" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Billing.BedNo" bind="bedName" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Item.Class" bind="bedClassName" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="WardWiseBedInformationList.BedGender" bind="gender"
+        [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="WardWiseBedInformationList.BedType" bind="bedTypeName"
+        [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.AdmissionStatus" bind="admissionStatus" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>
+
+</gc-mat-table>

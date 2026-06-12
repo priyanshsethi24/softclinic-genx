@@ -1,0 +1,190 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf="item">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="isAdmissionPage">
+            <div class="position-relative form-group">
+                <gc-mat-select #admissionTypeData [selected]="item.admissionType"
+                    [fControl]="formGroup.controls['admissionType']" value="id" title="name" cssClass="form-control"
+                    [lableinputmask]="'AdmissionList.AdmissionType'" [isRequired]="true"
+                    (selectionChange)="onAdmissionType($event)">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="!isAdmissionPage">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="code" [fControl]="formGroup.controls['code']" [fieldValue]="item.code"
+                    (onTextValueChange)="onTextValueChange($event)" [isRequired]='false'
+                    [lableinputmask]="'AdmissionList.AdmissionNo'" name="AdmissionList_AdmissionNo">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="isAdmissionPage">
+            <div class="position-relative form-group" style="line-height: 0.80;">
+                <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName
+                </label><span class="required-asterisk">*</span>
+                <!--  <gc-mat-select #doctorData cssClass="form-control" #primaryDDL [selected]="item.doctorId"
+                    [fControl]="formGroup.controls['doctorId']" (selectionChange)="selecDoctor($event)" value="id"
+                    title="name" [isRequired]="true" [showSelectOption]=true
+                    [lableinputmask]="'AdmissionList.PrimaryConsultant'">
+                </gc-mat-select> -->
+
+                <ng-select formControlName="doctorId" #doctorData [items]="doctorListData"
+                    bindLabel="displayName" placeholder="Select Doctor" name="primary" bindValue="id"
+                    cssClass="form-control" (change)="selecDoctor($event)" [required]="true"
+                    [ngClass]="{'is-invalid': submitted && f.doctorId.errors}">
+                </ng-select>
+                <span style="color: red;" *ngIf="submitted && f.doctorId.errors">Doctor Name is Required</span>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group" style="line-height: 0.80;">
+                <label class="form-details" translate for="User.EmployeeList">AdmissionList.AdmittingConsultant
+                </label><span class="required-asterisk">*</span>
+                <!--    <gc-mat-select #admittingConsultantData cssClass="form-control" #primaryDDL
+                    [selected]="item.admittingConsultantId" [fControl]="formGroup.controls['admittingConsultantId']"
+                    (selectionChange)="selecAdmittingDoctor($event)" value="id" title="name" [isRequired]="true"
+                    [showSelectOption]=true [lableinputmask]="'AdmissionList.AdmittingConsultant'">
+                </gc-mat-select> -->
+
+                <ng-select formControlName="admittingConsultantId" #admittingConsultantData [items]="doctorListData"
+                    bindLabel="displayName" placeholder="Select Doctor"
+                    name="primary" bindValue="id" cssClass="form-control" (change)="selecAdmittingDoctor($event)"
+                    [required]="true" [ngClass]="{'is-invalid': submitted && f.admittingConsultantId.errors}">
+                </ng-select>
+                <span style="color: red;" *ngIf="submitted && f.admittingConsultantId.errors">Admitting Consultant is Required</span>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mask-date-input id="admissionDate" [inputvalue]="item.admissionDate"
+                    [fControl]="formGroup.controls['admissionDate']"
+                    (onDateValueChange)="onDateChange($event,'admissionDate')"
+                    [lableinputmask]="'AdmissionList.AdmissionDate'" name="AdmissionList_AdmissionDate"
+                    [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-time id="admissionTime" [fControl]="formGroup.controls['admissionTime']"
+                    [fieldText]="'admissionTime'" [fieldValue]="item.admissionTime"
+                    (onTimeValueChange)="onTimeValueChange($event)" [lableinputmask]="'AdmissionList.AdmissionTime'"
+                    name="AdmissionList_AdmissionTime" [isRequired]="true">
+                </gc-mat-time>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="expectedLengthOfDays" [fControl]="formGroup.controls['expectedLengthOfDays']"
+                    [fieldText]="'expectedLengthOfDays'" [fieldValue]="item.expectedLengthOfDays"
+                    (onTextValueChange)="onTextValueChange($event)" [isRequired]='false'
+                    [lableinputmask]="'AdmissionList.ExpectedLengthStay'" name="AdmissionList_ExpectedLengthStay"
+                    [maxLength]="4" [patternValidationMsg]="'Common.OnlyNumeric'"
+                    [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #hospital [selected]="item.facilityId" value="id" title="name"
+                    [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                    (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['facilityId']" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="row">
+                    <div class="col-md-8">
+                        <label for="bedId" translate>AdmissionList.Bed</label>
+                        <span style="color: red;">*</span>
+                        <ng-select [items]="bedlist" formControlName="bedId" bindLabel="displayName"
+                            name="itemEdu_university" bindValue="id"
+                            (change)="onBedSelect($event)" [ngClass]="{'is-invalid': submitted && f.bedId.errors}">
+                        </ng-select>
+                        <span style="color: red;" *ngIf="submitted && f.bedId.errors">Bed is Required</span>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="button" class="btn btn-primary" (click)="openBedBrowser()">Bed Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="isAdmissionPage">
+            <div class="position-relative form-group">
+                <gc-mat-select #bedclassList [selected]="item.bedClassId" [fControl]="formGroup.controls['bedClassId']"
+                    value="id" title="name" cssClass="form-control" [lableinputmask]="'SubMenu.BedClass'"
+                    (selectionChange)="onBedClassSelect($event)" [isRequired]="true" [canDisable]="fieldsDisabled">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="wardId" [fControl]="formGroup.controls['wardId']"
+                    [selected]="item.wardId" (selectionChange)="onWardSelection($event)" [dataSource]="wardData"
+                    value="id" title="name" name="wardId" [showSelectOption]=true
+                    [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div> -->
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #roomData cssClass="form-control" id="roomId" [fControl]="formGroup.controls['roomId']"
+                    [selected]="item.roomId" (selectionChange)="onRoomSelection($event)" value="id" title="name"
+                    name="roomId" [showSelectOption]=true [lableinputmask]="'AdmissionList.Room'" [isRequired]="true"
+                    [canDisable]="fieldsDisabled">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #wardData cssClass="form-control" id="wardId" [fControl]="formGroup.controls['wardId']"
+                    [selected]="item.wardId" (selectionChange)="onWardSelection($event)" value="id" title="name"
+                    name="wardId" [showSelectOption]=true [lableinputmask]="'AdmissionList.Ward'"
+                    name="AdmissionList_Ward" [isRequired]="true" [canDisable]="fieldsDisabled">
+                </gc-mat-select>
+            </div>
+        </div>
+        <!-- <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="isAdmissionPage">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item.bedClassId" [fControl]="formGroup.controls['bedClassId']" value="id"
+                    title="name" cssClass="form-control" [lableinputmask]="'SubMenu.BedClass'"
+                    (selectionChange)="onBedClassSelect($event)" [dataSource]="bedclassList" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div> -->
+        <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="row">
+                    <div class="col-md-8">
+                        <gc-mat-select #beds [selected]="item.bedId" [fControl]="formGroup.controls['bedId']" value="id"
+                            title="name" cssClass="form-control" [lableinputmask]="'AdmissionList.Bed'"
+                            (selectionChange)="onBedSelect($event)" [isRequired]="true">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-md-4">
+                        <a style="color:blue;" (click)="bedDetail($event)">Bed Details</a>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="isAdmissionPage">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="patientCondition"
+                    [fControl]="formGroup.controls['patientCondition']" [selected]="item.patientCondition"
+                    (selectionChange)="onPatientCondition($event)" [dataSource]="patientConditionData" value="id"
+                    title="name" name="patientCondition" [showSelectOption]=true
+                    [lableinputmask]="'Appointmentdetail.PatientCondition'" name="Appointmentdetail_PatientCondition"
+                    [isRequired]="isPatientConditionMandatory">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+</form>

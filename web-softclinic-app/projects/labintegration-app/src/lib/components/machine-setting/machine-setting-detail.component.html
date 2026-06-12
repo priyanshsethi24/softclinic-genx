@@ -1,0 +1,192 @@
+<general-page-title heading="AdditiveFixative.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [formGroup]="formGroup" [module]="module" [submitted]="submitted"
+                                    [code]="item.code" serviceName="labintegrationserviceUrl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #MachineTypeDDL value="id" title="name" [selected]="item.machineType"
+                                    (selectionChange)="onDeviceTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Name']"
+                                    [lableinputmask]="'Machinesetting.MachineType'" name="Machinesetting_MachineType"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ConnectionTypeListData value="id" title="name"
+                                    [selected]="item.connectionType" [dataSource]="connectionTypeListData"
+                                    (selectionChange)="onConnectionTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ConnectionType']"
+                                    [lableinputmask]="'Machinesetting.ConnectionType'"
+                                    name="Machinesetting_ConnectionType">
+                                </gc-mat-select>
+                            </div>
+
+
+                        </div>
+                        <div class="col-md-4">
+
+                            <div class="position-relative form-group">
+                                <gc-mat-select #resultTypeListData value="id" title="name" [selected]="item.resultType"
+                                    (selectionChange)="onResultTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ResultType']" [dataSource]="resultTypeData"
+                                    [lableinputmask]="'Machinesetting.ResultType'" name="Machinesetting_ResultType"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-row" *ngIf="!serverPortNoHide">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ProtocolTypeListData value="id" title="name"
+                                    [selected]="item.protocolType" (selectionChange)="onProtocolTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ProtocolType']"
+                                    [lableinputmask]="'Machinesetting.ProtocolType'" name="Machinesetting_ProtocolType"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ComportListData value="id" title="name" [selected]="item.comport"
+                                    (selectionChange)="onComportSelection($event)" [dataSource]="comportData"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Comport']"
+                                    [lableinputmask]="'Machinesetting.Comport'" name="Machinesetting_Comport">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #BaudRateListData value="id" title="name" [selected]="item.baudRatebind"
+                                    (selectionChange)="onBaudRateSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['BaudRate']" [dataSource]="baudRateData"
+                                    [lableinputmask]="'Machinesetting.BaudRate'" name="Machinesetting_BaudRate">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-row" *ngIf="!serverPortNoHide">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #StopBitsListData value="id" title="name" [selected]="item.stopBits"
+                                    (selectionChange)="onStopBitsSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['StopBits']" [dataSource]="stopBitsListData"
+                                    [lableinputmask]="'Machinesetting.StopBits'" name="Machinesetting_StopBits">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #DataBitsListData value="id" title="name" [selected]="item.dataBitsbind"
+                                    (selectionChange)="onDataBitsSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['DataBits']" [dataSource]="dataBitsData"
+                                    [lableinputmask]="'Machinesetting.DataBits'" name="Machinesetting_DataBits">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParityListData value="id" title="name" [selected]="item.parity"
+                                    (selectionChange)="onParitySelection($event)" cssClass="form-control"
+                                    [dataSource]="parityData" [fControl]="formGroup.controls['Parity']"
+                                    [lableinputmask]="'Machinesetting.Parity'" name="Machinesetting_Parity">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row" *ngIf="!connectionAsHide">
+
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ConnectionAsListData value="id" title="name"
+                                    [selected]="item.connectionAs" [dataSource]="connectionAsListData"
+                                    (selectionChange)="onconnectionAsSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ConnectionAs']"
+                                    [lableinputmask]="'Machinesetting.ConnectionAs'" name="Machinesetting_ConnectionAs">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ServerPortNo']"
+                                    [fieldText]="'serverPortNo'" (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.serverPortNo" [lableinputmask]="'Machinesetting.ServerPortNo'"
+                                    name="Machinesetting_ServerPortNo" [maxLength]="50" [inputType]="'text'">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ServerIpaddress']"
+                                    [fieldText]="'serverIpaddress'" (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.serverIpaddress"
+                                    [lableinputmask]="'Machinesetting.ServerIpaddress'"
+                                    name="Machinesetting_ServerIpaddress" [maxLength]="50" [inputType]="'text'">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

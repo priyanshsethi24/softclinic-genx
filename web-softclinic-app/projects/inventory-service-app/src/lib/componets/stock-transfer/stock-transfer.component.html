@@ -1,0 +1,103 @@
+<!--<div class="row">
+    <div class="col-md-12">
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mat-select #storelist [selected]="itemSearch.storeId" value="id" title="name" id="storeId"
+                        cssClass="form-control" [lableinputmask]="'OpeningStock.Store'" [isRequired]="false"
+                        [fControl]="formGroup.controls['storeId']" (selectionChange)="onStoreSelection($event)">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mat-select [selected]="itemSearch.documentStatus" #documentstatus value="id" title="name"
+                        id="documentStatus" cssClass="form-control" [lableinputmask]="'OpeningStock.DocumentStatus'"
+                        [isRequired]="false" [fControl]="formGroup.controls['documentStatus']"
+                        (selectionChange)="onStatus($event)">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mat-select cssClass="form-control" [dataSource]="documentSourceData"
+                        [selected]="itemSearch.documentSource" [fControl]="formGroup.controls['documentSource']"
+                        (selectionChange)="changeSource($event)" value="id" title="name" name="displayName"
+                        [showSelectOption]=true [lableinputmask]="'StockAdjustment.Source'"
+                        name="StockAdjustment_DocumentSource" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mat-textbox [canDisable]="true" [fControl]="formGroup.controls['stockadjustedBy']"
+                        [fieldText]="'stockadjustedBy'" [fieldValue]="itemSearch.stockadjustedByName"
+                        (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'StockAdjustment.StockAdjustedBy'" [isRequired]="false"
+                        name="stockadjustedBy">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mask-date-input [inputvalue]="itemSearch.fromDate" [fControl]="formGroup.controls['fromdate']"
+                        (onDateValueChange)="onDateChange($event,'fromdate')"
+                        [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                        [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mask-date-input [inputvalue]="itemSearch.toDate" [fControl]="formGroup.controls['todate']"
+                        (onDateValueChange)="onDateChange($event,'todate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                        name="ResourceCalendar_toDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <button class="btn btn-primary mt-2 mr-1" (click)="searchStockAdjustment(itemSearch)">
+                        <label translate> Common.Search</label>
+                    </button>
+                    <button class="btn btn-primary mt-2 mr-1" (click)="clearAll()">
+                        <label translate> Common.Clear</label>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>-->
+<div>
+    <general-page-title heading="StockTransfer.StockTransfer" [createButton]="false" (onCreateClick)="create()">
+    </general-page-title>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-add professional-btn" (click)="create()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+    </div>
+
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+        <gc-text-column column-title="OpeningStock.DocumentNumber" bind="code" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentDate" bind="documentDateShow" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.SourceStore" bind="sourceStoreName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.DestinationStore" bind="destinationStoreName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatusName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.StockTransferBy" bind="transferredByName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.StockTransferType" bind="stockTransferType" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>
+
+<div class="hide">
+    <invt-stock-transfer-print #StockTransferPrint></invt-stock-transfer-print>
+</div>
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

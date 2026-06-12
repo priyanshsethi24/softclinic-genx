@@ -1,0 +1,89 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="modal-header">
+                <label class="modal-title" *ngIf="isVisible" translate>SingAndForward.SingForward</label>
+                <label class="modal-title" *ngIf="!isVisible" translate>SingAndForward.SignSubmit</label>
+                <button type="button" class="close" aria-label="Close" (click)="onBackClick()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="formGroup" class="needs-validation">
+                    <div class="form-row" *ngIf="isVisible">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.forwardTo" [dataSource]="ForwardToData" value="id"
+                                    title="name" (selectionChange)="forwardToSelection($event)"
+                                    [fControl]="formGroup.controls['ForwardTo']" [showError]="submitted"
+                                    cssClass="form-control" [lableinputmask]="'SingAndForward.ForwardTo'"
+                                    name="SingAndForward_ForwardTo" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row" *ngIf="isVisible">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.forwardFor" [dataSource]="ForwardForData" value="id"
+                                    title="name" (selectionChange)="forwardForSection($event)"
+                                    [fControl]="formGroup.controls['ForwardFor']" cssClass="form-control"
+                                    [lableinputmask]="'SingAndForward.ForwardFor'" name="SingAndForward_ForwardFor"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Email']" [fieldText]="'email'"
+                                    [fieldValue]="item.email" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'SingAndForward.Email'" name="SingAndForward_Email"
+                                    [maxLength]="50" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Cc']" [fieldText]="'cc'"
+                                    [fieldValue]="item.cc" [lableinputmask]="'SingAndForward.Cc'"
+                                    name="SingAndForward_Cc" (onTextValueChange)="onTextValueChange($event)"
+                                    [maxLength]="50" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['Message']" [fieldText]="'message'"
+                                    [fieldValue]="item.message" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'SingAndForward.Message'" name="SingAndForward_Message"
+                                    [maxLength]="200" [isRequired]="true"
+                                    [MinValueValidationMsg]="'Common.MinLengthValidation25'"
+                                    [MaxLengthValidationMsg]="'Common.MaxLengthValidation200'">
+                                </gc-mat-textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" (click)="save()">
+                            <label *ngIf="isVisible" translate> Common.Send</label>
+                            <label *ngIf="!isVisible" translate>SingAndForward.SignSubmit</label>
+                        </button>
+                        <!-- <button class="btn btn-secondary" (click)="onBackClick()">
+                            <label translate> Common.Cancel</label>
+                        </button> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="pmr-detail-header">
+  <div>
+    <h4 class="pmr-detail-title">
+      <span translate>PendingMachineResults.Detail.Title</span>
+      <span class="pmr-sample">#{{ record.sampleId }}</span>
+    </h4>
+    <div class="pmr-meta">
+      <span><strong translate>PendingMachineResults.Detail.Status</strong> {{ record.status }}</span>
+      <span><strong translate>PendingMachineResults.Detail.Mapped</strong> {{ record.mappedLines }} / {{ record.totalLines }}</span>
+      <span *ngIf="record.message"><strong>·</strong> {{ record.message }}</span>
+    </div>
+  </div>
+  <button type="button" class="btn btn-icon btn-link" (click)="cancel()" [disabled]="saving">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="pmr-detail-body">
+  <table class="pmr-line-table">
+    <thead>
+      <tr>
+        <th translate>PendingMachineResults.Detail.Cols.Code</th>
+        <th translate>PendingMachineResults.Detail.Cols.Value</th>
+        <th translate>PendingMachineResults.Detail.Cols.Unit</th>
+        <th translate>PendingMachineResults.Detail.Cols.Status</th>
+        <th class="pmr-mapping-cell" translate>PendingMachineResults.Detail.Cols.Mapping</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of decisions" [class.pmr-line-mapped]="isAlreadyMapped(d.line)">
+        <td>{{ d.line.code }}<span class="pmr-line-name" *ngIf="d.line.name && d.line.name !== d.line.code"> · {{ d.line.name }}</span></td>
+        <td>{{ d.line.value }}</td>
+        <td>{{ d.line.unit }}</td>
+        <td><span class="pmr-line-status pmr-{{ (d.line.status || '').toLowerCase() }}">{{ d.line.status }}</span></td>
+        <td class="pmr-mapping-cell">
+          <ng-container *ngIf="isAlreadyMapped(d.line); else pickerBlock">
+            <span class="pmr-already">
+              <mat-icon class="pmr-check">check_circle</mat-icon>
+              {{ d.line.parameterName }}
+              <span class="pmr-conf {{ confidenceClass(d.line.confidence) }}">{{ d.line.confidence }}%</span>
+            </span>
+          </ng-container>
+          <ng-template #pickerBlock>
+            <ng-container *ngIf="hasSuggestions(d.line); else noSuggestions">
+              <div class="pmr-suggestion"
+                   *ngFor="let s of d.line.suggestions; let i = index"
+                   (click)="selectIndex(d, i)"
+                   [class.pmr-suggestion-selected]="d.selectedSuggestionIndex === i">
+                <input type="radio"
+                       [name]="'pmr-line-' + d.line.code"
+                       [checked]="d.selectedSuggestionIndex === i" />
+                <div class="pmr-suggestion-text">
+                  <div class="pmr-suggestion-name">{{ s.parameterName }}</div>
+                  <div class="pmr-suggestion-reason">
+                    <span class="pmr-conf {{ confidenceClass(s.confidence) }}">{{ s.confidence }}%</span>
+                    <span>{{ s.matchReason }}</span>
+                    <span *ngIf="s.investigationCode"> · {{ s.investigationCode }}</span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <ng-template #noSuggestions>
+              <span class="pmr-no-suggestions" translate>PendingMachineResults.Detail.NoSuggestions</span>
+            </ng-template>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pmr-detail-footer">
+  <span class="pmr-picked-count">
+    {{ pickedCount() }} / {{ totalCount() }} <span translate>PendingMachineResults.Detail.Ready</span>
+  </span>
+  <div class="pmr-detail-actions">
+    <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="saving">
+      <span translate>Common.Cancel</span>
+    </button>
+    <button type="button" class="btn btn-primary" (click)="confirm()" [disabled]="saving">
+      <mat-icon class="btn-icon" *ngIf="!saving">check</mat-icon>
+      <mat-icon class="btn-icon pmr-spin" *ngIf="saving">cached</mat-icon>
+      <span translate>PendingMachineResults.Detail.Confirm</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,104 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("UserPreferences.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12 detailTopMargin">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #FacilityList cssClass="form-control"
+                                            [selected]="item?.facilityId" [fControl]="formGroup.controls['FacilityId']"
+                                            [dataSource]="facilityIdData"
+                                            (selectionChange)="onFacilityhospitalSelectedChange($event)" value="id"
+                                            title="facilityName" [showSelectOption]=true
+                                            [lableinputmask]="'UserPreferences.facilityhospital'" [isRequired]=true>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #DepartmentList cssClass="form-control"
+                                            [selected]="item?.departmentId"
+                                            [fControl]="formGroup.controls['DepartmentId']"
+                                            (selectionChange)="onDepartmentSelectedChange($event)" value="departmentId"
+                                            title="departmentName" [showSelectOption]=true
+                                            [lableinputmask]="'UserPreferences.departmentward'" [isRequired]=true>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #ClinicList cssClass="form-control" [selected]="item?.clinicId"
+                                            [fControl]="formGroup.controls['ClinicId']"
+                                            (selectionChange)="onClinicroomoperationroomSelectedChange($event)"
+                                            value="id" title="name" [showSelectOption]=true
+                                            [lableinputmask]="'UserPreferences.clinicroomoperationroom'"
+                                            [isRequired]=true>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #Rolelist cssClass="form-control" [selected]="item?.roleId"
+                                            [fControl]="formGroup.controls['RoleId']"
+                                            (selectionChange)="onLoginuserroleSelectedChange($event)" value="roleId"
+                                            title="roleName" [showSelectOption]=true
+                                            [lableinputmask]="'UserPreferences.loginuserrole'" [isRequired]=true>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #StoreList cssClass="form-control" [selected]="item?.storeId"
+                                            [fControl]="formGroup.controls['StoreId']" value="id" title="name"
+                                            [showSelectOption]=true [lableinputmask]="'UserPreferences.loginstoreName'"
+                                            (selectionChange)="onStoreSelectionChange($event)" [isRequired]=true>
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #DoctorList cssClass="form-control" [selected]="item?.doctorId"
+                                            [fControl]="formGroup.controls['DoctorId']" value="id" title="name"
+                                            [showSelectOption]=true [lableinputmask]="'UserPreferences.DefaultDoctor'"
+                                            (selectionChange)="onDoctorSelectionChange($event)" [isRequired]=false
+                                            [dataSource]="primaryConsultantData">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate>Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate>Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

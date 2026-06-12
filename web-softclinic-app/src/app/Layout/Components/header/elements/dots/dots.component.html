@@ -1,0 +1,90 @@
+<div class="header-dots language-section">
+    <div class="btn-group" ngbDropdown autoClose="outside" placement="bottom">
+        <button type="button" class="btn btn-link p-0 mr-2 " ngbDropdownToggle>
+            <span>
+                <div class="rounded_Header rounded-circle" (click)="getNotifications()">
+                    <!--<div class="icon-wrapper-bg bg-danger"></div>-->
+                    <i class="pe-7s-bell bellicon"></i>
+                    <div class="badge badge-dot badge-dot-sm badge-success">Notifications</div>
+                </div>
+            </span>
+        </button>
+        <div class="notifications-dropdown dropdown-menu-lg" ngbDropdownMenu>
+            <div class="dropdown-menu-header mb-0">
+                <div class="dropdown-menu-header-inner bg-info">
+                    <div class="menu-header-image opacity-1 dd-header-bg-2"></div>
+                    <div class="menu-header-content text-dark">
+                        <h5 class="menu-header-title" translate>About.Notifications</h5>
+                        <h6 class="menu-header-subtitle" translate>About.YouHave <b>{{totalNotificaton}}</b>
+                        </h6>
+                        <h6 class="menu-header-subtitle" translate>About.UnreadMessages</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="">
+                <div class="card-tabbed-header">
+                    <ul ngbNav #nav="ngbNav" class="nav-tabs tabs-animated tabs-animated-shadow" justify="justified">
+                        <li ngbNavItem>
+
+                            <div class="scroll-gradient">
+                                <div class="scroll-area-sm shadow-overflow">
+                                    <perfect-scrollbar [autoPropagation]="true">
+                                        <div
+                                            class="vertical-without-time vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+
+                                            <div *ngFor="let item of notifications"
+                                                class="vertical-timeline-item vertical-timeline-element">
+                                                <div><span class="vertical-timeline-element-icon bounce-in">
+                                                        <i class="badge badge-dot badge-dot-xl badge-info"></i></span>
+                                                    <div class="vertical-timeline-element-content bounce-in">
+                                                        <h4 class="timeline-title"><a
+                                                                href="{{item.clickUrl}}">{{item.notificationTitle}}</a>
+                                                        </h4>
+                                                        <p>{{item.notificationMessage}}</p>
+                                                        <span class="vertical-timeline-element-date"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </perfect-scrollbar>
+                                </div>
+                            </div>
+
+                        </li>
+                    </ul>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item-btn text-center nav-item">
+                        <button (click)="deleteNotification($event)" [disabled]="isNotification"
+                            class="btn-wide btn-pill btn btn-add professional-btnbtn-sm">Clear All
+                            Notification</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="btn-group" ngbDropdown placement="bottom">
+        <button type="button" class="btn btn-link p-0 mr-2 language-button" ngbDropdownToggle>
+            <div class="rounded_Header rounded-circle">
+                {{currentLanguage.code}}
+            </div>
+            <!-- <div class="icon-wrapper icon-wrapper-alt rounded-circle">
+                    <div class="icon-wrapper-bg bg-info"></div>
+                    <div class="language-icon flag flag-icon-background flag-icon-{{currentLanguage.icon}}"></div>
+                </div> -->
+        </button>
+
+        <div class="dropdown-menu" ngbDropdownMenu>
+            <div class="dropdown-menu-header">
+                <div class="dropdown-menu-header-inner pt-2 pb-2 bg-primary">
+                    <div class="menu-header-image opacity-05 dd-header-bg-4"></div>
+                    <div class="menu-header-content text-center text-white">
+                        <h6 class="menu-header-subtitle mt-0">{{translation.translate("Common.ChooseLanguage")}}</h6>
+                    </div>
+                </div>
+            </div>
+            <!-- <h6 class="dropdown-header">Popular Languages</h6> -->
+            <sc-language-selection (CallforIcon)="getCurrentLanguage($event)"></sc-language-selection>
+        </div>
+    </div>
+</div>

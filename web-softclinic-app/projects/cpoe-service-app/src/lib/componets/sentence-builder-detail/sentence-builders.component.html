@@ -1,0 +1,29 @@
+<general-page-title class="mobile-title-head" heading="SentenceBuilder.ListTitle" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="SentenceBuilder.TemplateName" bind="name" orderBy="templateTitle"
+        isFilterAllowed="true" [isDefaultColumn]=true [visible]=true serviceName="cpoeserviceodataurl"
+        filterFieldName="displayName" controllerRoute="/soapnotestamplate">
+    </gc-text-column>
+    <gc-text-column column-title="SentenceBuilder.SectionBlock" bind="sectionOrBlock" orderBy="sectionOrBlock"
+        isFilterAllowed="true" [isDefaultColumn]=true [visible]=true serviceName="cpoeserviceodataurl"
+        filterFieldName="displayName" controllerRoute="/templatesections">
+    </gc-text-column>
+    <gc-text-column column-title="SentenceBuilder.Question" bind="question" orderBy="question" isFilterAllowed="true"
+        [isDefaultColumn]=true filterFieldName="displayName" [visible]=true serviceName="cpoeserviceodataurl"
+        controllerRoute="/notesquestionnaires">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true></gc-text-column>
+</gc-mat-table>

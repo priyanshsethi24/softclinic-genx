@@ -1,0 +1,170 @@
+<form [formGroup]="responseAnswerformGroup" class="needs-validation" novalidate>
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <!-- <label for="responseListValues" [ngClass]="{'asterisk_input': !disable}"
+                        translate>AnswerResponse.ListValues</label> -->
+                    <gc-mat-select cssClass="form-control" #listvalue id="ListValues" [canDisable]="disable"
+                        [fControl]="responseAnswerformGroup.controls['listValue']" [showError]="submitted"
+                        [selected]="item.responseListValues" [dataSource]="ListValueData"
+                        [lableinputmask]="'AnswerResponse.ListValues'" name="AnswerResponse_ListValues"
+                        [isRequired]="false" (selectionChange)="onListvalueSelectedChange($event)" value="id"
+                        title="name" name="responseListValues" [showSelectOption]=true>
+                    </gc-mat-select>
+                    <!-- <div *ngIf="submitted && responseAnswerformGroup.controls['listValue'].errors"
+                        class="invalid-feedback showerror">
+                        <div *ngIf="responseAnswerformGroup.controls['listValue'].errors.required">
+                            <label translate>AnswerResponse.ListvalueReq</label>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <!-- <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label [ngClass]="{'asterisk_input': !resTypedisabled}" for="responses"
+                        translate>AnswerResponse.Response</label>
+                    <input autofocus formControlName="response" placeholder="Response" type="text" class="form-control"
+                        [disabled]="resTypedisabled" id="responses"
+                        [ngClass]="{'is-invalid': submitted && f.response.errors}"
+                        placeholder="{{translationService.translate('AnswerResponse.Response')}}" />
+                    <div *ngIf="submitted && f.response.errors" class="invalid-feedback showError">
+                        <div *ngIf="f.response.errors.required">
+                            <label translate> AnswerResponse.ResponseReq</label>
+                        </div>
+                    </div>
+                    <div *ngIf="responseAnswerformGroup.get('response').errors?.serverError"
+                        class="invalid-feedback showError">
+                        <label>{{translationService.translate(responseAnswerformGroup.get("Response").errors?.serverError)}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+            <div class="col-md-2">
+                <div class="position-relative form-group">
+                    <label for="uom" translate>AnswerResponse.Uom</label>
+                    <gc-mat-select cssClass="form-control" id="UoM" [fControl]="responseAnswerformGroup.controls['uoM']"
+                        [showError]="submitted" [selected]="item.uom" [dataSource]="UOMData"
+                        (selectionChange)="onUOMSelectedChange($event)" value="id" title="name" name="uom"
+                        [showSelectOption]=true>
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="position-relative form-group m-2">
+                    <label for="childResponse" translate></label>
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="childResponse" class="custom-control-input"
+                            (change)="onHavingChildChange($event)" [checked]="item.havingChild" />
+                        <label for="childResponse" class="custom-control-label form-check-label"
+                            translate>AnswerResponse.HavingChild</label>
+                    </div>
+                </div>
+            </div> -->
+        <!-- <div class="form-row">
+            <div class="col-md-2">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="definechild()">
+                    <label translate> AnswerResponse.DefineChild</label>
+                </button>
+            </div> -->
+        <!-- <div class="col-md-2">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="addanswer()">
+                <label translate> AnswerResponse.AddAnswer</label>
+            </button>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="update()">
+                <label translate> AnswerResponse.Update</label>
+            </button>
+        </div> -->
+    </div>
+
+    <gc-mat-inline-editable-table #Answer [createButton]="responseOrAnswerFlag" (onCreateClick)="add()">
+
+        <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="sno" orderBy="sno" [isEditable]=false
+            [columnWidth]="common.inlineLargeWidth">
+        </gc-mat-inline-editable-table-text-column> -->
+
+        <gc-mat-inline-editable-table-custom-column column-title="AnswerResponse.Response"
+            [fControl]="ResponseGrid.controls['answerResponse']" bind="response" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ row.response }} </span>
+                <div *ngIf="editMode">
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <input matInput name="response" [(ngModel)]="row.response" maxlength="150" name="row_response"
+                            [formControl]="fControl" [disabled]="responseOrAnswer">
+                    </mat-form-field>
+                    <!-- <div *ngIf="responseRequiredFlag" class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div> -->
+                    <div *ngIf="ResponseGrid.controls['answerResponse'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror" translate> {{geterror(rowNumber,'Response')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="AnswerResponse.Uom"
+            [fControl]="ResponseGrid.controls['uom']" bind="uom" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getUomdata(row.uom) }} </span>
+                <div *ngIf="editMode">
+                    <div appearance="outline" *ngIf="editMode">
+                        <mat-select [(ngModel)]="row.uom" [formControl]="fControl" name="row_uom">
+                            <mat-option *ngFor="let data of UOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'uom')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="AnswerResponse.HavingChild" bind="havingChildResponse"
+            [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{row.havingChildResponse}} </span>
+                <mat-checkbox [ngModelOptions]="{ standalone: true }" *ngIf="editMode"
+                    (change)="onHavingChildResponseChange(row)" [(ngModel)]="row.havingChildResponse"
+                    name="row_havingChildResponse">
+                    <label translate> AnswerResponse.HavingChild</label>
+                </mat-checkbox>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="AnswerResponse.ChildResponse" bind="childResponse"
+            [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <button [disabled]="!row.havingChildResponse" class="btn btn-add  professional-btn mr-2" type="button"
+                    (click)="openContact(content,row)">
+                    <label translate> AnswerResponse.ChildResponse</label>
+                </button>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+    </gc-mat-inline-editable-table>
+
+    <div class="card-body">
+        <ng-template #content let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>DefineChild.Title</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body response-answer-detail-section">
+                <!-- <perfect-scrollbar class="h-60"> -->
+                <cpoe-child-response #childResponseDetailTableComponent (onCloseModel)="onCloseModelPopup($event)"
+                    [data]="childResponseDetail">
+                </cpoe-child-response>
+                <!-- </perfect-scrollbar> -->
+            </div>
+        </ng-template>
+    </div>
+</form>

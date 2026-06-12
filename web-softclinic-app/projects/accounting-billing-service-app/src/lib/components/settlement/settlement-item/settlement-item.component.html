@@ -1,0 +1,33 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <gc-mat-inline-editable-table #SettlementServiceItem rowHeight="24px" footerRowHeight="26px"
+            headerRowHeight="26px" headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F"
+            footerBgColor="#EEFAE6" [showActionColumn]=false HeaderText="Billing.InvoiceItems" [showFooterRow]="true"
+            headerFontSize="10px" [showActionColumn]="false">
+            <gc-mat-inline-editable-table-text-column column-title="Settlement.DocumentNo" bind="code"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column column-title="Settlement.Settle" bind="settle">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <mat-checkbox [(ngModel)]="row.settle" [disabled]="true" (change)="payServiceItem(row)"
+                        name="row_settle"></mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-text-column column-title="Settlement.VisitNo" bind="visitNumberId"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column column-title="Settlement.InvoiceDate" bind="invoiceDatetime"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column column-title="Settlement.TotalBillAmount" bind="totalAmount"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <!-- <gc-mat-inline-editable-table-text-column column-title="Settlement.PaidAmount" bind="paidAmount"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column column-title="Settlement.BalanceAmount" bind="balanceAmount"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column> -->
+        </gc-mat-inline-editable-table>
+    </div>
+</div>

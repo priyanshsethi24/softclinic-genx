@@ -1,0 +1,134 @@
+<div class="modal-header">
+  <!-- <general-page-title heading="PatientType.Title" [formGroup]="formGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title> -->
+  <div class="modal-title">
+    <label>{{translationService.translate("PatientType.Title")}}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="h-78">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="main-card mb-3 card">
+          <div class="card-body">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <!-- <label class="asterisk_input" for="code" translate>PatientType.patientTypeCode</label> -->
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                      serviceName="patientserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                      controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'PatientType.patientTypeCode'"
+                      name="PatientType_patientTypeCode">
+                    </gc-maskinput>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                    (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                  </gc-status>
+
+
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'" [fieldValue]="item.name"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Name'" name="Common_Name"
+                    [maxLength]="50" [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                  </gc-mat-textbox>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                  <div class="position-relative form-group">
+                    <!-- <label for="newborn" translate>PatientType.newborn</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                      <input formControlName="NewBorn" type="checkbox" id="newborn" class="custom-control-input"
+                        [attr.disabled]="newBornDisabled ? '' : null" (change)="isnewbornChanged(item, 'newborn')"
+                        [checked]="item.newborn" /><label for="newborn" class="custom-control-label form-check-label"
+                        translate>PatientType.newborn</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                  <div class="position-relative form-group">
+                    <!-- <label for="vip" translate>PatientType.vip</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                      <input formControlName="VIP" type="checkbox" id="vip" class="custom-control-input"
+                        [attr.disabled]="vipDisabled ? '' : null" (change)="isvipChanged(item, 'vip')"
+                        [checked]="item.vip" />
+                      <label for="vip" class="custom-control-label form-check-label" translate>PatientType.vip</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                  <div class="position-relative form-group">
+                    <!-- <label for="vip" translate>PatientType.vip</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                      <input formControlName="patInfoMask" type="checkbox" id="patInfoMaskReq"
+                        class="custom-control-input" [attr.disabled]="vipDisabled ? '' : null"
+                        (change)="ispatinfomaskChanged(item, 'patInfoMaskReq')" [checked]="item.patInfoMaskReq" />
+                      <label for="patInfoMaskReq" class="custom-control-label form-check-label"
+                        translate>PatientType.patInfoMaskReq</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                  <div class="position-relative form-group">
+                    <!-- <label for="vip" translate>PatientType.vip</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                      <input formControlName="patNameAlias" type="checkbox" id="patNameAliasReq"
+                        class="custom-control-input" [attr.disabled]="vipDisabled ? '' : null"
+                        (change)="ispatNameAliasChanged(item, 'patNameAliasReq')" [checked]="item.patNameAliasReq" />
+                      <label for="patNameAliasReq" class="custom-control-label form-check-label"
+                        translate>PatientType.patNameAliasReq</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--<div class="card-footer">
+            <div class="form-row">
+              <div class="col-md-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                  <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+              </div>
+            </div>
+          </div>-->
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+        <label translate> Common.Save</label>
+      </button>
+      <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

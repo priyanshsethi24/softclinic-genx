@@ -1,0 +1,31 @@
+<general-page-title class="mobile-title-head" heading="Clinic.Title" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="Clinic.ClinicCode" bind="code" orderBy="code" [isDefaultColumn]="true"
+        [columnWidth]="common.mediumWidth" [visible]="true" serviceName="cpoeserviceodataurl" filterFieldName="code"
+        controllerRoute="/resourcecalendars">
+    </gc-text-column>
+
+    <gc-text-column column-title="Clinic.clinicName" bind="clinicName" isFilterAllowed="true"
+        [columnWidth]="common.inlineMaxWidth" [isDefaultColumn]="false" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="Clinic.departmentId" bind="departmentName" isFilterAllowed="true"
+        [isDefaultColumn]="false" [visible]="true" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Clinic.facilityId" bind="facilityName" isFilterAllowed="false"
+        [columnWidth]="common.largeWidth" [isDefaultColumn]="false" [visible]="true"></gc-text-column>
+
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [columnWidth]="common.mediumWidth" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+</gc-mat-table>

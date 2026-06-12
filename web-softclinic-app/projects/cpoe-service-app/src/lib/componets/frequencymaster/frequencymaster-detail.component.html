@@ -1,0 +1,137 @@
+<general-page-title heading="Frequencymaster.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" [lableinputmask]="'Common.Code'"
+                                    name="Common_Code" controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.get('Name')" [fieldText]="'name'"
+                                    [fieldValue]="item.name"
+                                    (onTextValueChange)="onTextValueChange($event, 'Frequency')"
+                                    [lableinputmask]="'Common.Name'" [inputType]="'text'" name="'Common_Name'">
+                                </gc-mat-textbox>
+                                <!-- <label for="name" class="asterisk_input" translate>Common.Name</label>
+                                <input formControlName="Name" type="text" class="form-control" id="name" [ngClass]="{
+                    'is-invalid': submitted && f.Name.errors
+                  }" [(ngModel)]="item.name" placeholder="{{translationService.translate('Common.NamePH')}}"name="item.name" placeholder="{{translationService.translate('Common_NamePH')}}"
+                                    required />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.get('frequencySynonymName')"
+                                    [fieldText]="'frequencySynonymName'" [fieldValue]="item.frequencySynonymName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Service.ServiceSynonymName'" [inputType]="'text'"
+                                    name="'Common_Name'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="value" class="asterisk_input" translate>Frequencymaster.Value</label>
+                                <input formControlName="Value" type="number" class="form-control" id="value" [ngClass]="{
+                    'is-invalid': submitted && f.Value.errors
+                  }" [(ngModel)]="item.value" maxlength="5"name="item_value" maxlength="5"
+                                    placeholder="{{translationService.translate('Frequencymaster.Value')}}" required />
+                                <div *ngIf="submitted && f.Value.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Value.errors.required">
+                                        <label translate> Frequencymaster.ValueReq</label>
+                                    </div>
+                                    <div *ngIf="f.Value.errors.max">
+                                        <label translate> Common.MaxValueValidate</label>
+                                    </div>
+                                    <div *ngIf="f.Value.errors.min">
+                                        <label translate> Common.MaxValueValidate</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Value').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Value").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textbox [fControl]="formGroup.get('Value')" [fieldText]="'value'"
+                                    [fieldValue]="item.value" (onTextValueChange)="onTextValueChange($event)"
+                                    [MaxValueValidationMsg]="'Common.MaxValueValidate'"
+                                    [lableinputmask]="'Frequencymaster.Value'" name="'Frequencymaster_Value'"
+                                    [maxLength]="5" [inputType]="'number'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="qty" class="asterisk_input" translate>Frequencymaster.Qty</label>
+                                <input formControlName="Qty" type="text" class="form-control" id="qty" [ngClass]="{
+                    'is-invalid': submitted && f.Qty.errors 
+                  }" [(ngModel)]="item.qty" maxlength="5"name="item_qty" maxlength="5"
+                                    placeholder="{{translationService.translate('Frequencymaster.Qty')}}" required />
+                                <div *ngIf="submitted && f.Qty.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Qty.errors.required">
+                                        <label translate> Frequencymaster.QtyReq</label>
+                                    </div>
+                                    <div *ngIf="f.Qty.errors.max">
+                                        <label translate> Common.MaxValueValidate</label>
+                                    </div>
+                                    <div *ngIf="f.Qty.errors.min">
+                                        <label translate> Common.MaxValueValidate</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Qty').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Qty").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textbox [fControl]="formGroup.get('Qty')" [fieldText]="'qty'"
+                                    [fieldValue]="item.qty" (onTextValueChange)="onTextValueChange($event)"
+                                    [MaxValueValidationMsg]="'Common.MaxValueValidate'"
+                                    [lableinputmask]="'Frequencymaster.Qty'" [maxLength]="5" [inputType]="'text'"
+                                    name="'Frequencymaster_Qty'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class=" col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

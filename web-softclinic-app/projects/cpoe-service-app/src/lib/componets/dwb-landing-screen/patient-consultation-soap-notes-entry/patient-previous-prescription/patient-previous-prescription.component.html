@@ -1,0 +1,227 @@
+<div class="prev-rx-container">
+    <div *ngIf="isLoading && visitList.length === 0" class="prev-rx-empty">
+        <span translate>Common.Loading</span>...
+    </div>
+    <div *ngIf="!isLoading && visitList.length === 0" class="prev-rx-empty">
+        <b translate>Common.NoRecord</b>
+    </div>
+
+    <div *ngIf="visitList.length > 0" class="prev-rx-layout">
+        <!-- Left: Visit List -->
+        <div class="prev-rx-sidebar">
+            <div class="prev-rx-sidebar-title" translate>TamplateSectionBlockDetail.PreviousPrescription</div>
+            <div *ngFor="let visit of visitList" class="prev-rx-visit-card"
+                [class.active]="selectedVisit?.appointmentId === visit.appointmentId"
+                (click)="selectVisit(visit)">
+                <div class="prev-rx-visit-date">{{visit.displayDate}}</div>
+                <div class="prev-rx-visit-doctor" *ngIf="visit.doctorName">
+                    <i class="pe-7s-user"></i> Dr. {{visit.doctorName}}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Detail -->
+        <perfect-scrollbar class="prev-rx-detail" *ngIf="selectedVisit">
+            <div class="prev-rx-header">
+                <span class="prev-rx-date">{{selectedVisit.displayDate}}</span>
+                <span class="prev-rx-doctor" *ngIf="selectedVisit.doctorName">
+                    <i class="pe-7s-user"></i> Dr. {{selectedVisit.doctorName}}
+                </span>
+            </div>
+
+            <!-- Vital Signs -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.vitalSigns?.length > 0">
+                <div class="prev-rx-section-title">Vital Signs</div>
+                <div class="prev-rx-vitals">
+                    <ng-container *ngFor="let v of selectedVisit.vitalSigns">
+                        <span *ngIf="v.vitalValue && v.vitalValue !== 'undefined' && v.vitalValue !== 'null'" class="prev-rx-vital-chip">
+                            <b>{{v.vitalName}}:</b> {{v.vitalValue}} {{v.uom}}
+                        </span>
+                    </ng-container>
+                </div>
+            </div>
+
+            <!-- Chief Complaints -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.chiefComplaints?.length > 0">
+                <div class="prev-rx-section-title" translate>DWB.ChiefComplaints</div>
+                <ul class="prev-rx-list">
+                    <li *ngFor="let cc of selectedVisit.chiefComplaints">
+                        {{cc.name}}
+                        <span class="prev-rx-muted" *ngIf="cc.duration"> — {{cc.duration}}</span>
+                        <span class="prev-rx-muted" *ngIf="cc.onsetDate"> ({{cc.onsetDate}})</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Histories -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.histories">
+                <div class="prev-rx-section-title">Histories</div>
+                <div class="prev-rx-body" *ngIf="selectedVisit.histories.medicalDetail">
+                    <b>Medical:</b> {{selectedVisit.histories.medicalDetail}}</div>
+                <div class="prev-rx-body" *ngIf="selectedVisit.histories.familyDetail">
+                    <b>Family:</b> {{selectedVisit.histories.familyDetail}}</div>
+                <div class="prev-rx-body" *ngIf="selectedVisit.histories.socialDetail">
+                    <b>Social:</b> {{selectedVisit.histories.socialDetail}}</div>
+                <div class="prev-rx-body" *ngIf="selectedVisit.histories.surgicalHistory">
+                    <b>Surgical:</b> {{selectedVisit.histories.surgicalHistory}}</div>
+            </div>
+
+            <!-- Subjective -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.subjective">
+                <div class="prev-rx-section-title">Subjective</div>
+                <div class="prev-rx-body">{{selectedVisit.subjective}}</div>
+            </div>
+
+            <!-- Objective -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.objective">
+                <div class="prev-rx-section-title">Objective / Physical Examination</div>
+                <div class="prev-rx-body">{{selectedVisit.objective}}</div>
+            </div>
+
+            <!-- Review of Systems -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.reviewOfSystems">
+                <div class="prev-rx-section-title">Review of Systems</div>
+                <div class="prev-rx-body">{{selectedVisit.reviewOfSystems}}</div>
+            </div>
+
+            <!-- Allergies -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.allergies?.length > 0">
+                <div class="prev-rx-section-title">Allergies</div>
+                <ul class="prev-rx-list">
+                    <li *ngFor="let a of selectedVisit.allergies">
+                        <b>{{a.allergy}}</b>
+                        <span *ngIf="a.reaction"> — {{a.reaction}}</span>
+                        <span *ngIf="a.severity" class="prev-rx-badge">{{a.severity}}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Diagnosis -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.diagnosis?.length > 0">
+                <div class="prev-rx-section-title">Diagnosis</div>
+                <ul class="prev-rx-list">
+                    <li *ngFor="let d of selectedVisit.diagnosis; let i = index">
+                        {{i + 1}}. {{d.displayAs}}
+                        <span class="prev-rx-muted" *ngIf="d.onsetDate"> — since {{d.onsetDate}}</span>
+                        <span class="prev-rx-badge" *ngIf="d.problemStatus">{{d.problemStatus}}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Problems -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.problems?.length > 0">
+                <div class="prev-rx-section-title">Problems</div>
+                <ul class="prev-rx-list">
+                    <li *ngFor="let p of selectedVisit.problems">
+                        <b>{{p.problemName}}</b>
+                        <span class="prev-rx-muted" *ngIf="p.onsetDate"> — {{p.onsetDate}}</span>
+                        <span class="prev-rx-badge" *ngIf="p.problemStatus">{{p.problemStatus}}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Assessment & Plan -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.assessmentPlan">
+                <div class="prev-rx-section-title" translate>DWB.AnalysisPlan</div>
+                <div class="prev-rx-body" [innerHTML]="selectedVisit.assessmentPlan"></div>
+            </div>
+
+            <!-- Medications (Rx) -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.medications?.length > 0">
+                <div class="prev-rx-section-title"><label translate>DWB.Rx</label></div>
+                <table class="prev-rx-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th translate>Medicationdetails.MedicineName</th>
+                            <th translate>Medicationdetails.Dosage</th>
+                            <th>Frequency</th>
+                            <th translate>Medicationdetails.Instruction</th>
+                            <th translate>Medicationdetails.Duration</th>
+                            <th translate>Medicationdetails.Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let med of selectedVisit.medications; let i = index">
+                            <td class="text-center">{{i + 1}}</td>
+                            <td class="med-name">
+                                {{med.medicineName}}
+                                <div class="med-generic" *ngIf="med.genericName">{{med.genericName}}</div>
+                            </td>
+                            <td class="text-center">{{med.dosage}}</td>
+                            <td class="text-center">{{med.frequency}}</td>
+                            <td class="text-center">{{med.direction}}</td>
+                            <td class="text-center">{{med.duration}}</td>
+                            <td class="text-center">{{med.totalQuantity}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Other Orders -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.otherOrders?.length > 0">
+                <div class="prev-rx-section-title">Other Orders</div>
+                <ul class="prev-rx-list">
+                    <li *ngFor="let o of selectedVisit.otherOrders">
+                        {{o.serviceName}}
+                        <span class="prev-rx-muted" *ngIf="o.serviceGroup"> ({{o.serviceGroup}})</span>
+                        <span class="prev-rx-badge" *ngIf="o.status">{{o.status}}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Lab Reports -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.labReports?.length > 0">
+                <div class="prev-rx-section-title">Lab Reports</div>
+                <table class="prev-rx-table">
+                    <thead>
+                        <tr>
+                            <th>Investigation</th>
+                            <th>Result</th>
+                            <th>UOM</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let lab of selectedVisit.labReports">
+                            <td>{{lab.investigationName}}</td>
+                            <td class="text-center">{{lab.result}}</td>
+                            <td class="text-center">{{lab.uom}}</td>
+                            <td class="text-center">{{lab.date}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Follow Up -->
+            <div class="prev-rx-section" *ngIf="selectedVisit.followUp">
+                <div class="prev-rx-section-title">Follow Up</div>
+                <div class="prev-rx-body" *ngIf="selectedVisit.followUp.followUpDate">
+                    Follow up: <b>{{selectedVisit.followUp.followUpDate}}</b>
+                </div>
+                <div class="prev-rx-body" *ngIf="selectedVisit.followUp.advice">
+                    Advice: {{selectedVisit.followUp.advice}}
+                </div>
+            </div>
+
+            <!-- Clinical Notes (Portlet Details) -->
+            <ng-container *ngFor="let portlet of parsedPortlets(selectedVisit.portletDetails)">
+                <div class="prev-rx-section">
+                    <div class="prev-rx-section-title">{{portlet.questionName}}</div>
+                    <table class="prev-rx-table" *ngIf="portlet.rows?.length > 0">
+                        <thead *ngIf="portlet.headers?.length > 0">
+                            <tr>
+                                <th *ngFor="let header of portlet.headers">{{header}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of portlet.rows">
+                                <td *ngFor="let cell of row">{{cell}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </ng-container>
+        </perfect-scrollbar>
+    </div>
+</div>

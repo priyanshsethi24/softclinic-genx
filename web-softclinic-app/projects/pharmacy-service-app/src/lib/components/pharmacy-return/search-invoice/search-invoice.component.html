@@ -1,0 +1,128 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label translate>PharmacyReturn.SelectInvoice</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="close()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="col-md-12 mt-15">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mask-date-input [inputvalue]="additem.fromDate"
+                                [fControl]="formGroup.controls['fromDate']" [showError]="submitted"
+                                (onDateValueChange)="onDateChange($event,'fromDate')"
+                                [lableinputmask]="'BillingMain.FromDate'" name="BillingMain_FromDate"
+                                [isRequired]="true">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mask-date-input [inputvalue]="additem.toDate" [fControl]="formGroup.controls['toDate']"
+                                [showError]="submitted" (onDateValueChange)="onDateChange($event,'toDate')"
+                                [lableinputmask]="'BillingMain.ToDate'" name="BillingMain_ToDate" [isRequired]="true">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <div class="position-relative form-group">
+                            <div class="form-serch form-serch-tap">
+                                <ng-template #rt1 let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t">
+                                    </ngb-highlight>
+                                </ng-template>
+                                <input #searchinstance="ngbTypeahead" [class.is-invalid]="searchFailed"
+                                    formControlName="itemId" placeholder="Medicine Name / Code"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                    id="search" [ngbTypeahead]="filtersearch" [(ngModel)]="invName"
+                                    name="item_filterSearchData" [inputFormatter]="formatter" [resultTemplate]="rt1"
+                                    maxlength="50" (selectItem)="onSearchSelection($event)"
+                                    (focus)="$event.target.select()" />
+                                <button type="submit">
+                                    <i class="fa fa-search pt-2"></i></button>
+                            </div>
+                            <span *ngIf="searching">searching...</span>
+                            <div class="invalid-feedback" *ngIf="searchFailed">
+                                Sorry, suggestions could not be loaded.</div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select id="batchId" #bacthDDL [selected]="additem.batchNo" value="id" title="name"
+                                (selectionChange)="onBatchSelect($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['batchNo']" [lableinputmask]="'Pharmacy.Batch'"
+                                name="Pharmacy.Batch" [isRequired]="true">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox id="invoiceId" [fControl]="formGroup.controls['invoiceId']"
+                                [fieldText]="'invoiceId'" [fieldValue]="additem.invoiceId"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'PharmacyReturn.InvoiceNo'" name="PharmacyReturn.InvoiceNo"
+                                [maxLength]="50">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative">
+                            <button type="button" class="btn btn-primary mt-2" (click)="getItemData()">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-12 mt-15" id="generalcontent">
+            <gc-mat-inline-editable-table #listTable [showActionColumn]="false">
+                <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.InvoiceDate" bind="invoiceDate"
+                    [columnWidth]="common.mediumWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.InvoiceNo" bind="code"
+                    [columnWidth]="common.mediumWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.PreparedBy" bind="preparedBy"
+                    [columnWidth]="common.mediumWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="PharmacyReturn.Quantity" bind="quantity"
+                    [columnWidth]="common.mediumWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="ModeOfPayment.TotalAmount" bind="totalAmount"
+                    [columnWidth]="common.mediumWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="PharmacyReturn.SelectInvoice"
+                    bind="isChecked">
+                    <ng-template let-row="row">
+                        <mat-radio-button [checked]="row.isChecked" (change)="selectcheck(row)"></mat-radio-button>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Add</label>
+            </button>
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="close()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

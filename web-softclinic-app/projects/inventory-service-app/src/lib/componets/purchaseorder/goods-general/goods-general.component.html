@@ -1,0 +1,248 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item?.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="inventoryserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'OpeningStock.Code'" name="openingstock_code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <gc-mat-select [dataSource]="facilityData" [selected]="item.facilityId" value="id"
+                                title="name" [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                name="AppointmentOutPatient_Hospital" (selectionChange)="onFacilitySelection($event)"
+                                cssClass="form-control" [isRequired]="true"
+                                [fControl]="formGroup.controls['facilityId']">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #storelist [selected]="item.storeId" value="id" title="name" id="storeId"
+                                    cssClass="form-control" [lableinputmask]="'OpeningStock.Store'" [isRequired]="true"
+                                    [fControl]="formGroup.controls['storeId']"
+                                    (selectionChange)="onStoreSelection($event)">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group dis">
+                                <gc-mask-date-input id="documentDate" [inputvalue]="item.documentDate"
+                                    [fControl]="formGroup.controls['documentDate']"
+                                    (onDateValueChange)="onDateChange($event,'documentDate')"
+                                    [lableinputmask]="'OpeningStock.DocumentDate'" name="OpeningStock_DocumentDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <div class="position-relative form-group">
+                                    <div class="form-serch form-serch-tap">
+                                        <ng-template #rt1 let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.name" [term]="t">
+                                            </ngb-highlight>
+                                        </ng-template>
+                                        <input #searchinstance="ngbTypeahead" [class.is-invalid]="searchFailed"
+                                            formControlName="vendorId" placeholder="Vendor/Supplier"
+                                            (focus)="focus$.next($event.target.value)"
+                                            (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                            id="search" [ngbTypeahead]="filtersearch" [(ngModel)]="invName"
+                                            name="item_filterSearchData"
+                                            [ngClass]="{'is-invalid': submitted && f.vendorId.errors }"
+                                            (selectionChange)="changeVendor()" [inputFormatter]="formatter"
+                                            [resultTemplate]="rt1" maxlength="50"
+                                            (selectItem)="onSearchSelection($event)" (focus)="$event.target.select()" />
+                                        <div *ngIf="submitted && f.vendorId.errors" class="invalid-feedback">
+                                            <div *ngIf="f.vendorId.errors.required">
+                                                <label translate> GoodsReceipt.VendorReq </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.grnType" value="id" title="name" id="grnType"
+                                    cssClass="form-control" [lableinputmask]="'GoodsReceipt.GrnType'"
+                                    [isRequired]="true" [fControl]="formGroup.controls['grnType']"
+                                    (selectionChange)="onGrnChange($event)" [canDisable]="true" [dataSource]="grnData">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.documentStatus" #documentstatus value="id" title="name"
+                                    id="documentStatus" cssClass="form-control"
+                                    [lableinputmask]="'OpeningStock.DocumentStatus'" [canDisable]="true"
+                                    [isRequired]="true" [fControl]="formGroup.controls['documentStatus']"
+                                    (selectionChange)="onStatus($event)">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['invoiceNumber']"
+                                    [fieldText]="'invoiceNumber'" [fieldValue]="item.invoiceNumber"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.InvoiceNumber'" [isRequired]="true"
+                                    name="GoodsReceipt_InvoiceNumber">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input id="invoiceDate" [inputvalue]="item.invoiceDate"
+                                    [fControl]="formGroup.controls['invoiceDate']"
+                                    (onDateValueChange)="onDateChange($event,'invoiceDate')"
+                                    [lableinputmask]="'GoodsReceipt.InvoiceDate'" name="GoodsReceipt_InvoiceDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['challanNumber']"
+                                    [fieldText]="'challanNumber'" [fieldValue]="item.challanNumber"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.ChallanNumber'" [isRequired]="false"
+                                    name="GoodsReceipt_ChallanNumber">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input id="challanDate" [inputvalue]="item.challanDate"
+                                    [fControl]="formGroup.controls['challanDate']"
+                                    (onDateValueChange)="onDateChange($event,'challanDate')"
+                                    [lableinputmask]="'GoodsReceipt.ChallanDate'" name="GoodsReceipt_ChallanDate"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.supplierType" [dataSource]="SupplierTypeData" value="id"
+                                    title="name" (selectionChange)="onsupplierTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['supplierType']"
+                                    [lableinputmask]="'ManufactureVendor.SupplierType'"
+                                    name="ManufactureVendor_SupplierType" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="mtextbox" translate>GoodsReceipt.AddressDetails</span>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['vendorAddress']"
+                                    [fieldText]="'vendorAddress'" [fieldValue]="item.vendorAddress"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.AddVendor'" name="GoodsReceipt_AddVendor"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['shipTo']" [fieldText]="'shipTo'"
+                                    [fieldValue]="item.shipTo" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.AddShip'" name="GoodsReceipt_AddShip"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['billTo']" [fieldText]="'billTo'"
+                                    [fieldValue]="item.billTo" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.AddBill'" name="GoodsReceipt_AddBill"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mtextbox" translate>GoodsReceipt.PaymentDetails</span>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.paymentTerm" value="id" title="name" id="paymentTerm"
+                                    cssClass="form-control" [lableinputmask]="'GoodsReceipt.PaymentTerm'"
+                                    [isRequired]="false" [canDisable]="true"
+                                    [fControl]="formGroup.controls['paymentTerm']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input id="dueDate" [inputvalue]="item.dueDate"
+                                    [fControl]="formGroup.controls['dueDate']"
+                                    (onDateValueChange)="onDateChange($event,'dueDate')"
+                                    [lableinputmask]="'GoodsReceipt.DueDate'" name="GoodsReceipt_DueDate"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.creditDays" value="id" title="name" id="creditDays"
+                                    cssClass="form-control" [lableinputmask]="'GoodsReceipt.CreditDays'"
+                                    [isRequired]="false" [canDisable]="true"
+                                    [fControl]="formGroup.controls['creditDays']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <span class="mtextbox" translate>GoodsReceipt.PricingDetails</span>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.priceMatrix" value="id" title="name" id="priceMatrix"
+                                    cssClass="form-control" [lableinputmask]="'GoodsReceipt.PriceMatrix'"
+                                    [isRequired]="false" [canDisable]="true"
+                                    [fControl]="formGroup.controls['priceMatrix']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.billingStructure" value="id" title="name"
+                                    id="billingStructure" cssClass="form-control"
+                                    [lableinputmask]="'GoodsReceipt.BillingStructure'" [isRequired]="false"
+                                    [canDisable]="true" [fControl]="formGroup.controls['billingStructure']">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                                    [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.Remarks'" name="GoodsReceipt_Remarks"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

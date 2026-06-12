@@ -1,0 +1,135 @@
+<div class="modal-header" style="display: block;">
+    <div class="modal-title">
+        <label translate>GoodsReceipt.ItemDetails</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="col-md-12 mt-15">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['itemName']" [fieldText]="'itemName'"
+                                [fieldValue]="item.itemName" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Item.ItemName'" [canDisable]="true" [isRequired]="false"
+                                name="GoodsReceipt_InvoiceNumber">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [dataSource]="facilityData" [selected]="item.facilityId" value="id"
+                                title="name" [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                name="AppointmentOutPatient_Hospital" (selectionChange)="onFacilitySelection($event)"
+                                cssClass="form-control" [isRequired]="false" [canDisable]="true"
+                                [fControl]="formGroup.controls['facilityId']">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [dataSource]="categoryData" [selected]="item.categoryId" value="id"
+                                title="name" (selectionChange)="onCategoryChange($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['categoryId']" [isRequired]="true"
+                                [lableinputmask]="'AccGeneralInformation.Category'"
+                                name="AccGeneralInformation_Category">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="batchTracked" class="custom-control-input"
+                                [checked]="item.batchTracked" (change)="onBatchTrackCheck($event)" /><label
+                                for="batchTracked" class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.BatchTracked</label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="form-serch form-serch-tap">
+                            <label class="asterisk_input" for="motherCrNo"
+                                translate>AccGeneralInformation.TrackUOM</label>
+
+                            <input formControlName="uomName" type="text"
+                                [ngClass]="{'is-invalid': submitted && f.uomName.errors }" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('AccGeneralInformation.TrackUOM')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="uomName" [ngbTypeahead]="uomSearch"
+                                [inputFormatter]="formatter" maxlength="50" [resultTemplate]="rt2"
+                                [(ngModel)]="trackUOMName" (selectItem)="onTrackUomCodeChange($event)" />
+
+                            <div *ngIf="submitted && f.uomName.errors" class="mat-error">
+                                <div *ngIf="f.uomName.errors.required">
+                                    <label translate>AccGeneralInformation.TrackUOMCodeReq</label>
+                                </div>
+                            </div>
+                        </div>
+                        <ng-template #rt2 let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t">
+                            </ngb-highlight>
+                        </ng-template>
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select cssClass="form-control" [fControl]="formGroup.controls['taxStructureId']"
+                                [selected]="item.taxStructureId" [dataSource]="taxData"
+                                (selectionChange)="onChangeTaxStructure($event)" value="id" title="name"
+                                name="taxStructureId" [showSelectOption]=true
+                                [lableinputmask]="'Procurement.TaxStructure'" [canDisable]="disableTax"
+                                [isRequired]="true">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['standardTaxValue']"
+                                [fieldText]="'standardTaxValue'" [fieldValue]="item.standardTaxValue"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Procurement.StandardTax'" [canDisable]="disableTax"
+                                (keydown)="numberOnly($event)" [isRequired]="true" name="standardTaxValue">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="changeTax" class="custom-control-input"
+                                [checked]="item.changeTax" (change)="onChangeTaxCheck($event)" /><label for="changeTax"
+                                class="custom-control-label form-check-label" translate>GoodsReceipt.ChangeTax</label>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </form>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="onBackClick()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div>
+</div>

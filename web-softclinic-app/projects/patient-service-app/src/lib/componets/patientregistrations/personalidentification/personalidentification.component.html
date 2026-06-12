@@ -1,0 +1,110 @@
+<!-- <form *ngIf="item"> -->
+<form [formGroup]="formGroup" *ngIf="item">
+  <div class="form-row mt-15">
+    <div class="col-md-12 col-md-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #maritalStatusDDL [selected]="item.maritalStatusId"
+          [fControl]="formGroup.controls['MaritalStatus']" [dataSource]="MaritalStatusData" value="id" title="name"
+          (selectionChange)="maritalStatusIdSelection($event)" cssClass="form-control"
+          [lableinputmask]="'PersonalIdentification.MaritalStatus'" name="PersonalIdentification_MaritalStatus"
+          [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-md-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #nationalityDDL [selected]="item.nationalityId" [fControl]="formGroup.controls['Nationality']"
+          [dataSource]="NationalityData" value="id" title="name" (selectionChange)="nationalitySelection($event)"
+          cssClass="form-control" [lableinputmask]="'PersonalIdentification.Nationality'"
+          name="PersonalIdentification_Nationality" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-md-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #ReligionDDL [selected]="item.religionId" [fControl]="formGroup.controls['Religion']"
+          [dataSource]="ReligionData" value="id" title="name" (selectionChange)="onReligionDataSelection($event)"
+          cssClass="form-control" [lableinputmask]="'PersonalIdentification.Religion'"
+          name="PersonalIdentification_Religion" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-md-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #occupationDDL [selected]="item.occupationId" [fControl]="formGroup.controls['Occupation']"
+          [dataSource]="OccupationData" value="id" title="name" (selectionChange)="OccupationDataSlection($event)"
+          cssClass="form-control" [lableinputmask]="'PersonalIdentification.Occupation'"
+          name="PersonalIdentification_Occupation" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+</form>
+<span class="mtextbox">{{translationService.translate("PatientRegistration.PatIdentificationDet")}}</span>
+<div class="w-100 patientregistration-wrpaer">
+  <gc-mat-inline-editable-table #stateTable [createButton]="true" (onCreateClick)="additem()"
+    HeaderText="PersonalIdentification.PersonalIdentity">
+    <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo" [isEditable]=false
+      [columnWidth]="common.inlineLargeWidth">
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PersonalIdentification.Identificationtype"
+      [fControl]="personalIdentificationform.controls['IdentificationTypeId']" bind="identificationTypeId"
+      [columnWidth]="common.inlineMaxWidth">
+      <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+        <span *ngIf="!editMode">{{ getIdentificationtypeName(row.identificationTypeId) }} </span>
+        <div *ngIf="editMode" class="patientregistration-1">
+          <mat-form-field appearance="outline">
+            <mat-select [(ngModel)]="row.identificationTypeId" [formControl]="fControl" name="row_identificationTypeId"
+              [formControl]="fControl">
+              <mat-option *ngFor="let data of IdentificationTypeData" [value]="data.id">{{data.displayName}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div *ngIf="personalIdentificationform.controls['IdentificationTypeId'].errors?.required"
+            class="invalid-feedback showerror">
+            <label translate> Common.Required </label>
+          </div>
+
+          <!-- <div *ngIf="personalIdentificationform.controls['IdentificationTypeId'].errors?.serverError"
+            class="invalid-feedback showerror">
+            <label>{{personalIdentificationform.controls["IdentificationTypeId"].errors?.serverError}}</label>
+          </div> -->
+        </div>
+        <span class="invalid-feedback showerror">{{geterror(rowNumber,'IdentificationTypeId')}}</span>
+      </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PersonalIdentification.Identificationno"
+      bind="identificationNo" [fControl]="personalIdentificationform.controls['IdentificationNo']"
+      [columnWidth]="common.inlineMaxWidth">
+      <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+        <span *ngIf="!editMode">{{ row.identificationNo }} </span>
+        <div *ngIf="editMode" class="patientregistration-1">
+          <mat-form-field appearance="outline">
+            <input matInput name="identificationNo" [(ngModel)]="row.identificationNo" name="row_identificationNo"
+              (change)="row.identificationNo=row.identificationNo.trim()" [formControl]="fControl">
+          </mat-form-field>
+          <div *ngIf="personalIdentificationform.controls['IdentificationNo'].errors?.required"
+            class="invalid-feedback showerror">
+            <label translate> Common.Required </label>
+          </div>
+          <div *ngIf="personalIdentificationform.controls['IdentificationNo'].errors?.maxLength"
+            class="invalid-feedback showerror">
+            <label translate> Common.MaxLengthValidation20 </label>
+          </div>
+        </div>
+        <!-- <div *ngIf="personalIdentificationform.controls['IdentificationNo'].errors?.serverError"
+          class="invalid-feedback showerror">
+          <label>{{personalIdentificationform.controls["IdentificationNo"].errors?.serverError}}</label>
+        </div> -->
+        <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'IdentificationNo')}}</span>
+      </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+  </gc-mat-inline-editable-table>
+</div>
+<br>

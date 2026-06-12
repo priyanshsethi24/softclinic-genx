@@ -1,0 +1,62 @@
+<div class="col-md-12">
+    <br>
+    <div class="">
+        <input name="filter" class="form-control" (keyup)="applyFilter($event.target.value)"
+            placeholder="{{translationService.translate('QuestionTemplateDetail.searchQuestion')}}">
+    </div>
+    <gc-mat-inline-editable-table #formStrengthModelList (onFilterSelected)="onFilterSelect($event)"
+        [createButton]="true" (onCreateClick)="Additem()">
+        <gc-mat-inline-editable-table-custom-column column-title="QuestionTemplateDetail.QuestionID" bind="QuestionID"
+            orderBy="QuestionID" filterFieldName="displayName" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{ getQuestionName(row.questionId)}} </span>
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [(ngModel)]="row.questionId" (selectionChange)="resetAllType(row)"
+                        name="row_questionId">
+                        <mat-option *ngFor="let question of questionMasterData" [value]="question.id">
+                            {{question.name}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="QuestionTemplateDetail.OrderBy" bind="orderby"
+            orderBy="orderby" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{row.orderBy}} </span>
+                <input *ngIf="editMode" type="number" class="form-control" [(ngModel)]="row.orderBy" name="row_orderBy">
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="QuestionTemplateDetail.DefaultValue"
+            bind="defaultvalue" orderBy="defaultvalue" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{row.defaultValue}} </span>
+
+                <!-- <div *ngIf="row.questionId!=undefined">
+                    <input *ngIf="editMode" type="{{getQusetion(row.questionId)}}"
+                        placeholder="{{getQusetion(row.questionId)}}" class="form-control"
+                        [(ngModel)]="row.defaultValue"name="row_defaultValue">
+                </div> -->
+                <div *ngIf="editMode && selectedanswertype=='PICKLIST'">
+                    <!-- <input *ngIf="editMode" type="text" placeholder="picklistcustome" class="form-control"
+                        [(ngModel)]="row.defaultValue"name="row_defaultValue"> -->
+
+                    <select [(ngModel)]="row.defaultValue" (change)="getQusetion(row.questionId)"
+                        name="row.defaultValue" (focus)="getQusetion(row.questionId)" (focusout)="resetType()"
+                        class="form-control">
+                        <option [value]="''">--select--</option>
+                        <option *ngFor="let answer of answerData" [value]="answer">
+                            {{answer}} </option>
+                    </select>
+                </div>
+                <div *ngIf="editMode && selectedanswertype!='PICKLIST'">
+                    <input *ngIf="editMode" type="{{selectedanswertype}}" (focus)="getQusetion(row.questionId)"
+                        (focusout)="resetType()" placeholder="{{answerplaceholder}}" class="form-control"
+                        [(ngModel)]="row.defaultValue" name="row_defaultValue">
+                </div>
+
+
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+</div>
+<br>

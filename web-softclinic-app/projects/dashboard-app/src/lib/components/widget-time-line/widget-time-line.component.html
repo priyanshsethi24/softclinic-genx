@@ -1,0 +1,65 @@
+<div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header-tab card-header">
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-lighter icon-gradient bg-amy-crisp"> </i>
+            {{widgets.data.headersection.title}}
+        </div>
+        <div class="btn-actions-pane-right text-capitalize actions-icon-btn" ngbDropdown #myDrop="ngbDropdown">
+            <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+                <i class="pe-7s-menu btn-icon-wrapper"></i>
+            </button>
+            <div ngbDropdownMenu>
+                <span slot="button-content"></span>
+                <ul class="nav flex-column" *ngFor='let parent of widgets.data.widgetmenudetail;let i=index'>
+                    <li class="nav-item-header nav-item">{{parent.parentTitle}}</li>
+                    <div *ngFor='let child of parent.childMenu;'>
+                        <li class="nav-item"><a [routerLink]="" class="nav-link">{{child.title}}
+                                <div class="ml-auto badge badge-pill {{child.style}}">{{child.text}}</div>
+                            </a></li>
+                    </div>
+                    <div *ngIf="i==widgets.data.widgetmenudetail.length-1">
+                        <li class="nav-item-divider nav-item"></li>
+                        <li class="nav-item-btn nav-item">
+                            <button class="btn-wide btn-shadow btn btn-danger btn-sm"
+                                (click)="$event.stopPropagation(); myDrop.close();"><label translate>
+                                    Common.Cancel</label></button>
+                        </li>
+                    </div>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="scroll-area-lg">
+        <perfect-scrollbar [autoPropagation]="true">
+            <div class="p-4">
+                <div
+                    class="vertical-time-simple vertical-without-time vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+                    <div *ngFor='let parent of widgets.data.datacontent;let i=index'>
+                        <div class="{{parent.style}} vertical-timeline-element">
+                            <div>
+                                <span class="vertical-timeline-element-icon bounce-in"></span>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 *ngIf="parent.newtimeline!=true && parent.datetime!=true"
+                                        class="timeline-title">{{parent.Content}}</h4>
+                                    <p *ngIf="parent.datetime==true">{{parent.Content}} <span class="text-success">
+                                            {{parent.datevalue}}</span></p>
+                                    <h4 *ngIf="parent.newtimeline==true" class="timeline-title">{{parent.Content}}
+                                        <div class="badge badge-danger ml-2">NEW</div>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="d-block text-center card-footer" *ngIf="widgets.data.summary==true">
+        <button class="btn-shadow btn-wide btn-pill btn btn-focus">
+            <span class="badge badge-dot badge-dot-lg badge-warning badge-pulse">Badge</span>
+            View All Messages
+        </button>
+    </div>
+</div>

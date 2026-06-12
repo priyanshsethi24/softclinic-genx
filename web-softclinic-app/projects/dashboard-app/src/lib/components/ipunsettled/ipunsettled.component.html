@@ -1,0 +1,36 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="IPUnsettledSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+
+<div>
+    <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+    </general-page-title>
+</div>
+
+<gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+
+    <gc-text-column column-title="BillAdjustmentDeposit.UnsettledDate" bind="invoiceDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="PatientDischarge.PatientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Deposit.VisitTypeId" bind="visitTypeId">
+    </gc-text-column>
+
+    <gc-text-column column-title="IpdBilling.PaymentType" bind="paymentType">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.ContactNo" bind="phoneNumber">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.BillAmount" bind="totalAmount">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.SettledAmount" bind="receivedAmount">
+    </gc-text-column>
+
+
+
+</gc-mat-table>

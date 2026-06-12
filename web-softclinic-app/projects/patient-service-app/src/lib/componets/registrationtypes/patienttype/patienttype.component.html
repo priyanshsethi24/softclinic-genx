@@ -1,0 +1,82 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <!-- <button (click)="additem()">
+                    add new
+                </button> -->
+                <gc-mat-inline-editable-table #patientTypeList [createButton]="true" (onCreateClick)="additem()"
+                    (onRowEditBind)="onRowEditBindData($event)">
+                    <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.QuotaPatientType"
+                        bind="patientType" [columnWidth]="common.inlineLargeWidth">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <span *ngIf="!editMode">{{getPatientTypeName(row.patientType)}} </span>
+                            <mat-form-field appearance="outline" *ngIf="editMode">
+                                <mat-select [(ngModel)]="row.patientType" (selectionChange)="patientTypeChange(row)"
+                                    name="row_patientType">
+                                    <mat-option *ngFor="let patientType of PatientTypeData" [value]="patientType.id">
+                                        {{patientType.name}} </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.QuotaIsDefault"
+                        bind="isdefultdispaly" [columnWidth]="common.inlineLargeWidth">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <span *ngIf="!editMode">{{row.isdefultdispaly}} </span>
+
+                            <mat-checkbox [disabled]="!isEnableIsDefault" *ngIf="editMode" [(ngModel)]="row.isdefault"
+                                (change)="binddefult(row,'isdefault')" name="row_isdefault">
+                                Is
+                                Enable </mat-checkbox>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-8">
+                            <div class="position-relative form-group">
+                                <!-- <label for="QueueQuotaType" translate>RegistrationType.QuotaQueueQuotaType</label> -->
+                                <gc-mat-select #QueueQuotaTypeDDL [selected]="item.queueQuotaType"
+                                    [dataSource]="queueQuotaTypeData" value="id" title="name"
+                                    [fControl]="formGroup.controls['QuotaQueueQuotaType']"
+                                    (selectionChange)="onqueueQuotaTypeSelection($event)" cssClass="form-control"
+                                    [lableinputmask]="'RegistrationType.QuotaQueueQuotaType'"
+                                    name="RegistrationType_QuotaQueueQuotaType" isRequired="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['QuotaQueueQuotaValue']"
+                                    [fieldText]="'queueQuotaValue'" [fieldValue]="item.queueQuotaValue"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'RegistrationType.QuotaQueueQuotaValue'" [inputType]="'number'"
+                                    name="'RegistrationType_QuotaQueueQuotaValue'" [isRequired]="false"
+                                    [MaxValueValidationMsg]="'RegistrationType.QueueQuotaPercentageMax'">
+                                </gc-mat-textbox>
+                                <!-- <label for="queueQuotaValue" translate>RegistrationType.QuotaQueueQuotaValue</label>
+                                <input type="number" formControlName="QuotaQueueQuotaValue" class="form-control"
+                                    id="queueQuotaValue" [(ngModel)]="item.queueQuotaValue" [ngClass]="name="item_queueQuotaValue" [ngClass]="{
+                                        'is-invalid': submitted && f.QuotaQueueQuotaValue.errors
+                                      }" />
+                                <div *ngIf="submitted && f.QuotaQueueQuotaValue.errors" class="invalid-feedback">
+                                    <div *ngIf="f.QuotaQueueQuotaValue.errors.max">
+                                        <label translate> RegistrationType.QueueQuotaPercentageMax</label>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

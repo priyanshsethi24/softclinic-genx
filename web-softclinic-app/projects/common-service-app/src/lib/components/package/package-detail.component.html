@@ -1,0 +1,480 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+  <mat-tab-group class="multiline">
+    <mat-tab label="{{ packageDetails }}">
+      <div class="modal-body pb-0 pt-3">
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)" [fControl]="formGroup.controls['Code']"
+                [fieldText]="'code'" [fieldValue]="item.code" (onTextValueChange)="onTextValueChange($event)"
+                [lableinputmask]="'Package.PackageCode'" name="Package_InvCode" [maxLength]="50" [canDisable]="true"
+                [isRequired]="false">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+              <div class="custom-checkbox custom-control form-group form-check mt-4">
+                <input checked type="checkbox" id="isTerminable" class="custom-control-input"
+                  [checked]="item.isTerminable" (change)="item.isTerminable = !item.isTerminable" /><label
+                  for="isTerminable" class="custom-control-label form-check-label" translate>Package.Terminable</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+              <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+              </ng-template>
+              <label for="name" translate>Package.PackageName</label>
+              <input autofocus #instance="ngbTypeahead" formControlName="Name"
+                [attr.disabled]="isEnableName ? '' : null" [ngClass]="{ 'is-invalid': submitted && f.Name.errors }"
+                placeholder="{{
+                  translationService.translate(
+                    'Common.SearchLaboratoryServices'
+                  )
+                }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                class="form-control" id="name" [ngbTypeahead]="searchPackageService" [container]="'body'"
+                [(ngModel)]="selectedPackageName" name="item_name" [inputFormatter]="formatter" [resultTemplate]="rt"
+                maxlength="200" (selectItem)="onPackageNamechange($event)" />
+              <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                <div *ngIf="f.Name.errors.required">
+                  <label translate>Common.NameReq</label>
+                </div>
+              </div>
+              <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                <label>{{
+                  translationService.translate(
+                  formGroup.get("Name").errors?.serverError
+                  )
+                  }}</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+              <gc-mat-select value="id" title="displayName" cssClass="form-control"
+                [fControl]="formGroup.controls['RatePlan']" [lableinputmask]="'AgreementTariff.Rate-Plan'"
+                name="AgreementTariff_rate" [isRequired]="false" [selected]="item.ratePlanId"
+                [dataSource]="orgRatePlans" (selectionChange)="onSelection($event, 'ratePlanId')"
+                [canDisable]="item && !item.serviceId">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+              <gc-mat-select value="id" title="displayName" cssClass="form-control"
+                [fControl]="formGroup.controls['BedClass']" [lableinputmask]="'BedMaster.BedClass'" name="BedClass"
+                [isRequired]="false" [selected]="item.bedClassId" [dataSource]="bedClassData"
+                (selectionChange)="onSelection($event, 'bedClassId')" [canDisable]="!item.ratePlanId">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-select #packageType [selected]="item.packageType" value="id" title="name"
+                (selectionChange)="onSelection($event, 'packageType')" cssClass="form-control"
+                [fControl]="formGroup.controls['PackageType']" [showError]="submitted"
+                [lableinputmask]="'Package.PackageType'" name="Package_PackageType" id="Package_PackageType">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-select #packageCategory [selected]="item.packageCategory" value="id" title="name"
+                (selectionChange)="onSelection($event, 'packageCategory')" cssClass="form-control"
+                [fControl]="formGroup.controls['PackageCategory']" [showError]="submitted"
+                [lableinputmask]="'Package.PackageCategory'" name="Package_PackageCategory"
+                id="Package_PackageCategory">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-select #applicableVisitType [selected]="item.applicableVisitType" value="id" title="name"
+                (selectionChange)="onSelection($event, 'applicableVisitType')" cssClass="form-control"
+                [fControl]="formGroup.controls['ApplicableVisitType']" [showError]="submitted"
+                [lableinputmask]="'Package.ApplicableVisitType'" name="Package_PackageType" id="Package_PackageType">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="form-row">
+              <div class="col-xl-8 position-relative form-group">
+                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                  [fControl]="formGroup.controls['Duration']" [fieldText]="'duration'" [fieldValue]="item.duration"
+                  [lableinputmask]="'Package.Duration'" name="Package_Duration" [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+              <div class="col-xl-4 position-relative form-group">
+                <gc-mat-select #uomDuration [selected]="item.uomDuration" value="id" title="name"
+                  (selectionChange)="onSelection($event, 'uomDuration')" cssClass="form-control"
+                  [fControl]="formGroup.controls['UomDuration']" [showError]="submitted"
+                  [lableinputmask]="'StoreMaster.UOM'" name="Package_UomDuration" id="Package_UomDuration">
+                </gc-mat-select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+              </ng-template>
+              <label for="profit_loss_service_name" translate>Package.ProfitLossService</label>
+              <input #instance="ngbTypeahead" formControlName="ProfitLossService" [ngClass]="{
+                  'is-invalid': submitted && f.ProfitLossService.errors
+                }" placeholder="{{
+                  translationService.translate(
+                    'Common.SearchLaboratoryServices'
+                  )
+                }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                class="form-control" id="profit_loss_service_name" [ngbTypeahead]="searchService"
+                [(ngModel)]="selectedProfitLossServiceName" name="service_name" [inputFormatter]="formatter"
+                [resultTemplate]="rt" maxlength="50" (selectItem)="onProfitLossServiceChange($event)" />
+              <div *ngIf="submitted && f.ProfitLossService.errors" class="invalid-feedback">
+                <div *ngIf="f.ProfitLossService.errors.required">
+                  <label translate>Common.NameReq</label>
+                </div>
+              </div>
+              <div *ngIf="formGroup.get('ProfitLossService').errors?.serverError" class="invalid-feedback">
+                <label>{{
+                  translationService.translate(
+                  formGroup.get("ProfitLossService").errors?.serverError
+                  )
+                  }}</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                [fControl]="formGroup.controls['PackagePrice']" [fieldText]="'packagePrice'"
+                [fieldValue]="item.packagePrice" [lableinputmask]="'Package.PackagePrice'" name="PackagePrice"
+                [isRequired]="false">
+              </gc-mat-textbox>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="effectiveStartDate" #dateControlvalidTillDate
+                [inputvalue]="item.effectiveStartDate" [fControl]="formGroup.controls['EffectiveStartDate']"
+                [showError]="submitted" [lableinputmask]="'Package.EffectiveStartDate'"
+                name="PatientRegistration_effectiveStartDate"
+                (onDateValueChange)="onSelection($event, 'effectiveStartDate')">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <label for="profit_loss_medicines_consumables"
+                                translate>Package.ProfitLossMedicinesConsumables</label>
+                            <input autofocus #instance="ngbTypeahead" formControlName="ProfitLossMedicinesConsumables"
+                                [ngClass]="{'is-invalid': submitted && f.ProfitLossMedicinesConsumables.errors }"
+                                placeholder="{{translationService.translate('Common.SearchLaboratoryServices')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                type="text" class=" form-control" id="profit_loss_medicines_consumables"
+                                [ngbTypeahead]="searchMedicinesConsumables"
+                                [(ngModel)]="selectedProfitLossMedicinesConsumablesName"
+                                name="medicines_consumables_name" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                maxlength="50" (selectItem)="onProfitLossMedicinesConsumablesChange($event)" />
+                            <div *ngIf="submitted && f.ProfitLossMedicinesConsumables.errors" class="invalid-feedback">
+                                <div *ngIf="f.ProfitLossMedicinesConsumables.errors.required">
+                                    <label translate>Common.NameReq</label>
+                                </div>
+                            </div>
+                            <div *ngIf="formGroup.get('ProfitLossMedicinesConsumables').errors?.serverError"
+                                class="invalid-feedback">
+                                <label>{{translationService.translate(formGroup.get("ProfitLossMedicinesConsumables").errors?.serverError)}}</label>
+                            </div>
+                        </div>
+                    </div> -->
+        </div>
+        <!-- <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-xl-8 position-relative form-group">
+                                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                                    [fControl]="formGroup.controls['PackagePrice']" [fieldText]="'packagePrice'"
+                                    [fieldValue]="item.packagePrice" [lableinputmask]="'Package.PackagePrice'"
+                                    name="PackagePrice" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-xl-4 position-relative form-group">
+                                <gc-mat-select #packageCurrency [selected]="item.packageCurrency" value="id"
+                                    title="name" (selectionChange)="onSelection($event,'packageCurrency')"
+                                    cssClass="form-control" [fControl]="formGroup.controls['PackageCurrency']"
+                                    [showError]="submitted" [lableinputmask]="'Common.Currency'"
+                                    name="Package_packageCurrency" id="Package_packageCurrency">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-xl-8 position-relative form-group">
+                                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                                    [fControl]="formGroup.controls['ActualPrice']" [fieldText]="'actualPrice'"
+                                    [fieldValue]="item.actualPrice" [lableinputmask]="'Package.ActualCost'"
+                                    name="Package_actualPrice" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-xl-4 position-relative form-group">
+                                <gc-mat-select #actualCurrency [selected]="item.actualCurrency" value="id" title="name"
+                                    (selectionChange)="onSelection($event,'actualCurrency')" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ActualCurrency']" [showError]="submitted"
+                                    [lableinputmask]="'Common.Currency'" name="Package_actualCurrency"
+                                    id="Package_actualCurrency">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-xl-8 position-relative form-group">
+                                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                                    [fControl]="formGroup.controls['PackageDiscountPrice']"
+                                    [fieldText]="'packageDiscountPrice'" [fieldValue]="item.packageDiscountPrice"
+                                    [lableinputmask]="'Package.PackageDiscountAmt'" name="Package_packageDiscountPrice"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-xl-4 position-relative form-group">
+                                <gc-mat-select #packageDiscountCurrency [selected]="item.packageDiscountCurrency"
+                                    value="id" title="name"
+                                    (selectionChange)="onSelection($event,'packageDiscountCurrency')"
+                                    cssClass="form-control" [fControl]="formGroup.controls['PackageDiscountCurrency']"
+                                    [showError]="submitted" [lableinputmask]="'Common.Currency'"
+                                    name="Package_PackageDiscountCurrency" id="Package_PackageDiscountCurrency">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+        <!-- <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mask-date-input id="effectiveStartDate" #dateControlvalidTillDate
+                                [inputvalue]="item.effectiveStartDate"
+                                [fControl]="formGroup.controls['EffectiveStartDate']" [showError]="submitted"
+                                [lableinputmask]="'Package.EffectiveStartDate'"
+                                name="PatientRegistration_effectiveStartDate"
+                                (onDateValueChange)="onSelection($event,'effectiveStartDate')">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                <input checked type="checkbox" id="isTakeHomeMedication" class="custom-control-input"
+                                    [checked]="item.isTakeHomeMedication"
+                                    (change)="item.isTakeHomeMedication = !item.isTakeHomeMedication" /><label
+                                    for="isTakeHomeMedication" class="custom-control-label form-check-label"
+                                    translate>Package.IncludeTakeHome</label>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+        <!-- <div class="form-row">
+                    <a href="javascript: void(0);">
+                        <label translate>Package.TotalLimitsDetails</label>
+                    </a>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-xl-8 position-relative form-group">
+                                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                                    [fControl]="formGroup.controls['ServiceTotalPrice']"
+                                    [fieldText]="'serviceTotalPrice'" [fieldValue]="item.serviceTotalPrice"
+                                    [lableinputmask]="'Package.ServiceTotalAmount'" name="Package_serviceTotalPrice"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-xl-4 position-relative form-group">
+                                <gc-mat-select #serviceTotalCurrency [selected]="item.serviceTotalCurrency" value="id"
+                                    title="name" (selectionChange)="onSelection($event,'serviceTotalCurrency')"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ServiceTotalCurrency']"
+                                    [showError]="submitted" [lableinputmask]="'Common.Currency'"
+                                    name="Package_serviceTotalCurrency" id="Package_serviceTotalCurrency">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-xl-8 position-relative form-group">
+                                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                                    [fControl]="formGroup.controls['DrugTotalPrice']" [fieldText]="'drugTotalPrice'"
+                                    [fieldValue]="item.drugTotalPrice" [lableinputmask]="'Package.DrugTotalAmount'"
+                                    name="Package_drugTotalPrice" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-xl-4 position-relative form-group">
+                                <gc-mat-select #drugTotalCurrency [selected]="item.drugTotalCurrency" value="id"
+                                    title="name" (selectionChange)="onSelection($event,'drugTotalCurrency')"
+                                    cssClass="form-control" [fControl]="formGroup.controls['DrugTotalCurrency']"
+                                    [showError]="submitted" [lableinputmask]="'Common.Currency'"
+                                    name="Package_DrugTotalCurrency" id="Package_PackageType">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-xl-8 position-relative form-group">
+                                <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                                    [fControl]="formGroup.controls['ConsumableTotalPrice']"
+                                    [fieldText]="'consumableTotalPrice'" [fieldValue]="item.consumableTotalPrice"
+                                    [lableinputmask]="'Package.ConsumableTotalAmt'" name="Package_ConsumableTotalPrice"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-xl-4 position-relative form-group">
+                                <gc-mat-select #consumableTotalCurrency [selected]="item.consumableTotalCurrency"
+                                    value="id" title="name"
+                                    (selectionChange)="onSelection($event,'consumableTotalCurrency')"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ConsumableTotalCurrency']"
+                                    [showError]="submitted" [lableinputmask]="'Common.Currency'"
+                                    name="Package_consumableTotalCurrency" id="Package_consumableTotalCurrency">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+        <!-- <div class="form-row">
+                    <a href="javascript: void(0);">
+                        <label translate>Package.NumberOfVisits</label>
+                    </a>
+                </div>
+                <div class="form-row">
+                    <div class="col-xl-2">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                <input checked type="checkbox" id="isNumberVisitType" class="custom-control-input"
+                                    [checked]="item.isNumberVisitType"
+                                    (change)="item.isNumberVisitType = !item.isNumberVisitType" /><label
+                                    for="isNumberVisitType" class="custom-control-label form-check-label"
+                                    translate>Package.NumberofVisitsBaseOnVisitType</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 position-relative form-group">
+                        <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                            [fControl]="formGroup.controls['NumberOfVisit']" [fieldText]="'numberOfVisit'"
+                            [fieldValue]="item.numberOfVisit" [lableinputmask]="'Package.NoOfVisits'"
+                            name="Package_numberOfVisit" [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-xl-2">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                <input checked type="checkbox" id="isOpdVisitType" class="custom-control-input"
+                                    [checked]="item.isOpdVisitType"
+                                    (change)="item.isOpdVisitType = !item.isOpdVisitType" /><label for="isOpdVisitType"
+                                    class="custom-control-label form-check-label" translate>Package.OutPatient</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 position-relative form-group">
+                        <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                            [fControl]="formGroup.controls['NumberOfOpdVisit']" [fieldText]="'NumberOfOpdVisit'"
+                            [fieldValue]="item.numberOfOpdVisit" [lableinputmask]="'Package.NoOfVisits'"
+                            name="Package_NumberOfOpdVisit" [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-xl-2">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                <input checked type="checkbox" id="isIpdVisitType" class="custom-control-input"
+                                    [checked]="item.isIpdVisitType"
+                                    (change)="item.isIpdVisitType = !item.isIpdVisitType" /><label for="isIpdVisitType"
+                                    class="custom-control-label form-check-label" translate>Package.IPDPatient</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 position-relative form-group">
+                        <gc-mat-textbox (onTextValueChange)="onTextValueChange($event)"
+                            [fControl]="formGroup.controls['NumberOfIpdVisit']" [fieldText]="'numberOfIpdVisit'"
+                            [fieldValue]="item.numberOfIpdVisit" [lableinputmask]="'Package.NoOfVisits'"
+                            name="Package_numberOfIpdVisit" [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                </div> -->
+        <!-- <div class="form-row">
+                    <div class="col-xl-2">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                <input checked type="checkbox" id="isSpecificDoctorPackage" class="custom-control-input"
+                                    [checked]="item.isSpecificDoctorPackage"
+                                    (change)="item.isSpecificDoctorPackage = !item.isSpecificDoctorPackage" /><label
+                                    for="isSpecificDoctorPackage" class="custom-control-label form-check-label"
+                                    translate>Package.SpecificDoctorPackage</label>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+        <!-- <div class="form-row">
+                    <div id="DoctorDetail" class="col-md-12 col-sm-12 col-xl-12">
+                        <gc-mat-inline-editable-table #DoctorDetail [createButton]="item.isSpecificDoctorPackage"
+                            (onCreateClick)="additem()">
+                            <gc-mat-inline-editable-table-custom-column column-title="Common.DoctoName" bind="doctorId">
+                                <ng-template let-row="row" let-editMode="editMode">
+                                    <span *ngIf="!editMode">{{getDoctorName(row.doctorId)}} </span>
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.doctorId"
+                                            name="row_doctorId">
+                                            <mat-option *ngFor="let data of doctorData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </div> -->
+      </div>
+    </mat-tab>
+    <mat-tab label="{{ BillingClassDetails }}">
+      <cmn-billing-class (itemDataChange)="BedClassSelection($event)"></cmn-billing-class>
+    </mat-tab>
+    <mat-tab label="{{ IncExcDetails }}" *ngIf="item && item.serviceId">
+      <mat-tab-group class="multiline">
+        <mat-tab label="{{ serviceTabName }}">
+          <cmn-package-service [itemServices]="item.packageServices" [item]="item.serviceGroups">
+          </cmn-package-service>
+        </mat-tab>
+        <mat-tab label="{{ itemTabName }}">
+          <cmn-package-items [itemTypes]="item.itemTypes" [packageItems]="item.packageItems"></cmn-package-items>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-tab>
+    <!--<mat-tab label="{{AuditInfo}}" disabled></mat-tab>-->
+  </mat-tab-group>
+
+  <div class="modal-footer modal-footer-fixed" style="margin-bottom: 25px; width: 94%">
+    <div class="form-row">
+      <div class="col-md-12 align-right">
+        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+          <label translate> Common.Save</label>
+        </button>
+        <button class="btn btn-secondary professional-btn" type="button" (click)="onBackToList()">
+          <label translate> Common.Cancel</label>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

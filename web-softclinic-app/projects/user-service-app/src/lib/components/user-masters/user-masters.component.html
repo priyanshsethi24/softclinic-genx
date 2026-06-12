@@ -1,0 +1,80 @@
+<general-page-title heading="User.Title" [formGroup]="formGroup" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [listName]="tableListName">
+  <gc-text-column column-title="Common.Name" bind="name" orderBy="displayName" [isDefaultColumn]=true [visible]=true
+    serviceName="userserviceurl" controllerRoute="/users/basicinfofiltername"></gc-text-column>
+  <gc-text-column column-title="Common.DisplayName" bind="displayName" orderBy="displayName"
+    serviceName="userserviceurl" controllerRoute="/users/basicinfofilterdisplayname" [isDefaultColumn]=true
+    [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="Common.PhoneNumber" bind="phone" orderBy="phone" [isDefaultColumn]=true [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="User.Email" bind="email" orderBy="email" [isDefaultColumn]=true [visible]=true>
+  </gc-text-column>
+</gc-mat-table>
+<div class="card-body">
+  <ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <label class="modal-title" translate>User.ChangePassword</label>
+      <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <perfect-scrollbar class="h-60">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-6">
+              <div class="position-relative form-group">
+                <label for="password" translate>User.Password</label>
+                <input formControlName="NewPassword" [ngClass]="{'is-invalid': submitted && f.NewPassword.errors}"
+                  placeholder="{{translationService.translate('User.NewPasswordPH')}}" type="password"
+                  class="form-control" id="NewPassword" [(ngModel)]="item.newPassword" name="item_newPassword" />
+                <div *ngIf="submitted && f.NewPassword.errors" class="invalid-feedback">
+                  <div *ngIf="f.NewPassword.errors.required">
+                    <label translate> User.NewPasswordReq</label>
+                  </div>
+                </div>
+                <div *ngIf="formGroup.get('NewPassword').errors?.serverError" class="invalid-feedback">
+                  <label>{{formGroup.get("NewPassword").errors?.serverError}}</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="position-relative form-group">
+                <label for="confPassword" translate>User.ConfirmPassword</label>
+                <input formControlName="ConfirmPassword" [ngClass]="{
+                                'is-invalid': submitted && f.ConfirmPassword.errors
+                              }" type="password" class="form-control" id="confPassword"
+                  placeholder="{{translationService.translate('User.ConfirmPassword')}}" />
+                <div *ngIf="submitted && f.ConfirmPassword.errors" class="invalid-feedback">
+                  <div *ngIf="f.ConfirmPassword.errors?.mustMatch">
+                    <label translate> User.passwordMatch</label>
+                  </div>
+                  <div *ngIf="f.ConfirmPassword.errors.required">
+                    <label translate> User.ConfirmPasswordReq</label>
+                  </div>
+                </div>
+                <div *ngIf="formGroup.get('ConfirmPassword').errors?.serverError" class="invalid-feedback">
+                  <label>{{formGroup.get("ConfirmPassword").errors?.serverError}}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="card-footer">
+          <div class="form-row">
+            <div class="col-md-12 align-right">
+              <button class="btn btn-add  professional-btn mr-2" (click)="changePassword($event)">
+                Change Password
+              </button>
+              <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="cancel()">
+              </gc-general-cancel-button>
+            </div>
+          </div>
+        </div>
+      </perfect-scrollbar>
+    </div>
+  </ng-template>
+</div>

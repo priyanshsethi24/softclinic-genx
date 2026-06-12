@@ -1,0 +1,36 @@
+<general-page-title class="mobile-title-head" heading="ContainerType.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [actionalign]="'center'" [listName]="tableListName">
+    <gc-text-column column-title="ContainerType.Code" isFilterAllowed="true" bind="code" orderBy="code"
+        [isDefaultColumn]=true serviceName="labserviceodataurl" controllerRoute="/containertypes" [visible]=true
+        class="nameMaxWidth" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="ContainerType.Name" isFilterAllowed="true" bind="displayName"
+        serviceName="labserviceodataurl" controllerRoute="/containertypes" orderBy="name" [isDefaultColumn]=true
+        class="nameMaxWidth" [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="ContainerType.Type" isFilterAllowed="true" bind="additiveFixativeType"
+        serviceName="labserviceodataurl" controllerRoute="/additivefixatives" filterFieldName="name"
+        orderBy="additiveFixative" [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="ContainerType.Size" isFilterAllowed="true" bind="size" orderBy="size"
+        [isDefaultColumn]=false [visible]=true [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="ContainerType.Yield" isFilterAllowed="true" bind="yield" orderBy="yield"
+        [isDefaultColumn]=false [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=false
+        [columnWidth]="common.mediumWidth" [visible]=true></gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <app-container-type-detail [id]="containertypeId" (closeModal)="OnModalContentClose()"></app-container-type-detail>
+</ng-template>

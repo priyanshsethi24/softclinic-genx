@@ -1,0 +1,85 @@
+<div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header-tab card-header">
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal"><i
+                class="header-icon lnr-database icon-gradient bg-malibu-beach"> </i>
+            {{widgets.data.headersection.title}}
+        </div>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span *ngIf="widgets.data.userlist==true">Users</span>&nbsp;&nbsp;
+        <ng-select bindLabel="name" bindValue="name" [items]="widgets.data.user" *ngIf="widgets.data.userlist==true">
+            <ng-template ng-label-tmp let-item="item">
+                <img height="15" width="15" class="mr-2 rounded" [src]="item.avatar" />
+                {{item.name}}
+            </ng-template>
+        </ng-select>
+
+        <div *ngIf="widgets.data.widgetmenu==true" class="btn-actions-pane-right text-capitalize actions-icon-btn"
+            ngbDropdown>
+            <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+                <fa-icon [icon]="faTh"></fa-icon>
+            </button>
+            <div ngbDropdownMenu>
+                <div *ngFor='let dl of widgets.data.widgetmenudetail;let i = index'>
+                    <button type="button" tabindex="0" class="dropdown-item">
+                        <i class="dropdown-icon {{dl.icon}}">
+                        </i><span>{{dl.title}}</span>
+                    </button>
+                </div>
+                <div tabindex="-1" class="dropdown-divider"></div>
+                <div class="p-1 text-right">
+                    <button class="mr-2 btn-shadow btn-sm btn btn-link">View Details</button>
+                    <button class="mr-2 btn-shadow btn-sm btn btn-primary">Action</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-area-sm">
+        <perfect-scrollbar [autoPropagation]="true">
+            <div class="chat-wrapper p-1" *ngFor='let dl of widgets.data.datalist;let i = index'>
+                <div class="chat-box-wrapper" *ngIf="dl.style=='chat-box-wrapper'">
+                    <div>
+                        <div class="avatar-icon-wrapper mr-1">
+                            <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                            <div class="avatar-icon avatar-icon-lg rounded">
+                                <img src="{{widgets.data.userimage[dl.name]}}">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="chat m-box">{{dl.content}}
+                        </div>
+                        <small class="opacity-6">
+                            <fa-icon [icon]="faCalendarAlt" class="mr-1"></fa-icon>
+                            {{todayDate | date:'medium'}}
+                        </small>
+                    </div>
+                </div>
+                <div class="float-right" *ngIf="dl.style=='float-right'">
+                    <div class="chat-box-wrapper chat-box-wrapper-right">
+                        <div>
+                            <div class="chat-box">{{dl.content}}
+                            </div>
+                            <small class="opacity-6">
+                                <fa-icon [icon]="faCalendarAlt" class="mr-1"></fa-icon>
+                                {{todayDate | date:'medium'}}
+                            </small>
+                        </div>
+                        <div>
+                            <div class="avatar-icon-wrapper ml-1">
+                                <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg">
+                                </div>
+                                <div class="avatar-icon avatar-icon-lg rounded">
+                                    <img src="{{widgets.data.userimage[dl.name]}}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="card-footer">
+        <input placeholder="Write here and hit enter to send..." type="text" class="form-control-sm form-control">
+    </div>
+</div>

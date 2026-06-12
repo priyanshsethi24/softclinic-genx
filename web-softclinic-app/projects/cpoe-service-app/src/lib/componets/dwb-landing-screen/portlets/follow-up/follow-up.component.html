@@ -1,0 +1,77 @@
+<div class="row">
+    <div class="col-md-12">
+        <button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'"
+            ngbDropdown>
+            <mat-icon>arrow_drop_down</mat-icon></button>
+        <mat-menu #menu="matMenu">
+            <div mat-menu-item *ngFor="let item of sections">
+                <button (click)="onSelectItemClick(item)" id="dropbtn"
+                    style="width: inline-block;border:none">{{item.displayName}}</button>
+            </div>
+        </mat-menu>
+        <form>
+            <div class="main-card mb-3 mt-3 card review-system-search-section">
+                <perfect-scrollbar class="h-328 h-55vh">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [inputType]="'number'"
+                                        [fControl]="formGroup.controls['FollowUpAfter']" [fieldText]="'followUpAfter'"
+                                        [fieldValue]="item.followUpAfter"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'FollowUp.FollowUpAfter'" name="FollowUp_FollowUpAfter"
+                                        [isRequired]="false" [canDisable]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [canDisable]="false" [selected]="item.duration"
+                                        [dataSource]="durationData" value="id" title="name"
+                                        (selectionChange)="onDurationSelection($event)" cssClass="form-control"
+                                        [fControl]="formGroup.controls['Duration']" [isRequired]="false"
+                                        [lableinputmask]="'ProblemDetail.Duration'" name="ProblemDetail_Duration">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <button class="btn btn-secondary" type="button"
+                                        (click)="onScheduleAppointmentClick($event)">
+                                        <label translate>DWB.ScheduleAppointment</label>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textarea [fControl]="formGroup.controls['Details']" [isRequired]="false"
+                                        [fieldText]="'followUpDetail'" [fieldValue]="item.followUpDetail"
+                                        (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'DWB.Advice'"
+                                        name="Common_Details" [maxLength]="1000">
+                                    </gc-mat-textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable === false">
+                <gc-footer-button (saveCloseClick)="save($event)" [formGroup]="formGroup" [saveButtonLbl]=true
+                    [saveCloseLbl]=false [saveCloseButton]=false [saveAddButton]=false (cancelClick)="onCancel(true)"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=true
+                    (saveAndNextClick)="save($event,true)">
+                </gc-footer-button>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable === true">
+                <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                    [saveCloseLbl]="false" (cancelClick)="onCancel(true)" [formGroup]="formGroup"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false>
+                </gc-footer-button>
+            </div>
+        </form>
+    </div>
+</div>
+<psa-appointment-calendar #appointmentCalendar [calendarVisibility]="false" [callBackRequired]="true"
+    [isFollowup]="isFollowup" (childComponentRefresh)="childComponentRefresh($event)">
+</psa-appointment-calendar>

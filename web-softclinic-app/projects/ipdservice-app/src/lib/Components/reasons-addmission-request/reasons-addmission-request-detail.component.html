@@ -1,0 +1,76 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("ReasonsAddmissionRequest.Title")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12" style="margin-top:10px;">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-maskinput [formGroup]="formGroup" serviceName="ipdServiceUrl" [module]="module"
+                                [code]="item.code" [submitted]="submitted" (onCodeValueChange)="onCodeChange($event)"
+                                controllerRoute="/tenantcodeconfiguraton"
+                                [lableinputmask]="'ReasonsAddmissionRequest.Code'" name="Common_Code">
+                            </gc-maskinput>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-select #facilitylist [selected]="item?.facilityId" value="id" title="name"
+                                [lableinputmask]="'Facility.FacilityName'" name="Facility_FacilityName"
+                                (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['facilityid']" [showError]="submitted"
+                                [isRequired]="true">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [CustomErrorValidationMsg]="'ReasonsAddmissionRequest.NameValidation'"
+                                [lableinputmask]="'ReasonsAddmissionRequest.Name'" name="Common_Name"
+                                [isRequired]="true">
+                            </gc-mat-textarea>
+                        </div>
+                        <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                            <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

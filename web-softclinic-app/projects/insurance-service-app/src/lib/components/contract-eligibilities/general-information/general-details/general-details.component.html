@@ -1,0 +1,563 @@
+<form class="form-row" [formGroup]="formGroup">
+    <perfect-scrollbar class="h-60">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="col-md-12 col-sm-12 col-xl-7" style="margin-top: 2%;">
+                        <div class="position-relative form-group">
+                            <label class="form-details" translate for="DebtorGroup">
+                                Insurance.DebtorGroup</label>
+                            <div class="main-card mb-3 card">
+                                <div class="card-body">
+                                    <ng-multiselect-dropdown name="services" id="id" [data]="debtorgroup"
+                                        [settings]="dropdownSettings">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-5">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input id="startDate" #dateControlstartDate
+                                            [fControl]="formGroup.controls['startDate']"
+                                            [lableinputmask]="'Insurance.StartDate'" name="Insurance_startDate"
+                                            [isRequired]="false">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-5" style="margin-left: 12%;">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input id="endDate" #dateControlendDate
+                                            [fControl]="formGroup.controls['endDate']"
+                                            [lableinputmask]="'Insurance.EndDate'" name="Insurance_endDate"
+                                            [isRequired]="false">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="col-md-12 col-sm-12 col-xl-9" style="margin-top: 3%;">
+                        <div class="position-relative form-group">
+                            <label class="form-details" translate for="Facility">
+                                Insurance.Facility</label>
+                            <div class="main-card mb-3 card">
+                                <div class="card-body">
+                                    <ng-multiselect-dropdown name="services" id="id" [data]="facilityList"
+                                        [settings]="dropdownSettings">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-7">
+                        <gc-mat-select class="dropdown" #sponser value="id3" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['visitType']"
+                            [lableinputmask]="'SubMenu.ApplicableVisitTypeMaster'" name="contractOrganisation_VisitType"
+                            [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="col-md-12 col-sm-12 col-xl-7">
+                        <gc-mat-textarea [fControl]="formGroup.controls['identification']"
+                            [lableinputmask]="'Insurance.Identification'" name="insurance_identification"
+                            [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                    <label class="form-details" style="margin-left: 7px;" translate>Insurance.Deductible</label>
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <div class="col-sm-12 col-xl-5">
+                                    <div class="custom-checkbox form-group">
+                                        <input type="checkbox" id="checkitem" checked="true" />
+                                        <label class="form-details" translate>Insurance.Applicable</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8 col-sm-8 col-xl-9">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <label translate>Insurance.ChargePattern</label>
+                                        </div>
+                                        <div class="col-md-8 col-sm-8 col-xl-6">
+                                            <div class="form-row">
+                                                <mat-radio-group #radioGroup="matRadioGroup" name="item_before">
+                                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                                        <mat-radio-button value="ISBEFORE" checked="true">
+                                                            <label translate> Insurance.ApplyBefore </label>
+                                                        </mat-radio-button>
+                                                    </div>
+                                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                                        <mat-radio-button value="ISAFTER">
+                                                            <label translate> Insurance.ApplyAfter </label>
+                                                        </mat-radio-button>
+                                                    </div>
+                                                </mat-radio-group>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <gc-mat-select class="dropdown" value="chargeType" title="displayName"
+                                                cssClass="form-control" [fControl]="formGroup.controls['chargeType']"
+                                                [lableinputmask]="'Insurance.ChargeType'" name="insurance_chargeType"
+                                                [isRequired]="false">
+                                            </gc-mat-select>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <gc-mat-textbox class="form-details"
+                                                [fControl]="formGroup.controls['deductValue']"
+                                                [lableinputmask]="'Insurance.DeductibleValue'"
+                                                name="insurance_deductValue" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="form-row" style="margin-top: 4%; margin-left: 6px;">
+                        <label class="form-details" translate>Insurance.AgeLimits</label>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-row">
+                            <label class="form-lables" translate>Insurance.MinAge</label>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <gc-mat-textbox [fControl]="formGroup.controls['minAge']" name="insurance_maxAge"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select value="id" title="displayName" cssClass="form-control"
+                                        [fControl]="formGroup.controls['minYears']" [lableinputmask]="'Insurance.Years'"
+                                        name="insurance_minYears" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <label class="form-lables" translate>Insurance.MaxAge</label>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <gc-mat-textbox [fControl]="formGroup.controls['maxAge']" name="insurance_maxAge"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select value="id" title="displayName" cssClass="form-control"
+                                        [fControl]="formGroup.controls['maxYears']" [lableinputmask]="'Insurance.Years'"
+                                        name="insurance_maxYears" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <label class="form-lables" translate>Insurance.OperationRoom</label>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12" style="margin-top: 5px;">
+                                    <mat-radio-group #radioGroup="matRadioGroup" name="item_billing">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <mat-radio-button value="ISSURGICAL" [checked]="true">
+                                                <label translate> Insurance.SurgicalBilling </label>
+                                            </mat-radio-button>
+                                            <mat-radio-button style="margin-left: 50px;" value="ISACTUAL">
+                                                <label translate> Insurance.ActualBilling </label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <label class="form-details form-checks" translate>
+                                Insurance.CommonDiscounts</label>
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <div class="form-row" style="margin-top: 15px;">
+                                    <div class="custom-checkbox form-group">
+                                        <input type="checkbox" id="checkdiscount" checked="true" />
+                                        <label class="form-details"
+                                            translate>AccGeneralInformation.DiscountApplicable</label>
+                                    </div>
+                                    <div class="custom-checkbox form-group" style="margin-left: 20px;">
+                                        <input type="checkbox" id="checkpayment" />
+                                        <label class="form-details" translate>Insurance.CoPayment</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <div class="form-row">
+                                    <label class="form-details form-checks" translate>
+                                        Insurance.DefinationType</label>
+                                    <mat-radio-group #radioGroup="matRadioGroup" name="item_charge">
+                                        <mat-radio-button style="margin-left: 5px;" [checked]="true" value="ISVISIT"
+                                            (change)="radioChangeService('ISVISIT')">
+                                            <label translate> Insurance.VisitType </label>
+                                        </mat-radio-button>
+                                        <mat-radio-button style="margin-left: 5px;" value="ISSTANDARD"
+                                            (change)="radioChangeService('ISSTANDARD')">
+                                            <label translate> Insurance.Standard </label>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div class="custom-checkbox form-group">
+                                            <input type="checkbox" id="checkfixcharge" checked="true" />
+                                            <label class="form-details" translate>Insurance.FixCharge</label>
+                                        </div>
+                                        <div class="custom-checkbox form-group">
+                                            <input type="checkbox" id="checkconsultant" checked="false" />
+                                            <label class="form-details" translate>Insurance.Consultant</label>
+                                        </div>
+                                        <div class="custom-checkbox form-group">
+                                            <input type="checkbox" id="checkchage" checked="false" />
+                                            <label class="form-details" translate>Insurance.DailyCharges</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- *ngIf="IsCheckVisitVisibility"  *ngIf="isvisittab" -->
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="form-row">
+                <gc-mat-inline-editable-table #tableComponent [deleteButton]="false" [editButton]="false"
+                    [showActionColumn]="false">
+                    <gc-mat-inline-editable-table-text-column column-title="Visit.VisitType" bind="VisitType">
+                    </gc-mat-inline-editable-table-text-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeTypes" bind="ChargeType">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #ChargeType id="ChargeTypeId" value="ChargeTypeid" title="name"
+                                cssClass="form-control" [fControl]="formGroup.controls['discountCharge']"
+                                name="Insurance_chargeType" [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeValue" bind="ChargeValue">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_chargeValue">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargePatterns"
+                        bind="ChargePattern">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #chargePattern id="chargePatternId" value="chargePatternid" title="name"
+                                cssClass="form-control" [fControl]="formGroup.controls['chargePattern']"
+                                name="Insurance_chargePattern" [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeTypes"
+                        bind="PaymentCharge">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #ChargeType id="chargeTypeId" value="chargeid" title="name"
+                                [fControl]="formGroup.controls['paymentCharge']" name="Insurance_paymentCharge"
+                                [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeValue"
+                        bind="PaymentValue">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_chargeValues">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-12" *ngIf="isstandardtab">
+            <div class="form-row form-lables">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <div class="form-row">
+                                <label class="form-details" translate>Insurance.Discounts</label>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-details form-checks" translate>GoodsReceipt.DiscountType</label>
+                                <mat-radio-group #radioGroup="matRadioGroup" name="item_discount">
+                                    <div class="col-md-12 col-sm-12 col-xl-12">
+                                        <mat-radio-button value="ISBEFORE" class="form-radios">
+                                            <label translate> Billing.Percentage </label>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="ISAFTER" class="form-radios">
+                                            <label translate> CommissionDetail.Amount </label>
+                                        </mat-radio-button>
+                                    </div>
+                                </mat-radio-group>
+                            </div>
+                            <div class="form-row">
+                                <label class="form-details form-lables"
+                                    translate>BillAdjustmentDiscount.DiscountValue</label>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['discValue']"
+                                        name="insurance_discValue" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body form-details">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-6">
+                                        <label class="form-details" translate>Insurance.Co-insurance</label>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <label class="form-details form-checks" translate>Insurance.Co-Charge</label>
+                                    </div>
+                                    <mat-radio-group #radioGroup="matRadioGroup" name="item_Copayment">
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                                <mat-radio-button value="ISBEFORE">
+                                                    <label translate> Insurance.BeforeDiscount </label>
+                                                </mat-radio-button>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <mat-radio-button value="ISAFTER">
+                                                    <label translate> Insurance.AfterDiscount </label>
+                                                </mat-radio-button>
+                                            </div>
+                                        </div>
+                                    </mat-radio-group>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <label class="form-details form-checks" translate>Insurance.Co-Type</label>
+                                    </div>
+                                    <mat-radio-group #radioGroup="matRadioGroup" name="item_Coinsurance">
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                                <mat-radio-button value="ISBEFORE">
+                                                    <label translate> Billing.Percentage </label>
+                                                </mat-radio-button>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <mat-radio-button value="ISAFTER" class="form-radios">
+                                                    <label translate> CommissionDetail.Amount </label>
+                                                </mat-radio-button>
+                                            </div>
+                                        </div>
+                                    </mat-radio-group>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <label class="form-details form-lables" translate>Insurance.Co-Value</label>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['discValue']"
+                                            name="insurance_discValue" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="form-row">
+                <label class="form-details" style="margin-top: 7px;" translate>Insurance.CommonDiscount</label>
+            </div>
+            <div class="form-row form-checks">
+                <div class="custom-checkbox form-group">
+                    <input type="checkbox" id="checkIsItemCharge" checked="true" />
+                    <label class="form-radios" translate>Insurance.IsItemCharge</label>
+                </div>
+            </div>
+            <div class="position-relative form-group">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <label class="form-details " translate>Insurance.ChargePatterns
+                        </label>
+                        <mat-radio-group #radioGroup="matRadioGroup" name="item_cost">
+                            <mat-radio-button value="ISPRICE" [checked]="true" class="form-radios">
+                                <label translate> AccPurchaseSales.SellingPrice </label>
+                            </mat-radio-button>
+                            <mat-radio-button value="ISMRP" class="form-radios">
+                                <label translate>Insurance.MRP </label>
+                            </mat-radio-button>
+                            <mat-radio-button value="ISCOSTPRICE" class="form-radios">
+                                <label translate>Insurance.COSTPRICE </label>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <label class="form-details " translate>Insurance.Add-On
+                        </label>
+                        <mat-form-field appearance="outline" style="width:80px !important; margin-left: 7px;">
+                            <input type="text" style="text-align: center !important;" matInput name="insurance_AddOn">
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="custom-checkbox">
+                    <input type="checkbox" id="checkIsVisitType" />
+                    <label class="form-radios" translate>AccGeneralInformation.DiscountApplicable</label>
+                </div>
+                <div class="custom-checkbox" style="margin-left: 30px;">
+                    <input type="checkbox" id="checkIspayment" />
+                    <label class="form-radios" translate>Insurance.CoPayment</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <label class="form-details form-checks" translate>Insurance.DefinationType
+                </label>
+                <mat-radio-group #radioGroup="matRadioGroup" name="item_wise">
+                    <mat-radio-button value="ISWISE" [checked]="true" class="form-radios">
+                        <label translate> Insurance.VisitType </label>
+                    </mat-radio-button>
+                    <mat-radio-button value="ISCOMMON" class="form-radios">
+                        <label translate>Insurance.Standard </label>
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+            <div class="form-row">
+                <gc-mat-inline-editable-table #discountTableData [deleteButton]="false" [editButton]="false"
+                    [showActionColumn]="false">
+                    <gc-mat-inline-editable-table-text-column column-title="Visit.VisitType" bind="VisitType">
+                    </gc-mat-inline-editable-table-text-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeTypes" bind="ChargeType">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #ChargeType id="ChargeTypeId" value="ChargeTypeid" title="name"
+                                cssClass="form-control" [fControl]="formGroup.controls['discountCharge']"
+                                name="Insurance_chargeTypeid" [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeValue" bind="ChargeValue">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_chargeValueid">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargePatterns"
+                        bind="ChargePattern">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #chargePattern id="chargePatternId" value="chargePatternid" title="name"
+                                cssClass="form-control" [fControl]="formGroup.controls['chargePattern']"
+                                name="Insurance_chargePatternid" [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeTypes"
+                        bind="PaymentCharge">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #ChargeType id="chargeTypeId" value="chargeid" title="name"
+                                [fControl]="formGroup.controls['paymentCharge']" name="Insurance_paymentChargeid"
+                                [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.ChargeValue"
+                        bind="PaymentValue">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_chargeValuesname">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <label class="form-details" style="margin-top: 30px;" translate>Insurance.Minimun</label>
+        </div>
+        <div class="form-row form-checks form-radios">
+            <div class="custom-checkbox">
+                <input type="checkbox" id="checkMin" />
+                <label class="form-radios" translate>Insurance.ApplyMinimun</label>
+            </div>
+        </div>
+        <div class="form-row form-checks form-radios">
+            <div class="custom-checkbox">
+                <input type="checkbox" id="check=Max" />
+                <label class="form-radios" translate>Insurance.ApplyMaximum</label>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <gc-mat-inline-editable-table #maximumtableComponent [deleteButton]="false" [editButton]="false"
+                    [showActionColumn]="false">
+                    <gc-mat-inline-editable-table-text-column column-title="Visit.VisitType" bind="VisitType">
+                    </gc-mat-inline-editable-table-text-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.MinAmt" bind="MinAmount">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_MinAmount">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title=" " bind="MinAmountInr">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #ChargeType id="chargeTypeId" value="chargeid" title="name"
+                                [fControl]="formGroup.controls['minAmountInr']" name="Insurance_MinAmountInr"
+                                [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.MaxAmt" bind="MaxAmount">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:130px !important;">
+                                <input type="text" style="text-align: center !important;" matInput
+                                    name="insurance_MaxAmount">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title=" " bind="MaxAmountInr">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #ChargeType id="chargeTypeId" value="chargeid" title="name"
+                                [fControl]="formGroup.controls['maxAmountInr']" name="Insurance_MaxAmountInr"
+                                [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</form>

@@ -1,0 +1,252 @@
+<!-- <div class="form-row">
+    <div class="col-md-11"></div>
+
+</div> -->
+<div class="row" *ngIf="!isDashboard && !isDoctorDashboard">
+    <div class="col-md-12">
+        <mat-card class="mb-3">
+            <mat-card-content>
+                <form class="needs-validation" novalidate [formGroup]="formGroup">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #hospital cssClass="form-control" [selected]="item.facilityId"
+                                        [fControl]="formGroup.controls['FacilityId']" [isRequired]="false"
+                                        (selectionChange)="selectChangehospital($event)" value="id" title="name"
+                                        [showSelectOption]=false [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                        name="AppointmentOutPatient_hospital">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #departmentlist cssClass="form-control" #departmentIdDDL
+                                        [selected]="item.departmentId" [fControl]="formGroup.controls['Department']"
+                                        (selectionChange)="selectChangeDepartmentId($event)" value="id" title="name"
+                                        [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.departmentId'"
+                                        name="AppointmentOutPatient_departmentId" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #clinclist cssClass="form-control" #clinicIdDDL
+                                        [selected]="item.clinicId" [fControl]="formGroup.controls['Clinic']"
+                                        (selectionChange)="selectChangeclinicId($event)" value="clinicId" title="name"
+                                        [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                                        name="AppointmentOutPatient_clinicId" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group" style="line-height: 0.75;">
+                                        <label class="form-details" translate
+                                            for="User.EmployeeList">AddServices.DoctorName
+                                        </label><span class="required-asterisk">*</span>
+                                        <!--     <gc-mat-select cssClass="form-control" #primaryDDL [selected]="item.doctorId"
+                                [fControl]="formGroup.controls['Primary']"
+                                (selectionChange)="selecprimaryConsultant($event)" [dataSource]="primaryConsultantData"
+                                value="id" title="name" name="primary" [showSelectOption]=true
+                                [lableinputmask]="'AppointmentOutPatient.Dcotor'" name="AppointmentOutPatient_Dcotor"
+                                [isRequired]="false">
+                            </gc-mat-select>
+ -->
+                                        <ng-select formControlName="Primary" #primaryDDL [items]="primaryConsultantData"
+                                            [(ngModel)]="item.doctorId" bindLabel="displayName"
+                                            placeholder="Select Doctor" name="primary" bindValue="id"
+                                            cssClass="form-control" (change)="selecprimaryConsultant($event)"
+                                            [required]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="col-md-12 col-sm-12 col-xl-3 patient-20">
+                                    <div class="position-relative">
+                                        <!--   <label for="patientName" translate>Common.PatientName</label> -->
+                                        <psa-patientinfo-search #patientInfoComponent [item]="patientInfo"
+                                            [IsVisibilitySelectPatient]="true"
+                                            (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                                            [IsVisibilityCRVisit]="true" [HideVisibilityAddPatient]="true" [text]="text"
+                                            [IsDisabledVisitTypeId]="false" [IsDisabledvisitNumberId]="false"
+                                            [canDisable]="false" (ClearData)="clearSelection('clearCard')"
+                                            [IsVisibilityVisit]="false" [IsLoadAppointmentList]="true"
+                                            [consultingdoctorData]="primaryConsultantData"
+                                            [isAppointment]="isAppointment">
+                                        </psa-patientinfo-search>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3 setvalue">
+                                    <gc-mask-date-input [inputvalue]="item.fromdate"
+                                        [fControl]="formGroup.controls['fromdate']"
+                                        (onDateValueChange)="onDateChange($event,'fromdate')"
+                                        [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                                        [isRequired]="false">
+                                    </gc-mask-date-input>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3 setvalue">
+                                    <gc-mask-date-input [inputvalue]="item.todate"
+                                        [fControl]="formGroup.controls['todate']"
+                                        (onDateValueChange)="onDateChange($event,'todate')"
+                                        [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate"
+                                        [isRequired]="false">
+                                    </gc-mask-date-input>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <gc-mat-select #appointmentStatus [selected]="item.appointmentStatus"
+                                        [dataSource]="AppointmentStatus" value="id" title="displayName"
+                                        (selectionChange)="appointmentStatusChangeHandler($event)"
+                                        cssClass="form-control" [fControl]="formGroup.controls['AppointmentStatus']"
+                                        name="Appointmentdetail_AppointmentStatus"
+                                        [lableinputmask]="'Common.AppointmentStatus'" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <!-- <div class="col-md-12 col-sm-12 col-xl-9"> </div> -->
+                                <!-- <div class="col-md-12 col-sm-12 col-xl-1 addbtn">
+                            <general-page-title class="mobile-title-head addbtn"
+                                heading="!isDashboard?AppointmentList.Title:AppointmentList.Today"
+                                [createButton]="!isDashboard && !isDoctorDashboard"
+                                [exportButton]="isDashboard && !isDoctorDashboard" (onExportClick)="ExportCSV($event)"
+                                (onCreateClick)="create()">
+                            </general-page-title>&nbsp;
+                        </div> -->
+                                <div class="col-12 d-flex flex-wrap justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap gap-2 mb-2">
+                                        <button class="btn btn-add professional-btn btn-sm mr-1"
+                                            (click)="searchAdmission(item)">
+                                            <mat-icon class="btn-icon">search</mat-icon>
+                                            <span translate> Common.Search</span>
+                                        </button>
+                                        <button class="btn btn-add professional-btn btn-sm mr-1" (click)="close()">
+                                            <mat-icon class="btn-icon">clear</mat-icon>
+                                            <span translate> Common.Close</span>
+                                        </button>
+                                        <button type="button" *ngIf="!isDashboard && !isDoctorDashboard"
+                                            class="btn btn-add professional-btn btn-sm" (click)="create()">
+                                            <mat-icon class="btn-icon">add</mat-icon>
+                                            <span class="font-weight-bold" translate>Common.AddNew</span>
+                                        </button>
+                                        <general-page-title
+                                            heading="!isDashboard?AppointmentList.Title:AppointmentList.Today"
+                                            [createButton]="false" [exportButton]="!isDashboard && !isDoctorDashboard"
+                                            (onExportClick)="ExportCSV($event)" (onCreateClick)="create()">
+                                        </general-page-title>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- </div> -->
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div id="generalcontent">
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)"
+        [actionColumnsList]="isDoctorDashboard ? doctorDashboardActionColumns :appointmentActionColumns"
+        [showActionFilter]="!isDashboard && !isDoctorDashboard" [showActionColumn]="true" [showPagination]="true"
+        [actionalign]="'right'" (onMenuClick)="onMenuClick($event)" [listName]="tableListName">
+        <!-- 
+    <gc-text-column column-title="AppointmentList.appointmentDate" bind="appointmentDate" orderBy="appointmentDate"
+        isFilterAllowed="false" [isDefaultColumn]="false" [visible]="!isDashboard" [columnWidth]="commonmethod.maxWidth">
+    </gc-text-column>-->
+        <gc-text-column column-title="AppointmentList.appointmentDate" bind="appointmentDate" orderBy="appointmentDate"
+            isFilterAllowed="false" [isDefaultColumn]="false" [columnWidth]="commonmethod.nameWidth"
+            [visible]="!isDashboard">
+        </gc-text-column>
+        <gc-text-column column-title="DoctorScreen.Token" bind="tokenNumber" isFilterAllowed="false"
+            [isDefaultColumn]="true" [visible]="isDoctorDashboard" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.Time" bind="startTime" orderBy="startTime" isFilterAllowed="false"
+            [isDefaultColumn]="false" [visible]="isDashboard" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.patientName" bind="name" isFilterAllowed="true"
+            [isDefaultColumn]="true" [visible]="true" serviceName="patientserviceurl" filterFieldName="name"
+            [columnWidth]="commonmethod.nameWidth" controllerRoute="/patientregistration/getencpatientlist">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.Age" bind="age" isFilterAllowed="false" [isDefaultColumn]="false"
+            [visible]="true" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="AppointmentList.Gender" bind="gender" isFilterAllowed="false"
+            [isDefaultColumn]="false" [visible]="true" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="AppointmentList.doctorName" bind="doctorId" isFilterAllowed="true"
+            [isDefaultColumn]="true" [visible]="column" serviceName="hrserviceodataurl" filterFieldName="displayName"
+            controllerRoute="/employeemasters" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.billingStatus" bind="billingStatus" [isDefaultColumn]=true
+            [visible]=true [columnWidth]="commonmethod.width">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.CRNO" bind="crNumber" isFilterAllowed="true"
+            [isDefaultColumn]=true [visible]=true serviceName="patientserviceodataurl"
+            controllerRoute="/patientregistrations" filterFieldName="code" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="appointmentStatusDisplay" orderBy="appointmentStatus"
+            isFilterAllowed="true" [isDefaultColumn]="true" [visible]="column" [columnWidth]="commonmethod.maxWidth"
+            serviceName="cpoeServiceUrl" controllerRoute="/general/enumsbytype/AppointmentStatus">
+        </gc-text-column>
+        <gc-text-column column-title="Service.ServiceName" bind="serviceName" isFilterAllowed="true"
+            [isDefaultColumn]="true" [visible]="column" [columnWidth]="commonmethod.maxWidth"
+            serviceName="commonServiceUrl" controllerRoute="/services/getConsultationService" isFilterAllowed="true"
+            filterFieldName="displayName">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.Mo" bind="mobileNo" [isDefaultColumn]=true [visible]=true
+            [columnWidth]="commonmethod.width" isFilterAllowed="true" filterFieldName="mobileNo"
+            serviceName="patientserviceurl" controllerRoute="/patientregistration/getpatientcodename">
+        </gc-text-column>
+        <gc-text-column column-title="Common.City" bind="cityName" isFilterAllowed="true"
+            [visible]="isVisibleColumn && column" [isDefaultColumn]="true" [visible]="true" filterFieldName="name"
+            [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.Code" bind="code" orderBy="code" isFilterAllowed="true"
+            [isDefaultColumn]="false" [visible]="isVisibleColumn" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="AppointmentMetaData.ReferredBy" bind="referedBy" isFilterAllowed="false"
+            [isDefaultColumn]="false" [visible]="true" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Receiptlist.VisitType" bind="visitType2" isFilterAllowed="false"
+            [isDefaultColumn]="false" [visible]="true" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Appointmentdetail.PatientTracking" bind="patientTrackingDisplay"
+            orderBy="patientTrackingName" [isDefaultColumn]="true" [visible]="true" filterFieldName="name"
+            [columnWidth]="commonmethod.maxWidth" isFilterAllowed="true" serviceName="cpoeserviceodataurl"
+            controllerRoute="/patienttracking">
+        </gc-text-column>
+        <gc-text-column column-title="AppointmentList.PatientIdentification" bind="patientIdentification"
+            orderBy="patientIndentification" isFilterAllowed="true" [isDefaultColumn]="true" [visible]="isVisibleColumn"
+            [columnWidth]="commonmethod.nameWidth" serviceName="patientserviceurl"
+            controllerRoute="/patientregistration/getpatientcodename">
+        </gc-text-column>
+        <!-- <gc-text-column column-title="AppointmentList.PatientType" bind="patientTypee" isFilterAllowed="false"
+    [isDefaultColumn]=isVisibleColumn [visible]=isVisibleColumn [columnWidth]="commonmethod.maxWidth">
+</gc-text-column> -->
+        <gc-text-column column-title="AppointmentList.FileNo" bind="fileNo" orderBy="fileNo" isFilterAllowed="true"
+            [isDefaultColumn]="true" [visible]="isVisibleColumn" [columnWidth]="commonmethod.nameWidth"
+            serviceName="patientserviceurl" controllerRoute="/patientregistration/getpatientcodename">
+        </gc-text-column>
+        <gc-text-column column-title="PatientInsurance.OrganizationName" bind="organisationName" isFilterAllowed="false"
+            [isDefaultColumn]="false" [columnWidth]="commonmethod.nameWidth">
+        </gc-text-column>
+
+    </gc-mat-table>
+    <psa-appointment-calendar #appointmentCalendar [calendarVisibility]="false" [callBackRequired]="true"
+        [isAppointmentList]="true" (childComponentRefresh)="ChildComponentRefresh()" [textString]="textString"
+        [searchModal]="item">
+    </psa-appointment-calendar>
+</div>
+<div class="hide">
+    <cpoe-patient-order-print #patientOrderPrint [medicationDataVisibility]="true" [consumableDataVisibility]="false"
+        [laboratoryDataVisibility]="false">
+    </cpoe-patient-order-print>
+</div>
+<gc-printpreview id="printviewdatacontent" #printviewdatacontent *ngIf="contentdata" [ToUserMail]="ToUserMail"
+    [fileNameOfPdf]="fileNameOfPdf" [footerImage]='footerImage' [content]="contentdata" [header]="htmlHeaderData">
+</gc-printpreview>

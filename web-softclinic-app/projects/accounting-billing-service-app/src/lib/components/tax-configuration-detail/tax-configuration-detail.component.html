@@ -1,0 +1,261 @@
+<general-page-title class="mobile-title-head" heading="TaxConfiguration.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="accountingserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="facility" translate>CurrencyConversationRate.FacilityName</label> -->
+                                <!-- <select autofocus class="form-control" id="facility" formControlName="FacilityId"
+                                    (ngModelChange)="getFacilityName($event)" [ngClass]="{
+                            'is-invalid': submitted && f.FacilityId.errors
+                          }" [(ngModel)]="item.facilityId" name="item_facilityId">
+                                    <option *ngFor="let data of facilityData" [ngValue]="data.id">
+                                        {{ data.displayName }}</option>
+                                </select> -->
+                                <gc-mat-select #facility [dataSource]="facilityData"
+                                    value="id" title="displayName" cssClass="form-control"
+                                    [fControl]="formGroup.controls['FacilityId']"
+                                    (selectionChange)="getFacilityName($event)"
+                                    [lableinputmask]="'CurrencyConversationRate.FacilityName'" name="item_facilityId"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && f.FacilityId.errors" class="invalid-feedback">
+                                    <div *ngIf="f.FacilityId.errors.required">
+                                        <label translate> CurrencyConversationRate.FacilityIdReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('FacilityId').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("FacilityId").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="fromDate" translate>TaxConfiguration.FromDate</label> -->
+                                <!-- <input formControlName="FromDate" type="date" class="form-control" id="fromDate"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.FromDate.errors
+                  }" [ngModel]="item.fromDate| date:'yyyy-MM-dd'" [(ngModel)]="item.fromDate"name="item_fromDate" /> -->
+
+
+                                <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+                                    [fControl]="formGroup.controls['FromDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'FromDate')"
+                                    [lableinputmask]="'TaxConfiguration.FromDate'" name="TaxConfiguration_FromDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+
+                                <!-- <div *ngIf="submitted && formGroup.controls['FromDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['FromDate'].errors.required">
+                                        <label translate>Common.DateReq</label>
+                                    </div>
+                                    <div *ngIf="formGroup.controls['FromDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div> -->
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="fromTime" translate>TaxConfiguration.FromTime</label>
+                                <input formControlName="FromTime" type="time" class="form-control" id="fromTime"
+                                    [ngClass]="{
+                      'is-invalid': submitted && f.FromTime.errors
+                    }" [(ngModel)]="item.fromTime"name="item_fromTime" />
+                                <div *ngIf="submitted && f.FromTime.errors" class="invalid-feedback">
+                                    <div *ngIf="f.FromTime.errors.required">
+                                        <label translate> TaxConfiguration.FromTimeReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('FromTime').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("FromTime").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-time [fControl]="formGroup.controls['FromTime']" [fieldText]="'fromTime'"
+                                    [fieldValue]="item.fromTime" (onTimeValueChange)="onTimeValueChange($event)"
+                                    [lableinputmask]="'TaxConfiguration.FromTime'" name="TaxConfiguration_FromTime"
+                                    [isRequired]="true">
+                                </gc-mat-time>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="toDate" translate>TaxConfiguration.ToDate</label> -->
+                                <!-- <input formControlName="ToDate" type="date" class="form-control" id="toDate" [ngClass]="{
+                    'is-invalid': submitted && f.ToDate.errors
+                  }" [ngModel]="item.toDate| date:'yyyy-MM-dd'" [(ngModel)]="item.toDate"name="item_toDate" /> -->
+                                <gc-mask-date-input #dateControltoDate [inputvalue]="item.toDate"
+                                    [fControl]="formGroup.controls['ToDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'ToDate')"
+                                    [lableinputmask]="'TaxConfiguration.ToDate'" name="TaxConfiguration_ToDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+
+                                <!-- <div *ngIf="submitted && formGroup.controls['ToDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['ToDate'].errors.required">
+                                        <label translate>Common.DateReq</label>
+                                    </div>
+                                    <div *ngIf="formGroup.controls['ToDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div> -->
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="toTime" translate>TaxConfiguration.ToTime</label>
+                                <input formControlName="ToTime" type="time" class="form-control" id="toTime" [ngClass]="{
+                      'is-invalid': submitted && f.ToTime.errors
+                    }" [(ngModel)]="item.toTime"name="item_toTime" />
+                                <div *ngIf="submitted && f.ToTime.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ToTime.errors.required">
+                                        <label translate> TaxConfiguration.ToTimeReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ToTime').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ToTime").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-time [fControl]="formGroup.controls['ToTime']" [fieldText]="'toTime'"
+                                    [fieldValue]="item.toTime" (onTimeValueChange)="onTimeValueChange($event)"
+                                    [lableinputmask]="'TaxConfiguration.ToTime'" name="TaxConfiguration_ToTime"
+                                    [isRequired]="true">
+                                </gc-mat-time>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="form-row" *ngIf="uITaxModel && uITaxModel.visitTypeTaxConfiguration">
+                    <div class="col-sm-12 col-lg-12">
+                        <div class="card-hover-shadow-2x mb-3 card pt-1 table-responsive configuration-table">
+                            <table class="mb-0 table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="3"></th>
+                                        <ng-container *ngFor="let configType of taxConfigurationType">
+                                            <th colspan="3">{{configType}}</th>
+                                        </ng-container>
+                                    </tr>
+                                    <tr>
+                                        <th colspan="2"> <label translate>TaxConfiguration.VisitType</label></th>
+                                        <th> <label translate>TaxConfiguration.TaxComponents</label></th>
+                                        <th> <label translate>TaxConfiguration.Applicables</label></th>
+                                        <th><label translate>TaxConfiguration.StandardTaxValue </label></th>
+                                        <th> <label translate>TaxConfiguration.Exception</label></th>
+                                        <th><label translate>TaxConfiguration.Applicables</label></th>
+                                        <th><label translate>TaxConfiguration.StandardTaxValue</label></th>
+                                        <th> <label translate>TaxConfiguration.ExceptionH</label></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container
+                                        *ngFor="let visit of uITaxModel.visitTypeTaxConfiguration;let j = index">
+                                        <tr *ngIf="visit.taxComponents">
+                                            <td colspan="2" [attr.rowspan]="visit.taxComponents.length+1" scope="row">
+                                                {{visit.visitType}}</td>
+                                        </tr>
+                                        <ng-container *ngFor="let taxData of visit.taxComponents;let i = index">
+                                            <tr>
+                                                <td>
+                                                    {{taxData.taxName}}
+                                                </td>
+                                                <ng-container
+                                                    *ngFor="let taxDataDetail of taxData.TaxConfigurationDetail;let i = index">
+                                                    <td>
+                                                        <input type="checkbox" id="applicable-{{j}}_{{i}}"
+                                                            (change)="onApplicableChange(taxDataDetail)"
+                                                            [checked]="taxDataDetail.applicable" />
+                                                    </td>
+                                                    <td>
+                                                        <input type="number" id="standardTaxValue_{{j}}_{{i}}"
+                                                            [(ngModel)]="taxDataDetail.standardTaxValue"
+                                                            name="taxDataDetail_standardTaxValue"
+                                                            placeholder="{{translationService.translate('TaxConfiguration.Tax')}}" />
+                                                    </td>
+                                                    <td>
+                                                        <div
+                                                            *ngIf="taxDataDetail.taxParentId=='00000000-0000-0000-0000-000000000000'">
+                                                            <input type="checkbox"
+                                                                (change)="onConfigureChange(taxDataDetail)"
+                                                                [checked]="taxDataDetail.isexception" />
+                                                            <button class="btn btn-add  professional-btn mr-2"
+                                                                [disabled]="!taxDataDetail.isexception" type="button"
+                                                                (click)="openContact(content,taxDataDetail)">
+                                                                <label translate> Common.Configure</label>
+                                                            </button>
+                                                            <!--  -->
+                                                        </div>
+                                                    </td>
+                                                </ng-container>
+                                            </tr>
+                                        </ng-container>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="card-body">
+                        <ng-template #content let-c="close" let-d="dismiss">
+                            <div class="modal-header">
+                                <label class="modal-title" translate>TaxConfiguration.Exception</label>
+                                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <perfect-scrollbar class="h-60">
+                                    <acc-exception-tax-configuration [Id]="Id"
+                                        [taxConfigurationDetailExceptions]="taxConfigurationDetailExceptions">
+                                    </acc-exception-tax-configuration>
+                                </perfect-scrollbar>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12 align-right mb-3">
+                            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                (onCancelSelect)="onBackClick()">
+                            </gc-general-cancel-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

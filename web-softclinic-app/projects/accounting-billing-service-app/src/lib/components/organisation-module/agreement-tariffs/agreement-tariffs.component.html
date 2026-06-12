@@ -1,0 +1,351 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="card-body p-0">
+        <ng-template #contractcontent let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>Insurance.MappingContractServiceCodes</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="position-unset">
+                    <!-- <gc-patien-list [HideVisibilityAddPatient]="HideVisibilityAddPatient"
+                        (onPatientSelect)="onPatientDetailSelect($event)" (onCancle)="onCancel()">
+                    </gc-patien-list> -->
+                    <acc-service-code-mapping (onCancelClick)="onCancel($event)"></acc-service-code-mapping>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+        <!-- <ng-template #modalContent let-close="close">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label translate>Appointmentdetail.AddNewPatient</label>
+                </h5>
+                <button type="button" class="close" (click)="modalClose('appointmentsection','cancel')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-60">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <psa-patientregistrations-detail [IsPatientModal]=true
+                                (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                                (CallBackOnCancel)="CallBackOnCancel($event)">
+                            </psa-patientregistrations-detail>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </ng-template> -->
+    </div>
+    <div class="form-row">
+        <label class="form-details"> Organisation (or) Debtor Specific Tariffs/Rate Plans derived from :
+        </label>
+        <mat-radio-group #radioGroup="matRadioGroup" name="tariffItem_orgTariffType"
+            [(ngModel)]="tariffItem.orgTariffType" [ngModelOptions]="{ standalone: true }">
+            <mat-radio-button value="Facility" [checked]=" tariffItem.orgTariffType == 'Facility' "
+                (change)="radioChange('Facility')" [disabled]="true">
+                <label class="form-details" translate> AgreementTariff.Organisation </label>
+            </mat-radio-button>
+            <mat-radio-button value="Organisation" [checked]=" tariffItem.orgTariffType == 'Organisation' "
+                style="padding-left: 5px;" (change)="radioChange('Organisation')">
+                <label class="form-details" translate> AgreementTariff.Details </label>
+            </mat-radio-button>
+        </mat-radio-group>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="checkfacility" [disabled]="tariffItem.orgTariffType == 'Organisation'"
+                        [checked]="tariffItem.fcltyStdTariffRevisionFlag"
+                        (change)="onCheckboxValueChange(tariffItem, 'facilityStdTariffs')" />
+                    <label class="form-details" translate>AgreementTariff.FacilityStarndard</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group form-names" style="width:300px !important;">
+                    <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['Tariffs']" [lableinputmask]="'AgreementTariff.HeaderName'"
+                        [selected]="tariffItem.serviceTariffHeaderId" [dataSource]="tariffHeader"
+                        (selectionChange)="onSelectionChange($event, 'tariffHeader')" name="AgreementTariff_details"
+                        [isRequired]="tariffItem.fcltyStdTariffRevisionFlag">
+                    </gc-mat-select>
+                </div>
+                <div class="form-row">
+                    <label class="form-details">Standard Modification Patterns: </label>
+                    <mat-radio-group #radioGroup="matRadioGroup" name="item_standard"
+                        [(ngModel)]="tariffItem.stdTariffModificationPattern"
+                        [disabled]="tariffItem.orgTariffType == 'Organisation' ">
+                        <mat-radio-button value="Discount"
+                            [checked]="tariffItem.stdTariffModificationPattern == 'Discount'"
+                            (change)="radioChange('Discount')">
+                            <label class="form-details" translate> AgreementTariff.Discount </label>
+                        </mat-radio-button>
+                        <mat-radio-button value="AddOn" (change)="radioChange('AddOn')"
+                            [checked]="tariffItem.stdTariffModificationPattern == 'AddOn'">
+                            <label class="form-details" translate> AgreementTariff.Add </label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <label class="form-details">Standard Modification Value:</label>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['Percentage']"
+                            [lableinputmask]="'AgreementTariff.Percentage'" name="AgreementTariff_details"
+                            [isRequired]="tariffItem.orgTariffType == 'Facility'" [dataSource]="modificationType"
+                            [selected]="tariffItem.stdTariffModificationType"
+                            (selectionChange)="onSelectionChange($event, 'modType')">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-textbox [fControl]="formGroup.controls['Value']" [inputType]="'number'"
+                            [lableinputmask]="'AgreementTariff.Value'" name="AgreementTariff_Value"
+                            [isRequired]="tariffItem.orgTariffType == 'Facility'"
+                            [fieldText]="'stdTariffModificationValue'"
+                            [fieldValue]="tariffItem.stdTariffModificationValue"
+                            (onTextValueChange)="onTextValueChange($event)">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['RatePlan']" [lableinputmask]="'AgreementTariff.Rate-Plan'"
+                    name="AgreementTariff_rate" [isRequired]="tariffItem.orgTariffType == 'Organisation'"
+                    [selected]="tariffItem.organisationRatePlanId" [dataSource]="orgRatePlan"
+                    (selectionChange)="onSelectionChange($event, 'orgRatePlan')">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <label class="form-details">Approval Limit Validation On :
+        </label>
+        <mat-radio-group #radioGroup="matRadioGroup" name="item_amount" [(ngModel)]="tariffItem.approvalLimitValidOn"
+            [ngModelOptions]="{ standalone: true }">
+            <mat-radio-button value="Gross Amount" (change)="radioChange('Gross Amount')"
+                [checked]="tariffItem.approvalLimitValidOn == 'Gross Amount'">
+                <label class="form-details" translate> AgreementTariff.Gross </label>
+            </mat-radio-button>
+            <mat-radio-button value="Net Amount" (change)="radioChange('Net Amount')"
+                [checked]="tariffItem.approvalLimitValidOn == 'Net Amount'">
+                <label class="form-details" translate> AgreementTariff.Net </label>
+            </mat-radio-button>
+        </mat-radio-group>
+    </div>
+    <div class="form-row">
+        <label class="form-details">Payment reimbursement On :
+        </label>
+        <mat-radio-group #radioGroup="matRadioGroup" name="item_payment" [(ngModel)]="tariffItem.paymentReimburseOn">
+            <mat-radio-button value="Invoice" [checked]="true" (change)="radioChange('Invoice')"
+                [checked]="tariffItem.paymentReimburseOn == 'Invoice'">
+                <label class="form-details" translate> AgreementTariff.Invoice </label>
+            </mat-radio-button>
+            <mat-radio-button value="Statement" (change)="radioChange('Statement')"
+                [checked]="tariffItem.paymentReimburseOn == 'Statement'">
+                <label class="form-details" translate> AgreementTariff.Statement </label>
+            </mat-radio-button>
+        </mat-radio-group>
+    </div>
+    <hr>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="checkitem" (change)="onCheckboxValueChange(tariffItem, 'items')"
+                        [checked]="tariffItem.itemDispenceApplicableFlag" />
+                    <label class="form-details" translate>AgreementTariff.Items</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-9">
+            <label class="form-details">Charge Pattern On :
+            </label>
+            <mat-radio-group #radioGroup="matRadioGroup" name="item_charge" [(ngModel)]="tariffItem.itemDispenceFlag"
+                [disabled]="!tariffItem.itemDispenceApplicableFlag">
+                <mat-radio-button value="Selling Price" (change)="radioChange('Selling Price')"
+                    [checked]="tariffItem.itemDispenceFlag == 'Selling Price' ">
+                    <label class="form-details" translate> AgreementTariff.Selling </label>
+                </mat-radio-button>
+                <mat-radio-button value="MRP" (change)="radioChange('MRP')"
+                    [checked]="tariffItem.itemDispenceFlag == 'MRP' ">
+                    <label class="form-details" translate> AgreementTariff.MRP </label>
+                </mat-radio-button>
+                <mat-radio-button value="Cost Price" (change)="radioChange('Cost Price')"
+                    [checked]="tariffItem.itemDispenceFlag == 'Cost Price' ">
+                    <label class="form-details" translate> AgreementTariff.CostPrice </label>
+                </mat-radio-button>
+            </mat-radio-group>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mat-textbox class="form-details" [fControl]="formGroup.controls['AddOn']"
+                    [lableinputmask]="'AgreementTariff.AddOnPercentage'" name="AgreementTariff_AddOn"
+                    [inputType]="'number'"
+                    [canDisable]="!tariffItem.itemDispenceApplicableFlag || tariffItem.itemDispenceFlag !== 'Cost Price' "
+                    [isRequired]="false" [fieldText]="'itemDispenceAddOnPrcnt'"
+                    [fieldValue]="tariffItem.itemDispenceAddOnPrcnt" (onTextValueChange)="onTextValueChange($event)">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button type="button" style="margin-left: 30%;"
+                class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2" (click)="viewServiceTariffs()"
+                [disabled]="true">
+                <label translate>AgreementTariff.ViewService</label></button>
+            &nbsp; &nbsp;
+            <button type="button" class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2"
+                (click)="viewRatePlan()" [disabled]="true">
+                <label translate>AgreementTariff.ViewPlan</label>
+            </button>
+        </div>
+    </div>
+    <hr>
+    <div class="form-row">
+        <div class="col-md-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['VisitType']" [lableinputmask]="'AgreementTariff.VisitType'"
+                    name="AgreementTariff_visit" [isRequired]="true" [selected]="tariffItem.applicableVisitTypes"
+                    [dataSource]="applicableVisitType" (selectionChange)="onSelectionChange($event, 'appVisitType')">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['Format']" [lableinputmask]="'AgreementTariff.Format'"
+                    name="AgreementTariff_format" [isRequired]="false" [selected]="tariffItem.preAuthSubmissionFormat"
+                    [dataSource]="preauthSubmissionFormat"
+                    (selectionChange)="onSelectionChange($event, 'preAuthFormat')">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['ClaimFormat']" [lableinputmask]="'AgreementTariff.ClaimFormat'"
+                    name="AgreementTariff_claimformat" [isRequired]="false"
+                    [selected]="tariffItem.claimSubmissionFormat" [dataSource]="claimSubmissionFormat"
+                    (selectionChange)="onSelectionChange($event, 'claimFormat')">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="checkrequired" (change)="onCheckboxValueChange(tariffItem, 'preAuth')"
+                        [checked]="tariffItem.preAuthRequired" />
+                    <label class="form-details" translate>AgreementTariff.Authorization</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #AgreementTariff value="id" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['Preauthorization']"
+                    [lableinputmask]="'AgreementTariff.PreAuthorization'" name="AgreementTariff_preauthorization"
+                    [isRequired]="false" [selected]="tariffItem.preAuthApplicableVisits"
+                    [dataSource]="applicableVisitType"
+                    (selectionChange)="onSelectionChange($event, 'preAuthVisitType')">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-header">
+        <div class="modal-title">
+            <label class="title">Coding Format For Claims</label>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <table width="100%" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Claim Template Entries</th>
+                    <th>Coding Format/Namesapce</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="width: 10px;">
+                    <td class="col-md-12 col-sm-12 col-xl-6">Diagnoses</td>
+                    <td class="col-md-12 col-sm-12 col-xl-6" style="padding-right: 100px;">
+                        <gc-mat-select class="dropdown" #AgreementTariff value="id1" title="displayName"
+                            cssClass="form-control" [fControl]="formGroup.controls['checkDaignosis']"
+                            [lableinputmask]="' '" name="AgreementTariff_checkDaignosis" [isRequired]="false"
+                            [canDisable]="true">
+                        </gc-mat-select>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify;">Services</td>
+                    <td style="padding-right: 100px;">
+                        <gc-mat-select class="dropdown" #AgreementTariff value="id1" title="displayName"
+                            cssClass="form-control" [fControl]="formGroup.controls['checkServices']"
+                            [lableinputmask]="' '" name="AgreementTariff_checkServices" [isRequired]="false"
+                            [canDisable]="true">
+                        </gc-mat-select>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify;">Items(Drugs/IV Fluids/Consumables)</td>
+                    <td style="padding-right: 100px;">
+                        <gc-mat-select class="dropdown" #AgreementTariff value="id1" title="displayName"
+                            cssClass="form-control" [fControl]="formGroup.controls['checkItems']" [lableinputmask]="' '"
+                            name="AgreementTariff_checkItems" [isRequired]="false" [canDisable]="true">
+                        </gc-mat-select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12">
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2" style="margin-left: 30%;"
+                (click)="contractMapping(contractcontent)" [disabled]="contractMap">
+                <label translate> AgreementTariff.Contract</label>
+            </button> &nbsp;
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2" [disabled]="true">
+                <label translate> AgreementTariff.Import</label>
+            </button>
+        </div>
+    </div>
+    <!-- <div class="form-row">
+        <div class="col-md-12">
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2" style="margin-left: 80%;">
+                <label translate> Common.Save</label>
+            </button> &nbsp;
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-primary mb-2">
+                <label translate> Common.Cancel</label>
+            </button> &nbsp;
+            <button class="btn-shadow d-inline-flex align-items-center btn btn-secondary mb-2" (click)="close()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div> -->
+</form>

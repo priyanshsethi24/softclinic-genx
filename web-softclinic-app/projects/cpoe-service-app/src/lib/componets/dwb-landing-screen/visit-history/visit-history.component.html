@@ -1,0 +1,373 @@
+<perfect-scrollbar class="h-calc-66 pt-table">
+    <div class="col-md-6 align-items-end" style="width:0px; height: 20px;float: right">
+        <button aria-haspopup="true" style="z-index: auto;" class="btn btn-link p-0 float-right prient-butoon"
+            ngbdropdowntoggle="" type="button" (click)="showColumnPatientSnapshotSelection()" aria-expanded="false">
+            <span>
+                <div class="icon-wrapper-alt rounded-circle">
+                    <label translate> DWB.PrintTemplate</label>
+                    <i class="pe-7s-settings" style="font-size: 1.0rem !important;padding-left: 5px;"></i>
+                </div>
+            </span></button>
+        <div style="width: 0px; visibility: hidden; float: right;">
+            <mat-form-field style="width: 25px !important;">
+                <mat-select #ddlSelectSnapshotColumns multiple [(ngModel)]="SelectSnapshotColumns">
+                    <mat-option *ngFor="let itemSnapshot of _columnsSnapshot" [value]="itemSnapshot"
+                        [disabled]="itemSnapshot.isDefaultColumn">
+                        {{itemSnapshot.columnTitle}}
+                    </mat-option>
+
+                    <div style="margin-bottom: 5px;">
+                        <button style="margin-left: 10px;" type="button" (click)="onApplySnapshotBtn()"
+                            class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+                            <label translate> Common.Apply</label>
+                        </button>
+                        <button style="margin-left: 10px;visibility: hidden;" type="button"
+                            (click)="onClearSnapshotColumn()"
+                            class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+                            <label translate> Common.Reset</label>
+                        </button>
+                    </div>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </div>
+    <table *ngIf="visitHistory.length > 0" width="100%" border="0" align="center" cellpadding="0" cellspacing="0"
+        style="padding-bottom: 10px;">
+        <tr>
+            <td height=' 10' align='center' valign='middle' class='main_tx_HF'
+                style=' border-bottom:transparent  !important; border-top: transparent !important; text-decoration: underline;'>
+                <strong style='font-weight:bold;font-size: 20px;'>
+                    <label style="margin-top: 10px;" translate>DWB.VisitHistory</label></strong>
+            </td>
+        </tr>
+
+        <table *ngFor="let allData of visitHistory;let i=index" width="70%">
+            <table style=" padding-bottom: 10px;">
+                <tr style='font-weight:bold;font-size: 15px; width:150px;color: mediumblue;'>
+                    {{allData.visitDateTime}}</tr>
+            </table>
+            <table *ngIf="vitalSnapshot && allData.portlet.vitalData.length>0" width="100%" border="0" align="center"
+                cellpadding="0" cellspacing="0">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Vitals</label>
+                            :</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="middle" style="border: transparent !important; ">
+                        <table width="100%" border="0" align="center" cellpadding="3" cellspacing="0"
+                            style="padding-bottom: 10px;">
+                            <tr *ngFor='let vitallColumn of allData.portlet.vitalData'>
+                                <td *ngIf="vitallColumn.vitalValue" align="left" class="main_tx_HF"
+                                    style="border: transparent;" valign="middle" width="50%">
+                                    <!-- <p class="VitalValue"> <b style="font-size: 14px;">{{vitallColumn.vitalName}}:</b>
+                                    <span style="font-size: 14px;">
+                                        {{vitallColumn.vitalValue}}</span>
+                                    {{vitallColumn.vitalUnit}}
+                                </p> -->
+                                    <p class="VitalValue"> <b style="font-size: 14px;">{{vitallColumn.vitalName}}</b>
+                                        <span style="font-size: 14px;">
+                                            {{vitallColumn.vitalUnit}}:</span>
+                                        {{vitallColumn.vitalValue}}
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="chiefComplainSnapshot && allData.portlet.chiefComplaintsData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <tr>
+                    <td height=' 20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>SoapNoteChiefComplaints.chiefComplaint</label>:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: transparent;" class=' main_tx_HF'>
+                        <ul style="margin-bottom: 0px; padding-left: 20px;">
+                            <li *ngFor='let Chief of allData.portlet.chiefComplaintsData;'>
+                                <span *ngIf="Chief">{{Chief.displayName}}</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="allergySnapshot && allData.portlet.allergyData.length>0; let i=index" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>SubMenu.AllergyRecordingandReviewing</label>:</strong>
+                    </td>
+                </tr>
+                <ng-container *ngFor="let allerigiesReportDataTemp of allData.portlet.allergyData; let i=index">
+                    <tr>
+                        <td style="border: transparent;" class='main_tx_HF'>
+                            <ul style="margin-bottom: 0px; padding-left: 20px;">
+                                <span
+                                    *ngIf='allerigiesReportDataTemp.allergy !="No Known Allergy"'>{{allerigiesReportDataTemp.name}}</span>
+                                <span *ngIf="allerigiesReportDataTemp.reactions"> -
+                                    {{allerigiesReportDataTemp.reactions}}</span>
+                                <span *ngIf="allerigiesReportDataTemp.severity">,
+                                    {{allerigiesReportDataTemp.severity}}</span>
+                                <span *ngIf="allerigiesReportDataTemp.onsetdate"> since
+                                    {{allerigiesReportDataTemp.onsetdate}}</span>
+                            </ul>
+                        </td>
+                    </tr>
+                </ng-container>
+            </table>
+            <table *ngIf="historySnapshot && allData.portlet.historyData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <ng-container *ngFor=" let history of allData.portlet.historyData;">
+                    <tr *ngIf="history.medicalDetail">
+                        <td height='20' align='left' class='main_tx_HF-1'
+                            style="border: transparent;width: 67px; padding-bottom:10px;">
+                            <strong style='font-weight:bold;font-size: 14px;'>
+                                <label translate>DWB.MedicalHistory</label>: </strong>
+                            <span>{{history.medicalDetail}}</span>
+                        </td>
+                    </tr>
+                    <tr *ngIf="history.socialDetail">
+                        <td height='20' align='left' class='main_tx_HF-1'
+                            style="border: transparent;width: 67px; padding-bottom: 10px;">
+                            <strong style='font-weight:bold;font-size: 14px;'>
+                                <label translate>DWB.SocialHistory</label>: </strong>
+                            <span>{{history.socialDetail}}</span>
+                        </td>
+                    </tr>
+                    <tr *ngIf="history.familyDetail">
+                        <td height='20' align='left' class='main_tx_HF-1' style="border: transparent;width: 67px;">
+                            <strong style='font-weight:bold;font-size: 14px;'>
+                                <label translate>DWB.FamilyHistory</label>: </strong>
+                            <span>{{history.familyDetail}}</span>
+                        </td>
+                    </tr>
+                </ng-container>
+            </table>
+            <table *ngIf="problemSnapshot && allData.portlet.problemData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>ProblemDetail.Title</label>:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: transparent;" class='main_tx_HF'>
+                        <ul style="margin-bottom: 0px; padding-left: 20px;">
+                            <li *ngFor="let prob of allData.portlet.problemData">
+                                <span *ngIf="prob.problemName">{{prob.problemName}}</span>
+                                <span *ngIf="prob.onsetDate"> since {{prob.onsetDate}}</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="diagnosisSnapshot && allData.portlet.diagnosisReportData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>SubMenu.Diagnosis</label>:</strong>
+                    </td>
+                </tr>
+                <tr *ngFor="let diagnosis of allData.portlet.diagnosisReportData">
+                    <td style="border: transparent;" class='main_tx_HF'>
+                        <ul style="margin-bottom: 0px; padding-left: 20px;">
+                            <li>
+                                <span *ngIf="diagnosis">{{diagnosis.displayAs}}</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="labReportSnapshot && allData.portlet.labReportData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Labreport</label>:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: transparent;" class='main_tx_HF'>
+                        <div class="force-overflow">
+                            <ul *ngFor="let lab of allData.portlet.labReportData" class="nav-stacked"
+                                style="margin-bottom: 0px; padding-left: 20px;">
+                                <li>
+                                    <strong style='font-weight:bold;font-size: 14px;'>
+                                        {{lab.date}} </strong>
+                                </li>
+                                <ul *ngFor="let temp of lab.groupItem" class="nav-stacked"
+                                    style="margin-bottom: 0px; padding-left: 20px;">
+                                    <li>
+                                        <strong>
+                                            {{temp.result}} </strong>
+                                    </li>
+                                </ul>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="otherOrderSnapshot && allData.portlet.otherOrderItemDetails.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent !important;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Orders</label>:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent !important; "><strong
+                            style='font-weight:bold;font-size: 14px;padding-left: 15px;'>
+                            <label translate>FilterSearchDetails.Lab</label></strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td class='main_tx_HF'>
+                        <ul class="nav-stacked" style="margin-bottom: 0px; padding-left: 25px;">
+                            <li *ngFor="let otherOrder of allData.portlet.otherOrderItemDetails">
+                                {{otherOrder.orderItemName}}</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="medicationSnapshot && allData.portlet.medicationdetails.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent !important; "><strong
+                            style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Rx</label></strong>
+                    </td>
+                </tr>
+                <cpoe-prescription-detail *ngIf="allData.portlet.medicationdetails?.length > 0" #prescriptionDetail
+                    [medicationPrintData]="allData.portlet.medicationdetails" [patientId]="visitHistoriesData.patientId"
+                    [appIds]="appIds" [isVisitHistory]="true" [language]="language">
+                </cpoe-prescription-detail>
+            </table>
+            <table *ngIf="subObjSnapshot && allData.portlet.subjectiveObjectiveData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Subjective</label>:</strong>
+                    </td>
+                </tr>
+                <tr *ngFor="let subjectiveObjective of allData.portlet.subjectiveObjectiveData">
+                    <td style="border: transparent; padding-left: 15px; padding-bottom: 10px;" class='main_tx_HF'>
+                        {{subjectiveObjective.subjectiveDetail}}
+                    </td>
+                </tr>
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Objective</label>:</strong>
+                    </td>
+                </tr>
+                <tr *ngFor="let subjectiveObjective of allData.portlet.subjectiveObjectiveData">
+                    <td style="border: transparent; padding-left: 15px;padding-bottom: 10px;" class='main_tx_HF'>
+                        {{subjectiveObjective.objectiveDetail}}
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="reviewSystemSnapshot && allData.portlet.reviewSystemData.length>0" width="100%" border="0"
+                align="center" cellpadding="0" cellspacing="0" style=" padding-bottom: 10px;">
+                <tr *ngIf="allData.portlet.reviewSystemData">
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.ReviewofSystem</label>:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td *ngFor="let review of allData.portlet.reviewSystemData" style="border: transparent;"
+                        class='main_tx_HF'>
+                        <ul style="margin-bottom: 0px; padding-left: 15px;">
+                            <li>
+                                {{review.reviewSystemDetail}}
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table
+                *ngIf="analysisSnapshot && allData.portlet.analysisPlanData && allData.portlet.analysisPlanData.length>0"
+                width="100%" border="0" align="center" cellpadding="0" cellspacing="0" style="padding-bottom: 10px;">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.Analysisplan</label>:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td *ngFor="let analysisPlan of allData.portlet.analysisPlanData" style="border: transparent;"
+                        class='main_tx_HF'>
+                        <ul style="margin-bottom: 0px; padding-left: 15px;">
+                            <li>
+                                {{analysisPlan.analysisPlanDetail}}
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="followUpSnapshot && allData.portlet.followUpData && allData.portlet.followUpData.length>0"
+                width="100%" border="0" align="center" cellpadding="0" cellspacing="0" style="padding-bottom: 10px;">
+                <tr>
+                    <td height='20' align='left' class='main_tx_HF' style="border: transparent;">
+                        <strong style='font-weight:bold;font-size: 14px;'>
+                            <label translate>DWB.FollowUp</label>:</strong>
+                    </td>
+                </tr>
+                <tr *ngIf="allData.portlet.followUpData">
+                    <td *ngIf="allData.portlet.followUpData && allData.portlet.followUpData.length > 0" style="border: transparent;font-family: sans-serif;
+                    color: #333;
+                    font-size: 13px;
+                    font-weight: 200;
+                    line-height: 16px;
+                    margin: 0px;
+                    min-width: 120px !important; padding-bottom: 10px;">
+                        <ul *ngFor="let followUp of allData.portlet.followUpData"
+                            style="margin-bottom: 0px; padding-left: 15px;">
+                            <li *ngIf="followUp.followUpDateDisplay">
+                                Follow up :
+                                {{followUp.followUpDateDisplay}}
+                            <li *ngIf="followUp.followUpDetail">
+                                Advice : {{followUp.followUpDetail}}
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <table *ngIf="allData.portlet.questionAnsCnt.length>0" width="100%" border="0" align="center"
+                cellpadding="0" cellspacing="0" style="padding-bottom: 10px;">
+                <ng-container *ngFor="let dynamic of allData.portlet.questionAnsCnt;let i = index">
+                    <div id={{dynamic.id}} height='20' align='left' class='main_tx_HF'
+                        style="border: transparent; margin-bottom: 0px; padding-bottom: 10px;">
+                        <strong *ngIf="dynamic.portletDetails && dynamic.portletDetails.dynemicPortletValue.length>0"
+                            style='font-weight:bold;font-size: 14px;'>
+                            <label translate> {{dynamic.name}}</label>:</strong>
+                        <div *ngIf="dynamic.portletDetails" style="border: transparent;" class='main_tx_HF'>
+                            <ul style="margin-bottom: 0px; padding-left: 20px;">
+                                <li *ngFor="let val of dynamic.portletDetails.dynemicPortletValue;let i = index">
+                                    <span *ngIf="val.question && (val.answer || val.sentenceToAppears)"
+                                        style='font-weight:bold'>
+                                        {{val.question}}</span>
+                                    <br>
+                                    <span style="white-space: pre-line;word-wrap: break-word;" *ngIf="val.answer">
+                                        {{val.answer}}</span>
+                                    <span *ngIf="val.sentenceToAppears">
+                                        {{val.sentenceToAppears}}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </ng-container>
+            </table>
+        </table>
+    </table>
+</perfect-scrollbar>

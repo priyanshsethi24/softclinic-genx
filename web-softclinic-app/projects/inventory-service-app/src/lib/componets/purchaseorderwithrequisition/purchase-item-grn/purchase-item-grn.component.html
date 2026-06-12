@@ -1,0 +1,131 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+
+        <mat-tab-group class="multiline" [selectedIndex]="selectedTabIndex">
+            <mat-tab label="{{generatlTab}}">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <invt-goods-general *ngIf="itemGRN" [item]='itemGRN' [formGroup]="formGroup">
+                    </invt-goods-general>
+                </form>
+            </mat-tab>
+            <mat-tab label="{{itemTab}}">
+                <div class="row infoCustom">
+                    <div class="col-md-12">
+                        <invt-purchase-dynamic-item-list #itemDetail *ngIf="purdata.length > 0" [dataset]="purdata"
+                            [columns]="columns" [totalCount]="totalcount" [item]="item"
+                            [actionColumnsList]="actionColumns">
+                        </invt-purchase-dynamic-item-list>
+                        <!--<gc-mat-inline-editable-table #ItemTable class="col-md-12" (onRowEditClick)="onRowEdit($event)"
+                            [deleteButton]="false" [showActionColumn]="true" [actionColumnsList]="actionColumns"
+                            [editButton]="false" [downloadButton]="false" [createButton]="item">
+
+                            <gc-mat-inline-editable-table-custom-column class="col-md-1"
+                                column-title="PointOfSale.Entered" bind="id">
+                                <ng-template let-row="row">
+                                    <input type="checkbox" (click)="addNewEntry(row)" />
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Item.ItemName"
+                                bind="itemName" [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="DrugGeneric.UOM"
+                                bind="uomName" [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+
+                            <gc-mat-inline-editable-table-custom-column [columnWidth]="commonmethod.lowWidth"
+                                column-title="OpeningStock.BatchNumber" bind="batchNumber">
+                                <ng-template let-row="row" let-rowNumber="rowNumber">
+                                    <div style="width: 100px;">
+                                        <mat-form-field appearance="outline">
+                                            <input matInput name="batchNumber" [(ngModel)]="row.batchNumber"
+                                                name="row_result" (keypress)="getExpiry($event,row)" type=text>
+
+                                        </mat-form-field>
+                                    </div>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="OpeningStock.ExpiryDate"
+                                bind="expiryDate">
+                                <ng-template let-row="row" let-rowNumber="rowNumber">
+                                    <div style="width: 100px;">
+                                        <mat-form-field appearance="outline">
+                                            <input matInput name="expiryDate" [(ngModel)]="row.expiryDate"
+                                                name="row_expiryDate" type=text>
+
+                                        </mat-form-field>
+                                    </div>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="GoodsReceipt.MRP" bind="batchMrp">
+                                <ng-template let-row="row" let-rowNumber="rowNumber">
+                                    <div style="width: 100px;">
+                                        <mat-form-field appearance="outline">
+                                            <input matInput name="batchMrp" [(ngModel)]="row.batchMrp"
+                                                name="row_batchMrp" type=text (keydown)="numberOnly($event,row)">
+
+                                        </mat-form-field>
+                                    </div>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                            <gc-mat-inline-editable-table-custom-column column-title="AccPurchaseSales.SellingPrice"
+                                bind="batchSellingPrice">
+                                <ng-template let-row="row" let-rowNumber="rowNumber">
+                                    <div style="width: 100px;">
+                                        <mat-form-field appearance="outline">
+                                            <input matInput name="batchSellingPrice" [(ngModel)]="row.batchSellingPrice"
+                                                name="row_batchSellingPrice" type=text
+                                                (keydown)="numberOnly($event,row)">
+
+                                        </mat-form-field>
+                                    </div>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="Drug.Quantity" bind="receivedQty">
+                                <ng-template let-row="row" let-rowNumber="rowNumber">
+                                    <div style="width: 100px;">
+                                        <mat-form-field appearance="outline">
+                                            <input matInput name="batchQuantity" [(ngModel)]="row.receivedQty"
+                                                name="batchQuantity" type=text (keydown)="numberOnly($event,row)">
+
+                                        </mat-form-field>
+                                    </div>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                column-title="GoodsReceipt.PurchaseRate" bind="purchaseRate" orderBy="purchaseRate"
+                                [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                column-title="GoodsReceipt.PurchaseAmount" bind="purchaseAmount"
+                                orderBy="purchaseAmount" [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+
+
+                            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                column-title="GoodsReceipt.TaxStructure" bind="taxStructureName" [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+
+
+                        </gc-mat-inline-editable-table>-->
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" [disabled]="isSaving" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

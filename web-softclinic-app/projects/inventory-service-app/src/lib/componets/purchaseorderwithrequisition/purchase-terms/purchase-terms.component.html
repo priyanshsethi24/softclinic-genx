@@ -1,0 +1,36 @@
+<form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+    <div class="form-row" style="margin-top: 15px;">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="termName" [fControl]="formGroup.controls['termName']" [fieldText]="'termName'"
+                    (onTextValueChange)="onTextValueChange($event)" [fieldValue]="additem.termName"
+                    name="Pharmacy_Quantity" [lableinputmask]="'PurchaseOrder.Term'" [maxLength]="50"
+                    [isRequired]="true">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select id="termType" [dataSource]="termTypeData" [selected]="additem.termType" value="id"
+                    title="name" (selectionChange)="onTypeSelect($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['termType']" [lableinputmask]="'PurchaseOrder.TermType'"
+                    name="Pharmacy_Batch" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2" style="text-align: right;">
+            <div class="position-relative form-group">
+                <button class="btn btn-add professional-btn mr-2" (click)="addTermItem($event)">
+                    <mat-icon class="btn-icon">add</mat-icon>
+                    <span translate> Common.Add</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="PurchaseOrder.Term" bind="termName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PurchaseOrder.TermType" bind="termTypeName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

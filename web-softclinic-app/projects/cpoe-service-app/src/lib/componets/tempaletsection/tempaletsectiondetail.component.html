@@ -1,0 +1,202 @@
+<general-page-title class="mobile-title-head" heading="TempateSection.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code"
+                                    (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'TempateSection.EntryName'" [maxLength]="50" [inputType]="'text'"
+                                    name="TempateSection_EntryName'" [isRequired]="true"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                                <!-- <label for="name" class="asterisk_input" translate>TempateSection.EntryName</label> -->
+                                <!-- <input autofocus formControlName="Name" maxlength="50" type="text" class="form-control"
+
+                                <gc-mat-textbox [fControl]="formGroup.get('Name')" [isRequired]="false"
+                                    [fieldText]="'name'" [fieldValue]="item.name"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'TempateSection.EntryName'" [maxLength]="50" [inputType]="'text'" name="TempateSection_EntryName'" [maxLength]="50" [inputType]="'text">
+                                </gc-mat-textbox>
+                                 <label for="name" class="asterisk_input" translate>TempateSection.EntryName</label>
+                                <input autofocus formControlName="Name" maxlength="50" type="text" class="form-control"
+                                    id="name" [ngClass]="{
+                'is-invalid': submitted && f.Name.errors
+              }" [(ngModel)]="item.name" placeholder="{{translationService.translate('Common.NamePH')}}"name="item.name" placeholder="{{translationService.translate('Common_NamePH')}}" required />
+
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                    <div *ngIf="f.Name.errors.pattern">
+                                        <label translate> Common.OnlyAlphaNumeric</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+
+
+                                <gc-mat-select #sectiontype [selected]="item.sectionType" [dataSource]="BlockType"
+                                    value="id" title="name" (selectionChange)="selectsectiontype($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['sectiontype']"
+                                    [showError]="submitted" [lableinputmask]="'TempateSection.type'"
+                                    name="TempateSection_type" [isRequired]="true">
+                                </gc-mat-select>
+
+                                <!-- <label for="sectiontype" class="asterisk_input" translate>TempateSection.type</label>
+                                <gc-mat-select cssClass="form-control" id="sectiontype" [selected]="item.sectionType"
+                                    [fControl]="formGroup.controls['sectiontype']" #sectiontype [showError]="submitted"
+                                    [dataSource]="BlockType" (selectionChange)="selectsectiontype($event)" value="id"
+                                    title="name" name="sectiontype" [showSelectOption]=true>
+                                </gc-mat-select>
+                                <div *ngIf="submitted && f.sectiontype.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.sectiontype.errors.required">
+                                        <label translate> TempateSection.sectiontypeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('sectiontype').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("sectiontype").errors?.serverError)}}</label>
+                                </div> -->
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #answerType [selected]="item.sectiontypeContainer"
+                                    [dataSource]="sectiontypeContainer" value="id" title="name"
+                                    (selectionChange)="selectContainertype($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Containertype']" [showError]="submitted"
+                                    [canDisable]="isDisabled" [lableinputmask]="'TempateSection.Container'"
+                                    name="TempateSection_Container" [isRequired]="resultValueValidation">
+                                </gc-mat-select>
+
+                                <!-- <label for="Containertype" translate>TempateSection.Container</label>
+                                <gc-mat-select cssClass="form-control" id="Containertype"
+                                    [dataSource]="sectiontypeContainer" [fControl]="formGroup.controls['Containertype']"
+                                    [selected]="item.sectiontypeContainer" #answerType [showError]="submitted"
+                                    (selectionChange)="selectContainertype($event)" value="id" title="name"
+                                    name="Containertype" [showSelectOption]=true>
+                                </gc-mat-select> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #sectiontype [selected]="item.soapType" [dataSource]="TypeData"
+                                    value="id" title="name" (selectionChange)="selectsoaptype($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['soaptype']"
+                                    [showError]="submitted" [lableinputmask]="'TempateSection.Soap'"
+                                    name="TempateSection_Soap" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="carryForwardPevious" class="custom-control-input"
+                                        (change)="onCarryForwardChange(item)"
+                                        [checked]="item.carryForwardPevious" /><label for="carryForwardPevious"
+                                        class="custom-control-label form-check-label"
+                                        translate>TempateSection.CarryForward</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="enableDataView" class="custom-control-input"
+                                        (change)="onEnableDataViewChange(item)" [checked]="item.enableDataView" /><label
+                                        for="enableDataView" class="custom-control-label form-check-label"
+                                        translate>TempateSection.EnableDataView</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DisplaySequence']"
+                                    [fieldText]="'displaySequence'" [fieldValue]="item.displaySequence"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'IdentificationTypes.DisplaySequencePH'"
+                                    name="IdentificationTypes_DisplaySequencePH" [maxLength]="500"
+                                    [CustomErrorValidationMsg]="'IdentificationTypes.DisplaySequenceLessLength'"
+                                    [inputType]="'number'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <label for="status" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" formControlName="Systemdefine"
+                                        (change)="onChange($event.target.checked)" [(ngModel)]="item.systemDefine"
+                                        name="item_systemDefine" id="Systemdefine" class="custom-control-input" /><label
+                                        for="Systemdefine" class="custom-control-label form-check-label"
+                                        translate>TempateSection.Systemdefine</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="confirmSave()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="confirmCancel()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

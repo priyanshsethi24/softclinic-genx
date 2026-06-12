@@ -1,0 +1,26 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="IPBillCountSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+
+<div>
+    <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+    </general-page-title>
+</div>
+
+<gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+
+    <gc-text-column column-title="BillAdjustmentDeposit.ReceiptsDate" bind="invoiceDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="PatientDischarge.PatientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Deposit.VisitTypeId" bind="visitTypeId">
+    </gc-text-column>
+
+    <gc-text-column [visible]="VisitType !== 'INPATIENT'" column-title="IpdBilling.TotalAmount" bind="totalAmount">
+    </gc-text-column>
+
+
+</gc-mat-table>

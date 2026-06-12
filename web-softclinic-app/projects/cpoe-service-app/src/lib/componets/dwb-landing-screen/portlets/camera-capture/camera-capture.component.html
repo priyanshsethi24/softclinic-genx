@@ -1,0 +1,67 @@
+<ng-template #cameraview let-c="close" class="container" let-d="dismiss">
+
+    <div class="modal-header">
+        <h4 class="modal-title" translate>Common.CaptureImage</h4>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-150">
+            <div *ngIf="permissionmsg">
+                <h4>Access to the camera is required.</h4>
+                <br />
+                <h6>Enable access from the browser settings and reload the page.</h6>
+                <br />
+            </div>
+            <div *ngIf="devicenotfondmsg">
+                <h4>We can't find your camera </h4>
+                <br />
+                <h6>
+                    Check to be sure it's connected and installed properly, that it isn't being block by anti-virus
+                    software, and that your camera drivers are up-to-date.</h6>
+                <br />
+            </div>
+            <label *ngIf="cuastomecameramsg" translate>Common.customecameramsg {{errormessage}}</label>
+            <div *ngIf="permissionmsg || devicenotfondmsg ||cuastomecameramsg">
+                <button type="button" (click)="refreshcamera()" class="btn btn-primary btn-lg"><i class="fa fa-refresh"
+                        aria-hidden="true"></i><label class="ml-2" translate> Common.Refresh</label></button>
+            </div>
+            <div class="row">
+
+                <div class="col-md-2"></div>
+                <div class="col-md-4  mt-4 text-center" *ngIf="!errormessage">
+                    <webcam [height]="250" [width]="200" [trigger]="triggerObservable"
+                        (imageCapture)="handleImage($event)" *ngIf="showWebcam" [allowCameraSwitch]="allowCameraSwitch"
+                        [switchCamera]="nextWebcamObservable" [videoOptions]="videoOptions"
+                        (cameraSwitched)="cameraWasSwitched($event)" (initError)="handleInitError($event)"></webcam>
+                    <br />
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary" (click)="triggerSnapshot(false)">
+                            <label translate> Common.TakePic</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="col-md-3 mt-4 ml-2" *ngFor="let image of displayImageForSoapNote; let i = index"
+                    style="display: inline-block;">
+                    <input type="checkbox" id="myCheckbox2{{i}}"
+                        (change)="toggleSelection($event.target.checked, i, image)" />
+                    <label class="mylable" [for]="'myCheckbox2' + i">
+                        <img height=" 150" width="200" [src]="image.imagePath" />
+                    </label>
+                </div>
+                <div class="col-md-2"></div>
+            </div>
+            <div class="row ml-3">
+                <button *ngIf="isAnyPic" type="submit" class="btn btn-success mt-1" (click)="triggerSnapshot(true)">
+                    <label translate> Common.UseThis</label>
+                </button>
+            </div>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+<button type="submit" class="btn btn-add  professional-btn mr-2 hieghtset" (click)="ViewCamera()">
+    <label translate> Common.Capture</label>
+</button>

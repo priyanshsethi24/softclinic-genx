@@ -1,0 +1,73 @@
+<form [formGroup]="emailFormGroup" class="needs-validation" novalidate>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="subject" class="asterisk_input" translate>Notification.Subject</label>
+                    <input formControlName="Subject" type="text" class="form-control" id="subject" [ngClass]="{
+                    'is-invalid': submitted && f.Subject.errors
+                  }" [(ngModel)]="itemDetail.subject" name="itemDetail_subject"
+                        placeholder="{{translationService.translate('Notification.Subject')}}" />
+                    <div *ngIf="submitted && f.Subject.errors" class="invalid-feedback">
+                        <div *ngIf="f.Subject.errors.required">
+                            <label translate> Notification.SubjectReq</label>
+                        </div>
+                    </div>
+                    <div *ngIf="emailFormGroup.get('Subject').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(emailFormGroup.get("Subject").errors?.serverError)}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="body" translate>Notification.Body</label>
+                    <angular-editor [ngModelOptions]="{standalone: true}" name="body" [(ngModel)]="itemDetail.body"
+                        name="itemDetail_body" [config]="config">
+                    </angular-editor>
+                    <!-- <div *ngIf="submitted && f.Body.errors && f.Body.touched" class="invalid-feedback">
+                        <div *ngIf="f.Body.errors.required">
+                            <label translate> Notification.BodyReq</label>
+                        </div>
+                    </div>
+                    <div *ngIf="emailFormGroup.get('Body').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(emailFormGroup.get("Body").errors?.serverError)}}</label>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="StatusEmailData" translate>Common.Status</label>
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="StatusEmailData" class="custom-control-input"
+                            (change)="onStatusChange($event)" [checked]="itemDetail.status == 'ACTIVE'"
+                            [ngClass]="{'is-invalid': submitted && f.StatusEmail.errors}" />
+                        <label for="StatusEmailData" class="custom-control-label form-check-label"
+                            translate>Common.IsActive</label>
+                    </div>
+                    <div *ngIf="emailFormGroup.get('Status').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(emailFormGroup.get("StatusEmail").errors?.serverError)}}</label>
+                    </div>
+                </div>
+                <!-- <gc-status name="status" *ngIf="itemDetail.status" [selected]="itemDetail.status"
+                    [formGroup]="emailFormGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status> -->
+                <!-- <bSwitch id="status" *ngIf="itemDetail.status" [switch-on-text]="translationServicefuc('Common.Active')"
+                    [switch-off-text]="translationServicefuc('Common.InActive')" [switch-on-color]="'success'"
+                    [switch-off-color]="'danger'" [(ngModel)]="itemDetail.status" (changeState)="onStatusChange($event)"
+                    [ngModelOptions]="{standalone: true}">
+                </bSwitch> -->
+            </div>
+        </div>
+        <!-- <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="notifyTo" translate>Notification.NotifyTo</label>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</form>

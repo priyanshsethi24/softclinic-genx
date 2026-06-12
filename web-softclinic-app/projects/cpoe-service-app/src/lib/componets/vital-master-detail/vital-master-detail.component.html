@@ -1,0 +1,416 @@
+<general-page-title class="mobile-title-head" heading="VitalMaster.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row" *ngIf="item">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="position-relative form-group">
+                                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                        [submitted]="submitted" serviceName="cpoeserviceurl"
+                                        [lableinputmask]="'VitalMaster.ParameterCode'" name="VitalMaster_ParameterCode"
+                                        (onCodeValueChange)="onCodeChange($event)"
+                                        controllerRoute="/tenantcodeconfiguraton">
+                                    </gc-maskinput>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ParameterName']"
+                                    [fieldText]="'displayName'" [fieldValue]="item.displayName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalMaster.ParameterName'" [maxLength]="50" [inputType]="'text'"
+                                    name="VitalMaster_ParameterName'" [isRequired]="true"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                                <!-- <label class="asterisk_input" for="ParameterName"
+                                    translate>VitalMaster.ParameterName</label>
+                                <input autofocus formControlName="ParameterName" type="text" class="form-control"
+                                    id="ParameterName" [ngClass]="{
+                                    'is-invalid': submitted && f.ParameterName.errors
+                                    }" [(ngModel)]="item.name" placeholder="Parameter Name"name="item_name" placeholder="Parameter Name"
+                                    (change)="onParameterNameChange($event)" />
+                                <div *ngIf="submitted && f.ParameterName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ParameterName.errors.required">
+                                        <label translate>VitalMaster.parameternamerequired</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ParameterName').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ParameterName").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DisplayText']"
+                                    [fieldText]="'displayText'" [fieldValue]="item.displayText"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalMaster.DisplayText'" [maxLength]="50" [inputType]="'text'"
+                                    name="VitalMaster_DisplayText'" [isRequired]="true"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                                <!-- <label class="asterisk_input" for="DisplayText"
+                                    translate>VitalMaster.DisplayText</label>
+                                <input autofocus formControlName="DisplayText" type="text" class="form-control"
+                                    id="DisplayText" [ngClass]="{
+                                    'is-invalid': submitted && f.DisplayText.errors
+                                    }" [(ngModel)]="item.displayText" placeholder="Display Text"name="item_displayText" placeholder="Display Text" />
+                                <div *ngIf="submitted && f.DisplayText.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DisplayText.errors.required">
+                                        <label translate>VitalMaster.displaytextrequired</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('DisplayText').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DisplayText").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-5">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.parameterType"
+                                    [dataSource]="ParameterTypeData" value="id" title="name"
+                                    (selectionChange)="onParameterTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ParameterType']" [showError]="submitted"
+                                    [lableinputmask]="'VitalMaster.ParameterType'" name="VitalMaster_ParameterType"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="vendorType"
+                                    translate>VitalMaster.ParameterType</label>
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.parameterType"
+                                    [dataSource]="ParameterTypeData" value="id" title="name"
+                                    (selectionChange)="onParameterTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ParameterType']" [showError]="submitted">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['ParameterType'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> VitalMaster.parametertyperequired</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['ParameterType'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ParameterType"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.applicableGender"
+                                    [dataSource]="ApplicableGenderData" value="id" title="name"
+                                    (selectionChange)="onApplicableGenderSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ApplicableGender']" [showError]="submitted"
+                                    [lableinputmask]="'VitalMaster.ApplicableGender'"
+                                    name="VitalMaster_ApplicableGender" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="ApplicableGender"
+                                    translate>VitalMaster.ApplicableGender</label>
+                                <gc-mat-select #ParameterTypeDDL [selected]="item.applicableGender"
+                                    [dataSource]="ApplicableGenderData" value="id" title="name"
+                                    (selectionChange)="onApplicableGenderSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ApplicableGender']" [showError]="submitted">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['ApplicableGender'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> VitalMaster.ApplicableGender</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['ApplicableGender'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ApplicableGender"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-5">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ParameterReferenceDDL [selected]="item.parameterReference"
+                                    [dataSource]="ParameterReferenceData" value="id" title="name"
+                                    (selectionChange)="onParameterReferenceSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ParameterReference']" [showError]="submitted"
+                                    [lableinputmask]="'VitalMaster.ParameterReference'"
+                                    name="VitalMaster_ParameterReference" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="ParameterReference"
+                                    translate>VitalMaster.ParameterReference</label>
+                                <gc-mat-select #ParameterReferenceDDL [selected]="item.parameterReference"
+                                    [dataSource]="ParameterReferenceData" value="id" title="name"
+                                    (selectionChange)="onParameterReferenceSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ParameterReference']" [showError]="submitted">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['ParameterReference'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> VitalMaster.ParameterReference</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['ParameterReference'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ParameterReference"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['MinimumValue']"
+                                    [fieldText]="'minimumValue'" [fieldValue]="item.minimumValue"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalMaster.MinimumValue'" [maxLength]="3" [inputType]="'number'"
+                                    name="VitalMaster_MinimumValue'" [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="MinimumValue" translate>VitalMaster.MinimumValue</label>
+                                <input autofocus formControlName="MinimumValue" maxlength="3"
+                                    onKeyPress="if(this.value.length==3) return false;" type="number"
+                                    class="form-control" id="MinimumValue" [ngClass]="{
+                                    'is-invalid': submitted && f.MinimumValue.errors
+                                    }" [(ngModel)]="item.minimumValue"name="item_minimumValue" />
+                                <div *ngIf="formGroup.get('MinimumValue').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("MinimumValue").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['MaximumValue']"
+                                    [fieldText]="'maximumValue'" [fieldValue]="item.maximumValue"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalMaster.MaximumValue'" [maxLength]="3" [inputType]="'number'"
+                                    name="VitalMaster_MaximumValue'" [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="MaximumValue" translate>VitalMaster.MaximumValue</label>
+                                <input autofocus formControlName="MaximumValue" maxlength="3"
+                                    onKeyPress="if(this.value.length==3) return false;" type="number"
+                                    class="form-control" id="MaximumValue" [ngClass]="{
+                                    'is-invalid': submitted && f.MaximumValue.errors
+                                    }" [(ngModel)]="item.maximumValue"name="item_maximumValue" />
+                                <div *ngIf="formGroup.get('MaximumValue').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("MaximumValue").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['NoOfDecimals']"
+                                    [fieldText]="'noOfDecimals'" [fieldValue]="item.noOfDecimals"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalMaster.NoOfDecimals'" [maxLength]="3" [inputType]="'number'"
+                                    name="VitalMaster_NoOfDecimals'" [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="NoOfDecimals" translate>VitalMaster.NoOfDecimals</label>
+                                <input autofocus formControlName="NoOfDecimals" maxlength="3"
+                                    onKeyPress="if(this.value.length==3) return false;" type="number"
+                                    class="form-control" id="NoOfDecimals" [ngClass]="{
+                                    'is-invalid': submitted && f.NoOfDecimals.errors
+                                    }" [(ngModel)]="item.noOfDecimals"name="item_noOfDecimals" />
+                                <div *ngIf="formGroup.get('NoOfDecimals').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("NoOfDecimals").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #UnitOfMeasurement [selected]="item.unitofMeasurement"
+                                    [dataSource]="UnitOfMeasurementData" value="id" title="name"
+                                    (selectionChange)="onUnitOfMeasurementSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['UnitofMeasurement']" [showError]="submitted"
+                                    [lableinputmask]="'VitalMaster.UnitOfMeasurement'"
+                                    name="VitalMaster_UnitOfMeasurement" [isRequired]="false"
+                                    [canDisable]="disabledpatientinfo">
+                                </gc-mat-select>
+                                <!-- <label for="UnitOfMeasurement" translate>VitalMaster.UnitOfMeasurement</label> -->
+                                <!-- <gc-mat-select #UnitOfMeasurementDDL [selected]="item.unitofMeasurement"
+                                    [dataSource]="UnitOfMeasurementData" value="id" title="name"
+                                    (selectionChange)="onUnitOfMeasurementSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['UnitOfMeasurement']" [showError]="submitted"
+                                    [showSelectOption]=true>
+                                </gc-mat-select> -->
+                                <!-- <gc-mat-select cssClass="form-control" #UnitOfMeasurementDDL id="unitofMeasurement"
+                                    [fControl]="formGroup.controls['UnitofMeasurement']" [showError]="submitted"
+                                    [selected]="item.unitofMeasurement"
+                                    (selectionChange)="onUnitOfMeasurementSelection($event)"
+                                    [canDisable]="disabledpatientinfo" [dataSource]="UnitOfMeasurementData" value="id"
+                                    title="displayName" name="unitofMeasurement" [showSelectOption]=true>
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['ParameterType'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ParameterType"].errors?.serverError }}
+                                </div> -->
+                            </div>
+
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="Active" class="custom-control-input"
+                                        (change)="ActiveChanged(item, 'Active')" [checked]="item.active"
+                                        formControlName="Active" /><label for="Active"
+                                        class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                        translate>
+                                        VitalMaster.Active</label>
+                                </div>
+                                <div *ngIf="formGroup.get('Active').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("Active").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="AttachScore" class="custom-control-input"
+                                        (change)="OnAttachScoreSelect(item, 'AttachScore')" [checked]="item.attachScore"
+                                        formControlName="AttachScore" /><label for="AttachScore"
+                                        class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                        translate>
+                                        VitalMaster.AttachScore</label>
+                                </div>
+                                <div *ngIf="formGroup.get('AttachScore').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("AttachScore").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DefaultValue']"
+                                    [fieldText]="'defaultValue'" [fieldValue]="item.defaultValue"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalMaster.DefaultValue'" [maxLength]="50" [inputType]="'text'"
+                                    name="VitalMaster_DefaultValue'" [isRequired]="false"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                                <!-- <label for="DefaultValue" translate>VitalMaster.DefaultValue</label>
+                                <input autofocus formControlName="DefaultValue" type="text" class="form-control"
+                                    id="DefaultValue" [ngClass]="{
+                                'is-invalid': submitted && f.DefaultValue.errors
+                                }" [(ngModel)]="item.defaultValue" placeholder="Default Value"name="item_defaultValue" placeholder="Default Value" />
+                                <div *ngIf="formGroup.get('DefaultValue').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DefaultValue").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="ApplicableForCharting" class="custom-control-input"
+                                        (change)="ApplicableForChartingChanged(item, 'ApplicableForCharting')"
+                                        [checked]="item.applicableforCharting"
+                                        formControlName="ApplicableForCharting" /><label for="ApplicableForCharting"
+                                        class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                        translate>
+                                        VitalMaster.ApplicableForCharting</label>
+                                </div>
+                                <div *ngIf="formGroup.get('ApplicableForCharting').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("ApplicableForCharting").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="ApplicableForMedicalAdministration"
+                                        class="custom-control-input"
+                                        (change)="OnApplicableForMedicalAdministrationSelect(item, 'ApplicableForMedicalAdministration')"
+                                        [checked]="item.applicableForMedicalAdministration"
+                                        formControlName="ApplicableForMedicalAdministration" /><label
+                                        for="ApplicableForMedicalAdministration"
+                                        class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                        translate>
+                                        VitalMaster.ApplicableForMedicalAdministration</label>
+                                </div>
+                                <div *ngIf="formGroup.get('ApplicableForMedicalAdministration').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("ApplicableForMedicalAdministration").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false"
+                            *ngIf="refrenceHideShowFlag">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    VitalMaster.ReferenceRangeLabel
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <cpoe-reference-range-detail #referencerangedetails
+                                    *ngIf="item && item.referencerangedetails" [item]="item.referencerangedetails"
+                                    [referenceRangeformGroup]="referenceRangeFormGroup" [submitted]="submitted"
+                                    (onChangeGenderAge)="onChangeAgeGender($event)" [ageWiseVitalMaster]="item.ageWise"
+                                    [genderWiseVitalMaster]="item.genderWise">
+                                </cpoe-reference-range-detail>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false"
+                            *ngIf="listOfValueHideShowFlag">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    VitalMaster.ListOfValuesLabel
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <cpoe-list-of-values #referenceRangeList *ngIf="item && item.referencerangelists"
+                                    [item]="item.referencerangelists" [isScroe]="!item.attachScore"
+                                    [ListOfValuesGroup]="listOfValuesFormGroup" [submitted]="submitted">
+                                </cpoe-list-of-values>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row mb-3">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

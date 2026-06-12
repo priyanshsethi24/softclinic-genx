@@ -1,0 +1,96 @@
+<div class="col-md-12 col-sm-12 col-xl-3">
+    <div class="position-relative form-group">
+        <mat-radio-group #radioGroup="matRadioGroup" name="item_pattern" [(ngModel)]="itemlist.eligibilityType">
+            <!-- <mat-radio-button value="selfpaying" (change)="radioSelfpaying('selfpaying')"
+                [checked]="itemlist.eligibilityType == false">
+                <label translate>AdmissionEligibilityDetails.Selfpaying</label>
+            </mat-radio-button>
+            &nbsp; &nbsp;<mat-radio-button (change)="radioSelfpaying('insured')"
+                [checked]="itemlist.eligibilityType == true" value="insured">
+                <label translate>AdmissionEligibilityDetails.InsuredPatient</label>
+            </mat-radio-button> -->
+            <mat-radio-button [value]="1" (change)="onEligibilityTypeChange($event)">
+                <label translate>AdmissionEligibilityDetails.Selfpaying</label>
+            </mat-radio-button>
+            &nbsp; &nbsp;<mat-radio-button [value]="2" (change)="onEligibilityTypeChange($event)">
+                <label translate>AdmissionEligibilityDetails.InsuredPatient</label>
+            </mat-radio-button>
+        </mat-radio-group>
+    </div>
+</div>
+<div [style.visibility]="itemlist.eligibilityType == 2 ? 'visible' : 'hidden'"
+    [style.display]="itemlist.eligibilityType == 2 ? 'block' : 'none'">
+    <gc-mat-inline-editable-table id="listTable" #listTable class="col-md-12" [deleteButton]="false"
+        [showActionColumn]="true" [downloadButton]="false" rowHeight="40px" headerFontColor="#6666a7"
+        headerBgColor="#eaf3f1" [editButton]="true" footerFontColor="#46990F" footerBgColor="#EEFAE6" HeaderText=""
+        [showFooterRow]="false" headerFontSize="15px" (onRowEditClick)="onRowEdit($event)">
+        <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="active" columnWidth="50px">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                <mat-radio-group #radioGroup="matRadioGroup" name="item_Ins">
+                    <mat-radio-button value="Active" (change)="onRadioChange(row,'Active')"
+                        [checked]="row.organizationName === itemlist.organisationId">
+                    </mat-radio-button>
+                </mat-radio-group>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.OrganizationName"
+            bind="orgName" orderBy="orgName" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.SponsorType"
+            bind="sponsorType" orderBy="sponsorType" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-custom-column column-title="Insurance.TPI" bind="tpiId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getTPIName(row.tpiId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.tpiId"
+                        (selectionChange)="onTpaChange($event)" name="row_tpiId">
+                        <mat-option *ngFor="let data of tpiData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.EmployeeNo"
+            bind="employeeNo" orderBy="employeeNo" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.PolicyNo"
+            bind="policyNo" orderBy="policyNo" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.PolicyHolderName"
+            bind="policyHolderName" orderBy="policyHolderName" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.StartDate"
+            bind="policyStartDateDisplay" orderBy="policyStartDateDisplay" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.EndDate"
+            bind="policyEndDateDisplay" orderBy="policyEndDateDisplay" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+    </gc-mat-inline-editable-table>
+</div>
+<!-- <gc-text-column column-title="BedClass.Code" isFilterAllowed="true" bind="code" orderBy="code" [isDefaultColumn]=true
+    filterAutoStartAfter="1" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass" [visible]=true
+    [columnWidth]="common.nameWidth">
+</gc-text-column>
+
+<gc-text-column column-title="BedClass.Code" isFilterAllowed="true" bind="code" orderBy="code" [isDefaultColumn]=true
+    filterAutoStartAfter="1" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass" [visible]=true
+    [columnWidth]="common.nameWidth">
+</gc-text-column>
+
+<gc-text-column column-title="BedClass.Code" isFilterAllowed="true" bind="code" orderBy="code" [isDefaultColumn]=true
+    filterAutoStartAfter="1" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass" [visible]=true
+    [columnWidth]="common.nameWidth">
+</gc-text-column>
+
+<gc-text-column column-title="BedClass.Code" isFilterAllowed="true" bind="code" orderBy="code" [isDefaultColumn]=true
+    filterAutoStartAfter="1" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass" [visible]=true
+    [columnWidth]="common.nameWidth">
+</gc-text-column>
+
+<gc-text-column column-title="BedClass.Code" isFilterAllowed="true" bind="code" orderBy="code" [isDefaultColumn]=true
+    filterAutoStartAfter="1" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass" [visible]=true
+    [columnWidth]="common.nameWidth">
+</gc-text-column> 
+</gc-mat-table> -->

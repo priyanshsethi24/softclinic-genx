@@ -1,0 +1,67 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("SubMenu.PackageTypeMaster")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-maskinput [code]="item.code" [formGroup]="formGroup" [module]="module"
+                                            [lableinputmask]="'BillingMain.PackageTypeCode'" name="PackageTypeCode"
+                                            serviceName="accountingserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            controllerRoute="/tenantcodeconfiguraton">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false">
+                                    </gc-status>
+
+
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                        [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'Common.Name'" name="Name" [maxLength]="50"
+                                        [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <span translate> Common.Cancel</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+  <div class="filter-bar form-row">
+    <div class="col">
+      <div class="position-relative form-group">
+        <gc-mat-select #hospital [selected]="filter.hospitalId" value="id" title="name"
+          [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+          (selectionChange)="onHospitalChange($event)" cssClass="form-control"
+          [fControl]="formGroup.controls['facilityId']" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" [selected]="filter.wardId"
+          (selectionChange)="onWardChange($event)" [dataSource]="wardData"
+          value="id" title="name" [showSelectOption]="false"
+          [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward"
+          [fControl]="formGroup.controls['wardId']" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" [selected]="filter.roomId"
+          (selectionChange)="onRoomChange($event)" [dataSource]="roomData"
+          value="id" title="name" [showSelectOption]="false"
+          [lableinputmask]="'AdmissionList.Room'" name="AdmissionList_Room"
+          [fControl]="formGroup.controls['roomId']" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" [selected]="filter.bedClassId"
+          (selectionChange)="onBedClassChange($event)" [dataSource]="bedClassData"
+          value="id" title="name" [showSelectOption]="true"
+          [lableinputmask]="'SubMenu.BedClass'" name="SubMenu_BedClass"
+          [fControl]="formGroup.controls['bedClassId']" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" [selected]="filter.status"
+          (selectionChange)="onStatusChange($event)" [dataSource]="statusOptions"
+          value="id" title="name" [showSelectOption]="false"
+          [lableinputmask]="'Common.Status'" name="Common_Status"
+          [fControl]="formGroup.controls['status']" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col search-col">
+      <div class="position-relative form-group">
+        <label class="form-details" translate>Common.Search</label>
+        <div class="search-wrapper">
+          <input type="text" class="form-control" formControlName="searchTerm"
+                 placeholder="Search beds...">
+          <button class="btn btn-secondary search-btn" type="button" (click)="onSearch()">
+            🔍
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

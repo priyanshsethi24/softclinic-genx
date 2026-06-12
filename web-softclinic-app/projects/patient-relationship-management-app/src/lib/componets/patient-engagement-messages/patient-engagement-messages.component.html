@@ -1,0 +1,174 @@
+<div class="main-card mb-3 card">
+<div class="card-body">
+
+<!-- Create / Schedule card (labels, dropdowns, date same as Feedback Sent List / Nursing Dashboard) -->
+<div class="pem-card pem-create-card">
+  <h2 class="pem-card-title">Create & schedule message</h2>
+  <div class="pem-form">
+    <div class="pem-form-row">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="templateOptionsForSelect"
+          value="id"
+          title="displayName"
+          [fControl]="createForm.controls['TemplateId']"
+          [selected]="selectedTemplateId"
+          [canSelectFirstOne]="true"
+          [showSelectOption]="false"
+          [lableinputmask]="'PEM_OccasionTemplateLabel'"
+          [isRequired]="false"
+          (selectionChange)="onTemplateSelected($event)">
+        </gc-mat-select>
+      </div>
+      <span class="pem-hint" *ngIf="selectedTemplate">{{ selectedTemplate.segmentHint }}</span>
+    </div>
+    <div class="pem-form-row">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="segmentOptionsForSelect"
+          value="id"
+          title="displayName"
+          [fControl]="createForm.controls['Segment']"
+          [selected]="segmentFilter"
+          [canSelectFirstOne]="true"
+          [showSelectOption]="false"
+          [lableinputmask]="'PEM_PatientSegmentLabel'"
+          [isRequired]="false"
+          (selectionChange)="onSegmentSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="pem-form-row">
+      <label for="pem-body" class="pem-label">Message (customize below)</label>
+      <textarea id="pem-body" class="form-control pem-textarea" rows="4" [(ngModel)]="messageBody"
+        placeholder="Edit the message. It will be sent based on patient data (e.g. birthday)."></textarea>
+    </div>
+    <div class="pem-form-row pem-form-row--upload">
+      <label class="pem-label">Image or logo (optional)</label>
+      <div class="pem-image-upload">
+        <input type="file" #fileInput accept="image/*" (change)="onImageSelect($event)" class="pem-file-input" />
+        <button type="button" class="btn btn-add professional-btn" (click)="fileInput.click()">
+          <mat-icon class="btn-icon">upload</mat-icon>
+          Choose image
+        </button>
+        <img *ngIf="imageUrl" [src]="imageUrl" alt="Uploaded" class="pem-preview-img" />
+        <button *ngIf="imageUrl" type="button" class="btn btn-add professional-btn" (click)="removeImage()">
+          <mat-icon class="btn-icon">delete</mat-icon>
+          Remove
+        </button>
+      </div>
+    </div>
+    <div class="pem-form-row pem-form-row--2">
+      <div class="pem-form-group">
+        <gc-mask-date-input
+          [inputvalue]="toMaskDateInput(createForm.controls['ScheduleDate'].value)"
+          [fControl]="createForm.controls['ScheduleDate']"
+          [showError]="false"
+          [lableinputmask]="'PEM_ScheduleDateLabel'"
+          [isRequired]="false"
+          (onDateValueChange)="onScheduleDateChange()">
+        </gc-mask-date-input>
+      </div>
+      <div class="pem-form-group">
+        <label for="pem-time" class="pem-label">Time</label>
+        <input type="time" id="pem-time" class="form-control pem-time-input" [(ngModel)]="scheduleTime" />
+      </div>
+    </div>
+    <div class="pem-form-actions">
+      <button type="button" class="btn btn-add professional-btn mr-1" (click)="togglePreview()">
+        <mat-icon class="btn-icon">visibility</mat-icon>
+        Preview
+      </button>
+      <button type="button" class="btn btn-add professional-btn pem-btn-schedule" (click)="scheduleMessage()" [disabled]="!messageBody.trim() || isSaving">
+        <mat-icon class="btn-icon">schedule_send</mat-icon>
+        {{ isSaving ? 'Scheduling…' : 'Schedule message' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="pem-preview-box" *ngIf="showPreview">
+    <h3 class="pem-preview-title">Preview</h3>
+    <div class="pem-preview-content">
+      <img *ngIf="imageUrl" [src]="imageUrl" alt="" class="pem-preview-content-img" />
+      <p class="pem-preview-text">{{ messageBody || 'No message.' }}</p>
+    </div>
+    <button type="button" class="btn btn-add professional-btn" (click)="togglePreview()">
+      <mat-icon class="btn-icon">close</mat-icon>
+      Close preview
+    </button>
+  </div>
+</div>
+
+<!-- Sent messages log (same dropdown style as other pages) -->
+<div class="pem-card pem-log-card">
+  <h2 class="pem-card-title">Sent messages log</h2>
+  <p class="pem-card-desc">Message content, recipient details, and delivery status.</p>
+  <div class="pem-log-filters">
+    <div class="pem-log-filter-group">
+      <gc-mat-select
+        cssClass="form-control pem-log-filter"
+        [dataSource]="logOccasionOptions"
+        value="id"
+        title="displayName"
+        [fControl]="logFiltersForm.controls['Occasion']"
+        [selected]="filterLogOccasion"
+        [canSelectFirstOne]="true"
+        [showSelectOption]="false"
+        [lableinputmask]="'PEM_LogOccasionLabel'"
+        [isRequired]="false"
+        (selectionChange)="onLogOccasionSelected($event)">
+      </gc-mat-select>
+    </div>
+    <div class="pem-log-filter-group">
+      <gc-mat-select
+        cssClass="form-control pem-log-filter"
+        [dataSource]="logStatusOptions"
+        value="id"
+        title="displayName"
+        [fControl]="logFiltersForm.controls['Status']"
+        [selected]="filterLogStatus"
+        [canSelectFirstOne]="true"
+        [showSelectOption]="false"
+        [lableinputmask]="'PEM_LogStatusLabel'"
+        [isRequired]="false"
+        (selectionChange)="onLogStatusSelected($event)">
+      </gc-mat-select>
+    </div>
+  </div>
+  <div class="pem-table-wrap">
+    <table class="pem-table" role="grid">
+      <thead>
+        <tr>
+          <th>Occasion</th>
+          <th>Message</th>
+          <th>Recipient</th>
+          <th>Channel</th>
+          <th>Scheduled</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entry of paginatedLog" class="pem-data-row">
+          <td>{{ entry.occasion }}</td>
+          <td class="pem-msg-cell">{{ entry.messageContent }}</td>
+          <td>{{ entry.recipientName || '—' }}</td>
+          <td>{{ entry.channel }}</td>
+          <td>{{ entry.sentAt || entry.scheduledAt || '—' }}</td>
+          <td><span class="pem-status-badge" [ngClass]="getStatusClass(entry.deliveryStatus)">{{ entry.deliveryStatus }}</span></td>
+        </tr>
+        <tr *ngIf="filteredLog.length === 0" class="pem-empty-row">
+          <td colspan="6">No sent messages yet. Schedule a message above.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pem-log-pagination" *ngIf="filteredLog.length > 0">
+    <span>Page {{ logPage }} of {{ totalLogPages }}</span>
+  </div>
+</div>
+
+</div>
+</div>

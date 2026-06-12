@@ -1,0 +1,113 @@
+<div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header-tab card-header">
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal"><i
+                class="header-icon lnr-database icon-gradient bg-malibu-beach"> </i>
+            {{widgets.data.headersection.title}}
+        </div>
+        <div *ngIf="widgets.data.widgetmenu==true" class="btn-actions-pane-right text-capitalize actions-icon-btn"
+            ngbDropdown>
+            <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+                <fa-icon [icon]="faTh"></fa-icon>
+            </button>
+            <div ngbDropdownMenu>
+                <div *ngFor='let dl of widgets.data.widgetmenudetail;let i = index'>
+                    <button type="button" tabindex="0" class="dropdown-item">
+                        <i class="dropdown-icon {{dl.icon}}">
+                        </i><span>{{dl.title}}</span>
+                    </button>
+                </div>
+                <div tabindex="-1" class="dropdown-divider"></div>
+                <div class="p-1 text-right">
+                    <button class="mr-2 btn-shadow btn-sm btn btn-link">View Details</button>
+                    <button class="mr-2 btn-shadow btn-sm btn btn-primary">Action</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-area-lg">
+        <perfect-scrollbar [autoPropagation]="true">
+            <ul *ngFor='let dl of widgets.data.datalist;let i = index'
+                class="todo-list-wrapper list-group list-group-flush">
+                <li class="list-group-item">
+                    <div class="todo-indicator {{dl.statuscolor}}"></div>
+                    <div class="widget-content p-0">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left mr-2">
+                                <div class="custom-checkbox custom-control">
+                                    <input type="checkbox" id="exampleCustomCheckbox12" class="custom-control-input">
+                                    <label class="custom-control-label" for="exampleCustomCheckbox12">&nbsp;</label>
+                                </div>
+                            </div>
+                            <div class="widget-content-left" *ngIf="dl.status=='rejected'">
+                                <div class="widget-heading">{{dl.task}}</div>
+                                <div class="widget-subheading"><i>{{dl.author}}</i>
+                                    <div class="badge badge-danger ml-2">Rejected</div>
+                                </div>
+                            </div>
+                            <div class="widget-content-left flex2" *ngIf="dl.status=='new'">
+                                <div class="widget-heading"> {{dl.task}}
+                                </div>
+                                <div class="widget-subheading">{{dl.author}}
+                                    <div class="badge badge-pill badge-info ml-2">NEW</div>
+                                </div>
+                            </div>
+                            <div class="widget-content-left flex2" *ngIf="dl.status!='new'&& dl.status!='rejected'">
+                                <div class="widget-heading"> {{dl.task}}
+                                </div>
+                                <div class="widget-subheading">{{dl.author}}</div>
+                            </div>
+                            <div class="widget-content-right {{dl.mousehoveranimation}}">
+                                <div class="widget-content-right">
+                                    <div class="badge badge-warning mr-2" *ngIf="dl.TotalCount!=''">{{dl.TotalCount}}
+                                    </div>
+                                    <button class="border-0 btn-transition btn btn-outline-success"
+                                        *ngIf="dl.quickactions.apply==true">
+                                        <fa-icon [icon]="faCheck"></fa-icon>
+                                    </button>
+                                    <button class="border-0 btn-transition btn btn-outline-danger"
+                                        *ngIf="dl.quickactions.delete==true">
+                                        <fa-icon [icon]="faTrash"></fa-icon>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="widget-content-right {{dl.mousehoveranimation}}" *ngIf="dl.IsMenuVisible==true">
+                                <div class="d-inline-block" ngbDropdown placement="bottom-right" #myDrop="ngbDropdown">
+                                    <button class="btn btn-icon btn-icon-only btn-link" ngbDropdownToggle>
+                                        <i class="pe-7s-menu btn-icon-wrapper"></i>
+                                    </button>
+                                    <div ngbDropdownMenu>
+                                        <ul class="nav flex-column"
+                                            *ngFor='let parent of dl.itemMenudetail;let i = index'>
+                                            <li class="nav-item-header nav-item">{{parent.parentTitle}}</li>
+                                            <div *ngFor='let child of parent.childMenu;'>
+                                                <li class="nav-item"><a [routerLink]="" class="nav-link">{{child.title}}
+                                                        <div class="ml-auto badge badge-pill {{child.style}}">
+                                                            {{child.text}}</div>
+                                                    </a></li>
+                                            </div>
+                                            <div *ngIf="i==dl.itemMenudetail.length-1">
+                                                <li class="nav-item-divider nav-item"></li>
+                                                <li class="nav-item-btn nav-item">
+                                                    <button class="btn-wide btn-shadow btn btn-danger btn-sm"
+                                                        (click)="$event.stopPropagation(); myDrop.close();"><label
+                                                            translate> Common.Cancel</label></button>
+                                                </li>
+                                            </div>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="widget-content-right ml-3" *ngIf="dl.IsLatestTask==true">
+                                <div class="badge badge-pill badge-success">Latest Task</div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </perfect-scrollbar>
+    </div>
+    <div class="d-block text-right card-footer" *ngIf="widgets.data.summary==true">
+        <button class="mr-2 btn btn-link btn-sm"><label translate> Common.Cancel</label></button>
+        <button class="btn btn-primary">Add Task</button>
+    </div>
+</div>

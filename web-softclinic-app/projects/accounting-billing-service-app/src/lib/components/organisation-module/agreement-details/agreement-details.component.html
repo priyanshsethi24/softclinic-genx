@@ -1,0 +1,338 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12 mt-3">
+        <form [formGroup]="agreementdetailsformGroup" class="needs-validation">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="agreementDate" #dateControlagreementDate [disabled]="false"
+                            [fControl]="agreementdetailsformGroup.controls['agreementDate']" [showError]="false"
+                            [lableinputmask]="'Insurance.agreementDate'" name="AgreementDetails_agreementDate"
+                            [isRequired]="true" (onDateValueChange)="onDateChange($event,'agreedate')"
+                            [inputvalue]="agreeItem.agreementDate">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="effectiveDate" #dateControleffectiveDate [disabled]="false"
+                            [fControl]="agreementdetailsformGroup.controls['effectiveDate']" [showError]="false"
+                            [lableinputmask]="'Insurance.effectiveDate'" name="AgreementDetails_effectiveDate"
+                            [isRequired]="agreeItem.agreementDate != null"
+                            (onDateValueChange)="onDateChange($event,'effdate')" [inputvalue]="agreeItem.effectiveDate">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="validupto" #dateControlvalideupto [disabled]="false"
+                            [fControl]="agreementdetailsformGroup.controls['validupto']" [showError]="false"
+                            [lableinputmask]="'Common.ValidUpto'" name="AgreementDetails_validupto"
+                            [isRequired]="agreeItem.effectiveDate != null"
+                            (onDateValueChange)="onDateChange($event,'validTill')" [inputvalue]="agreeItem.validUpto">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="agreementdetailsformGroup.controls['agreementInformation']"
+                            [fieldText]="'agreementInformation'" [lableinputmask]="'Insurance.agreementInformation'"
+                            name="agreementInformation" [maxLength]="1000" [isRequired]="false"
+                            [fieldValue]="agreeItem.agreementInformation"
+                            (onTextValueChange)="onTextAreaValueChange($event)">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <ngx-dropzone class="form-group " (change)="picked()" [disabled]="true">
+                        <ngx-dropzone-label translate>Common.ClickDragFiles
+                        </ngx-dropzone-label>
+                        <!-- <ngx-dropzone-preview  [removable]="true"
+                    (removed)="onRemove()">
+                    <ngx-dropzone-label class="word-break">
+                        {{ "Filename" }}
+                    </ngx-dropzone-label> 
+                </ngx-dropzone-preview> -->
+                    </ngx-dropzone>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <!-- <button class="btn btn-add  professional-btn mr-2" type="button">
+                <label translate> Insurance.selectfile</label>
+            </button>  -->
+                    <button class="btn btn-secondary" type="button" [disabled]="true">
+                        <label translate> Insurance.upload</label>
+                    </button>
+                </div>
+            </div>
+            <!-- <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="agreementdetailsformGroup.controls['agreementFileName']"
+                    [fieldText]="'agreementFileName'" [lableinputmask]="'Insurance.agreementFileName'"
+                    [inputType]="'text'" name="agreementFileName'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <button class="btn btn-add  professional-btn mr-2" type="button">
+                <label translate> Insurance.selectfile</label>
+            </button>
+            <button class="btn btn-secondary" type="button">
+                <label translate> Insurance.upload</label>
+            </button>
+        </div>
+        </div> -->
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <gc-mat-table #listTable [showActionColumn]="true" [actionColumnsList]="actionColumns"
+                        [showPagination]="false" [actionalign]="'right'" [listName]="tableListName">
+                        <gc-text-column column-title="Insurance.documentname" bind="documentname" orderBy="documentname"
+                            isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                            [filterFieldName]="">
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-row">
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox form-group ">
+                                        <input type="checkbox" id="chargeRegistrationFee" checked="true"
+                                            style="margin-right: 5px;"
+                                            (change)="onCheckBoxValueChanged(agreeItem, 'autoRenew')"
+                                            [checked]="agreeItem.autoRenewal" />
+                                        <label class="form-details" translate>Insurance.autoRenewal</label>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-xl-9">
+                                            <gc-mat-textbox [fControl]=" agreementdetailsformGroup.controls['valdays']"
+                                                [fieldText]="'valDaysPreAuthorization'"
+                                                [lableinputmask]="'Insurance.Validitydays'" [inputType]="'number'"
+                                                name="'valdays'" [isRequired]="false"
+                                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                [fieldValue]="agreeItem.valDaysPreAuthorization"
+                                                (onTextValueChange)="onAgreeTextValueChange($event)">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-6 col-xl-6">
+                                            <gc-mat-textbox
+                                                [fControl]=" agreementdetailsformGroup.controls['advanceamount']"
+                                                [fieldText]="'totalAdvanceAmount'"
+                                                [lableinputmask]="'Insurance.TotalAdvanceAmount'" [inputType]="'number'"
+                                                name="'advanceamount'" [isRequired]="false"
+                                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                [fieldValue]="agreeItem.totalAdvanceAmount"
+                                                (onTextValueChange)="onAgreeTextValueChange($event)">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-12 col-sm-6 col-xl-3">
+                                            <gc-mat-select #advanceamount value="id" title="name"
+                                                cssClass="form-control"
+                                                [fControl]="agreementdetailsformGroup.controls['advanceamountId']"
+                                                [showError]="false" name="Service_ServiceGroup" [isRequired]="false"
+                                                [dataSource]="currencyData" [selected]="agreeItem.advanceCurrencyId"
+                                                (selectionChange)="onAdvAmtCurrencyChange($event)"
+                                                [lableinputmask]="'Common.Currency'">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-6 col-xl-6">
+                                            <gc-mat-textbox
+                                                [fControl]=" agreementdetailsformGroup.controls['outstandingamount']"
+                                                [fieldText]="'totalOutstandingAmount'"
+                                                [lableinputmask]="'Insurance.TotalOutstandingAmount'"
+                                                [inputType]="'number'" name="'outstandingamount'" [isRequired]="false"
+                                                [fieldValue]="agreeItem.totalOutstandingAmount"
+                                                (onTextValueChange)="onAgreeTextValueChange($event)">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-12 col-sm-6 col-xl-3">
+                                            <gc-mat-select #outstandingamount value="id" title="name"
+                                                cssClass="form-control"
+                                                [fControl]="agreementdetailsformGroup.controls['outstandingamountId']"
+                                                [showError]="false" name="Service_ServiceGroup" [isRequired]="false"
+                                                [dataSource]="currencyData"
+                                                (selectionChange)="onOutAmtCurrencyChange($event)"
+                                                [selected]="agreeItem.outstandingCurrencyId"
+                                                [lableinputmask]="'Common.Currency'">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox form-group">
+                                        <input type="checkbox" id="chargeRegistrationFee" checked="true"
+                                            style="margin-right: 5px;" [checked]="agreeItem.registrationFeeApplicable"
+                                            (change)="onCheckBoxValueChanged(agreeItem, 'regFee')" />
+                                        <label class="form-details" translate>Insurance.registrationApplicable</label>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-6 col-xl-5">
+                                            <gc-mat-textbox
+                                                [fControl]=" agreementdetailsformGroup.controls['creditlimit']"
+                                                [fieldText]="'creditLimit'" [lableinputmask]="'Insurance.CreditLimit'"
+                                                [inputType]="'number'" name="'creditlimit'" [isRequired]="false"
+                                                [fieldValue]="agreeItem.creditLimit"
+                                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                (onTextValueChange)="onAgreeTextValueChange($event)">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-12 col-sm-6 col-xl-3">
+                                            <gc-mat-select #creditlimit value="id" title="name" cssClass="form-control"
+                                                [fControl]="agreementdetailsformGroup.controls['creditCurrencyId']"
+                                                [showError]="false" name="Service_ServiceGroup" [isRequired]="false"
+                                                [dataSource]="currencyData"
+                                                (selectionChange)="onCreditLimitCurrencyChange($event)"
+                                                [lableinputmask]="'Common.Currency'"
+                                                [selected]="agreeItem.creditCurrencyId">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-8">
+                                            <gc-mat-textbox
+                                                [fControl]=" agreementdetailsformGroup.controls['creditdays']"
+                                                [fieldText]="'creditDays'" [lableinputmask]="'Insurance.CreditDays'"
+                                                [inputType]="'number'" name="'creditdays'" [isRequired]="false"
+                                                [fieldValue]="agreeItem.creditDays"
+                                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                (onTextValueChange)="onAgreeTextValueChange($event)">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-header">
+                <div class="modal-title">
+                    <label class="title" translate>Insurance.AuthorizationDetails</label>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-6 col-xl-2">
+                                <gc-mat-select id="PatientprefixId" #PatientprefixIdDDL value="id" title="name"
+                                    cssClass="form-control" [fControl]="agreementdetailsformGroup.controls['prefixId']"
+                                    [showError]="false" name="PatientRegistration_PatientprefixId" [isRequired]="false"
+                                    [dataSource]="prefixData" (selectionChange)="onPrefixChange($event)"
+                                    [selected]="agreeAuthItem.salutation" [lableinputmask]="'Employee.prefix'">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-6 col-xl-8">
+                                <gc-mat-textbox [fControl]=" agreementdetailsformGroup.controls['authorizername']"
+                                    [fieldText]="'authorizerName'" [lableinputmask]="'Insurance.authorizername'"
+                                    [inputType]="'text'" name="authorizername'" [isRequired]="false"
+                                    [fieldValue]="agreeAuthItem.authorizerName"
+                                    (onTextValueChange)="onAuthTextValueChange($event)">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-6 col-xl-4">
+                                <gc-mat-textbox [fControl]=" agreementdetailsformGroup.controls['officephn']"
+                                    [fieldText]="'officePhoneNumber'" [lableinputmask]="'Common.LandOfficePhoneno'"
+                                    [inputType]="'text'" name="officephn'" [isRequired]="false"
+                                    [fieldValue]="agreeAuthItem.officePhoneNumber"
+                                    (onTextValueChange)="onAuthTextValueChange($event)">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-6 col-xl-2">
+                                <gc-mat-textbox [fControl]=" agreementdetailsformGroup.controls['ext']"
+                                    [fieldText]="'extension'" [lableinputmask]="'Insurance.ext'" [inputType]="'text'"
+                                    name="ext'" [isRequired]="false" [fieldValue]="agreeAuthItem.extension"
+                                    (onTextValueChange)="onAuthTextValueChange($event)">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <gc-mat-textbox [fControl]=" agreementdetailsformGroup.controls['mobilephn']"
+                                    [fieldText]="'mobilePhoneNumber'" [lableinputmask]="'Referrals.MobilePhone'"
+                                    [inputType]="'text'" name="mobilephn'" [isRequired]="false"
+                                    [fieldValue]="agreeAuthItem.mobilePhoneNumber"
+                                    (onTextValueChange)="onAuthTextValueChange($event)">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox form-group" style="margin-top: 18px;">
+                                <input type="checkbox" id="primary" style="margin: 5px; "
+                                    (change)="onCheckBoxValueChanged(agreeAuthItem, 'primary')" checked="true"
+                                    [checked]="agreeAuthItem.primaryFlag" />
+                                <label class="form-details" translate>Insurance.primary</label>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <gc-mat-select id="destination" #DesignationIdDDL value="id" title="name"
+                                        cssClass="form-control"
+                                        [fControl]="agreementdetailsformGroup.controls['destination']"
+                                        [showError]="false" [lableinputmask]="'Employee.Designation'"
+                                        name="PatientRegistration_Designation" [isRequired]="false"
+                                        [dataSource]="designation" (selectionChange)="onDesignationChange($event)"
+                                        [selected]="agreeAuthItem.designation">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <gc-mat-textbox [fControl]=" agreementdetailsformGroup.controls['faxno']"
+                                        [fieldText]="'faxNumber'" [lableinputmask]="'Insurance.faxno'"
+                                        [inputType]="'text'" name="faxno'" [isRequired]="false"
+                                        [fieldValue]="agreeAuthItem.faxNumber"
+                                        (onTextValueChange)="onAuthTextValueChange($event)">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <general-page-title heading="Common.Add" [createButton]="true"
+                            (onCreateClick)="AddAuthorizationDetails()">
+                        </general-page-title>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="position-relative form-group">
+                        <gc-mat-table #authorizerTable [showActionColumn]="true" [actionColumnsList]="actionColumns"
+                            [showPagination]="false" [actionalign]="'right'" [listName]="tableListName">
+                            <gc-text-column column-title="Insurance.authorizername" bind="authorizerName"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Employee.Designation" bind="designationDisplayName"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'120px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="AppointmentList.Mo" bind="mobilePhoneNumber"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.office" bind="officePhoneNumber"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.fax" bind="faxNumber" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                            </gc-text-column>
+                        </gc-mat-table>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

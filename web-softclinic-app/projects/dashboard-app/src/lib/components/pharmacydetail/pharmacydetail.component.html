@@ -1,0 +1,55 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="pharamacydetailsSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div>
+    <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+    </general-page-title>
+</div>
+
+<gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName" [showFooterRow]="true"
+    [showPagination]="false" footerBgColor="#EEFAE6" footerFontColor="#c52e2e">
+
+
+    <gc-text-column column-title="Laboratory.InvoiceDate" bind="invoiceDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="mainBilling.patientname" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Laboratory.ServiceDate" bind="serviceDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="Service.ServiceName" bind="serviceName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Laboratory.ServiceGroupName" bind="serviceGroupName">
+    </gc-text-column>
+
+    <gc-text-column column-title="BillingMain.VisitType" bind="visitTypeId">
+    </gc-text-column>
+
+    <gc-text-column column-title="Receiptlist.Discount" bind="discount">
+    </gc-text-column>
+
+    <gc-text-column column-title="PharmacyReturn.Quantity" bind="quantity">
+    </gc-text-column>
+
+    <gc-text-column column-title="Laboratory.Price" bind="price">
+    </gc-text-column>
+
+    <gc-text-column column-title="CommissionDetail.Amount" bind="amount">
+    </gc-text-column>
+
+    <!-- <gc-text-column column-title="Pharmacy.TotalAmount" bind="totalAmount">
+    </gc-text-column> -->
+
+
+</gc-mat-table>
+
+<!-- Manual Footer Totals -->
+<div class="row mt-2"
+    style="background-color: #EEFAE6; color: #c52e2e; padding: 10px; font-weight: bold; border-radius: 5px;">
+
+    <div class="col-md-3">Total Amount: <span><b>{{totalAmount | number:'1.2-2'}}</b></span></div>
+</div>

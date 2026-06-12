@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>SoftClinic GenX</title>
+  <base href="/" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preload" href="/assets/images/logo-inverse-live.webp" as="image" />
+</head>
+
+<body class="overflowHidden">
+  <app-root></app-root>
+</body>
+
+<script src="environments/env.js"></script>
+<script src="assets/pdfjs/pdf.min.js"></script>
+<script src="assets/vendor/jsqr/jsQR.js"></script>
+<script src="assets/vendor/tesseract/tesseract.min.js"></script>
+
+<script>
+  // Route tesseract.js at local worker/core/lang assets so OCR works without
+  // network access. Wraps recognize() / createWorker() to inject offline paths
+  // into every call site without having to update each component.
+  (function () {
+    var T = window.Tesseract;
+    if (!T) return;
+    var offlinePaths = {
+      workerPath: 'assets/vendor/tesseract/worker.min.js',
+      corePath: 'assets/vendor/tesseract',
+      langPath: 'assets/vendor/tesseract/lang',
+    };
+    var origRecognize = T.recognize;
+    if (typeof origRecognize === 'function') {
+      T.recognize = function (image, langs, options) {
+        return origRecognize.call(T, image, langs || 'eng', Object.assign({}, offlinePaths, options || {}));
+      };
+    }
+    var origCreateWorker = T.createWorker;
+    if (typeof origCreateWorker === 'function') {
+      T.createWorker = function (langs, oem, options) {
+        return origCreateWorker.call(T, langs, oem, Object.assign({}, offlinePaths, options || {}));
+      };
+    }
+  })();
+</script>
+
+<script>
+  // app.component.ts declares gtag as a global and calls it on every route
+  // nav. The original GA UA-235230324-1 tracker was sunset by Google in
+  // July 2023 and has been dropped — this no-op keeps the symbol callable
+  // so removing the loader doesn't reintroduce the ReferenceError.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+</script>
+
+<script>
+  // Google Charts is optional. It only loads when the workstation has
+  // internet access so LAN-only installs stay usable without 30s hangs on
+  // blocked egress. Used by maintenance-dashboard charts.
+  (function () {
+    var loadExternal = function (src, cb) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      s.onload = function () { if (cb) cb(true); };
+      s.onerror = function () { if (cb) cb(false); };
+      document.head.appendChild(s);
+    };
+    var probe = new Image();
+    var done = false;
+    var finish = function (online) {
+      if (done) return;
+      done = true;
+      window.__scgxOnline = online;
+      if (!online) return;
+      loadExternal('https://www.gstatic.com/charts/loader.js');
+    };
+    probe.onload = function () { finish(true); };
+    probe.onerror = function () { finish(false); };
+    setTimeout(function () { finish(false); }, 2500);
+    probe.src = 'https://www.gstatic.com/generate_204?_=' + Date.now();
+  })();
+</script>
+
+</html>

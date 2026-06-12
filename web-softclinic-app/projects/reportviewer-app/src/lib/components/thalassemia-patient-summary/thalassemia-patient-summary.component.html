@@ -1,0 +1,150 @@
+<div class="main-card mb-3 card shadow-sm">
+  <div class="card-body">
+    <form [formGroup]="formGroup">
+      <div class="row">
+        <div class="col-md-3">
+          <gc-mat-select [selected]="selectedPeriod" value="value" title="display" [dataSource]="periodData"
+            cssClass="form-control" [fControl]="formGroup.get('period')" [showSelectOption]="false"
+            (selectionChange)="onPeriodChange($event)" [lableinputmask]="'Common.Period'">
+          </gc-mat-select>
+        </div>
+        <div class="col-md-3" *ngIf="showDatePickers">
+          <gc-mask-date-input [inputvalue]="item.fromDate" id="fromDate" [fControl]="formGroup.controls['fromDate']"
+            (onDateValueChange)="onDateChange($event, 'fromDate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+            name="report_fromDate" [isRequired]="false">
+          </gc-mask-date-input>
+        </div>
+        <div class="col-md-3" *ngIf="showDatePickers">
+          <gc-mask-date-input [inputvalue]="item.toDate" id="toDate" [fControl]="formGroup.controls['toDate']"
+            (onDateValueChange)="onDateChange($event, 'toDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+            name="report_toDate" [isRequired]="false">
+          </gc-mask-date-input>
+        </div>
+        <div class="col-md-3">
+          <gc-mat-select #patienttypeidDDL [selected]="selectedPatientTypeId" value="id" title="name"
+            [dataSource]="patientTypeData" cssClass="form-control" [fControl]="formGroup.controls['patientType']"
+            [showSelectOption]="true" (selectionChange)="onPatientTypeChange($event)"
+            [lableinputmask]="'PatientRegistration.PatientType'" [isRequired]="false">
+          </gc-mat-select>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-md-12 d-flex justify-content-end">
+          <button type="button" class="btn btn-add professional-btn mr-2" (click)="generateReport()">
+            Generate Report
+          </button>
+          <button type="button" class="btn btn-add professional-btn mr-2" (click)="exportCSV()">
+            Download CSV
+          </button>
+          <button type="button" class="btn btn-add professional-btn" (click)="exportPDF()">
+            Download PDF
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="main-card mb-3 card shadow-sm">
+  <div class="card-body p-0">
+    <mat-tab-group (selectedTabChange)="onTabClick($event)" [selectedIndex]="selectedIndex" class="custom-tabs">
+      <mat-tab label="All">
+        <div class="table-container" [class.loading]="isTableLoading">
+          <div class="sc-loader-overlay" *ngIf="isTableLoading">
+            <div class="sc-loader-container">
+              <div class="sc-loader-spinner"></div>
+              <div class="sc-loader-text">Loading data...</div>
+              <div class="sc-loader-subtext">Please wait while we fetch the records</div>
+            </div>
+          </div>
+          <gc-mat-table #allTable [showPagination]="true" [showActionFilter]="false" [showActionColumn]="false">
+            <gc-text-column column-title="Common.SrNo" bind="srNo" [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.PatientName" bind="patientName" [isDefaultColumn]="true"
+              [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.PatientAge" bind="patientAge" [isDefaultColumn]="true"
+              [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.AppointmentDate" bind="appointmentmentDate" [isDefaultColumn]="true"
+              [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="PatientRegistration.ContactPersonMobileNo" bind="mobileNumber"
+              [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.Location" bind="location" [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.EnrolledInMMF" bind="enrolledInMMF" [isDefaultColumn]="true"
+              [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Employee.EmpEducationDetail" bind="education" [isDefaultColumn]="true"
+              [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="Common.HB-Level" bind="hB_Level" [isDefaultColumn]="true" [visible]="true">
+            </gc-text-column>
+          </gc-mat-table>
+        </div>
+      </mat-tab>
+      <mat-tab label="Adult">
+        <gc-mat-table #adultTable [showPagination]="true" [showActionFilter]="false" [showActionColumn]="false">
+          <gc-text-column column-title="Common.SrNo" bind="srNo" [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.PatientName" bind="patientName" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Patient.Age" bind="patientAge" [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.frequencyofTransusion" bind="frequencyOfTransfusion"
+            [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.BloodUnitsUsed" bind="bloodUnitsUsed" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.AverageTimePerSession" bind="aveargeTimePerSession"
+            [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="SubMenu.BloodGroup" bind="bloodGroup" [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+        </gc-mat-table>
+      </mat-tab>
+      <mat-tab label="Pediatrics">
+        <gc-mat-table #pediatricsTable [showPagination]="true" [showActionFilter]="false" [showActionColumn]="false">
+          <gc-text-column column-title="Common.SrNo" bind="srNo" [isDefaultColumn]="false" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.PatientName" bind="patientName" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Patient.Age" bind="patientAge" [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.frequencyofTransusion" bind="frequencyOfTransfusion"
+            [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.BloodUnitsUsed" bind="bloodUnitsUsed" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="Common.AverageTimePerSession" bind="aveargeTimePerSession"
+            [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="SubMenu.BloodGroup" bind="bloodGroup" [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+        </gc-mat-table>
+      </mat-tab>
+      <!--    <mat-tab label="Care Team">
+        <gc-mat-table #careTeamTable [showPagination]="true" [showActionFilter]="false">
+          <gc-text-column column-title="Common.SrNo" bind="srNo" [isDefaultColumn]="true" [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="PatientRegistration.StaffName" bind="name" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="PatientRegistration.ContactNo" bind="age" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+          <gc-text-column column-title="VitalSignRecording.Positions" bind="mobileNo" [isDefaultColumn]="true"
+            [visible]="true">
+          </gc-text-column>
+        </gc-mat-table>
+
+      </mat-tab> -->
+    </mat-tab-group>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <gc-mat-inline-editable-table #SupplierTable [createButton]="true"
+                            (onCreateClick)="addSupplieritem()">
+                            <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno"
+                                orderBy="srno" [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+                            </gc-mat-inline-editable-table-text-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="AccSupplierItems.SupplierName"
+                                bind="supplierCode" [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                    <span *ngIf="!editMode">{{getSupplierName(row.supplierCode)}} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.supplierCode" name="row_supplierCode">
+                                            <mat-option *ngFor="let data of supplierNameData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="AccSupplierItems.LeadTime"
+                                bind="leadTime" [fControl]="Supplier.controls['LeadTime']"
+                                [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+                                    <span *ngIf="!editMode">{{ row.leadTime }} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <input matInput type="number" name="leadTime" [(ngModel)]="row.leadTime"
+                                            name="row_leadTime">
+                                    </mat-form-field>
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="AccSupplierItems.TimePeriod"
+                                bind="durationPeriodUomCode" [fControl]="Supplier.controls['TimePeriod']"
+                                [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                    let-fControl="fControl">
+                                    <span *ngIf="!editMode">{{getdurationPeriodUOMName(row.durationPeriodUomCode)}}
+                                    </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.durationPeriodUomCode" [disabled]="!row.leadTime"
+                                            name="row.durationPeriodUomCode">
+                                            <mat-option *ngFor="let data of durationPeriodUOMData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="!row.durationPeriodUomCode" class="invalid-feedback showerror">
+                                    </div>
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

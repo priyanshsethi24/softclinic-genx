@@ -1,0 +1,129 @@
+<div id="generalcontent">
+    <general-page-title heading="Common.CPOE">
+    </general-page-title>
+    <div class="row" id="patientOrder">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <gc-patient-info *ngIf="patientCpoeModel" [item]="patientCpoeModel">
+                    </gc-patient-info>
+                </div>
+            </div>
+            <div class="form-row mt-2">
+                <div class="col-md-12">
+                    <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex"
+                        (selectedTabChange)="onTabChange($event)">
+                        <mat-tab label="Tests">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <gc-mat-inline-editable-table class="billing-action-table" #TestItems rowHeight="24px"
+                                    footerRowHeight="26px" headerRowHeight="26px" headerFontColor="#8D8D8D"
+                                    headerBgColor="#FFFFFF" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                                    HeaderText="PatientCpoe.TestItems" [editButton]=false [showFooterRow]="true"
+                                    headerFontSize="10px" [showActionColumn]=false [deleteButton]="false">
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Date"
+                                        textAlign="center" bind="startDate" columnWidth="150px">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Time"
+                                        textAlign="center" columnWidth="80px" bind="startTime">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Department"
+                                        textAlign="center" columnWidth="200px" bind="serviceGroup">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Description"
+                                        textAlign="center" columnWidth="200px" bind="serviceName">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Qty"
+                                        textAlign="center" columnWidth="100px" bind="quantity" [isEditable]=false>
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Priority"
+                                        textAlign="center" columnWidth="150px" bind="priority">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Status"
+                                        textAlign="center" columnWidth="150px" bind="previousDiscounts">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Pdf"
+                                        textAlign="center" columnWidth="50px" bind="previousDiscountd">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.CreatedBy"
+                                        textAlign="center" columnWidth="150px" bind="previousDiscounte">
+                                    </gc-mat-inline-editable-table-text-column>
+                                </gc-mat-inline-editable-table>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="Pharmacy">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <gc-mat-inline-editable-table class="billing-action-table" #PharmacyItems
+                                    rowHeight="24px" footerRowHeight="26px" headerRowHeight="26px"
+                                    headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F"
+                                    footerBgColor="#EEFAE6" HeaderText="PatientCpoe.PharmacyItems" [editButton]=false
+                                    [showFooterRow]="true" headerFontSize="10px" [showActionColumn]=false
+                                    [deleteButton]="false">
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Medicine"
+                                        textAlign="center" bind="moduleName" columnWidth="300px">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Unit"
+                                        textAlign="center" columnWidth="80px" bind="intakeUnit">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.ReqNo"
+                                        textAlign="center" columnWidth="100px" bind="orderCode" [isEditable]=false>
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Dosage"
+                                        textAlign="center" columnWidth="100px" bind="dosage">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.RouteOfAdmin"
+                                        textAlign="center" columnWidth="150px" bind="routeOfAdminDisplay">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Period"
+                                        textAlign="center" columnWidth="50px" bind="durationDays">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.StartDate"
+                                        textAlign="center" columnWidth="150px" bind="startDate">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.StartTime"
+                                        textAlign="center" columnWidth="150px" bind="startTime">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.EndDate"
+                                        textAlign="center" columnWidth="150px" bind="endDate">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.EndTime"
+                                        textAlign="center" columnWidth="150px" bind="endTime">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Frequency"
+                                        textAlign="center" columnWidth="150px" bind="frequencyDisplay">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.Urgent"
+                                        textAlign="center" columnWidth="150px" bind="priority">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.CancelDate"
+                                        textAlign="center" columnWidth="150px" bind="previousDiscounte3">
+                                    </gc-mat-inline-editable-table-text-column>
+                                    <gc-mat-inline-editable-table-text-column column-title="PatientCpoe.CancelTime"
+                                        textAlign="center" columnWidth="150px" bind="previousDiscounte2">
+                                    </gc-mat-inline-editable-table-text-column>
+                                </gc-mat-inline-editable-table>
+                            </div>
+                        </mat-tab>
+                    </mat-tab-group>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class=" card-footer footerAlign">
+        <div class="form-row mr-2" style="float: right;">
+            <div class="col-md-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="button" (click)="onOrderInvestigationClick()">
+                    <label translate>PatientCpoe.OrderInvestigation</label>
+                </button>
+                <button class="btn btn-add  professional-btn mr-2" type="button" (click)="onMedicationClick()">
+                    <label translate>PatientCpoe.OrderMedicine</label>
+                </button>
+                <button class="btn btn-add  professional-btn mr-2" type="button" (click)="onMedicalRecordClick()">
+                    <label translate>PatientCpoe.MedicalRecord</label>
+                </button>
+                <button class="btn btn-add  professional-btn mr-2" type="button" (click)="onClose()">
+                    <label translate>PatientCpoe.Close</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="display-board-container qm-gov-waiting-display">
+  <p class="text-muted small mb-2" *ngIf="!queueHubConnected">Live voice: open this screen while logged in (JWT) for SignalR announcements.</p>
+  <div class="qm-voice-banner alert alert-info py-2 mb-3" *ngIf="lastAnnouncementText" role="alert" aria-live="assertive">
+    <span class="pe-7s-volume mr-2" aria-hidden="true"></span>
+    <strong>{{lastAnnouncementText}}</strong>
+  </div>
+  <div class="row">
+    <div class="col-md-6 col-lg-4" *ngFor="let board of displayBoards">
+      <div class="card mb-3 display-card">
+        <div class="card-header bg-primary text-white text-center">
+          <h5 class="mb-0">{{board.doctorName || 'Doctor'}}</h5>
+          <small *ngIf="board.counterNo">Counter: {{board.counterNo}}</small>
+        </div>
+        <div class="card-body text-center">
+          <div *ngIf="board.currentToken" class="current-token">
+            <div class="token-number qm-hms-token-pulse">{{board.currentToken.tokenNumber}}</div>
+            <div class="patient-name">{{board.currentToken.patientName}}</div>
+            <span class="badge badge-success badge-lg">NOW SERVING</span>
+          </div>
+          <div *ngIf="!board.currentToken" class="text-muted py-3">
+            <p>No patient being served</p>
+          </div>
+          <hr>
+          <div class="waiting-info">
+            <span class="badge badge-warning">{{board.totalWaiting}} Waiting</span>
+          </div>
+          <div *ngIf="board.nextTokens && board.nextTokens.length > 0" class="next-tokens mt-2">
+            <small class="text-muted">Next:</small>
+            <span *ngFor="let t of board.nextTokens" class="badge badge-outline-secondary ml-1">{{t.tokenNumber}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="text-center text-muted" *ngIf="displayBoards.length === 0 && !isLoading">
+    <p>No active queues</p>
+  </div>
+  <qm-queue-display-powered-by></qm-queue-display-powered-by>
+</div>

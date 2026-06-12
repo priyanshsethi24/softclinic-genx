@@ -1,0 +1,41 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-6">
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <gc-general-ng-select autofocus #generalNgSelect [selected]="selectedId"
+                        [isRequiredAddFuntion]="false" cssClass="form-control" [fControl]="fControl"
+                        [lableinputmask]="'Investigation.FormulaFor'" name="Investigation_FormulaFor">
+                    </gc-general-ng-select>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-12 dropdownupper">
+                    <gc-general-ng-select (keyup)="onKey($event)" autofocus #generalNgSelectMultiple
+                        [selected]="multipleselectedId" [isRequiredAddFuntion]="true" cssClass="form-control"
+                        [fControl]="fControl" [lableinputmask]="'Investigation.Formula'" [isMultiple]="true"
+                        [cssClass]="'remove-cross-icon'" name="Investigation_Formula'" addTagText="Add"
+                        (addNewClick)="CreateNew($event)">
+                    </gc-general-ng-select>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-12">
+                    <button class="btn btn-secondary mr-2" type="button" (click)="clear()">
+                        <label translate>Common.Clear</label>
+                    </button>
+                    <button class="btn btn-secondary mr-2" type="button" (click)="Verify(true)">
+                        <label translate>Common.Verify</label>
+                    </button>
+                    <button class="btn btn-secondary mr-2" type="button" (click)="Confirm()">
+                        <label translate>Common.Confirm</label>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-6">
+
+    </div>
+</div>

@@ -1,0 +1,93 @@
+<form [formGroup]="formGroup">
+
+
+    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="POSummatyReportSpinner"
+        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+    <div class="form-row">
+
+        <div class="col-md-2 column1-5 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+                    [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="fromDate"
+                    (onDateValueChange)="onDateChange($event,'FromDate')" name="BillingMain_FromDate"
+                    [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-2 column1-5 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+                    [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="toDate" name="BillingMain_ToDate"
+                    (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select value="id" title="displayName" [selected]="storeId" cssClass="form-control"
+                    [fControl]="formGroup.controls['StoreName']" (selectionChange)="selectStoreChangeHandler($event)"
+                    [dataSource]="storeData" [lableinputmask]="'StoreMaster.Name'" name="StoreMaster_Name"
+                    [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-3 col-md-12 col-sm-12 d-flex justify-content-end gap-2">
+            <button class="btn btn-add professional-btn mr-1" (click)="search()">
+                <mat-icon class="btn-icon">search</mat-icon>
+                <span translate>Common.Search</span>
+            </button>
+            <button class="btn btn-add professional-btn" (click)="clearData()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <span translate>Common.Clear</span>
+            </button>
+            <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+                (onExportClick)="ExportCSV($event)" [createButton]="false">
+            </general-page-title>
+        </div>
+    </div>
+
+    <br>
+    <br>
+
+    <gc-mat-table #listTable [showActionFilter]="false" [showActionColumn]="false" [actionColumnsList]="false"
+        (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+
+        <gc-text-column column-title="GoodsReceipt.DocumentDate" bind="documentDate"
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.Code" bind="code" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="StockExpiryReport.StoreName" bind="storeName"
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="StockExpiryReport.VendorName" bind="vendorName"
+            [columnWidth]="commonmethod.maxWidth" isFilterAllowed="true" [isDefaultColumn]="true" [visible]="true"
+            serviceName="inventoryserviceodataurl" controllerRoute="/manufacturervendors"
+            filterFieldName="displayName"></gc-text-column>
+
+        <gc-text-column column-title="Pharmacy.InvoiceDate" bind="invoiceDate"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.InvoiceNumber" bind="invoiceNumber"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.GrnType" bind="grnType"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatus"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="ManufactureVendor.SupplierType" bind="supplierType"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="PurchaseOrder.Amount" bind="totalPurchaseAmount"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+    </gc-mat-table>
+
+</form>

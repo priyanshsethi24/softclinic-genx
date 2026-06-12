@@ -1,0 +1,204 @@
+<div class="blling table-section" #printelement *ngIf="item">
+    <table border="0" cellpadding="5" cellspacing="5" width="100%" class="print-table responsive-table"
+        style="font-family: Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#333; max-width: 950px; margin: 0 auto; border: 0px solid #e0e0e0;">
+        <tbody>
+
+            <tr>
+                <td>
+                    <div class="display: block;clear: both;"></div>
+                    <p align="center" style="font-size:15px; font-weight:bold;">DEPOSIT REFUND RECEIPT</p>
+                    <hr style="color:#666; border:solid 1px #333;">
+                    <div style="float: left;  width: 46%;">
+                        <table width="100%" border="0" cellspacing="0" style="font-size: 13px; line-height: 15px;"
+                            cellpadding="3">
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Receipt No.</td>
+                                <td width="10%"> :</td>
+                                <td>{{item.code}}</td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Name</td>
+                                <td width="10%">:</td>
+                                <td> {{item.firstName | titlecase}} {{item.middleName | titlecase}}
+                                    {{item.lastName | titlecase}} </td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Age / Gender</td>
+                                <td width="10%">:</td>
+                                <td> {{item.gender | titlecase}}</td>
+                            </tr>
+                            <tr>
+                                <td align="left" width="40%" valign="middle">Mobile</td>
+                                <td width="10%">:</td>
+                                <td> {{item.mobileNo}}</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                    <div style="float: left; width: 42%;">
+                        <table width="100%" border="0" cellspacing="0" style="font-size: 13px; line-height: 15px;"
+                            cellpadding="3">
+                            <tbody>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle"> Date</td>
+                                    <td width="10%">:</td>
+                                    <td> {{item.refundDateTime }}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle">
+                                        <label translate> Common.VisitNumber</label>
+                                    </td>
+                                    <td width="10%">:</td>
+                                    <td>{{item.visitNumberId}} ({{item.visitTypeId | titlecase }})</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle">Address</td>
+                                    <td width="10%">:</td>
+                                    <td> {{item.address}}</td>
+                                </tr>
+                                <!-- <tr
+                                    *ngIf="consultant && item.visitTypeId != 'LABORATORY' && item.visitTypeId != 'PHARMACY'">
+                                    <td align="left" width="40%" valign="middle">Consultant</td>
+                                    <td width="10%">:</td>
+                                    <td>{{item.doctor}}</td>
+                                </tr> -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="float: right;  width: 12%;">
+                        <div *ngIf="jsonvalue">
+                            <gc-general-qrcode [QRJson]="jsonvalue"></gc-general-qrcode>
+                        </div>
+                    </div>
+                    <br>
+                    <div style="clear:both"></div>
+                    <hr style="color:#666; border:solid 1px #333;">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <p align="center" style="font-size: 15px; font-weight:bold; margin: 0px;"
+                        *ngIf="item.refundPaymentDetails?.length > 0">
+                        PAYMENT SUMMARY</p>
+                    <hr>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table style="border-collapse: collapse;" width="100%"
+                        *ngIf="item.refundPaymentDetails?.length > 0">
+                        <tbody>
+
+                            <tr style="font-size: 13px;">
+                                <th width="25%" align="left" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">Receipt No.</th>
+                                <th width="21%" align="left" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">Receipt Date & Time</th>
+                                <th width="16%" align="right" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">Amount</th>
+                                <th width="17%" align="right" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">Method</th>
+                            </tr>
+
+                            <ng-container *ngFor="let payment of item.refundPaymentDetails;let j = index">
+                                <tr style="font-size: 13px;">
+                                    <td align="left" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">{{payment.code}}</td>
+                                    <td align="left" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">{{payment.paidDate}}</td>
+                                    <td align="right" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">{{ payment.receivedAmount | number : '1.2-2' }}</td>
+                                    <td align="right" valign="middle" style="border-bottom: 1px solid #CCC;padding: 7px;">{{payment.paymentType | titlecase}}</td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="line-height: 2px;">
+                    <div
+                        style="padding-top: 10px;float: left; width: 25%; height:100px;font-size: 15px;margin-top: 1.5rem!important;">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div class="signature-box" [ngClass]="isSign?'d-block':'d-none'">
+                                        <div style="width:150px; height:50px;">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Patient's Signature</strong>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div
+                        style="padding-top: 10px;right:0; bottom: -2px;text-align: right;float: right; width: 25%; height:100px;font-size: 15px;margin-top: 1.5rem!important;">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div [ngClass]="isSign?'d-block':'d-none'">
+                                        <div class="signature-box" style="width:150px; height:50px;">
+                                            <img *ngIf="SignatureImageSing" style="width:150px; height:50px;"
+                                                [src]="SignatureImageSing" class="img-fluid" />
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style=" font-weight: 700;font-size: 15px;">Authorized Signatory</strong><br>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div #printreportheader *ngIf='facilityPrintRecord' class="hide">
+    <div *ngIf="facilityImage">
+        <div class="logo"><img [src]="facilityImage" style="height: 90px;width:100%;float:left" />
+        </div>
+    </div>
+    <div *ngIf="!facilityImage">
+        <div style="float: left;">
+            <div class="logo" *ngIf="facilityPrintRecord.facilityLogo"><img [src]="facilityPrintRecord.facilityLogo"
+                    style="height: 90px;width:150px;float:left" />
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!this.facilityImage"
+        style="float:right; width:60%; text-align:right;line-height: 20px;font-size: 15px;"><span
+            style="font-size: 25px;font-weight: 700;">{{facilityPrintRecord.displayName}}</span><br>
+
+        <span *ngIf="facilityPrintRecord.facilityAddress['addressLine1']">
+            {{facilityPrintRecord.facilityAddress['addressLine1']}}
+            {{facilityPrintRecord.facilityAddress['addressLine2']}} {{facilityPrintRecord.city |
+            titlecase }}, {{facilityPrintRecord.state}}, {{facilityPrintRecord.country}}</span><br>
+        <span>Phone: {{facilityPrintRecord.facilityAddress['phoneNumber1']}}, Email:
+            {{facilityPrintRecord.facilityAddress['emailId']}}</span>
+    </div>
+</div>
+
+<div #printreportFooter>
+    <table>
+        <tbody>
+
+            <tr>
+                <td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td>
+            </tr>
+        </tbody>
+
+    </table>
+</div>

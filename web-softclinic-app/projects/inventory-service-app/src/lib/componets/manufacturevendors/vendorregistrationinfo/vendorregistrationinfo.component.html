@@ -1,0 +1,222 @@
+<div class="form-group" [formGroup]="formGroup">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #RegistrationStatusDDL [fControl]="formGroup.controls['RegistrationStatus']"
+                    [selected]="item.registrationStatus" [dataSource]="RegistrationStatusData" value="id" title="name"
+                    (selectionChange)="onregistrationStatusSelection($event)" cssClass="form-control"
+                    [canDisable]="disabledall" [lableinputmask]="'VendorRegistrationInfo.RegistrationStatus'"
+                    name="VendorRegistrationInfo_RegistrationStatus" [isRequired]="false">
+                </gc-mat-select>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox #panumber [fControl]="formGroup.controls['Pan']" [fieldText]="'pan'"
+                    [fieldValue]="item.pan" (onTextValueChange)="onTextValueChange($event)"
+                    [CustomErrorValidationMsg]="'VendorRegistrationInfo.Pannumbermgs'" [canDisable]="disabledall"
+                    [lableinputmask]="'VendorRegistrationInfo.Pan'" name="VendorRegistrationInfo_Pan" [maxLength]="10"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+    </div>
+    <div class="form-row" [style.visibility]="Vendorgrid ? 'visible' : 'hidden'"
+        [style.display]="Vendorgrid ? 'block' : 'none'" class="mt-30-m mb-30-m">
+        <gc-mat-inline-editable-table #registrationTable class="col-md-12" [createButton]="true"
+            (onCreateClick)="additem()">
+            <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VendorRegistrationInfo.RegistrationType"
+                bind="registrationType" [fControl]="vendorRegistration.controls['registrationType']"
+                [columnWidth]="common.inlineMaxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getregistrationTypeName(row.registrationType) }} </span>
+
+                    <mat-form-field class="mt-1 mb-1" appearance="outline" *ngIf="editMode">
+                        <mat-select [(ngModel)]="row.registrationType" [formControl]="fControl"
+                            name="row_registrationType" (selectionChange)="registrationTypeChange(row)">
+                            <mat-option *ngFor="let data of registrationTypeData" [value]="data.id">{{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                </ng-template>
+
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VendorRegistrationInfo.RegistrationNumber"
+                bind="registrationNumber" [fControl]="vendorRegistration.controls['registrationNumber']"
+                [columnWidth]="common.inlineMaxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                    <span *ngIf="!editMode">{{ row.registrationNumber }} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <input matInput name="registrationNumber" [(ngModel)]="row.registrationNumber"
+                            name="row_registrationNumber" [formControl]="fControl" maxlength="50"
+                            (keypress)="keyPressAlphanumeric($event)">
+                    </mat-form-field>
+                    <div *ngIf="regNumReq && !row.registrationNumber" class="invalid-feedback showerror">
+                        <label class="asterisk_input" translate> Common.Required </label>
+                    </div>
+
+                    <span>{{geterror(rowNumber,'RegistrationNumber')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VendorRegistrationInfo.RegistrationDate"
+                bind="registrationDate" [fControl]="vendorRegistration.controls['registrationDate']"
+                [columnWidth]="common.inlineMaxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                    <span *ngIf="!editMode">{{ row.registrationDate }} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+
+                        <input matInput type="date" id="registrationDate"
+                            [ngModel]="row.registrationDate | date: 'dd-MM-yyyy'" [(ngModel)]="row.registrationDate"
+                            name="row_registrationDate" [formControl]="fControl" />
+                    </mat-form-field>
+                    <div *ngIf="regDateReq && !row.registrationDate" class="invalid-feedback showerror">
+                        <label class="asterisk_input" translate> Common.Required </label>
+                    </div>
+
+                    <span>{{geterror(rowNumber,'RegistrationDate')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VendorRegistrationInfo.RegistrationAuthority"
+                bind="registrationAuthority" [fControl]="vendorRegistration.controls['registrationAuthority']"
+                [columnWidth]="common.inlineMaxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                    <span *ngIf="!editMode">{{ row.registrationAuthority }} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <input matInput name="registrationAuthority" [(ngModel)]="row.registrationAuthority"
+                            name="row_registrationAuthority" [formControl]="fControl" maxlength="50"
+                            (keypress)="keyPressAlphanumeric($event)">
+                    </mat-form-field>
+                    <div *ngIf="regAuthReq && !row.registrationAuthority" class="invalid-feedback showerror">
+                        <label class="asterisk_input" translate> Common.Required </label>
+                    </div>
+
+                    <span>{{geterror(rowNumber,'RegistrationAuthority')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['ExportLicenseNumber']"
+                    [fieldText]="'exportLicenseNumber'" [fieldValue]="item.exportLicenseNumber"
+                    (onTextValueChange)="onTextValueChange($event)" [canDisable]="disabledall"
+                    [lableinputmask]="'VendorRegistrationInfo.ExportLicenseNumber'"
+                    name="VendorRegistrationInfo_ExportLicenseNumber" [maxLength]="20" [isRequired]="false"
+                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+    </div>
+    <div class="form-row" formGroupName="vendorBankDetail">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.get('vendorBankDetail').get('BankAccountNumber')"
+                    [fieldText]="'bankAccountNumber'" [fieldValue]="itemvb.bankAccountNumber"
+                    (onTextValueChange)="onVendorBankDetailValueChange($event)" [canDisable]="disabledall"
+                    [lableinputmask]="'VendorRegistrationInfo.BankAccountNumber'"
+                    name="VendorRegistrationInfo_BankAccountNumber" [maxLength]="20" [isRequired]="false"
+                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #AccountTypeDDL [selected]="itemvb.accountType" [dataSource]="AccountTypeData" value="id"
+                    title="name" (selectionChange)="onaccountTypeSelection($event)" cssClass="form-control"
+                    [fControl]="formGroup.get('vendorBankDetail').get('AccountType')" [showError]="submitted"
+                    [canDisable]="disabledall" [lableinputmask]="'VendorRegistrationInfo.AccountType'"
+                    name="VendorRegistrationInfo_AccountType" [isRequired]="RequiredBankDetail">
+                </gc-mat-select>
+
+            </div>
+        </div>
+    </div>
+    <div class=" form-row" formGroupName="vendorBankDetail">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #BankNameDDL [selected]="itemvb.bankName" value="id" title="name"
+                    (selectionChange)="onbankNameSelection($event)" cssClass="form-control" [canDisable]="disabledall"
+                    [fControl]="formGroup.get('vendorBankDetail').get('BankName')" [showError]="submitted"
+                    [lableinputmask]="'VendorRegistrationInfo.BankName'" name="VendorRegistrationInfo_BankName"
+                    [isRequired]="RequiredBankDetail">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.get('vendorBankDetail').get('IfscCode')" [fieldText]="'ifscCode'"
+                    [fieldValue]="itemvb.ifscCode" (onTextValueChange)="onVendorBankDetailValueChange($event)"
+                    [lableinputmask]="'VendorRegistrationInfo.IfscCode'" name="VendorRegistrationInfo_IfscCode"
+                    [maxLength]="20" [canDisable]="disabledall" [isRequired]="RequiredBankDetail">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-row mt-30-m inventory-manufacturevendors" [style.visibility]="Vendorgrid ? 'visible' : 'hidden'"
+    [style.display]="Vendorgrid ? 'block' : 'none'">
+    <gc-mat-inline-editable-table #distributorTable [createButton]="true" (onCreateClick)="additemDistributor()">
+        <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+            [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+        </gc-mat-inline-editable-table-text-column> -->
+        <gc-mat-inline-editable-table-custom-column column-title="VendorRegistrationInfo.DistributerCode"
+            bind="distributerName" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+                <span *ngIf="!editMode">{{ getDistributionCode(row.distributerCode) }} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <input matInput disabled name="distributerName" [(ngModel)]="row.distributerName"
+                        name="row_distributerName">
+                </mat-form-field>
+                <span>{{geterror(rowNumber,'DistributerName')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="VendorRegistrationInfo.DistributerName"
+            bind="distributerCode" [fControl]="distributeFormgroup.controls['distributerCode']"
+            [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                <span *ngIf="!editMode">{{ getDistributorName(row.distributerCode) }} </span>
+                <div *ngIf="editMode">
+                    <mat-form-field class="mt-4" appearance="outline" *ngIf="editMode">
+                        <mat-select [(ngModel)]="row.distributerCode" [formControl]="fControl"
+                            name="row_distributerCode" [formControl]="fControl">
+                            <mat-option *ngFor="let data of distributerCodeData" [value]="data.id">{{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="distributeFormgroup.controls['distributerCode'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+                <span>{{geterror(rowNumber,'DistributerCode')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+    </gc-mat-inline-editable-table>
+
+
+</div>
+<br>

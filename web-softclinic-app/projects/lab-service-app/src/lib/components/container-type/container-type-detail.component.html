@@ -1,0 +1,258 @@
+<div class="modal-header">
+    <!-- <general-page-title heading="ContainerType.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title> -->
+
+    <div class="modal-title">
+        <label>{{translationService.translate("ContainerType.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="containerTypeSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="code" class="asterisk_input" translate>ContainerType.Code</label> -->
+                                        <gc-maskinput [module]="module" *ngIf="item.code" [code]="item.code"
+                                            [formGroup]="formGroup" [submitted]="submitted" serviceName="labserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            controllerRoute="/tenantcodeconfiguraton"
+                                            [lableinputmask]="'ContainerType.Code'" name="ContainerType_Code">
+                                        </gc-maskinput>
+                                        <div *ngIf="formGroup.controls['Code'].hasError('maxlength')"
+                                            class="invalid-feedback showerror">
+                                            Code Must be less than 50 characters.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false">
+                                    </gc-status>
+                                    <!-- </div> -->
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                            [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'ContainerType.Name'" name="ContainerType_Name"
+                                            [maxLength]="50">
+                                        </gc-mat-textbox>
+                                        <div *ngIf="formGroup.controls['Name'].hasError('maxlength')"
+                                            class="invalid-feedback showerror">
+                                            Name Must be less than 50 characters.
+                                        </div>
+                                        <!-- <label for="name" class="asterisk_input" translate>ContainerType.Name</label>
+                                <input autofocus formControlName="Name" maxlength="50" type="text" class="form-control"
+                                    id="name" [ngClass]="{
+                                  'is-invalid': submitted && f.Name.errors
+                                }" [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('ContainerType.Name')}}" />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Size']" [fieldText]="'size'"
+                                            [fieldValue]="item.size" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'ContainerType.Size'" [inputType]="'number'"
+                                            name="'ContainerType_Size'">
+                                        </gc-mat-textbox>
+
+                                        <!-- <label for="size" class="asterisk_input" translate>ContainerType.Size</label>
+                                <input formControlName="Size" maxlength="50" type="number" class="form-control"
+                                    id="size" [ngClass]="{
+                                  'is-invalid': submitted && f.Size.errors
+                                }" [(ngModel)]="item.size"name="item_size"
+                                    placeholder="{{translationService.translate('ContainerType.Size')}}" />
+                                <div *ngIf="submitted && f.Size.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Size.errors.required">
+                                        <label translate> ContainerType.SizeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Size').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Size").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="sizeUom" class="asterisk_input" translate>ContainerType.SizeUom</label> -->
+
+                                        <gc-mat-select #UomDataDDL [selected]="item.sizeUom" value="id" title="name"
+                                            (selectionChange)="onUomDataSelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['SizeUom']" [showError]="submitted"
+                                            [lableinputmask]="'ContainerType.SizeUomfield'"
+                                            name="ContainerType_SizeUomfield">
+                                        </gc-mat-select>
+
+                                        <!-- <div *ngIf="submitted && formGroup.controls['SizeUom'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> ContainerType.SizeUomReq</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['SizeUom'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["SizeUom"].errors?.serverError }}
+                                </div> -->
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" formControlName="MaterialTissue" id="materialTissue"
+                                                class="custom-control-input"
+                                                (change)="onMaterialTissueChange(item,'materialTissue')"
+                                                [checked]="item.materialTissue" [ngClass]="{
+                            'is-invalid': submitted && f.MaterialTissue.errors
+                          }" /><label for="materialTissue" class="custom-control-label form-check-label"
+                                                translate>ContainerType.materialTissue</label>
+                                        </div>
+                                        <div *ngIf="formGroup.get('MaterialTissue').errors?.serverError"
+                                            class="invalid-feedback" translate>
+                                            {{ this.formGroup.get("MaterialTissue").errors?.serverError }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label class="asterisk_input" translate>ContainerType.Type</label> -->
+                                        <gc-mat-select #AdditiveFixativeDDL [selected]="item.additiveFixative" candi
+                                            value="id" title="name"
+                                            (selectionChange)="onAdditiveFixativeSelection($event)"
+                                            [isRequired]="item.materialTissue?true:false" cssClass="form-control"
+                                            [fControl]="formGroup.controls['AdditiveFixative']" [showError]="submitted"
+                                            [lableinputmask]="'ContainerType.Type'" name="ContainerType_Type">
+                                        </gc-mat-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['AdditiveFixative'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> ContainerType.AdditiveFixativeReq</label>
+                                </div>
+
+
+                                <div *ngIf="submitted && formGroup.controls['AdditiveFixative'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["AdditiveFixative"].errors?.serverError }}
+                                </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Yield']" [fieldText]="'yield'"
+                                            [fieldValue]="item.yield" (onTextValueChange)="onYieldValueChange($event)"
+                                            [lableinputmask]="'ContainerType.YieldSize'" [inputType]="'number'"
+                                            name="'ContainerType_YieldSize'" [canDisable]="isAdditiveFixativedisabled"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+
+
+                                        <!-- <label for="yield" class="asterisk_input" translate>ContainerType.Yield</label>
+                                <input [attr.disabled]="isAdditiveFixativedisabled ? '' : null" formControlName="Yield"
+                                    maxlength="50" type="number" class="form-control" id="yield" [ngClass]="{
+                                  'is-invalid': submitted && f.Yield.errors
+                                }" [(ngModel)]="item.yield"name="item_yield"
+                                    placeholder="{{translationService.translate('ContainerType.Yield')}}" />
+                                <div *ngIf="submitted && f.Yield.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Yield.errors.required">
+                                        <label translate> ContainerType.YieldR</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Yield').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Yield").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="yieldUom" class="asterisk_input" translate>ContainerType.YieldUom</label> -->
+                                        <gc-mat-select #YieldUOMDDL [canDisable]="!item.materialTissue"
+                                            [selected]="item.yieldUom" value="id" title="name" [isRequired]="false"
+                                            (selectionChange)="onyieldUomSelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['YieldUom']" [showError]="submitted"
+                                            [lableinputmask]="'ContainerType.YieldUomField'"
+                                            name="ContainerType_YieldUomField">
+                                        </gc-mat-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['YieldUom'].errors"
+                                    class="invalid-feedback showError">
+                                    <div *ngIf="formGroup.controls['YieldUom'].errors?.required">
+                                        <label translate> ContainerType.YieldUomR</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['YieldUom'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["YieldUom"].errors?.serverError }}
+                                </div> -->
+
+
+                                        <!-- <div *ngIf="submitted && formGroup.controls['YieldUom'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> ContainerType.YieldUomR</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['YieldUom'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["YieldUom"].errors?.serverError }}
+                                </div> -->
+
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>-->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <span translate> Common.Cancel</span>
+            </button>
+        </div>
+    </div>
+</div>

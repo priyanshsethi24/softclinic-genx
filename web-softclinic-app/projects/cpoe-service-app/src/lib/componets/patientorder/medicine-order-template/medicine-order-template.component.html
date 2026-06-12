@@ -1,0 +1,15 @@
+<perfect-scrollbar class="h1-60">
+    <gc-mat-table #listTableMedicineOrderTemplate (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName"
+        [actionColumnsList]="actionColumns" [showActionFilter]="false" (onMenuClick)="onMenuClick($event)">
+        <gc-text-column column-title="Common.TemplateName" bind="templateName" serviceName="cpoeserviceodataurl"
+            orderBy="templateName" [isDefaultColumn]=true [visible]=false></gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="status" orderBy="Status" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</perfect-scrollbar>
+
+<ng-template #modalContent let-close="close">
+    <cpoe-order-template [items]="items" [inputModuleName]="inputModuleName" (onCancelPopupClick)="onCloseContent()">
+    </cpoe-order-template>
+</ng-template>

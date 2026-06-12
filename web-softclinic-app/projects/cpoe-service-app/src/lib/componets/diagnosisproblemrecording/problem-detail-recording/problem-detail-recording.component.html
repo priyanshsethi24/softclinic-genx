@@ -1,0 +1,461 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 mt-3 card problem-detail-section">
+            <div class="h-292 h-55vh">
+                <div class="card-body">
+                    <form [formGroup]="formGroup" class="needs-validation">
+                        <div class="form-row">
+                            <!-- <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <label for="problem" translate>ProblemDetail.Title</label>
+                                <ng-select formControlName="Problem" bindLabel="name"
+                                    [(ngModel)]="itemProblemDetail.problemName" bindValue="name"name="itemProblemDetail_problemName" bindValue="name"
+                                    (change)="onProblemchange($event)" [addTag]="addCustomUser"
+                                    [items]="problemDataList" (dblclick)="openProblem(content)">
+                                    <ng-option *ngFor="let data of problemDataList" [value]="data.id">
+                                        {{data.name}}
+                                    </ng-option>
+                                </ng-select>
+                                <div *ngIf="submitted && f.Problem.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Problem.errors.required">
+                                        <label translate> ProblemDetail.ProblemReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Problem').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Problem").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div> -->
+
+                            <div class="col-md-10 order-detail-section">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="position-relative form-group">
+                                    <label for="problem" class="asterisk_input" translate>ProblemDetail.Title</label>
+                                    <input [attr.disabled]="disableAll ? '' : null" #instance="ngbTypeahead"
+                                        formControlName="Problem" placeholder="{{
+                                translationService.translate('ProblemDetail.Title')
+                              }}" [ngClass]="{'is-invalid': submitted && f.Problem.errors }"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="problemName" [ngbTypeahead]="search" [(ngModel)]="selectedProblemName"
+                                        [inputFormatter]="formatter" [resultTemplate]="rt"
+                                        (selectItem)="onProblemchange($event)" (blur)="onProblemBlur($event)"
+                                        (dblclick)="openProblem(content)" maxlength="200" />
+                                    <div *ngIf="submitted && f.Problem.errors" class="invalid-feedback showerror">
+                                        <div *ngIf="f.Problem.errors.required">
+                                            <label translate> ProblemDetail.ProblemReq </label>
+                                        </div>
+                                        <div *ngIf="f.Problem.errors.mustMatch">
+                                            <label translate> ProblemDetail.ValidProblemName </label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="formGroup.get('Problem').errors?.serverError"
+                                        class="invalid-feedback showerror">
+                                        <label>{{translationService.translate(formGroup.get("Problem").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="position-relative form-group mt-3">
+                                    <label for="freeText" translate></label>
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="freeText" class="custom-control-input"
+                                            [disabled]="disableAll" (change)="onFreeTextChange(itemProblemDetail)"
+                                            [checked]="itemProblemDetail.freeText" />
+                                        <label for="freeText" class="custom-control-label form-check-label"
+                                            translate>DiagnosisDetail.FreeText</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-md-3">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [inputType]="'number'"
+                                        [fControl]="formGroup.controls['OnsetNumber']" [fieldText]="'onsetNumber'"
+                                        [fieldValue]="itemProblemDetail.onsetNumber"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'DiagnosisDetail.OnsetNumber'"
+                                        name="DiagnosisDetail_OnsetNumber" [isRequired]="showonsetnumber"
+                                        [canDisable]="disableAll" [maxLength]="3"
+                                        [MaxLengthValidationMsg]="'Common.MaxLengthValidation3'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="itemProblemDetail.onsetDuration"
+                                        [fControl]="formGroup.controls['Duration']" [dataSource]="durationData"
+                                        value="id" title="name" (selectionChange)="onDurationSelection($event)"
+                                        cssClass="form-control" [isRequired]="showDuration"
+                                        [lableinputmask]="'ProblemDetail.Duration'" name="ProblemDetail_Duration"
+                                        [canDisable]="disableAll">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="itemProblemDetail.problemStatus"
+                                        [dataSource]="statusData" value="id" title="name"
+                                        (selectionChange)="onstatusSelection($event)" cssClass="form-control"
+                                        [fControl]="formGroup.controls['ProblemStatus']" [showError]="submitted"
+                                        [lableinputmask]="'Common.Status'" name="Common_Status" [isRequired]="true"
+                                        [canDisable]="statusdisable">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textarea [fControl]="formGroup.controls['Comments']"
+                                        [fieldText]="'comments'" [fieldValue]="itemProblemDetail.comments"
+                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'Common.Comments'" name="Common_Comments" [maxLength]="1000"
+                                        [isRequired]="showResolvedDate">
+                                    </gc-mat-textarea>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div [ngClass]="isOpen ? 'd-block' : 'd-none'">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [inputType]="'text'"
+                                            [fControl]="formGroup.controls['DisplayAs']" [fieldText]="'displayAs'"
+                                            [fieldValue]="itemProblemDetail.displayAs"
+                                            (onTextValueChange)="onTextValueChange($event)" [canDisable]="disableAll"
+                                            [lableinputmask]="'DiagnosisDetail.DisplayAs'"
+                                            name="DiagnosisDetail_DisplayAs" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="laterality" translate>ProblemDetail.Laterality</label> -->
+                                        <gc-mat-select [selected]="itemProblemDetail.laterality"
+                                            [fControl]="formGroup.controls['Laterality']" [dataSource]="lateralityData"
+                                            value="id" title="name" (selectionChange)="onlateralitySelection($event)"
+                                            cssClass="form-control" [isRequired]="false" [canDisable]="disableAll"
+                                            [lableinputmask]="'ProblemDetail.Laterality'"
+                                            name="ProblemDetail_Laterality">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #rankingComponent [selected]="itemProblemDetail.ranking"
+                                            [dataSource]="rankingData" value="id" title="name"
+                                            (selectionChange)="onRankingSelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['Ranking']" [showError]="submitted"
+                                            [isRequired]="false" [canDisable]="disableAll"
+                                            [lableinputmask]="'DiagnosisDetail.Ranking'" name="DiagnosisDetail_Ranking">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="onsetdatetype" translate>DiagnosisDetail.OnsetType</label>  -->
+                                        <gc-mat-select [selected]="itemProblemDetail.onsetDateType"
+                                            [fControl]="formGroup.controls['OnsetDateType']"
+                                            [dataSource]="onsetTypeData" value="id" title="name"
+                                            (selectionChange)="onOnsetTypeSelection($event)" cssClass="form-control"
+                                            [isRequired]="false" [canDisable]="disableAll"
+                                            [lableinputmask]="'DiagnosisDetail.OnsetType'"
+                                            name="DiagnosisDetail_OnsetType">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="onsetdate" translate>ProblemDetail.OnsetDate</label> -->
+                                        <gc-mask-date-input #dateControldob [inputvalue]="itemProblemDetail.onsetDate"
+                                            [fControl]="formGroup.controls['Onsetdate']" [disabled]="disableAll"
+                                            (onDateValueChange)="onDateChange($event,'Onsetdate')"
+                                            [isRequired]="showDate" [lableinputmask]="'ProblemDetail.OnsetDate'"
+                                            name="ProblemDetail_OnsetDate">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <label [ngClass]="{'asterisk_input': showonsetnumber}" for="onsetnumber"
+                                    translate>DiagnosisDetail.OnsetNumber</label>
+                                    <gc-mat-textbox [inputType]="'number'"
+                                        [fControl]="formGroup.controls['OnsetNumber']" [fieldText]="'onsetNumber'"
+                                        [fieldValue]="itemProblemDetail.onsetNumber"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'DiagnosisDetail.OnsetNumber'" name="DiagnosisDetail_OnsetNumber" [isRequired]="showonsetnumber"
+                                        [canDisable]="showDate">
+                                    </gc-mat-textbox>
+                                    <input [attr.disabled]="showDate?'':null" formControlName="OnsetNumber"
+                                    [(ngModel)]="itemProblemDetail.onsetnumber" type="number" class="form-control"name="itemProblemDetail_onsetnumber" type="number" class="form-control"
+                                    (change)="onOnsetnumberchange($event)" [ngClass]="{
+                                        'is-invalid': submitted && f.OnsetNumber.errors}" />
+                                <div *ngIf="submitted && f.OnsetNumber.errors" class="invalid-feedback">
+                                    <div *ngIf="f.OnsetNumber.errors.required">
+                                        <label translate> DiagnosisDetail.OnsetNumReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('OnsetNumber').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("OnsetNumber").errors?.serverError)}}</label>
+                                </div>
+                                </div>
+                            </div> -->
+                                <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                 <label for="duration" translate>ProblemDetail.Duration</label> 
+                                <gc-mat-select [canDisable]="showDate" [selected]="itemProblemDetail.onsetDuration"
+                                    [fControl]="formGroup.controls['Duration']" [dataSource]="durationData" value="id"
+                                    title="name" (selectionChange)="onDurationSelection($event)" cssClass="form-control"
+                                    [isRequired]="showDuration" [lableinputmask]="'ProblemDetail.Duration'" name="ProblemDetail_Duration">
+                                </gc-mat-select>
+                            </div>
+                        </div> -->
+                                <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <label for="ranking" translate>DiagnosisDetail.Ranking</label>
+                                    <gc-mat-select #rankingComponent [selected]="itemProblemDetail.ranking"
+                                        [dataSource]="rankingData" value="id" title="name"
+                                        (selectionChange)="onRankingSelection($event)" cssClass="form-control"
+                                        [fControl]="formGroup.controls['Ranking']" [showError]="submitted"
+                                        [isRequired]="false" [canDisable]="disableAll"
+                                        [lableinputmask]="'DiagnosisDetail.Ranking'" name="DiagnosisDetail_Ranking">
+                                    </gc-mat-select>
+                                </div>
+                            </div> -->
+
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="confirmation" class="asterisk_input"
+                                    translate>ProblemDetail.Confirmation</label> -->
+                                        <gc-mat-select [selected]="itemProblemDetail.confirmation"
+                                            [dataSource]="confirmationData" value="id" title="name"
+                                            (selectionChange)="onConfirmationSelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['Confirmation']" [showError]="submitted"
+                                            [lableinputmask]="'ProblemDetail.Confirmation'"
+                                            name="ProblemDetail_Confirmation" [canDisable]="disableAll"
+                                            [isRequired]="false">
+                                        </gc-mat-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['Confirmation'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>ProblemDetail.ConfirmationReq</label>
+                                </div>
+                                <div *ngIf="formGroup.get('Confirmation').errors?.serverError"
+                                    class="invalid-feedback showError">
+                                    <label>{{translationService.translate(formGroup.get("Confirmation").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="classification" class="asterisk_input"
+                                    translate>ProblemDetail.Classification</label> -->
+                                        <gc-mat-select [selected]="itemProblemDetail.classification"
+                                            [dataSource]="classificationData" value="id" title="name"
+                                            (selectionChange)="onClassificationSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['Classification']"
+                                            [showError]="submitted" [lableinputmask]="'ProblemDetail.Classification'"
+                                            name="ProblemDetail_Classification" [canDisable]="disableAll"
+                                            [isRequired]="false">
+                                        </gc-mat-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['Classification'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>DiagnosisDetail.ClassificationReq</label>
+                                </div>
+                                <div *ngIf="formGroup.get('Classification').errors?.serverError"
+                                    class="invalid-feedback showError">
+                                    <label>{{translationService.translate(formGroup.get("Classification").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="provider" class="asterisk_input" translate>DiagnosisDetail.Provider</label> -->
+                                        <gc-mat-select [selected]="itemProblemDetail.provider"
+                                            [fControl]="formGroup.controls['Provider']" [dataSource]="providerData"
+                                            value="id" title="name" (selectionChange)="onProviderSelection($event)"
+                                            cssClass="form-control" [showError]="submitted"
+                                            [lableinputmask]="'DiagnosisDetail.Provider'"
+                                            name="DiagnosisDetail_Provider" [canDisable]="disableAll"
+                                            [isRequired]="true">
+                                        </gc-mat-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['Provider'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>DiagnosisDetail.ProviderReq</label>
+                                </div>
+                                <div *ngIf="formGroup.get('Provider').errors?.serverError"
+                                    class="invalid-feedback showError">
+                                    <label>{{translationService.translate(formGroup.get("Provider").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="resolveddate" translate>DiagnosisDetail.ResolvedDate</label> -->
+                                        <gc-mask-date-input #dateControldob
+                                            [inputvalue]="itemProblemDetail.resolvedDate"
+                                            [fControl]="formGroup.controls['Resolveddate']"
+                                            (onDateValueChange)="onDateChange($event,'resolveddate')"
+                                            [isRequired]="showResolvedDate"
+                                            [lableinputmask]="'DiagnosisDetail.ResolvedDate'"
+                                            name="DiagnosisDetail_ResolvedDate" [disabled]="disableAll">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label [ngClass]="{'asterisk_input': showResolvedDate}" for="resolvednumber"
+                                    translate>DiagnosisDetail.ResolvedNumber</label> -->
+                                        <gc-mat-textbox [inputType]="'number'"
+                                            [fControl]="formGroup.controls['ResolvedNumber']"
+                                            [fieldText]="'resolvedNumber'"
+                                            [fieldValue]="itemProblemDetail.resolvedNumber"
+                                            (onTextValueChange)="onTextValueChange2($event)"
+                                            [lableinputmask]="'ProblemDetail.ResolvedOn'"
+                                            name="ProblemDetail_ResolvedOn" [isRequired]="false" [maxLength]="3"
+                                            [MaxLengthValidationMsg]="'Common.MaxLengthValidation3'"
+                                            [canDisable]="statusdisable">
+                                        </gc-mat-textbox>
+                                        <!-- <input formControlName="ResolvedNumber" [(ngModel)]="itemProblemDetail.resolvednumber"name="itemProblemDetail_resolvednumber"
+                                    type="number" class="form-control" (change)="onResolvednumberchange($event)"
+                                    [ngClass]="{'is-invalid': submitted && f.ResolvedNumber.errors}" />
+                                <div *ngIf="submitted && f.ResolvedNumber.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ResolvedNumber.errors.required">
+                                        <label translate> DiagnosisDetail.ResolvedNumReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ResolvedNumber').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ResolvedNumber").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="resolvedDuration" translate>ProblemDetail.ResolvedDuration</label> -->
+                                        <gc-mat-select [selected]="itemProblemDetail.resolvedDuration"
+                                            [fControl]="formGroup.controls['ResolvedDuration']"
+                                            [dataSource]="resolvedDurationData" value="id" title="name"
+                                            (selectionChange)="onResolvedDurationSelection($event)"
+                                            cssClass="form-control" [isRequired]="showDuration2"
+                                            [lableinputmask]="'ProblemDetail.ResolvedDuration'"
+                                            name="ProblemDetail_ResolvedDuration" [canDisable]="statusdisable">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <label [ngClass]="{'asterisk_input': showcomments}" for="comments"
+                                    translate>Common.Comments</label>
+                                    <gc-mat-textarea [fControl]="formGroup.controls['Comments']"
+                                        [fieldText]="'comments'" [fieldValue]="itemProblemDetail.comments"
+                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'Common.Comments'" name="Common_Comments" [maxLength]="1000"
+                                        [isRequired]="showResolvedDate">
+                                    </gc-mat-textarea>
+                                    <textarea formControlName="Comments" type="text" class="form-control" id="comments"
+                                    [(ngModel)]="itemProblemDetail.comments" [ngClass]="name="itemProblemDetail_comments" [ngClass]="{
+                                        'is-invalid': submitted && f.Comments.errors}"></textarea>
+                                <div *ngIf="submitted && f.Comments.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Comments.errors.required">
+                                        <label translate> DiagnosisDetail.CommentsReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Comments').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Comments").errors?.serverError)}}</label>
+                                </div>
+                                </div>
+                            </div> -->
+
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-10 m-2">
+                                <a class="d-block" href="javascript: void(0);" (click)="changeState()">
+                                    <p align="right">{{translationService.translate(moreField)}}</p>
+                                </a>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-1">
+                                <button class="btn btn-add  professional-btn mr-2" (click)="save($event, false)"
+                                    type="button">
+                                    <label translate>Common.AddNew</label>
+                                </button>
+                            </div>
+                        </div>
+                        <br>
+                    </form>
+                    <div class="form-row float-right" *ngIf="isVisible">
+                        <gc-mat-select [selected]="itemProblemDetail.display2" [dataSource]="displayData" value="id"
+                            title="name" (selectionChange)="onDisplaySelection($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['Display']" [isRequired]="false"
+                            [lableinputmask]="'DiagnosisRecording.Display'" name="DiagnosisRecording_Display">
+                        </gc-mat-select>
+                    </div>
+                    <div class="form-row w-100" *ngIf="isVisible">
+                        <div class="col-md-12">
+                            <cpoe-problem-detail-recording-table #problemDetailRecordingTableComponent
+                                [LatestitemFinal]="Latestitem" [patientId]="pid" [visitNumberId]="vnid"
+                                [appointmentid]="appId" [visitTypeId]="vtid" [data]="problemData"
+                                (onProblemEdit)="onProblemDetailEdit($event)"
+                                (resolveProblemrow)="onProblemDetailResolve($event)" (onView)="onView($event)">
+                            </cpoe-problem-detail-recording-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable === false">
+                <gc-footer-button [saveCloseButton]=false [saveAddButton]=false [saveAndNextButton]=true
+                    (saveAndNextClick)="save($event,false,true)" (cancelClick)="onBackClick($event,true,false)"
+                    [cancelBtnCss]="'btn btn-secondary'" [formGroup]="formGroup">
+                </gc-footer-button>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable === true">
+                <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                    [saveCloseLbl]="false" (cancelClick)="onBackClick($event,true,false)" [formGroup]="formGroup"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false>
+                </gc-footer-button>
+            </div>
+            <div class="card-body">
+                <ng-template #content let-c="close" let-d="dismiss">
+                    <div class="modal-header">
+                        <label class="modal-title" translate>ProblemDetail.Title</label>
+                        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <perfect-scrollbar class='h-60'>
+                            <cpoe-diagnosissearch (onProblemSelect)="onProblemSelect($event)" (onCancle)="onCancel()"
+                                [isChiefComplainVisible]="true">
+                            </cpoe-diagnosissearch>
+                        </perfect-scrollbar>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

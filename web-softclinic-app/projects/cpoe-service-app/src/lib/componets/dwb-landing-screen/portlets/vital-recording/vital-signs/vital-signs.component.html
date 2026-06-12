@@ -1,0 +1,39 @@
+<button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'" ngbDropdown>
+    <mat-icon>arrow_drop_down</mat-icon></button>
+<mat-menu #menu="matMenu">
+    <div mat-menu-item *ngFor="let item of sections">
+        <button (click)="onSelectItemClick(item)" id="dropbtn"
+            style="width: inline-block;border:none">{{item.displayName}}</button>
+    </div>
+</mat-menu>
+<perfect-scrollbar>
+    <mat-card>
+        <mat-card-content>
+            <mat-tab-group class="demo-tab-group" [selectedIndex]="selectedTabIndex"
+                (selectedTabChange)="onTabChange($event)">
+                <mat-tab label={{vitalSignHeader}}>
+                    <div class="demo-tab-content">
+                        <!-- New Vital Signs -->
+                        <cpoe-patient-vital-sign-recordings #patientVitalSign (onCloseModel)="onCloseModelPopup($event)"
+                            [patientData]="vitalsData" [isVital]="isFullScreen">
+                        </cpoe-patient-vital-sign-recordings>
+                    </div>
+                </mat-tab>
+                <mat-tab label={{vitalSignListHeader}} *ngIf="isViewEnable === false">
+                    <div class="demo-tab-content">
+                        <!-- Vital Signs List -->
+                        <cpoe-add-vital [showTab]="false" #AddVitalComponent
+                            (onCloseModel)="onCloseModelPopup($event)"></cpoe-add-vital>
+                    </div>
+                </mat-tab>
+                <mat-tab label={{vitalSignListHeader}} *ngIf="isViewEnable === true">
+                    <div class="demo-tab-content">
+                        <!-- Vital Signs List -->
+                        <cpoe-add-vital [showTab]="isViewEnable" #AddVitalComponent
+                            (onCloseModel)="onCloseModelPopup($event)"></cpoe-add-vital>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </mat-card-content>
+    </mat-card>
+</perfect-scrollbar>

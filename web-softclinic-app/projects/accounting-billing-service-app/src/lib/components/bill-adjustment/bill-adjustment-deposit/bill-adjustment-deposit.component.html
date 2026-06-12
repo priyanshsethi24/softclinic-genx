@@ -1,0 +1,120 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BillAdjustmentDeposit.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation facilities-detail-section" novalidate>
+                    <div>
+                        <div class="col-md-12 font-weight-bold card subheadtitle">
+                            <label translate for="payment" class="mt-2">
+                                BillAdjustmentDeposit.PatientDepositDetails</label>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding-bottom:0">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['TotalDepositAmount']"
+                                        [fieldText]="'totalDepositAmount'" [fieldValue]="item.totalDepositAmount"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BillAdjustmentDeposit.totalDepositAmount'"
+                                        [inputType]="'number'" name="totalDepositAmount'" [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['TotalAdjustedDepositAmount']"
+                                        [fieldText]="'totalAdjustedDepositAmount'"
+                                        [fieldValue]="item.totalAdjustedDepositAmount"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BillAdjustmentDeposit.totalAdjustedDepositAmount'"
+                                        [inputType]="'number'" name="totalAdjustedDepositAmount'" [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check" ml-2>
+                                        <input type="checkbox" id="adjustDeposit" class="custom-control-input"
+                                            (change)="onchargeAdjustDepositChange(item)"
+                                            [checked]="item.adjustDeposit" /><label for="adjustDeposit"
+                                            class="custom-control-label form-check-label "
+                                            translate>BillAdjustmentDeposit.AdjustDeposit</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [canDisable]="!item.adjustDeposit"
+                                        [fControl]="formGroup.controls['AdjustingDepositAmount']"
+                                        [fieldText]="'adjustingDepositAmount'"
+                                        [fieldValue]="item.adjustingDepositAmount"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BillAdjustmentDeposit.AdjustingDeposit'"
+                                        [inputType]="'number'" name="adjustingDepositAmount'" [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                                        <label translate> Common.Apply</label>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-md-12 font-weight-bold card subheadtitle">
+                            <label translate for="payment" class="mt-2">
+                                BillAdjustmentDeposit.depositDetails</label>
+                        </div>
+                    </div>
+                    <div>
+                        <gc-mat-table #listTable [actionalign]="'right'" [showActionFilter]="false"
+                            [showPagination]="false" [listName]="tableListName">
+                            <gc-text-column column-title="BillAdjustmentDeposit.ReceiptNo" bind="code"
+                                isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                [visible]=true>
+                            </gc-text-column>
+                            <gc-text-column column-title="BillAdjustmentDeposit.ReceiptDate" bind="depositDate"
+                                isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                [visible]=true>
+                            </gc-text-column>
+                            <gc-text-column column-title="BillAdjustmentDeposit.DepositType" bind="paymentType"
+                                isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                [visible]=true></gc-text-column>
+                            <gc-text-column column-title="BillAdjustmentDeposit.DepositAmount" bind="depositAmount"
+                                isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                [visible]=true></gc-text-column>
+                        </gc-mat-table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <!-- <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Save</label>
+            </button> -->
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+<form [formGroup]="formGroup">
+    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="ItemLedgerReportSpinner"
+        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+    <div class="form-row">
+
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-select value="id" title="displayName" [selected]="facilityId" cssClass="form-control"
+                    [fControl]="formGroup.controls['FacilityName']" [showSelectOption]="false"
+                    (selectionChange)="selectFacilityChangeHandler($event)" [dataSource]="facilityData"
+                    [lableinputmask]="'Facility.FacilityName'" name="Facility_Name" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-select value="id" title="displayName" [selected]="storeId" cssClass="form-control"
+                    [fControl]="formGroup.controls['StoreName']" (selectionChange)="selectStoreChangeHandler($event)"
+                    [dataSource]="storeData" [lableinputmask]="'StoreMaster.Name'" name="StoreMaster_Name"
+                    [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+
+        <div class="col-md-2 column1-5 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+                    [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="fromDate"
+                    (onDateValueChange)="onDateChange($event,'FromDate')" [isRequired]="false"
+                    name="BillingMain_FromDate">
+                </gc-mask-date-input>
+            </div>
+        </div>
+
+        <div class="col-md-2 column1-5 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+                    [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="toDate" name="BillingMain_ToDate"
+                    (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['BatchNo']" [fieldText]="'BatchNo'"
+                    (input)="onBatchNoChange($event)" [lableinputmask]="'Pharmacy.BatchNumber'" name="BatchNo"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+        <div class="col-md-2 column1-5 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlExpiryDate [fControl]="formGroup.controls['ExpiryDate']"
+                    [lableinputmask]="'ExpiredPatientList.ExpiryDate'" [inputvalue]="expiryDate"
+                    (onDateValueChange)="onExpiryDateChange($event)" [isRequired]="false" name="ExpiryDate">
+                </gc-mask-date-input>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-5 col-md-12 col-sm-12 d-flex justify-content-end gap-2">
+            <button class="btn btn-add professional-btn mr-1" type="button" (click)="search()">
+                <mat-icon class="btn-icon">search</mat-icon>
+                <span translate>Common.Search</span>
+            </button>
+            <button class="btn btn-add professional-btn" type="button" (click)="clearData()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <span translate>Common.Clear</span>
+            </button>
+            <general-page-title class="mobile-title-head" heading="Item Ledger Report" [exportButton]="true"
+                (onExportClick)="ExportCSV($event)" [createButton]="false">
+            </general-page-title>
+        </div>
+    </div>
+    <br><br>
+
+    <gc-mat-table #listTable [showActionFilter]="false" [showActionColumn]="false" [actionColumnsList]="false"
+        (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+
+        <gc-text-column column-title="currentStockSummary.ItemName" bind="itemName"
+            [columnWidth]="commonmethod.maxWidth" isFilterAllowed="true" [isDefaultColumn]=true [visible]=true
+            serviceName="inventoryserviceodataurl" controllerRoute="/items" filterFieldName="displayName"
+            filterExtraCondition="status eq 'ACTIVE'">
+        </gc-text-column>
+
+        <gc-text-column column-title="AdditiveFixative.Type" bind="type" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="Common.PatientSupplierStoreEmployee" bind="name"
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="BillAdjustmentDeposit.ReceiptNo" bind="receiptNo"
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="BillAdjustmentDeposit.ReceiptDate" bind="receiptDate"
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="Item.BatchNumber" bind="batchNumber" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.ExpiryDate" bind="expiryDate" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.InQty" bind="inQty" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.OutQty" bind="outQty" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.ClosingQty" bind="closingQty" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.BalanceQty" bind="balanceQty" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="PORequisition.UserName" bind="userName" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+
+
+    </gc-mat-table>
+</form>

@@ -1,0 +1,145 @@
+<general-page-title heading="PharmacyRequisition.Title"> </general-page-title>
+<div class="row" id="billingmainclass">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <!-- <div id="generalcontent" class="accounts-mainbilling"> -->
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <acc-cmn-billing-field #cmnbill (onGetdata)="searchAppointment($event)"
+                        (Getvisittypedata)="Getvisittypedata($event)"
+                        (CallBackPatientInfo)="CallBackPatientInfo($event)" [isVisitype]="false" [isStatus]="false"
+                        [isPharmacy]="false" [isConsultant]="false">
+
+                        <button class="btn btn btn-add professional-btn ml-2 mr-2"
+                            (click)="ExportCSV($event, 'summary')">
+                            <i class="fa fa-file-excel-o mr-1"></i>
+                            <span translate>Common.ExportToCSV</span>
+                        </button>
+
+                        <button type="button" class="btn btn-add professional-btn dropdown-toggle"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa fa-file-pdf-o mr-1"></i>
+                            <span translate>Common.GenerateReport</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" (click)="generateReport($event, 'summary')"
+                                style="cursor: pointer;">
+                                <span translate>Common.GenerateSummaryReport</span>
+                            </a>
+                            <a class="dropdown-item" (click)="generateReport($event, 'details')"
+                                style="cursor: pointer;">
+                                <span translate>Common.GenerateDetailsReport</span>
+                            </a>
+                        </div>
+                    </acc-cmn-billing-field>
+
+                    <!-- Form validation errors -->
+                    <div *ngIf="formGroup.get('FacilityName')?.invalid && formGroup.get('FacilityName')?.touched"
+                        class="text-danger small mt-1">
+                        Facility is required
+                    </div>
+                    <div *ngIf="formGroup.get('FromDate')?.invalid && formGroup.get('FromDate')?.touched"
+                        class="text-danger small mt-1">
+                        From Date is required
+                    </div>
+                    <div *ngIf="formGroup.get('ToDate')?.invalid && formGroup.get('ToDate')?.touched"
+                        class="text-danger small mt-1">
+                        To Date is required
+                    </div>
+                </form>
+            </div>
+
+            <div id="generalcontent" class="form-row class card-body">
+                <div class="col-md-12">
+                    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+                        [actionColumnsList]="actionColumns" role="table" aria-label="Pharmacy Billing List">
+
+                        <!-- <gc-text-column column-title="Payment.billId" bind="inoviceCode" [columnWidth]="'130px'"
+                            [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column> -->
+
+
+                        <gc-text-column column-title="BillingMain.CRNO" [columnWidth]="'100px'" bind="CrNo"
+                            [isDefaultColumn]="true" [visible]="true" aria-label="CR Number">
+                        </gc-text-column>
+                        <gc-text-column column-title="AdmissionList.AdmissionNo" [columnWidth]="'100px'"
+                            bind="AdmissionNo" [isDefaultColumn]="false" [visible]="false">
+                        </gc-text-column>
+                        <gc-text-column column-title="Common.PatientName" [columnWidth]="'130px'" bind="name"
+                            [isDefaultColumn]="true" [visible]="true" isFilterAllowed="true"
+                            serviceName="patientserviceurl" filterFieldName="firstName"
+                            controllerRoute="/patientregistration/getencpatientlist" aria-label="Patient Name">
+                        </gc-text-column>
+                        <!-- <gc-text-column column-title="PharmacyRequisition.RequestNumber" [columnWidth]="'100px'"
+                            bind="RequestNumber" [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="PharmacyRequisition.RequestDate" [columnWidth]="'130px'"
+                            bind="RequestDate" [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="PharmacyRequisition.RequestTime" [columnWidth]="'130px'"
+                            bind="RequestTime" [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column> -->
+                        <gc-text-column column-title="BillingMain.Age" [columnWidth]="'100px'" bind="ageCalculation"
+                            [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="Common.Status" [columnWidth]="'100px'" bind="statusType"
+                            [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="BillingMain.VisitType" [columnWidth]="'100px'" bind="visitType"
+                            [isDefaultColumn]="false" [visible]="false">
+                        </gc-text-column>
+                        <gc-text-column column-title="BillingMain.VisitDate" [columnWidth]="'100px'"
+                            bind="appointmentDate" [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.DispenseType" bind="dispenseType"
+                            [columnWidth]="'130px'" [isDefaultColumn]="true" [visible]="false">
+                        </gc-text-column>
+                        <gc-text-column column-title="Common.VisitNumber" [columnWidth]="'100px'" bind="visitNumber"
+                            [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="BillingMain.Ward" bind="departmentId" [columnWidth]="'130px'"
+                            [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="Common.Location" bind="clinicId" [columnWidth]="'130px'"
+                            [isDefaultColumn]="false" [visible]="false">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.total" bind="serviceAmount" [isDefaultColumn]="false"
+                            [visible]="true" [columnWidth]="'130px'">
+                        </gc-text-column>
+
+                        <gc-text-column column-title="mainBilling.Discount" bind="inoviceDiscount" [visible]="true"
+                            [columnWidth]="'130px'" [isDefaultColumn]="false">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.Net" bind="inoviceNetAmount" [isDefaultColumn]="false"
+                            [visible]="true" [columnWidth]="'130px'">
+                        </gc-text-column>
+
+                        <gc-text-column column-title="mainBilling.Paid" bind="inovicePaidAmount"
+                            [isDefaultColumn]="false" [visible]="true" [columnWidth]="'130px'">
+                        </gc-text-column>
+
+                        <gc-text-column column-title="mainBilling.Due" bind="inoviceDueAmount" [isDefaultColumn]="false"
+                            [visible]="true" [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.ConsultantName" bind="consultantName"
+                            [columnWidth]="'130px'" [isDefaultColumn]="true" [visible]="false">
+                        </gc-text-column>
+
+                        <gc-text-column column-title="mainBilling.Properblity" bind="doctorName" orderBy="doctorId"
+                            [columnWidth]="'100px'" [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.EntryFrom" bind="entryFrom" orderBy="doctorId"
+                            [columnWidth]="'100px'" [isDefaultColumn]="true" [visible]="true">
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+                <!-- </div> -->
+                <!-- </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="pdfSrc" role="dialog" aria-label="PDF Viewer">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf" (onCloseClick)="onCloseprintpreviewClick($event)">
+    </gc-pdf-viewer>
+</div>

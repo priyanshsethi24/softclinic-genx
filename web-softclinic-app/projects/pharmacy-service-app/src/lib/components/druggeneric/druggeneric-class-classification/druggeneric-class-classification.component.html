@@ -1,0 +1,179 @@
+<div>
+    <form [formGroup]="druggenericclassclassificationformGroup" class="needs-validation" *ngIf="item">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <!-- <label for="code" class="asterisk_input" translate>DrugGeneric.code</label> -->
+                    <gc-maskinput [module]="module" [code]="item.code"
+                        [formGroup]="druggenericclassclassificationformGroup" [submitted]="submitted"
+                        serviceName="pharmacyserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                        controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'DrugGeneric.code'"
+                        name="DrugGeneric_code">
+                    </gc-maskinput>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="druggenericclassclassificationformGroup.controls['Name']"
+                        [fieldText]="'name'" [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'DrugGeneric.name'" name="DrugGeneric_name" [maxLength]="150"
+                        [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                    </gc-mat-textbox>
+
+                    <!-- <label for="name" class="asterisk_input" translate>DrugGeneric.name</label>
+                    <input autofocus formControlName="name" maxlength="150" type="text" class="form-control" id="name"
+                        [ngClass]="{
+                    'is-invalid': submitted && f.name.errors
+                  }" placeholder="{{
+                    translationService.translate('DrugGeneric.name')
+                  }}" [(ngModel)]="item.displayName"name="item_displayName" required />
+                    <div *ngIf="submitted && f.name.errors" class="invalid-feedback">
+                        <div *ngIf="f.name.errors.required">
+                            <label translate> DrugGeneric.nameRequired </label>
+                        </div>
+                    </div>
+                    <div *ngIf="druggenericclassclassificationformGroup.get('name').errors?.serverError"
+                        class="invalid-feedback">
+                        <label>{{translationService.translate(druggenericclassclassificationformGroup.get("name").errors?.serverError)}}</label>
+                    </div> -->
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="Pull-left">
+                   <!-- <label for="status" translate>Common.Status</label> -->
+                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                    [formGroup]="druggenericclassclassificationformGroup" (statusChange)="onStatusChange($event)"
+                    [disbleForm]="false">
+                </gc-status>
+
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group drug-input">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="position-relative form-group">
+                        <label for="drugclassificationcode" class="asterisk_input"
+                            translate>DrugGeneric.DrugClassification</label>
+                        <input #instance="ngbTypeahead" formControlName="drugclassificationcode"
+                            [ngClass]="{'is-invalid': submitted && f.drugclassificationcode.errors }"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            type="text" class=" form-control" id="displayName" [ngbTypeahead]="search"
+                            [ngModel]="selectedClassificationName" [inputFormatter]="formatter" [resultTemplate]="rt"
+                            maxlength="50" (selectItem)="onclassificationCodeSelection($event)"
+                            (blur)="onclassificationCodeBlur($event)" />
+                        <div *ngIf="submitted && f.drugclassificationcode.errors" class="invalid-feedback">
+                            <div *ngIf="f.drugclassificationcode.errors.required">
+                                <label translate> Common.Required </label>
+                            </div>
+                        </div>
+                        <div *ngIf="druggenericclassclassificationformGroup.get('drugclassificationcode').errors?.serverError"
+                            class="invalid-feedback">
+                            <label>{{translationService.translate(druggenericclassclassificationformGroup.get("drugclassificationcode").errors?.serverError)}}</label>
+                        </div>
+                    </div>
+
+                    <!-- <label for="drugclassificationcode" class="asterisk_input"
+                        translate>DrugGeneric.DrugClassification</label> -->
+                    <!-- <gc-mat-select #DrugClassifictionDataDDL [selected]="item.classificationCode"
+                        [dataSource]="DrugClassifictionData" value="id" title="name"
+                        (selectionChange)="onclassificationCodeSelection($event)" cssClass="form-control"
+                        [fControl]="druggenericclassclassificationformGroup.controls['drugclassificationcode']"
+                        [showError]="submitted" [lableinputmask]="'DrugGeneric.DrugClassification'" name="DrugGeneric_DrugClassification">
+                    </gc-mat-select> -->
+                    <!-- <div *ngIf="submitted && druggenericclassclassificationformGroup.controls['drugclassificationcode'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> DrugGeneric.DrugClassificationRequired </label>
+                    </div>
+                    <div *ngIf="druggenericclassclassificationformGroup.controls['drugclassificationcode'].errors?.serverError"
+                        class="invalid-feedback">
+                        {{
+                        druggenericclassclassificationformGroup.controls['drugclassificationcode'].errors?.serverError
+                        }}
+                        <label>{{translationService.translate(druggenericclassclassificationformGroup.controls['drugclassificationcode'].errors?.serverError)}}</label>
+                    </div> -->
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group mt-1">
+                    <!-- <label for="drugclasscode" class="asterisk_input" translate>DrugGeneric.DrugClass</label> -->
+                    <gc-mat-select #DrugclassDataDDL [selected]="item.classCode" [dataSource]="DrugclassData" value="id"
+                        title="displayName" (selectionChange)="onDrugclassDataSelection($event)" cssClass="form-control"
+                        [fControl]="druggenericclassclassificationformGroup.controls['drugclasscode']"
+                        [showError]="submitted" [lableinputmask]="'DrugGeneric.DrugClass'" name="DrugGeneric_DrugClass">
+                    </gc-mat-select>
+                    <!-- <div *ngIf="submitted && druggenericclassclassificationformGroup.controls['drugclasscode'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> DrugGeneric.DrugClassRequired </label>
+                    </div>
+                    <div *ngIf="druggenericclassclassificationformGroup.controls['drugclasscode'].errors?.serverError"
+                        class="invalid-feedback">
+                        {{ druggenericclassclassificationformGroup.controls['drugclasscode'].errors?.serverError }}
+                        <label>{{translationService.translate(druggenericclassclassificationformGroup.controls['drugclasscode'].errors?.serverError)}}</label>
+                    </div> -->
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <div class="custom-checkbox custom-control form-group form-check mt-4">
+                        <input type="checkbox" id="OTC" class="custom-control-input"
+                            (change)="ondruggenericStatusChange(item,'overthecountersale')"
+                            [checked]="item.overTheCounterSale" /><label for="OTC"
+                            class="custom-control-label form-check-label" translate>DrugGeneric.OTC</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <!-- <label for="RestrictedDrug" translate>DrugGeneric.RestrictedDrug</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check mt-4">
+                        <input type="checkbox" id="RestrictedDrug" class="custom-control-input"
+                            (change)="ondruggenericStatusChange(item,'restricteddrug')"
+                            [checked]="item.restrictedDrug" /><label for="RestrictedDrug"
+                            class="custom-control-label form-check-label" translate>DrugGeneric.RestrictedDrug</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+           
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <!-- <label for="AuthorizationRequired" translate>DrugGeneric.AuthorizationRequired</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="AuthorizationRequired" class="custom-control-input"
+                            (change)="ondruggenericStatusChange(item,'authorizationrequired')"
+                            [checked]="item.authorizationRequired" /><label for="AuthorizationRequired"
+                            class="custom-control-label form-check-label"
+                            translate>DrugGeneric.AuthorizationRequired</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <!-- <label for="Antibiotic" translate>DrugGeneric.Antibiotic</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="Antibiotic" class="custom-control-input"
+                            (change)="ondruggenericStatusChange(item,'antibiotic')" [checked]="item.antibiotic" /><label
+                            for="Antibiotic" class="custom-control-label form-check-label"
+                            translate>DrugGeneric.Antibiotic</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <!-- <label for="DosageApplicable" translate>DrugGeneric.DosageApplicable</label> -->
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="DosageApplicable" class="custom-control-input"
+                            (change)="ondruggenericStatusChange(item,'dosageapplicable')"
+                            [checked]="item.dosageApplicable" />
+                        <label for="DosageApplicable" class="custom-control-label form-check-label"
+                            translate>DrugGeneric.DosageApplicable</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>

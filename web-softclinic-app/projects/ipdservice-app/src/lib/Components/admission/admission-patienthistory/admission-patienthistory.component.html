@@ -1,0 +1,31 @@
+<mat-radio-group #radioGroup="matRadioGroup" name="item_visittype">
+    <mat-radio-button value="OP" (change)="onVisitTypeChange($event)">
+        <label translate>AdmissionList.OPVisit</label>
+    </mat-radio-button>
+    &nbsp;
+    <mat-radio-button value="IP" (change)="onVisitTypeChange($event)">
+        <label translate>AdmissionList.Admission</label>
+    </mat-radio-button>&nbsp;&nbsp;&nbsp;
+    <mat-radio-button value="Both" [checked]="true" (change)="onVisitTypeChange($event)">
+        <label translate>AdmissionList.BothOPIP</label>
+    </mat-radio-button>&nbsp;&nbsp;&nbsp;
+</mat-radio-group>
+
+<div style="margin-top: 10px;">
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="false"
+        [showActionColumn]="false" [listName]="tableListName">
+        <gc-text-column column-title="Visit.VisitType" bind="visitType" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+
+        <gc-text-column column-title="AdmissionList.VisitAdmission" bind="visitAdmission" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="AdmissionList.ConsultantAdmissionType" bind="consultantAdmissionType"
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="AdmissionList.ConsultantName" bind="consultantName" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="AdmissionList.DischargeDate" bind="discharge" [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>

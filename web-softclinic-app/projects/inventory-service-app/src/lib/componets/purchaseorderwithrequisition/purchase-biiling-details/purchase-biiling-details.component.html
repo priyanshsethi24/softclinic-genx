@@ -1,0 +1,37 @@
+<general-page-title heading="OpeningStock.OpeningStockTitle" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+
+    <gc-text-column column-title="Common.Description" bind="description" [columnWidth]="common.mediumWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Investigation.Formula" bind="formula" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="CommissionDetail.Amount" bind="amount" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="PurchaseOrder.CreditAmount" bind="creditAmount" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PurchaseOrder.DebitAmount" bind="debitAmount" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.Currency" bind="currencyName" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PurchaseOrder.ExchangeRate" bind="exchangeRate" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PurchaseOrder.FormName" bind="formName" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>
+
+
+<ng-template #modalContent let-close="close">
+    <invt-purchase-billing-add [editItem]="edititem" *ngIf="itemcheck" [itemcheck]="itemcheck"
+        (closeModal)="OnModalContentClose($event)">
+    </invt-purchase-billing-add>
+</ng-template>

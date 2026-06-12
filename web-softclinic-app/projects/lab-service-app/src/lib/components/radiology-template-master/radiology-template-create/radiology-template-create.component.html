@@ -1,0 +1,87 @@
+<general-page-title class="mobile-title-head" heading="CertificateMaster.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="container-fluid">
+    <form [formGroup]="formGroup" novalidate>
+        <div class="main-card mb-3 card certificate-section mb-4">
+            <div class="card-body">
+
+                <div class="row">
+                    <!-- Left Side -->
+                    <div class="col-xl-12 col-lg-8 col-md-12">
+
+                        <div class="row">
+
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                        [submitted]="submitted" serviceName="commonserviceurl"
+                                        (onCodeValueChange)="onCodeChange($event)" [lableinputmask]="'Common.Code'"
+                                        name="Common_Code">
+                                    </gc-maskinput>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox id="templateName" [fControl]="formGroup.controls['templateName']"
+                                        [fieldText]="'templateName'" [fieldValue]="item.templateName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'Common.RADIOLOGYTEMPLATENAME'" name="templateName"
+                                        [isRequired]="true">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- sectionmaster Type -->
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #sectionName cssClass="form-control"
+                                        [fControl]="formGroup.controls['sectionName']" [selected]="item.sectionId"
+                                        [dataSource]="sectionMasterData" [isRequired]="false"
+                                        (selectionChange)="onFilterValueChange($event)" value="id" title="displayName"
+                                        [showSelectOption]="true"
+                                        [lableinputmask]="'RadiologyOrderdetails.RadiologySectionName'"
+                                        name="RadiologyTemplate_sectionName">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false"
+                                    tabindex="3">
+                                </gc-status>
+                            </div>
+
+                        </div>
+
+                        <!-- Angular Editor -->
+                        <div class="form-group">
+                            <angular-editor [ngModelOptions]="{ standalone: true }" [(ngModel)]="item.content"
+                                name="htmlBody" [config]="config">
+                            </angular-editor>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <div class="modal-footer modal-footer-fixed singlepage_footer" *ngIf="!isPreviewPage">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button id="btnSaveId" [disabled]="submitted" class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+
+</div>

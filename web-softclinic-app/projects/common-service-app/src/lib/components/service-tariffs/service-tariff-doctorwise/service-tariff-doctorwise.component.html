@@ -1,0 +1,37 @@
+<gc-mat-inline-editable-table #DoctorWiseTarrifDetail HeaderText="ServiceTariff.DoctorWiseTarrif"
+    [createButton]="showDoctorCreateButton" (onCreateClick)="additem()">
+    <gc-mat-inline-editable-table-custom-column column-title="Common.DoctoName" bind="doctorId">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getDoctorName(row.doctorId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.doctorId" [ngModelOptions]="{standalone: true}" name="row_doctorId">
+                    <mat-option *ngFor="let data of doctorData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="Common.TariffAmount" bind="tariffAmount"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.tariffAmount}} </span>
+            <div appearance="outline" *ngIf="editMode">
+                <input class="form-control" *ngIf="editMode" name="tariffAmount" [ngModelOptions]="{standalone: true}"
+                    [(ngModel)]="row.tariffAmount" type="number" name="row_tariffAmount">
+            </div>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="Common.Currency" bind="baseCurrencyId">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getbaseCurrencyName(row.baseCurrencyId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select #BaseCurrencyList [(ngModel)]="row.baseCurrencyId" [ngModelOptions]="{standalone: true}"
+                    name="row_baseCurrencyId" [disabled]="true">
+                    <mat-option *ngFor="let data of BaseCurrencyTypeData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

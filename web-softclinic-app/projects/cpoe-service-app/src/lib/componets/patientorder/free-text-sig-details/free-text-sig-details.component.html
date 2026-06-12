@@ -1,0 +1,329 @@
+<div class="medication-pop">
+  <div [formGroup]="formGroup" class="row free-text-section">
+    <div class="col">
+      <div class="main-card mb-3 border-top-1">
+        <div class="card-body">
+          <label>Unit</label>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="app-inner-layout__sidebar-header">
+                <ul class="nav flex-column">
+                  <li class="pt-2 pr-2 pb-2 nav-item">
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <div class="input-group-text">
+                          <fa-icon [icon]="faSearch"></fa-icon>
+                        </div>
+                      </div>
+                      <ng-template #rt1 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.displayName" [term]="t">
+                        </ngb-highlight>
+                      </ng-template>
+                      <input #unitSearch #searchinstance="ngbTypeahead" formControlName="UnitSearchFilter"
+                        placeholder="Search..." (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class="form-control" id="search"
+                        [ngbTypeahead]="filterUnitsearch" [(ngModel)]="filterUnitSearchData"
+                        [inputFormatter]="formatter" [resultTemplate]="rt1" maxlength="50"
+                        (selectItem)="onSearchUnitSelection($event)" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12">
+              <ul class="list-group">
+                <div class="h-49">
+                  <perfect-scrollbar class="h-295">
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: unitItem == null }"
+                      (click)="unitClick($event, null, unitSearch)">
+                      N/A
+                    </li>
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: unitItem == item }"
+                      (click)="unitClick($event, item, unitSearch)" *ngFor="let item of unitData">
+                      {{ item.displayName }}
+                    </li>
+                  </perfect-scrollbar>
+                </div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col">
+      <div class="main-card mb-3 border-top-1">
+        <div class="card-body">
+          <label>Dosage</label>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="app-inner-layout__sidebar-header">
+                <ul class="nav flex-column">
+                  <li class="pt-2 pr-2 pb-2 nav-item">
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <div class="input-group-text">
+                          <fa-icon [icon]="faSearch"></fa-icon>
+                        </div>
+                      </div>
+                      <ng-template #rt1 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.displayName" [term]="t">
+                        </ngb-highlight>
+                      </ng-template>
+                      <input #unitDosage #searchinstance="ngbTypeahead" formControlName="DosageSearchFilter"
+                        placeholder="Search..." (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class="form-control" id="search"
+                        [ngbTypeahead]="filterDosagesearch" [(ngModel)]="filterdosageSearchData"
+                        [inputFormatter]="formatter" [resultTemplate]="rt1" maxlength="50"
+                        (selectItem)="onSearchDosageSelection($event)" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12">
+              <ul class="list-group">
+                <div class="h-49">
+                  <perfect-scrollbar class="h-295">
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: dosageItem == null }"
+                      (click)="DosageClick($event, null, unitDosage)">
+                      N/A
+                    </li>
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: dosageItem == item }"
+                      (click)="DosageClick($event, item, unitDosage)" *ngFor="let item of DosageData">
+                      {{ item.displayName }}
+                    </li>
+                  </perfect-scrollbar>
+                </div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+    <div class="col">
+      <div class="main-card mb-3 border-top-1">
+        <div class="card-body">
+          <label>Route</label>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="app-inner-layout__sidebar-header">
+                <ul class="nav flex-column">
+                  <li class="pt-2 pr-2 pb-2 nav-item">
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <div class="input-group-text">
+                          <fa-icon [icon]="faSearch"></fa-icon>
+                        </div>
+                      </div>
+                      <ng-template #rt2 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.displayName" [term]="t">
+                        </ngb-highlight>
+                      </ng-template>
+                      <input #routeSearch #searchinstance="ngbTypeahead" formControlName="RouteSearchFilter"
+                        placeholder="Search..." (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class="form-control" id="search"
+                        [ngbTypeahead]="filterRoutesearch" [(ngModel)]="filterRouteSearchData"
+                        [inputFormatter]="formatter" [resultTemplate]="rt2" maxlength="50"
+                        (selectItem)="onSearchRouteSelection($event)" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12">
+              <ul class="list-group">
+                <div class="h-49">
+                  <perfect-scrollbar class="h-295">
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: routeItem == null }"
+                      (click)="routeClick($event, null, routeSearch)">
+                      N/A
+                    </li>
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: routeItem == item }"
+                      (click)="routeClick($event, item, routeSearch)" *ngFor="let item of routeData">
+                      {{ item.displayName }}
+                    </li>
+                  </perfect-scrollbar>
+                </div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="main-card mb-3 border-top-1">
+        <div class="card-body">
+          <label>Frequency</label>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="app-inner-layout__sidebar-header">
+                <ul class="nav flex-column">
+                  <li class="pt-2 pr-2 pb-2 nav-item">
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <div class="input-group-text">
+                          <fa-icon [icon]="faSearch"></fa-icon>
+                        </div>
+                      </div>
+                      <ng-template #rt3 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.displayName" [term]="t">
+                        </ngb-highlight>
+                      </ng-template>
+                      <input #frequencySearch #searchinstance="ngbTypeahead" formControlName="FrequencySearchFilter"
+                        placeholder="Search..." (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class="form-control" id="search"
+                        [ngbTypeahead]="filterFrequencysearch" [(ngModel)]="filterFrequencySearchData"
+                        [inputFormatter]="formatter" [resultTemplate]="rt3" maxlength="50"
+                        (selectItem)="onSearchFrequencySelection($event)" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12">
+              <ul class="list-group">
+                <div class="h-49">
+                  <perfect-scrollbar class="h-295">
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: frequencyItem == null }"
+                      (click)="frequencyClick($event, null, frequencySearch)">
+                      N/A
+                    </li>
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: frequencyItem == item }"
+                      (click)="frequencyClick($event, item, frequencySearch)" *ngFor="let item of frequencyData">
+                      {{ item.frequencySynonymName }}
+                    </li>
+                  </perfect-scrollbar>
+                </div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="main-card mb-3 border-top-1">
+        <div class="card-body">
+          <label>Direction</label>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="app-inner-layout__sidebar-header">
+                <ul class="nav flex-column">
+                  <li class="pt-2 pr-2 pb-2 nav-item">
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <div class="input-group-text">
+                          <fa-icon [icon]="faSearch"></fa-icon>
+                        </div>
+                      </div>
+                      <ng-template #rt4 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.displayName" [term]="t">
+                        </ngb-highlight>
+                      </ng-template>
+                      <input #directionSearch #searchinstance="ngbTypeahead" formControlName="DirectionSearchFilter"
+                        placeholder="Search..." (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class="form-control" id="search"
+                        [ngbTypeahead]="filterDirectionsearch" [(ngModel)]="filterDirectionSearchData"
+                        [inputFormatter]="formatter" [resultTemplate]="rt4" maxlength="50"
+                        (selectItem)="onSearchDirectionSelection($event)" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12">
+              <ul class="list-group">
+                <div class="h-49">
+                  <perfect-scrollbar class="h-295">
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: directionItem == null }"
+                      (click)="directionClick($event, null, directionSearch)">
+                      N/A
+                    </li>
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: directionItem == item }"
+                      (click)="directionClick($event, item, directionSearch)" *ngFor="let item of directionsData">
+                      {{ item.displayName }}
+                    </li>
+                  </perfect-scrollbar>
+                </div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="main-card mb-3 border-top-1">
+        <div class="card-body">
+          <label>Duration</label>
+          <div class="form-row">
+            <div class="col-md-12">
+              <div class="app-inner-layout__sidebar-header">
+                <ul class="nav flex-column">
+                  <li class="pt-2 pr-2 pb-2 nav-item">
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <div class="input-group-text">
+                          <fa-icon [icon]="faSearch"></fa-icon>
+                        </div>
+                      </div>
+                      <ng-template #rt5 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.displayName" [term]="t">
+                        </ngb-highlight>
+                      </ng-template>
+                      <input #durationSearch #searchinstance="ngbTypeahead" formControlName="DurationSearchFilter"
+                        placeholder="Search..." (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class="form-control" id="search"
+                        [ngbTypeahead]="filterDurationsearch" [(ngModel)]="filterDurationSearchData"
+                        [inputFormatter]="formatter" [resultTemplate]="rt5" maxlength="50"
+                        (selectItem)="onSearchDurationSelection($event)" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12">
+              <ul class="list-group">
+                <div class="h-49">
+                  <perfect-scrollbar class="h-295">
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: durationItem == null }"
+                      (click)="durationClick($event, null, durationSearch)">
+                      N/A
+                    </li>
+                    <li class="justify-content-between list-group-item" [ngClass]="{ active: durationItem == item }"
+                      (click)="durationClick($event, item, durationSearch)" *ngFor="let item of durationData">
+                      {{ item.displayName }}
+                    </li>
+                  </perfect-scrollbar>
+                </div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer float-right">
+    <div class="form-row">
+      <div class="col-md-12 align-right">
+        <button class="btn btn-add  professional-btn mr-2" type="button" (click)="update()">
+          <label translate> Common.Save</label>
+        </button>
+        <button class="btn btn-secondary professional-btn" type="reset" (click)="onBackClick()">
+          <label translate> Common.Cancel</label>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

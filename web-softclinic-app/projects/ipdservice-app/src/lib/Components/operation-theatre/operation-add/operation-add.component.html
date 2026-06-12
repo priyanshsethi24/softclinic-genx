@@ -1,0 +1,317 @@
+<!--<div class="border">
+    <calendar-view #calendarcontent [view]="view" (OnAppointmentDateTime)="setOperationDate($event)"
+        (OnChangeView)="OnChangeView($event)" (OnEditAppointment)="OnEditAppointment($event)"
+        (OnRescheduleAppointment)="OnRescheduleAppointment($event)" (OnCancelAppointment)="OnCancelAppointment($event)"
+        (onSoapNotesAppointment)="onSoapNotesAppointmentClick($event)" (onPatientOrder)="onPatientOrder($event)"
+        (onBilling)="onBillingClick($event)" [dashboard]="callBackRequired">
+    </calendar-view>
+</div>-->
+
+<ng-template #modalContent let-close="close">
+    <div class="modal-header">
+        <div>
+            <div class="modal-title">
+                <label>{{translationService.translate("OperationTheatre.AddTitle")}}</label>
+            </div>
+            <div class="float-right ">
+                <button type="button" class="close close-ap-cross" (click)="modalClose('operationsection','cancel')">
+                    <label class="modal-title">&times;</label>
+                </button>
+            </div>
+            <div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <!--<div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="colam-wpaer-1">
+                                    <span>For</span>
+                                    <div class="colam-label-box">
+                                        <label class="blue-font" translate>Appointmentdetail.SelectedDoctor</label><br>
+                                        <label *ngIf="doctorName!=''">{{doctorName}} </label>
+                                        <label *ngIf="doctorName==''">-</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="colam-wpaer-1">
+                                    <span>At</span>
+                                    <div class="colam-label-box">
+                                        <label class="blue-font"
+                                            translate>Appointmentdetail.SelectedHospital</label><br>
+                                        <label *ngIf="hospitalName!=''">{{hospitalName}}</label>
+                                        <label *ngIf="hospitalName==''">-</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="colam-wpaer-1">
+                                    <label class="blue-font" translate>Appointmentdetail.SelectedClinic</label><br>
+                                    <label *ngIf="hospitalName!=''">{{clinicName}}</label>
+                                    <label *ngIf="hospitalName==''">-</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="colam-wpaer-1">
+                                    <label class="blue-font" translate>Appointmentdetail.SelectedDepartment</label><br>
+                                    <label *ngIf="departmentName!=''">{{departmentName}}</label>
+                                    <label *ngIf="departmentName==''">-</label>
+                                </div>
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-body pb-0">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <psa-patientinfo-search [item]="item" [IsVisibilitySelectPatient]="isVisibilitySelectPatient"
+                            [IsVisibilityCRVisit]="false" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                            (CallBackGetPatientId)="CallBackGetSelectPatientId($event)" [text]="text"
+                            [IsDisabledVisitTypeId]="visitNumberVisitIdDisebled"
+                            [IsDisabledvisitNumberId]="visitNumberVisitIdDisebled"
+                            [canDisable]="visitNumberVisitIdDisebled" [IsVisibilityVisit]="false"
+                            [IsLoadAppointmentList]="false" [consultingdoctorData]="doctorData"
+                            [patientType]="patientType">
+                        </psa-patientinfo-search>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 patient-info">
+                        <gc-patient-info [item]="item">
+                        </gc-patient-info>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <form [formGroup]="formGroup" class="needs-validation h-60" appKeyboardNav *ngIf="item">
+            <div class="row" style="margin-top:10px">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group"
+                                [ngClass]="{'disabled-div': isDisableOperationDate}" style="margin-top: 15px;">
+                                <gc-mask-date-input [inputvalue]="item.operationDate"
+                                    [fControl]="formGroup.controls['operationDate']"
+                                    (onDateValueChange)="onDateChange($event,'operationDate')"
+                                    [lableinputmask]="'OperationTheatre.OperationDate'"
+                                    name="OperationTheatre_OperationDate" [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+
+                        <div class=" col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label class="asterisk_input" translate>OperationTheatre.ProcedureName</label>
+                                <!--<gc-mat-select cssClass="form-control" id="primary"
+                                                            [fControl]="formGroup.controls['serviceId']" [selected]="item.serviceId"
+                                                            (selectionChange)="selectService($event)"
+                                                            [lableinputmask]="'OperationTheatre.ProcedureName'" [dataSource]="procedureData"
+                                                            value="id" title="name" name="primary" [showSelectOption]=true [isRequired]="true">
+                                                        </gc-mat-select>-->
+                                <input formControlName="serviceId" type="text"
+                                    [ngClass]="{'is-invalid': submitted && f.serviceId.errors }"
+                                    #instance="ngbTypeahead"
+                                    placeholder="{{translationService.translate('OperationTheatre.ProcedureName')}}"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" class=" form-control" id="item.serviceId"
+                                    [ngbTypeahead]="search" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                    [(ngModel)]="invName" (selectItem)="selectService($event)" />
+
+                                <div *ngIf="submitted && f.serviceId.errors" class="mat-error">
+                                    <div *ngIf="f.serviceId.errors.required">
+                                        <label translate>OperationTheatre.OperatonError</label>
+                                    </div>
+                                    <div *ngIf="f.serviceId.errors.incorrect">
+                                        <label translate>OpeningStock.ItemNameInvalid</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group" style="line-height: 0.80;">
+                                <!--   <gc-mat-select cssClass="form-control" id="primary"
+                                    [fControl]="formGroup.controls['doctorId']" [selected]="item.doctorId"
+                                    (selectionChange)="selectdoctorIds($event)"
+                                    [lableinputmask]="'AppointmentMetaData.DoctorName'" [dataSource]="doctorData"
+                                    value="id" title="name" name="primary" [showSelectOption]=true [isRequired]="true">
+                                </gc-mat-select> -->
+
+                                <label class="form-details" translate
+                                    for="User.EmployeeList">AppointmentMetaData.DoctorName
+                                </label><span class="required-asterisk">*</span>
+
+                                <ng-select formControlName="doctorId" #primaryDDL [items]="doctorData"
+                                    [(ngModel)]="item.doctorId" bindLabel="displayName" placeholder="Select Doctor"
+                                    name="primary" bindValue="id" cssClass="form-control"
+                                    (change)="selectdoctorIds($event)" [required]="true">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" [selected]="item.clinicId"
+                                    [fControl]="formGroup.controls['clinicId']"
+                                    (selectionChange)="selectChangeclinicId($event)" [dataSource]="clinicData"
+                                    value="clinicId" title="name" [showSelectOption]=true
+                                    [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                                    name="AppointmentOutPatient_clinicId" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="primary"
+                                    [fControl]="formGroup.controls['operationStatus']" [selected]="item.operationStatus"
+                                    (selectionChange)="selectStatus($event)"
+                                    [lableinputmask]="'OperationTheatre.OperationStatus'" [dataSource]="statusData"
+                                    value="id" title="name" name="primary" [showSelectOption]=true [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+
+                            <div class="position-relative form-group" style="line-height: 0.80;">
+                                <label class="form-details" translate
+                                    for="User.EmployeeList">OperationTheatre.AnesthesiologistName
+                                </label>
+
+                                <ng-select formControlName="anesthesiologistId" [items]="AnesthesiologistData"
+                                    [(ngModel)]="item.anesthesiologistId" bindLabel="displayName"
+                                    placeholder="Select Anesthesiologist" name="primary" bindValue="id"
+                                    cssClass="form-control" (change)="selectanesthesiologistName($event)"
+                                    [required]="false">
+                                </ng-select>
+                            </div>
+
+                            <!-- <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="primary"
+                                    [fControl]="formGroup.controls['anesthesiologistId']"
+                                    [selected]="item.anesthesiologistId"
+                                    (selectionChange)="selectanesthesiologistName($event)"
+                                    [lableinputmask]="'OperationTheatre.AnesthesiologistName'"
+                                    [dataSource]="AnesthesiologistData" value="id" title="name" name="primary"
+                                    [showSelectOption]=true [isRequired]="false">
+                                </gc-mat-select>
+                            </div> -->
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['anaesthesia']"
+                                    [fieldText]="'anaesthesia'" [fieldValue]="item.anaesthesia"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'OperationTheatre.Anaesthesia'" [isRequired]="'false'"
+                                    name="OperationTheatre_Anaesthesia'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-row mt-3">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-time [fControl]="formGroup.controls['operationStartTime']"
+                                    [fieldText]="'operationStartTime'" [fieldValue]="item.operationStartTime"
+                                    [lableinputmask]="'OperationTheatre.OperationStartTime'"
+                                    name="OperationTheatre_OperationStartTime" [ngClass]="{'disabled-div': true}"
+                                    [isRequired]="true">
+                                </gc-mat-time>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-time [fControl]="formGroup.controls['operationEndTime']"
+                                    [fieldText]="'operationEndTime'" [fieldValue]="item.operationEndTime"
+                                    (onTimeValueChange)="onTimeValueChange($event)"
+                                    [lableinputmask]="'OperationTheatre.OperationEndTime'"
+                                    name="OperationTheatre_OperationEndTime" [ngClass]="{'disabled-div': true}"
+                                    [isRequired]="true">
+                                </gc-mat-time>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <button class="btn btn-primary" (click)="openSlots(slotDetailModalContent)"
+                                    [disabled]="isEditModeOn" style="margin-top:20px;margin-left: 5px;">Slots</button>
+                                <button class="btn btn-primary" (click)="ClearTime()" [disabled]="isEditModeOn"
+                                    style="margin-top:20px;margin-left: 5px;">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['remark']" [fieldText]="'remark'"
+                                    [fieldValue]="item.remark" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'Diagnosis.Remark'" name="Diagnosis_Diagnosis" [maxLength]="1000"
+                                    [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <button class="btn btn-secondary professional-btn" type="button"
+                    (click)="modalClose('operationsection','cancel')">
+                    <label translate> Common.Cancel</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #slotDetailModalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" *ngIf="!item?.operationStartTime && !item?.operationEndTime"> Operation Start Time -
+            Slot Details </label>
+        <label class="modal-title" *ngIf="item?.operationStartTime && !item?.operationEndTime"> Operation End Time -
+            Slot Details</label>
+        <label class="modal-title" *ngIf="item?.operationStartTime && item?.operationEndTime">Slot Details</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="centre_padding">
+            <ipd-operation-slot-detail *ngIf="item" [item]="item"
+                (OnModalClose)="onModalClose($event)"></ipd-operation-slot-detail>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

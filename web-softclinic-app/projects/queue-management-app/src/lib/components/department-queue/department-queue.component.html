@@ -1,0 +1,60 @@
+<div class="department-queue-wrap">
+  <div class="alert alert-warning" *ngIf="!departmentId">
+    <span translate>DepartmentQueue.MissingDepartmentInUrl</span>
+  </div>
+
+  <div *ngIf="isLoading && departmentId" class="text-center py-4">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p class="text-muted mt-2 mb-0">Loading department queue…</p>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="loadError && departmentId && !isLoading">
+    Failed to load department queue. Check access and department id.
+  </div>
+
+  <div *ngIf="model && !isLoading">
+    <div class="row">
+      <div class="col-md-12">
+        <mat-card class="mb-3">
+          <mat-card-content>
+            <form class="needs-validation" novalidate [formGroup]="formGroup">
+              <div class="form-row align-items-center">
+                <div class="col-md-8">
+                  <label class="form-details d-block">{{ model.departmentName || 'Department queue' }}</label>
+                  <div class="mt-2">
+                    <span class="badge badge-warning mr-1">{{ model.totalWaiting }} waiting</span>
+                    <span class="badge badge-primary mr-1">{{ model.totalCalled }} called / in service</span>
+                    <span class="badge badge-success">{{ model.totalCompleted }} completed (today)</span>
+                  </div>
+                </div>
+                <div class="col-md-4 text-md-right mt-2 mt-md-0">
+                  <button type="button" class="btn btn-add professional-btn btn-sm" (click)="load()">
+                    <mat-icon class="btn-icon">refresh</mat-icon>
+                    <span translate>Common.Refresh</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <div class="qm-gc-table-host">
+      <gc-mat-table
+        #deptTable
+        [showActionFilter]="false"
+        [showActionColumn]="false"
+        [showPagination]="true"
+        [listName]="'Department-queue-tokens'"
+      >
+        <gc-text-column column-title="DepartmentQueue.Position" bind="queuePosition" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="DepartmentQueue.Token" bind="tokenNumber" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        <gc-text-column column-title="DepartmentQueue.Patient" bind="patientName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="DepartmentQueue.Status" bind="tokenStatus" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="DepartmentQueue.Priority" bind="priority" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        <gc-text-column column-title="DepartmentQueue.Doctor" bind="doctorName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+      </gc-mat-table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<form [formGroup]="rateplanListformGroup" class="needs-validation ">
+    <div class="d-flex justify-content-end align-items-center mb-3">
+        <general-page-title class="mobile-title-head mt-1" heading="Service.Title" [createButton]="false"
+            [exportButton]="false" [ImportHeading]="'RateTarrifs'" [importButton]="true">
+        </general-page-title>
+        <button type="button" class="btn btn-add professional-btn" (click)="addorganisationrateplan()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+    </div>
+    <div class="row">
+        <gc-mat-table #listTable [actionColumnsList]="actionColumns" class="col-md-12"
+            (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+            <gc-text-column column-title="Insurance.rateplanId" bind="code" orderBy="code"
+                serviceName="accountingserviceodataurl" controllerRoute="/organisationrateplans" [isDefaultColumn]=true
+                [visible]=true></gc-text-column>
+            <gc-text-column column-title="Insurance.ratePlanName" bind="displayName"
+                serviceName="accountingserviceodataurl" controllerRoute="/organisationrateplans" orderBy="name"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Package.EffectiveStartDate" bind="effectiveStartDate"
+                orderBy="effectiveStartDate" [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Insurance.effectiveEndDate" bind="endDate" orderBy="endDate"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="status" serviceName="insuranceserviceodataurl"
+                controllerRoute="/rateplans" orderBy="status" [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+        </gc-mat-table>
+    </div>
+</form>

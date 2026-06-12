@@ -1,0 +1,339 @@
+<form class="needs-validation" [formGroup]="formGroup" novalidate>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="dateOfJoining" translate>EmployeeProfessional.dateOfJoining</label> -->
+                <gc-mask-date-input #DOJoiningdate [inputvalue]="item.dateOfJoining"
+                    [fControl]="formGroup.controls['DOJoining']" [showError]="submitted"
+                    (onDateValueChange)="onDateChange($event,'dateOfJoining')"
+                    [lableinputmask]="'EmployeeProfessional.dateOfJoining'" name="EmployeeProfessional_dateOfJoining"
+                    [isRequired]="false">
+                </gc-mask-date-input>
+                <!-- <div *ngIf="submitted && formGroup.controls['DOJoining'].errors" class="invalid-feedback showerror">
+                    <div *ngIf="formGroup.controls['DOJoining'].errors.required">
+                        <label translate>Common.Required</label>
+                    </div>
+                    <div *ngIf="formGroup.controls['DOJoining'].errors.incorrect">
+                        <label translate>Common.InvalideDate</label>
+                    </div>
+                </div>
+                <div *ngIf="formGroup.get('DOJoining').errors?.serverError" class="invalid-feedback">
+                    <label>{{
+                        translationService.translate(formGroup.get("DOJoining").errors?.serverError)
+                        }}</label>
+                </div> -->
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="!IsDisabled">
+            <div class="position-relative form-group">
+                <!-- <label for="dateOfResignation" translate>EmployeeProfessional.dateOfResignation</label> -->
+                <gc-mask-date-input #dateOfResignationdate [inputvalue]="item.dateOfResignation" *ngIf="!IsDisabled"
+                    [fControl]="formGroup.controls['dateOfResignation']" [showError]="submitted"
+                    (onDateValueChange)="onDateChange($event,'dateOfResignation')"
+                    [lableinputmask]="'EmployeeProfessional.dateOfResignation'"
+                    name="EmployeeProfessional_dateOfResignation" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['OfficePhoneNumber']" [fieldText]="'officePhoneNumber'"
+                    [fieldValue]="item.officePhoneNumber" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'EmployeeProfessional.officePhoneNumber'"
+                    name="EmployeeProfessional_officePhoneNumber" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #levelDataDDL [selected]="item.levelId" id="levelId" [dataSource]="levelData" value="id"
+                    title="name" [fControl]="formGroup.controls['LevelId']"
+                    (selectionChange)="onlevelDataSelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.levelId'" name="EmployeeProfessional_levelId"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #employeeCategoryDDL [selected]="item.employeeCategoryId"
+                    [dataSource]="employeeCategoryData" value="id" title="displayName"
+                    [fControl]="formGroup.controls['EmployeeCategoryId']" [showError]="submitted"
+                    (selectionChange)="onemployeeCategorySelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.employeeCategoryId'"
+                    name="EmployeeProfessional_employeeCategoryId">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #typeDDL [selected]="item.typeId" [fControl]="formGroup.controls['TypeId']" value="id"
+                    title="name" (selectionChange)="ontypeDataSelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.typeId'" name="EmployeeProfessional_typeId">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="employmentStatus" translate>EmployeeProfessional.employmentStatus</label> -->
+                <gc-mat-select #employmentStatusDDL [fControl]="formGroup.controls['EmploymentStatus']"
+                    [selected]="item.employmentStatus" [dataSource]="employmentStatusData" value="id" title="name"
+                    (selectionChange)="onemploymentStatusSelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.employmentStatus'"
+                    name="EmployeeProfessional_employmentStatus" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="designation" translate>EmployeeProfessional.designation</label> -->
+                <gc-mat-select #designationDDL [fControl]="formGroup.controls['Designation']"
+                    [selected]="item.designation" value="id" title="name"
+                    (selectionChange)="ondesignationSelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.designation'" name="EmployeeProfessional_designation"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!--<label for="reportingAuthorityName" translate>EmployeeProfessional.reportingAuthorityName</label>-->
+                <ng-template #rt1 let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.displayName" [term]="t">
+                    </ngb-highlight>
+                </ng-template>
+
+
+                <input #searchinstance="ngbTypeahead" [ngModelOptions]="{standalone: true}"
+                    placeholder="{{translationService.translate('EmployeeProfessional.reportingAuthorityName')}}"
+                    (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                    class=" form-control more_info_input" id="reportingAuthorityId" [ngbTypeahead]="filtersearch"
+                    [(ngModel)]="item.reportingAuthorityId" [inputFormatter]="formatter" [resultTemplate]="rt1"
+                    name="item_reportingAuthorityId" [inputFormatter]="formatter" [resultTemplate]="rt1"
+                    maxlength="50" />
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="specialityId" translate>EmployeeProfessional.specialityId</label> -->
+                <gc-mat-select #specialityDDL [selected]="item.specialityId"
+                    [fControl]="formGroup.controls['SpecialityId']" value="id" title="name"
+                    (selectionChange)="onspecialitySelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.specialityId'" name="EmployeeProfessional_specialityId"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="specialityCategoryId" translate>EmployeeProfessional.specialityCategoryId</label> -->
+                <gc-mat-select #specialityCategoryDDL [fControl]="formGroup.controls['SpecialityCategoryId']"
+                    [selected]="item.specialityCategoryId" [dataSource]="specialityCategoryData" value="id" title="name"
+                    (selectionChange)="onspecialityCategorySelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeProfessional.specialityCategoryId'"
+                    name="EmployeeProfessional_specialityCategoryId" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['ExperiencInYears']" [fieldText]="'experiencInYears'"
+                    [fieldValue]="item.experiencInYears" (onTextValueChange)="onTextValueChange($event)"
+                    [MaxLengthValidationMsg]="'EmployeeProfessional.invalidyear'"
+                    [lableinputmask]="'EmployeeProfessional.experiencInYears'" [inputType]="'number'"
+                    name="'EmployeeProfessional_experiencInYears'" [maxLength]="4" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item?.payScaleId" value="id" title="displayName" name="payScaleId"
+                    cssClass="form-control" (selectionChange)="onPayScaleChange($event)"
+                    [fControl]="formGroup.controls['payScaleId']" [lableinputmask]="'PayScaleMaster.PayScale'"
+                    [dataSource]="PayScaleData" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item?.salaryBasedOn" value="id" title="displayName" name="salaryBasedOn"
+                    cssClass="form-control" (selectionChange)="onsalaryBasedOnChange($event)"
+                    [fControl]="formGroup.controls['salaryBasedOn']"
+                    [lableinputmask]="'EmployeeProfessional.salaryBasedOn'" [dataSource]="salaryBasedOnOptions"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item?.weeklyOff" value="id" title="displayName" name="weeklyOff"
+                    cssClass="form-control" (selectionChange)="onweeklyOffChange($event)"
+                    [fControl]="formGroup.controls['weeklyOff']" [lableinputmask]="'EmployeeProfessional.weeklyOff'"
+                    [dataSource]="weeklyOffOptions" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <label for="knownLanguages" translate>EmployeeProfessional.knownLanguages</label>: &nbsp;
+                <ng-multiselect-dropdown [ngModelOptions]="{standalone: true}" name="name" id="id"
+                    [data]="knownlanguageData" [settings]="dropdownSettings" [(ngModel)]="item.knownLanguages"
+                    name="item_knownLanguages">
+                </ng-multiselect-dropdown>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                    <input type="checkbox" id="ipdAutoVisitChargeApplicable" class="custom-control-input"
+                        (change)="onAutoVisitChargeSelection(item)" [checked]="item.ipdAutoVisitChargeApplicable"
+                        [disabled]="isdisableDoctorChargeDetail" />
+                    <label for="ipdAutoVisitChargeApplicable" class="custom-control-label form-check-label"
+                        translate>EmployeeProfessional.IpdAutoVisitChargeApplicable</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-5">
+            <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <div class="position-relative form-group">
+                <label for="name" translate>EmployeeProfessional.DoctorChargeService</label>
+                <input #instance="ngbTypeahead" formControlName="DoctorChargeService"
+                    placeholder="{{translationService.translate('BedMaster.DoctorChargeService')}}"
+                    [ngClass]="{'is-invalid': submitted && f.DoctorChargeService.errors }"
+                    (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                    class=" form-control" id="DoctorChargeService" [ngbTypeahead]="searchServices"
+                    [ngModel]="item.doctorChargeServiceName" [inputFormatter]="formatter" [resultTemplate]="rt"
+                    maxlength="50" (selectItem)="onServiceSelectChange($event)"
+                    [attr.disabled]="isdisableDoctorChargeDetail ? true : null" />
+                <div *ngIf="submitted && f.DoctorChargeService.errors" class="invalid-feedback">
+                    <div *ngIf="f.DoctorChargeService.errors.required">
+                        <label translate> BedMaster.DoctorChargeServiceRequired </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['DisplayName']" [fieldText]="'displayName'"
+                    [fieldValue]="item.displayName" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Common.DisplayName'" name="Common_DisplayName" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>-->
+    </div>
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                    <input type="checkbox" id="appointable" class="custom-control-input"
+                        (change)="onAppointableChange(item)" [checked]="item.appointable" />
+                    <label for="appointable" class="custom-control-label form-check-label"
+                        translate>EmployeeProfessional.appointable</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                    <input type="checkbox" id="rewardSchemeApplicable" class="custom-control-input"
+                        (change)="onrewardSchemeApplicableChange(item)" [checked]="item.rewardSchemeApplicable" />
+                    <label for="rewardSchemeApplicable" class="custom-control-label form-check-label"
+                        translate>EmployeeProfessional.rewardSchemeApplicable</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                    <input type="checkbox" id="codeBlueStatusApplicable" class="custom-control-input"
+                        (change)="onCodeBlueStatusApplicableChange(item)" [checked]="item.codeBlueStatusApplicable" />
+                    <label for="codeBlueStatusApplicable" class="custom-control-label form-check-label"
+                        translate>EmployeeProfessional.codeBlueStatusApplicable</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #ColorType cssClass="form-control" [selected]="item.colorType"
+                    [dataSource]="colorTypeData" [fControl]="formGroup.controls['CodeBlueStatusId']"
+                    [showError]="submitted" value="id" title="name" [showSelectOption]=true [isRequired]="true"
+                    (selectionChange)="onColorTypeSelectedChange($event)" [lableinputmask]="'EmployeeContact.ColorType'"
+                    name="EmployeeContact_ColorType" [canDisable]="!item.codeBlueStatusApplicable">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textarea [fControl]="formGroup.controls['detailedExperienceAndAchievements']"
+                    [fieldText]="'detailedExperienceAndAchievements'"
+                    [fieldValue]="item.detailedExperienceAndAchievements"
+                    (onTextValueChange)="onTextAreaValueChange($event)"
+                    [lableinputmask]="'EmployeeProfessional.DetailedExperience'"
+                    name="EmployeeProfessional_DetailedExperience" [isRequired]="false">
+                </gc-mat-textarea>
+            </div>
+        </div>
+
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <!--<div class="position-relative form-group">
+                <label for="photograph" translate>EmployeeProfessional.Photograph</label>
+                <input #photovariable class="form-control" (change)="photographPicked($event,'photo')" type="file"
+                    name="photograph" />
+                <div *ngIf="empPic.ImagePath" class="overlay width-100 height-100 m-10">
+                    <a (click)="deletephotoimage('photo',photovariable)"><i
+                            class="fa fa-close color-light-red float-right"></i></a>
+                    <img [src]="getImage(empPic.ImagePath)" width="100" height="100" />
+
+                </div>
+            </div>
+            <div>{{ this.photograph_imageItem.ImageName }}</div>-->
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <!--<div class="position-relative form-group">
+                <label for="signature" translate>EmployeeProfessional.Signature</label>
+                <input #signaturevariable class="form-control" (change)="signaturePicked($event,'sign')" type="file"
+                    name="signature" />
+                <div *ngIf="empSign.ImagePath" class="overlay width-100 m-10 height">
+                    <a (click)="deletephotoimage('sign',signaturevariable)"><i
+                            class="fa fa-close color-light-red float-right"></i></a>
+                    <img [src]="getImage(empSign.ImagePath)" width="100" height="100" />
+                </div>
+            </div>
+            <div>{{ this.signature_imageItem.ImageName }}</div>-->
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!--<label for="fingerprint" translate>EmployeeProfessional.Fingerprint</label>
+                <input #fingerprintvariable class="form-control" (change)="picked($event,'fingerprint')" type="file"
+                    multiple name="fingerprint" />
+                <div class="row">
+                    <div *ngFor="let data of empFinger.Files; let i = index" class="overlay width-100 m-10 height">
+                        <a (click)="deleteimage(data,i,fingerprintvariable)"><i
+                                class="fa fa-close color-light-red float-right"></i></a>
+                        <img [src]="getImage(data.ImagePath)" width="100" height="100" />
+                    </div>
+                </div>-->
+            </div>
+        </div>
+    </div>
+</form>

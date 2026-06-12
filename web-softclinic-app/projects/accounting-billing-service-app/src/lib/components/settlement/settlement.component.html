@@ -1,0 +1,131 @@
+<div id="generalcontent">
+    <general-page-title heading="Settlement.Title">
+    </general-page-title>
+
+    <div class="row" id="patientOrder">
+        <div class="col-md-12">
+
+            <div>
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="form-row billing-detail-section">
+                                <div class="col-md-12 col-sm-12 col-xl-6 order-1">
+                                    <psa-patientinfo-search #patientInfoComponent *ngIf="itemSettlement"
+                                        [autoselectedvisitnumber]=!disabledpatientinfo [item]="itemSettlement"
+                                        [IsVisibilitySelectPatient]=true [IsVisibilityCRVisit]=" true" [text]="text"
+                                        [canDisable]="disabledpatientinfo"
+                                        (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                                        [IsDisabledvisitNumberId]="visitNumberVisitIdDisebled" [EmployeeId]="employeeId"
+                                        [isRemoveInvioce]="isRemoveInvioce" [IsLoadAppointmentList]="true"
+                                        [patientType]="patientType">
+                                    </psa-patientinfo-search>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6 order-2">
+                                    <div class="wpaer-btn">
+                                        <gc-button-dropdown mainBtnText="Common.Save" [optionBtn]="optionArray"
+                                            className="btn-primary" (OutClickChange)="CallBackOptionBtnClick($event)">
+                                        </gc-button-dropdown>
+
+                                        <button class="btn btn-secondary" (click)="onClearSelect()">
+                                            <label translate> Common.Clear</label>
+                                        </button>
+                                        <button class="btn btn-secondary" *ngIf="CloseCancel" (click)="onBackClick()">
+                                            <label translate> Common.Cancel</label>
+                                        </button>
+
+                                        <button class="btn btn-secondary" *ngIf="CloseButton" (click)="onColseClick()">
+                                            <label translate> Common.Close</label>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <gc-patient-info *ngIf="itemSettlement" [item]="itemSettlement">
+                            </gc-patient-info>
+
+                        </div>
+
+                    </div>
+                    <!-- <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="code" class="asterisk_input" translate>Settlement.SettlementNo</label>
+                                <gc-maskinput [module]="module" [code]="itemSettlement.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="accountingserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="date" translate>Settlement.Date</label>
+                                <input name="date" id="date" [ngModelOptions]="{ standalone: true }"
+                                    [(ngModel)]="itemSettlement.displaycreatedAt" type="text" class="form-control"name="itemSettlement_displaycreatedAt" type="text" class="form-control"
+                                    disabled />
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div>
+                        <acc-settlement-item #settlementItemComponent (addServiceItemPay)="addServiceItemPay($event)"
+                            [PaymentData]="itemSettlement">
+                        </acc-settlement-item>
+                    </div>
+                    <div class="mt-4">
+                        <gc-paymentwith-option [showDiscout]="false" [item]="itemSettlement" #paymentComponent
+                            [formGroup]="formGroup" (OnAddBank)="OnAddBankfun($event)">
+                        </gc-paymentwith-option>
+
+                        <!-- <acc-tab-settlement #paymentComponent [showDiscout]="false" class="col-md-12"
+                            [item]="itemSettlement.settlementPayment"
+                            [invoicePayment]="itemSettlement.settlementPayments" (OnAddBank)="OnAddBankfun($event)">
+                        </acc-tab-settlement> -->
+
+                    </div>
+                    <!-- <div class=" card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="card-body">
+                        <ng-template #bankcontent let-c="close" let-d="dismiss">
+                            <div class="modal-header">
+                                <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+                                <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <perfect-scrollbar class="h-60">
+                                    <!-- <acc-bank-detail [bankName]="bankName"
+                                        (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+                                    </acc-bank-detail> -->
+                                </perfect-scrollbar>
+                            </div>
+                        </ng-template>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="hide">
+    <acc-invoice-print #printinvoiceorder [jsonvalue]="jsonvalue"></acc-invoice-print>
+</div>
+
+<!-- <gc-printpreview id="patientOrderPrint" *ngIf="contentdata" [header]="htmlHeaderData" [fileNameOfPdf]="fileNameOfPdf"
+    [content]="contentdata">
+</gc-printpreview> -->
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

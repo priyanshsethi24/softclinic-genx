@@ -1,0 +1,29 @@
+<!-- <div class="custom-field"> -->
+<div class="mat-form-field-wrapper" [ngClass]="{ 'mat-form-field-invalid': fControl?.invalid && fControl?.touched }">
+  <label class="mat-form-field-label" [ngClass]="{ 'float': fControl?.value || ngSelectRef?.isOpen}">
+    {{translate(lableinputmask)}}
+    <ng-container *ngIf="isFieldRequired(fControl)">
+      <span class="required-star">*</span>
+    </ng-container>
+  </label>
+
+  <ng-select #ngSelectRef [formControl]="fControl" [items]="dataSource" [bindLabel]="label" [bindValue]="value"
+    [searchable]="true" [placeholder]="(!fControl?.value && ngSelectRef?.isOpen) ? translate(placeholder) : ''"
+    class="mat-style-select" (change)="onSelect($event)" [appendTo]="'body'" [clearable]="isClearable">
+    <ng-template ng-option-tmp let-item="item" let-index="index">
+      <div [ngClass]="{'inactive-option': item?.status == 'Inactive'}">
+        {{ item[label] }}
+      </div>
+    </ng-template>
+    <ng-template ng-label-tmp let-item="item">
+      <span [ngStyle]="{'color': item?.status === 'Inactive' ? 'red' : 'inherit'}">
+        {{ item[label] }}
+      </span>
+    </ng-template>
+  </ng-select>
+
+  <mat-error *ngIf="fControl?.invalid && fControl?.touched" class="invalid">
+    <mat-error *ngIf="fControl?.errors?.required">{{translate('Common.Required')}}</mat-error>
+  </mat-error>
+</div>
+<!-- </div> -->

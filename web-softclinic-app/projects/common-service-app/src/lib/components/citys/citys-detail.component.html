@@ -1,0 +1,227 @@
+<general-page-title class="mobile-title-head" heading="City.Title" [formGroup]="formGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+  <div class="col-md-12 citys-detail-section">
+    <div class="main-card mb-3 card ml10 mr10 ">
+      <div class="card-body">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <mat-radio-group [(ngModel)]="item.place" #radioGroup="matRadioGroup" name="item_place"
+                [ngModelOptions]="{ standalone: true }">
+                <mat-radio-button value="ISCITY" [checked]="true" (change)="radioChange('ISCITY')">
+
+                  <label translate> City.IsCity </label>
+
+                </mat-radio-button>
+                &nbsp; &nbsp;<mat-radio-button value="ISTOWN" (change)="radioChange('ISTOWN')">
+
+                  <label translate> City.IsTown </label>
+
+                </mat-radio-button>
+                &nbsp; &nbsp;<mat-radio-button value="ISAREA" (change)="radioChange('ISAREA')">
+
+                  <label translate> City.IsArea </label>
+
+                </mat-radio-button>
+              </mat-radio-group>
+              <br /><br />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestylecity ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestylecity ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                  serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'City.CityCode'" name="City_CityCode">
+                </gc-maskinput>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleTown ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleTown ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                  serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'City.TownCode'" name="City_TownCode">
+                </gc-maskinput>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleArea ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleArea ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                  serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'City.AreaCode'" name="City_AreaCode">
+                </gc-maskinput>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select autofocus cssClass="form-control" id="countryID"
+                  [fControl]="formGroup.controls['CountryID']" #countryDDL [showError]="submitted"
+                  [selected]="item.countryID" (selectionChange)="onCountrySelectedChange($event)" value="id"
+                  title="name" name="countryID" [showSelectOption]=true [lableinputmask]="'City.CountryName'"
+                  name="City_CountryName">
+                </gc-mat-select>
+
+
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestylecity ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestylecity ? 'block' : 'none'">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.controls['CityName']" [fieldText]="'name'"
+                  [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'City.CityName'" [maxLength]="50" [inputType]="'text'" name="City_CityName'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleTown ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleTown ? 'block' : 'none'">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.controls['CityName']" [fieldText]="'name'"
+                  [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'City.TownName'" [maxLength]="50" [inputType]="'text'" name="City_TownName'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleArea ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleArea ? 'block' : 'none'">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.controls['CityName']" [fieldText]="'name'"
+                  [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'City.AreaName'" [maxLength]="50" [inputType]="'text'" name="City_AreaName'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+
+                <gc-mat-select cssClass="form-control" id="stateID" [fControl]="formGroup.controls['StateID']" #stateDDL
+                  [showError]="submitted" [selected]="item.stateID" (selectionChange)="onStateSelectedChange($event)"
+                  value="id" title="name" name="stateID" [showSelectOption]=true [lableinputmask]="'City.StateName'"
+                  name="City_StateName">
+                </gc-mat-select>
+
+
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestylecity ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestylecity ? 'block' : 'none'">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.controls['ShortName']" [isRequired]="false"
+                  [fieldText]="'shortName'" [fieldValue]="item.shortName"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'City.CityshortName'"
+                  name="City_CityshortName" [maxLength]="15" [inputType]="'text'"
+                  [patternValidationMsg]="'Common.OnlyAlpha'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleTown ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleTown ? 'block' : 'none'">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.controls['ShortName']" [isRequired]="false"
+                  [fieldText]="'shortName'" [fieldValue]="item.shortName"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'City.TownshortName'"
+                  name="City_TownshortName" [maxLength]="15" [inputType]="'text'"
+                  [patternValidationMsg]="'Common.OnlyAlpha'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleArea ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleArea ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['ShortName']" [fieldText]="'shortName'"
+                  [fieldValue]="item.shortName" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'City.AreashortName'" [isRequired]="false" [maxLength]="15" [inputType]="'text'"
+                  name="City_AreashortName'" [patternValidationMsg]="'Common.OnlyAlpha'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleArea ? 'hidden' : 'visible'"
+              [style.display]="IsVisiblestyleArea ? 'none' : 'block'">
+              <div class="position-relative form-group">
+
+                <gc-mat-select [canDisable]="IsVisiblestylecity" cssClass="form-control" id="districtID"
+                  [fControl]="formGroup.controls['DistrictID']" #districtDDL [showError]="submitted"
+                  [selected]="item.districtID" (selectionChange)="onDistrictSelectedChange($event)" value="id"
+                  title="name" name="districtID" [showSelectOption]=true [lableinputmask]="'City.DistrictName'"
+                  name="City_DistrictName" [isRequired]="!IsVisiblestylecity">
+                </gc-mat-select>
+
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestyleArea ? 'visible' : 'hidden'"
+              [style.display]="IsVisiblestyleArea ? 'block' : 'none'">
+              <div class="position-relative form-group">
+
+                <gc-mat-select #CityList [selected]="item.cityId" value="id" title="name"
+                  (selectionChange)="onCitySelection($event)" cssClass="form-control"
+                  [fControl]="formGroup.controls['Id']" [showError]="submitted" [showSelectOption]=true
+                  [lableinputmask]="'Common.City'" name="Common_City" [isRequired]="IsVisiblestyleArea">
+                </gc-mat-select>
+
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['TelephoneNumber']" [fieldText]="'telephoneNumber'"
+                  [fieldValue]="item.telephoneNumber" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'City.TelephoneNumber'" [maxLength]="15" [inputType]="'text'"
+                  name="City_TelephoneNumber'" [isRequired]="false" [patternValidationMsg]="'Common.OnlyNumeric'"
+                  [MaxLengthValidationMsg]="'Common.InvalidPincode'">
+                </gc-mat-textbox>
+
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsPincodeEnable ? 'hidden' : 'visible'"
+              [style.display]="IsPincodeEnable ? 'none' : 'block'">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="formGroup.controls['PinCode']" [fieldText]="'pinCode'"
+                  [fieldValue]="item.pinCode" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'City.PinCode'" name="City_PinCode" [isRequired]="false" [maxLength]="6"
+                  [patternValidationMsg]="'Common.OnlyNumeric'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="form-row">
+              <div class="col-md-12 align-right mb-3">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                  <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

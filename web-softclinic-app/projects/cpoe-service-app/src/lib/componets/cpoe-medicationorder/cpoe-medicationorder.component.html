@@ -1,0 +1,412 @@
+<div class="cpoe-medication-order-container">
+  <!-- Patient Details Section using gc-patient-info -->
+  <div class="patient-details-header">
+    <gc-patient-info [item]="item" [soapNoteData]="soapNoteData"></gc-patient-info>
+
+  </div>
+
+  <!-- Tabs Section -->
+  <div class="order-tabs-section">
+    <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedTabChange)="onTabChange($event)">
+      <mat-tab label="Pharmacy Order">
+        <div class="tab-content-wrapper">
+          <!-- Simple Medicine Order Form -->
+          <div class="row mt-3">
+            <div class="col-md-12">
+              <form [formGroup]="formGroup" class="medicine-order-form" (keydown.enter)="onPharmacyEnter($event)">
+                <div class="form-row">
+                  <div class="col-md-4">
+                    <ng-template #rt let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <label>Medicine <span style="color: red">*</span></label>
+                    <input #searchinstance="ngbTypeahead" #medicineInput [class.is-invalid]="searchFailed" formControlName="medicine"
+                      placeholder="Search medicine..." (click)="click$.next($event.target.value)" type="text"
+                      class="form-control" [ngbTypeahead]="filtersearch" [inputFormatter]="formatter"
+                      (ngModelChange)="onInputChange($event)" [resultTemplate]="rt" name="medicine" maxlength="50"
+                      (selectItem)="onMedicineSelect($event)" />
+                    <span *ngIf="searching">searching...</span>
+                    <div class="invalid-feedback" *ngIf="searchFailed">
+                      Sorry, suggestions could not be loaded.
+                    </div>
+                  </div>
+
+                  <div class="col-md-2">
+                    <label>Quantity <span style="color: red">*</span></label>
+                    <input #quantityInput formControlName="quantity" type="number" class="form-control" name="quantity" min="1" />
+                  </div>
+
+                  <div class="col-md-4">
+                    <label>Special Instructions</label>
+                    <input #notesInput formControlName="notes" type="text" class="form-control" name="notes" />
+                  </div>
+
+                  <div class="col-md-2 mt-4">
+                    <button class="btn btn-add professional-btn" type="button" (click)="addMedicineAndRefocus()" (keydown.tab)="onAddButtonTab($event)">
+                      <label translate>Common.Add</label>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Pending Medicines Table -->
+          <div class="row mt-3" *ngIf="pendingMedicines.length > 0">
+            <div class="col-md-12">
+              <h6>Pending Medicines to Sign</h6>
+              <table class="table table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Quantity</th>
+                    <th>Instructions</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let med of pendingMedicines; let i = index">
+                    <td>{{ med.name }}</td>
+                    <td>{{ med.quantity }}</td>
+                    <td>{{ med.notes || '-' }}</td>
+                    <td class="action-cell">
+                      <button class="btn-action btn-action-edit" title="Edit" (click)="editMedicine(i)">
+                        <i class="fa fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-action-delete" title="Delete" (click)="removeMedicine(i)">
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="text-right">
+                <button class="btn btn-secondary mr-2" (click)="printOrders()">
+                  <i class="fa fa-print"></i> Print
+                </button>
+                <button #signOrdersBtn class="btn btn-primary" (click)="signOrders()" [disabled]="isSigningOrders">
+                  <i class="fa" [ngClass]="isSigningOrders ? 'fa-spinner fa-spin' : 'fa-check'"></i> {{ isSigningOrders ? 'Signing...' : 'Sign Orders' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medicine Order Details Table -->
+          <!-- <div class="row mt-3">
+            <div class="col-md-12">
+              <cpoe-patientorderdetails #patientorderdetail [patientOrderDetailsData]="patientOrderDetailsData"
+                [item]="item" (onEditRow)="editRecord($event)" (onDeleteRow)="deleteRecord($event)"
+                (onSetFavouriteRecord)="onSetFavouriteRecord()" [inputModuleName]="inputModuleName"
+                [soapNoteData]="soapNoteData">
+              </cpoe-patientorderdetails>
+            </div>
+          </div> -->
+
+          <!-- Past Orders Section -->
+          <div id="generalcontent" class="form-row  row mt-4" *ngIf="item.patientId">
+            <div class="col-md-12">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Past Orders History</h5>
+                <button class="btn btn-cancel-themed" (click)="goBack()">
+                  <i class="fa fa-arrow-left"></i> Cancel
+                </button>
+              </div>
+              <div class="table-container">
+                <div class="mat-elevation-z8">
+                  <table class="mat-table">
+                    <thead>
+                      <tr class="mat-header-row">
+                        <th class="mat-header-cell" style="width: 50px;"></th>
+                        <th class="mat-header-cell">CR No</th>
+                        <th class="mat-header-cell">Patient Name</th>
+                        <th class="mat-header-cell">Request Number</th>
+                        <th class="mat-header-cell">Consultant Name</th>
+                        <th class="mat-header-cell">Request Date</th>
+                        <th class="mat-header-cell">Request Time</th>
+                        <th class="mat-header-cell">Status</th>
+                        <th class="mat-header-cell">Created By</th>
+                        <th class="mat-header-cell">Bill ID</th>
+                        <!-- <th class="mat-header-cell">Entry From</th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container *ngFor="let row of pastOrdersData">
+                        <tr class="mat-row">
+                          <td class="mat-cell text-center" (click)="toggleRow(row)" style="cursor: pointer;">
+                            <i [class]="row.expanded ? 'fa fa-minus-square' : 'fa fa-plus-square'"></i>
+                          </td>
+                          <td class="mat-cell">{{row.CrNo}}</td>
+                          <td class="mat-cell">{{row.name}}</td>
+                          <td class="mat-cell">{{row.RequestNumber}}</td>
+                          <td class="mat-cell">{{row.consultantName}}</td>
+                          <td class="mat-cell">{{row.RequestDate}}</td>
+                          <td class="mat-cell">{{row.RequestTime}}</td>
+                          <td class="mat-cell">{{row.statusType}}</td>
+                          <td class="mat-cell">{{row.createdByName}}</td>
+                          <td class="mat-cell">{{row.inoviceCode}}</td>
+                          <!-- <td class="mat-cell">{{row.entryFrom}}</td> -->
+                        </tr>
+                        <tr class="mat-row expanded-row" *ngIf="row.expanded">
+                          <td class="mat-cell" colspan="10">
+                            <h6>Medicine Order Details</h6>
+                            <table class="table table-bordered table-sm mb-0">
+                              <thead style="background-color: #e0e0e0;">
+                                <tr>
+                                  <th>Medicine Name</th>
+                                  <th class="text-center" style="width: 120px;">Quantity</th>
+                                  <th>Note</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let detail of row.orderDetails">
+                                  <td>{{detail.medicineName}}</td>
+                                  <td class="text-center">{{detail.quantity}}</td>
+                                  <td>{{detail.instructions || '-'}}</td>
+                                </tr>
+                                <tr *ngIf="!row.orderDetails || row.orderDetails.length === 0">
+                                  <td colspan="3" class="text-center">No medicine details available</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <div class="text-right mt-2 mb-1">
+                              <button class="btn btn-sm btn-secondary" (click)="printPastOrder(row)">
+                                <i class="fa fa-print"></i> Print
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </ng-container>
+                      <tr class="mat-row no-records-row" *ngIf="!pastOrdersData || pastOrdersData.length === 0">
+                        <td class="mat-cell" colspan="10">No Records Found</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Lab Order Tab -->
+      <mat-tab label="Lab Order">
+        <div class="tab-content-wrapper">
+          <div class="row mt-3">
+            <div class="col-md-12">
+              <form [formGroup]="labFormGroup" class="lab-order-form" (keydown.enter)="onLabEnter($event)">
+                <div class="form-row">
+                  <div class="col-md-6">
+                    <ng-template #labRt let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                      <small *ngIf="r.serviceGroupName">&nbsp;- {{r.serviceGroupName}}</small>
+                    </ng-template>
+                    <label>Lab Service <span style="color: red">*</span></label>
+                    <input #labSearchInstance="ngbTypeahead" #labInput formControlName="labService"
+                      placeholder="Search lab service..." type="text" class="form-control"
+                      [ngbTypeahead]="labFilterSearch" [inputFormatter]="labFormatter" [resultTemplate]="labRt"
+                      maxlength="50" (selectItem)="onLabServiceSelect($event)" />
+                    <span *ngIf="labSearching">searching...</span>
+                  </div>
+                  <div class="col-md-2">
+                    <label>Rate</label>
+                    <input formControlName="labRate" type="number" class="form-control" readonly />
+                  </div>
+                  <div class="col-md-2 mt-4">
+                    <button #labAddBtn class="btn btn-add professional-btn" type="button" (click)="addLabServiceAndRefocus()" (keydown.tab)="onLabAddButtonTab($event)">
+                      <label translate>Common.Add</label>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Pending Lab Services Table -->
+          <div class="row mt-3" *ngIf="pendingLabServices.length > 0">
+            <div class="col-md-12">
+              <h6>Pending Lab Services to Sign</h6>
+              <table class="table table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th>Service Name</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let lab of pendingLabServices; let i = index">
+                    <td>{{ lab.name }}</td>
+                    <td>{{ lab.rate | number:'1.2-2' }}</td>
+                    <td>{{ lab.total | number:'1.2-2' }}</td>
+                    <td class="action-cell">
+                      <button class="btn-action btn-action-edit" title="Edit" (click)="editLabService(i)">
+                        <i class="fa fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-action-delete" title="Delete" (click)="removeLabService(i)">
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2" class="text-right"><strong>Grand Total:</strong></td>
+                    <td><strong>{{ labGrandTotal | number:'1.2-2' }}</strong></td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+              <div class="text-right">
+                <button class="btn btn-secondary mr-2" (click)="printPendingLabOrders()">
+                  <i class="fa fa-print"></i> Print
+                </button>
+                <button #signLabOrdersBtn class="btn btn-primary" (click)="signLabOrders()" [disabled]="isSigningLabOrders">
+                  <i class="fa" [ngClass]="isSigningLabOrders ? 'fa-spinner fa-spin' : 'fa-check'"></i> {{ isSigningLabOrders ? 'Signing...' : 'Sign Orders' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Past Lab Orders -->
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Past Lab Orders</h5>
+                <button class="btn btn-cancel-themed" (click)="goBack()">
+                  <i class="fa fa-arrow-left"></i> Cancel
+                </button>
+              </div>
+              <div class="table-container">
+                <div class="mat-elevation-z8">
+                  <table class="mat-table">
+                    <thead>
+                      <tr class="mat-header-row">
+                        <th class="mat-header-cell" style="width: 50px;"></th>
+                        <th class="mat-header-cell">CR No</th>
+                        <th class="mat-header-cell">Visit No</th>
+                        <th class="mat-header-cell">Investigation</th>
+                        <th class="mat-header-cell">Requested On</th>
+                        <th class="mat-header-cell">Prescribed By</th>
+                        <th class="mat-header-cell">Prepared By</th>
+                        <th class="mat-header-cell">Sample No</th>
+                        <th class="mat-header-cell">Status</th>
+                        <!-- <th class="mat-header-cell">Print</th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container *ngFor="let row of labPastOrdersData">
+                        <tr class="mat-row" [ngClass]="row.rowColor">
+                          <td class="mat-cell text-center" (click)="row.expanded = !row.expanded"
+                            style="cursor: pointer;">
+                            <i [class]="row.expanded ? 'fa fa-minus-square' : 'fa fa-plus-square'"></i>
+                          </td>
+                          <td class="mat-cell">{{row.crNumber}}</td>
+                          <td class="mat-cell">{{row.visitNumberId}}</td>
+                          <td class="mat-cell">{{row.investigation}}</td>
+                          <td class="mat-cell">{{row.requisitionEntryDate | date:'dd-MMM-yyyy HH:mm'}}</td>
+                          <td class="mat-cell">{{row.prescribedBy}}</td>
+                          <td class="mat-cell">{{row.preparedBy}}</td>
+                          <td class="mat-cell">{{row.sampleNumber}}</td>
+                          <td class="mat-cell">{{ getLabRequisitionStatusText(row.sampleStatus || row.requisitionStatus
+                            || row.status) }}</td>
+                          <!-- <td class="mat-cell text-center" style="cursor: pointer;">
+                            <button class="btn btn-sm btn-outline-primary" type="button" style="cursor: pointer;"
+                              (click)="printLabOrderRowDetails(row)">
+                              <i class="fa fa-print"></i>
+                            </button>
+                          </td> -->
+                        </tr>
+                        <tr class="mat-row expanded-row" *ngIf="row.expanded">
+                          <td class="mat-cell" colspan="11">
+                            <div class="lab-order-expanded-details">
+                              <h6>Lab Order Details</h6>
+                              <table class="table table-bordered table-sm mb-0">
+                                <thead style="background-color: #e0e0e0;">
+                                  <tr>
+                                    <th>Investigation</th>
+                                    <th class="text-center" style="width: 120px;">Price</th>
+                                    <th class="text-center" style="width: 120px;">Net</th>
+                                    <th>Status</th>
+                                    <th style="width: 140px;">Service Type</th>
+                                    <th class="text-center lab-detail-report-col-header" style="width: 100px;">Report</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr *ngFor="let d of row.requisitionorderEntryDtl">
+                                    <td>{{d.investigationName}}</td>
+                                    <td class="text-center">{{d.price | number:'1.2-2'}}</td>
+                                    <td class="text-center">{{d.net | number:'1.2-2'}}</td>
+                                    <td>{{ getLabRequisitionStatusText(d.requisitionStatus || d.reqStatus) }}</td>
+                                    <td>{{ getDetailServiceTypeName(d) }}</td>
+                                    <td class="text-center lab-detail-report-cell">
+                                      <button *ngIf="row.requisitionId || getDetailServiceTypeName(d) === 'Radiology'" type="button"
+                                        class="btn btn-sm btn-outline-primary lab-detail-view-btn"
+                                        (click)="getDetailServiceTypeName(d) === 'Radiology' ? openIpdRadiologyReportWindow(row, d, $event) : openIpdLabReportWindow(row, d, $event)"
+                                        [title]="getDetailServiceTypeName(d) === 'Radiology' ? 'View radiology report' : 'View lab report'">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        <span class="sr-only">View report</span>
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <tr
+                                    *ngIf="!row.requisitionorderEntryDtl || row.requisitionorderEntryDtl.length === 0">
+                                    <td colspan="6" class="text-center">No lab order details available</td>
+                                  </tr>
+                                  <tr *ngIf="row.requisitionorderEntryDtl && row.requisitionorderEntryDtl.length">
+                                    <td class="text-right"><strong>Total</strong></td>
+                                    <td></td>
+                                    <td class="text-center"><strong>{{row.totalAmount | number:'1.2-2'}}</strong></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              <div class="text-right mt-2 mb-1">
+                                <button class="btn btn-sm btn-secondary" (click)="printLabOrderRowDetails(row)">
+                                  <i class="fa fa-print"></i> Print
+                                </button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </ng-container>
+                      <tr class="mat-row no-records-row" *ngIf="!labPastOrdersData || labPastOrdersData.length === 0">
+                        <td class="mat-cell" colspan="11">No Records Found</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
+
+<!-- Lab requisition print: same-page modal; iframe may be blank (frame restrictions) — use "Open in new tab" -->
+<div class="lab-print-overlay" *ngIf="showLabPrintModal" (click)="closeLabPrintModal()">
+  <div class="lab-print-modal" (click)="$event.stopPropagation()">
+    <div class="lab-print-modal-header">
+      <span class="lab-print-modal-title">Lab Requisition</span>
+      <div class="lab-print-modal-actions">
+        <button type="button" class="btn btn-sm btn-primary" (click)="openLabPrintInNewTab()">
+          <i class="fa fa-external-link"></i> Open in new tab
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="closeLabPrintModal()"
+          aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+    </div>
+    <div class="lab-print-modal-hint" *ngIf="labPrintUrl">If the report does not appear below, click "Open in new tab"
+      to view and print.</div>
+    <div class="lab-print-modal-body">
+      <iframe *ngIf="labPrintUrlSafe" [src]="labPrintUrlSafe" class="lab-print-iframe"
+        title="Lab requisition print"></iframe>
+    </div>
+  </div>
+</div>

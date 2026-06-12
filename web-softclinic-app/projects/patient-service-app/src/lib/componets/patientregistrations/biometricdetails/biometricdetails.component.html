@@ -1,0 +1,123 @@
+<form class="form-inline">
+    <div class="col-md-12 mt-15">
+        <div class="form-row">
+            <div class="col-sm-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <label class="picLabel" for="photograph" translate>Biometrics.Photograph</label>
+
+                    <div *ngIf="this.itemPhoto.imagePath else defaultShowPhoto"
+                        class="overlay width-100 height-100 m-10 imgContent">
+                        <img [src]="itemPhoto.imagePath" width="100" height="100" />
+                    </div>
+                    <ng-template #defaultShowPhoto>
+                        <div class="imgContent">
+                            <img src="./assets/images/default_img.jpg" width="100" height="100" />
+                        </div>
+                    </ng-template>
+
+                    <div class="imgContent">
+                        <label for="deePhoto" class="btn-add professional-btncustom-file-upload"
+                            translate>Common.Upload</label>
+                        <input #photovariable class="form-control" (change)="photographPicked($event,'photo')"
+                            id="deePhoto" type="file" name="photograph" />
+                        <gc-camera class="d_camera" #cameracomponent (pictureTaken)="parentpictureTaken($event)"
+                            [displayImage]="picturedata"></gc-camera>
+                        <a (click)="deletephotoimage('photo',photovariable)">
+                            <button class="btn-add professional-btncustom-file-upload-clear"
+                                translate>Common.Clear</button>
+                        </a>
+                    </div>
+
+                    <!--<gc-camera (pictureTaken)="parentpictureTaken($event)" [displayImage]="picturedata"></gc-camera>
+                    <input #photovariable class="w-50" (change)="photographPicked($event,'photo')" type="file"
+                        name="photograph" />
+                    <div class="col">
+                        <div class="overlay height-100 with-100 mt-10">
+                            <img [src]="itemPhoto.imagePath" width="100" height="100" />
+                            <a (click)="deletephotoimage('photo',photovariable)"><i
+                                    class="fa fa-close light-red"></i></a>
+                        </div>
+                        <div>{{ this.photograph_imageItem.imageName }}</div>
+                    </div>-->
+                </div>
+            </div>
+            <div class="col-sm-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <label for="signature" class="picLabel" translate>Biometrics.Signature</label>
+
+                    <div *ngIf="itemSign.imagePath else defaultShowImg"
+                        class="overlay width-100 m-10 height imgContent">
+                        <img [src]="itemSign.imagePath" width="100" height="100" />
+                    </div>
+                    <ng-template #defaultShowImg>
+                        <div class="imgContent">
+                            <img src="./assets/images/default_img.jpg" width="100" height="100" />
+                        </div>
+                    </ng-template>
+
+                    <div class="imgContent">
+                        <label for="deeSign" class="btn-add professional-btncustom-file-upload"
+                            translate>Common.Upload</label>
+                        <input #signaturevariable class="form-control" (change)="signaturePicked($event,'sign')"
+                            id="deeSign" type="file" name="signature" />
+                        <a (click)="deletephotoimage('sign',signaturevariable)">
+                            <button class="btn-add professional-btncustom-file-upload-clear"
+                                translate>Common.Clear</button>
+                        </a>
+                    </div>
+                </div>
+                <!--<label class="m-r-5" for="signature" translate>Biometrics.Signature</label>
+                <input #signaturevariable (change)="signaturePicked($event,'sign')" type="file" name="signature" />
+                <div class="col">
+                    <div class="overlay height-100 with-100 mt-10">
+                        <img *ngIf="validSign" [src]="itemSign.imagePath" width="100" height="100" />
+                        <a *ngIf="validSign" (click)="deletephotoimage('sign',signaturevariable)"><i
+                                class="fa fa-close light-red"></i></a>
+                    </div>
+                    <div>{{ this.signature_imageItem.imageName }}</div>
+                </div>-->
+            </div>
+        </div>
+        <div class="form-row mg-bottom">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <label for="fingerprint" class="picLabel" translate>Biometrics.FingerPrint</label>
+
+                <div class="row imgContent" *ngIf="itemFingerPrint.imageList?.length else defaultShowFinger">
+                    <div *ngFor="let data of itemFingerPrint.imageList; let i = index"
+                        class="overlay width-100 m-10 height img-wrap">
+                        <a (click)="deleteimage(data,i,fingerprintvariable)" class="close"><i
+                                class="fa fa-close color-light-red float-right"></i></a>
+                        <img [src]="data.imagePath" width="90" height="90" />
+                    </div>
+                </div>
+                <ng-template #defaultShowFinger>
+                    <div class="imgContent">
+                        <img src="./assets/images/default_img.jpg" width="100" height="100" />
+                    </div>
+                </ng-template>
+
+                <div class="imgContent">
+                    <label for="deeFinger" class="btn-add professional-btncustom-file-upload"
+                        translate>Common.Upload</label>
+                    <input #fingerprintvariable class="form-control" (change)="picked($event,'fingerprint')"
+                        id="deeFinger" type="file" multiple name="fingerprint" />
+                </div>
+            </div>
+        </div>
+        <!--<div class="col-sm-12 col-sm-12 col-xl-6">
+            <label class="m-r-5" for="fingerprint" translate>Biometrics.FingerPrint</label>
+            <input #fingerprintvariable (change)="picked($event,'fingerprint')" type="file" multiple
+                name="fingerprint" />
+            <div class="h-125 hidden">
+                <div class="row">
+                    <div *ngFor="let data of itemFingerPrint.imageList; let i = index"
+                        class="overlay height-100 with-100 mt-10">
+                        <img [src]="data.imagePath" width="100" height="100" />
+                        <a (click)="deleteimage(data,i,fingerprintvariable)">
+                            <i class="fa fa-close light-red"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+    </div>
+</form>

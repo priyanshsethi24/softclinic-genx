@@ -1,0 +1,295 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 border-top-1 lab-order-other-section h-328 h-55vh"
+      [style.height]="inputModuleName === 'cpoe' ? '450px' : ''">
+      <perfect-scrollbar>
+        <div class="card-body">
+          <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div>
+              <div class="form-row">
+                <label class="lable" for="" translate>LabOrderdetails.orderIitems</label>
+                <h4 class="title-tap">
+                  {{ item.serviceOrderDetails }}
+                  <span *ngIf="RoutineDisplayOnEdit">{{
+                    RoutineDisplayOnEdit
+                    }}</span>
+                </h4>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-select cssClass="form-control" id="priority" [fControl]="formGroup.controls['Priority']"
+                    #serviceName [showError]="submitted" [selected]="item.priority"
+                    (selectionChange)="selectpriorityData($event)" [dataSource]="priorityData" value="id" title="name"
+                    name="priority" [showSelectOption]="true" [lableinputmask]="'LabOrderdetails.Priority'"
+                    name="LabOrderdetails_Priority">
+                  </gc-mat-select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="position-relative form-group" style="line-height: 0.7">
+                  <label for="frequency" translate>LabOrderdetails.Frequency</label>
+                  <ng-select formControlName="Frequency" [items]="frequencyData" bindLabel="displayName"
+                    [(ngModel)]="item.frequency" bindValue="displayName" name="LabOrderdetails_Frequency"
+                    (change)="selectfrequency($event)" [required]="false" [ngClass]="{
+                      'is-invalid':
+                        submitted && formGroup.controls['Frequency'].errors
+                    }">
+                  </ng-select>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-textbox [fControl]="formGroup.controls['DurationDays']" [fieldText]="'durationDays'"
+                    [fieldValue]="item.durationDays" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'LabOrderdetails.DurationDays'" [inputType]="'number'"
+                    name="LabOrderdetails_DurationDays'">
+                  </gc-mat-textbox>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-textbox [fControl]="formGroup.controls['Quantity']" [fieldText]="'quantity'"
+                    [fieldValue]="item.quantity" (onTextValueChange)="onTextValueChange($event)"
+                    [canDisable]="isQuanityDisable" [lableinputmask]="'LabOrderdetails.Quantity'" [inputType]="'number'"
+                    [isRequired]="false" name="LabOrderdetails_Quantity'">
+                  </gc-mat-textbox>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-textbox [fControl]="formGroup.controls['TestPrice']" [fieldText]="'testPrice'"
+                    [fieldValue]="item.testPrice" (onTextValueChange)="onTextValueChange($event)" [canDisable]="true"
+                    [lableinputmask]="'LabOrderdetails.TestPrice'" [inputType]="'number'"
+                    name="LabOrderdetails_TestPrice'">
+                  </gc-mat-textbox>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-select #sampleCollectionLocation cssClass="form-control" id="sampleCollectionLocation"
+                    [fControl]="formGroup.controls['SampleCollectionLocation']" [showError]="submitted"
+                    [selected]="item.sampleCollectionLocation"
+                    (selectionChange)="selectsampleCollectionLocation($event)" value="id" title="name"
+                    name="sampleCollectionLocation" [showSelectOption]="true" [lableinputmask]="
+                      'LabOrderdetails.SampleCollectionLocation'
+                    " name="LabOrderdetails_SampleCollectionLocation" [isRequired]="false">
+                  </gc-mat-select>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-textbox [fControl]="formGroup.controls['TotalPrice']" [fieldText]="'totalPrice'"
+                    [fieldValue]="item.totalPrice" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'LabOrderdetails.TotalPrice'" [inputType]="'number'"
+                    name="LabOrderdetails_TotalPrice'" [canDisable]="true" [isRequired]="false">
+                  </gc-mat-textbox>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-select #laboratory cssClass="form-control" id="laboratory"
+                    [fControl]="formGroup.controls['Laboratory']" [showError]="submitted" [selected]="item.laboratory"
+                    (selectionChange)="selectlaboratory($event)" value="id" title="name" name="laboratory"
+                    [showSelectOption]="true" [lableinputmask]="'LabOrderdetails.Laboratory'"
+                    name="LabOrderdetails_Laboratory">
+                  </gc-mat-select>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-12">
+                <div class="position-relative form-group">
+                  <gc-mat-textarea [fControl]="formGroup.controls['SpecialInstruction']"
+                    [fieldText]="'specialInstruction'" [fieldValue]="item.specialInstruction"
+                    (onTextValueChange)="onTextAreaValueChange($event)"
+                    [lableinputmask]="'LabOrderdetails.SpecialInstruction'" name="LabOrderdetails_SpecialInstruction"
+                    [maxLength]="300" [isRequired]="false">
+                  </gc-mat-textarea>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-select #anatomicSite cssClass="form-control" id="anatomicSite"
+                    [fControl]="formGroup.controls['AnatomicSite']" [showError]="submitted"
+                    [selected]="item.anatomicSite" (selectionChange)="selectanatomicSite($event)" value="id"
+                    title="name" name="anatomicSite" [showSelectOption]="true"
+                    [lableinputmask]="'LabOrderdetails.AnatomicSite'" name="LabOrderdetails_AnatomicSite"
+                    [isRequired]="false">
+                  </gc-mat-select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="position-relative form-group">
+                  <gc-mat-select #biopsyType cssClass="form-control" id="biopsyType"
+                    [fControl]="formGroup.controls['BiopsyType']" [showError]="submitted" [selected]="item.biopsyType"
+                    (selectionChange)="selectbiopsyType($event)" value="id" title="name" name="biopsyType"
+                    [showSelectOption]="true" [lableinputmask]="'LabOrderdetails.BiopsyType'"
+                    name="LabOrderdetails_BiopsyType" [isRequired]="false">
+                  </gc-mat-select>
+
+                  <!-- <div *ngIf="formGroup.get('BiopsyType').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("BiopsyType").errors?.serverError)}}</label>
+                                </div> -->
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-6">
+                <gc-mask-date-input #dateControlStartDateTime [inputvalue]="item.startDateAndTime"
+                  [fControl]="formGroup.controls['StartDateTime']" [showError]="submitted"
+                  (onDateValueChange)="onDateChange($event, 'startDateAndTime')"
+                  [lableinputmask]="'Medicationdetails.StartDateTime'" name="Medicationdetails_StartDateTime"
+                  [isRequired]="false">
+                </gc-mask-date-input>
+              </div>
+              <div class="col-md-5"></div>
+              <div class="col-md-12 col-sm-12 col-xl-1">
+                <button class="btn btn-add  professional-btn mr-2 align-right" style="margin-left: -15px !important"
+                  (click)="save($event)" type="button">
+                  <label translate>Common.AddNew</label>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-4 pt-20">
+                <div class="position-relative form-group">
+                  <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="testOrderForNextFutureVisit" class="custom-control-input"
+                      (change)="onTestOrderForNextVisitChange(item)"
+                      [checked]="item.testOrderForNextFutureVisit" /><label for="testOrderForNextFutureVisit"
+                      class="custom-control-label form-check-label"
+                      translate>LabOrderdetails.TestOrderForNextVisit</label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-8">
+                <div class="main-card mb-3 border-top-1">
+                  <div class="card-body">
+                    <div class="row mb-20">
+                      <div class="col-md-12">
+                        <div class="form-row">
+                          <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                              <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="insuranceCoverage" class="custom-control-input"
+                                  (change)="oninsuranceCoverageChange(item)" [checked]="item.insuranceCoverage" /><label
+                                  for="insuranceCoverage" class="custom-control-label form-check-label"
+                                  translate>LabOrderdetails.InsuranceCoverage</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                              <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="preAuthorizationRequired" class="custom-control-input"
+                                  (change)="
+                                    onpreAuthorizationRequiredChange(item)
+                                  " [checked]="item.preAuthorizationRequired" /><label for="preAuthorizationRequired"
+                                  class="custom-control-label form-check-label"
+                                  translate>LabOrderdetails.PreAuthorization</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-9" [style.display]="'none'">
+                <div class="main-card mb-3 mr-2 border-top-1">
+                  <div class="card-body">
+                    <div class="row mb-20">
+                      <div class="col-md-12">
+                        <div class="form-row">
+                          <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                              <!-- <label for="packageName"
+                                                            translate>LabOrderdetails.PackageName</label> -->
+                              <gc-mat-select cssClass="form-control" id="packageName"
+                                [fControl]="formGroup.controls['PackageName']" #packageName [showError]="submitted"
+                                [selected]="item.packageName" (selectionChange)="selectpackageName($event)"
+                                [dataSource]="packageNameData" value="id" title="name" name="packageName"
+                                [showSelectOption]="true" [lableinputmask]="'LabOrderdetails.PackageName'"
+                                name="LabOrderdetails_PackageName" [isRequired]="false">
+                              </gc-mat-select>
+                            </div>
+                          </div>
+                          <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                              <gc-mat-textbox [fControl]="formGroup.controls['Qty']" [fieldText]="'packageQuantity'"
+                                [fieldValue]="item.packageQuantity" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'LabOrderdetails.Qty'" name="LabOrderdetails_Qty"
+                                [inputType]="'number'" [isRequired]="false">
+                              </gc-mat-textbox>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="form-row" [style.display]="'none'">
+                  <button class="btn btn-add  professional-btn mr-2" type="button">
+                    <label translate>Common.MandatoryInformation</label>
+                  </button>
+                </div>
+                <div class="form-row pt-2" *ngIf="inputModuleName == 'cpoe'">
+                  <button *ngIf="isViewEnable === false" class="btn btn-add  professional-btn mr-2" type="submit"
+                    (click)="save($event)">
+                    <label translate *ngIf="!IsEditRecord">Common.Add</label>
+                    <label translate *ngIf="IsEditRecord">Common.Update</label>
+                  </button>
+                  <button class="btn btn-secondary professional-btn" type="button" (click)="Clear()">
+                    <label translate> Common.Cancel</label>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </perfect-scrollbar>
+
+      <div class="col-md-12" *ngIf="
+          inputModuleName == 'medication order' ||
+          inputModuleName == 'other order'
+        ">
+        <div class="col-md-12">
+          <div class="card-footer flex-end" style="display: block; margin-bottom: 15px; text-align: right">
+            <div class="form-row">
+              <div class="col-md-12 align-right" style="margin-left: -15px !important">
+                <!-- <button class="btn btn-add  professional-btn mr-2" (click)="save()" type="button">
+                                    <label translate>Common.SaveAndAdd</label>
+                                </button> -->
+                <button *ngIf="isViewEnable === false" class="btn btn-add  professional-btn mr-2"
+                  (click)="save($event, true)" type="button">
+                  <label translate>Common.SaveSign</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onCancel()">
+                </gc-general-cancel-button>
+              </div>
+            </div>
+          </div>
+          <!--<gc-footer-button (saveCloseClick)="save(true)" [saveAndNextButton]=false (saveAddClick)="save()"
+                        (cancelClick)="onCancel()">
+                    </gc-footer-button>-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,221 @@
+<form [formGroup]="PaperSettingformgroup" class="needs-validation">
+  <div class="row mb-20">
+    <div class="col-md-12">
+      <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-select
+              value="id"
+              title="name"
+              (selectionChange)="onPrintChange($event)"
+              cssClass="form-control"
+              [dataSource]="defaultPrintData"
+              [selected]="item.defaultPrint"
+              [fControl]="PaperSettingformgroup.controls['defaultPrint']"
+              [showError]="submitted"
+              [lableinputmask]="'ApplicationConfigurations.DefaultPrint'"
+              name="ApplicationConfigurations_defaultPrint"
+            >
+            </gc-mat-select>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-select
+              value="id"
+              title="id"
+              (selectionChange)="onPageTypeChange($event)"
+              cssClass="form-control"
+              [dataSource]="defaultPageTypeData"
+              [selected]="item.pageType"
+              [fControl]="PaperSettingformgroup.controls['pageType']"
+              [showError]="submitted"
+              [lableinputmask]="'ApplicationConfigurations.pageType'"
+              name="ApplicationConfigurations_pageType"
+            >
+            </gc-mat-select>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['headerHeight']"
+              [fieldText]="'headerHeight'"
+              [fieldValue]="item.headerHeight"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.HeaderHeight'"
+              name="AppointmentSlotType_headerHeight"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['footerHeight']"
+              [fieldText]="'footerHeight'"
+              [fieldValue]="item.footerHeight"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.FooterHeight'"
+              name="AppointmentSlotType_footerHeight"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+      </div>
+      <span class="plainmain"
+        ><label translate>ApplicationConfigurations.PlainPaper</label></span
+      >
+      <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['plainHeader']"
+              [fieldText]="'plainHeader'"
+              [fieldValue]="item.plainHeader"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.PlainHeader'"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['plainFooter']"
+              [fieldText]="'plainFooter'"
+              [fieldValue]="item.plainFooter"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.PlainFooter'"
+              name="AppointmentSlotType_plainFooter"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['plainLeft']"
+              [fieldText]="'plainLeft'"
+              [fieldValue]="item.plainLeft"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.PlainLeft'"
+              name="AppointmentSlotType_plainLeft"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['plainRight']"
+              [fieldText]="'plainRight'"
+              [fieldValue]="item.plainRight"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.PlainRight'"
+              name="AppointmentSlotType_plainRight"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+      </div>
+      <span class="plainmain"
+        ><label translate>ApplicationConfigurations.LetterHead</label></span
+      >
+      <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['letterHeader']"
+              [fieldText]="'letterHeader'"
+              [fieldValue]="item.letterHeader"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.LetterHeader'"
+              name="AppointmentSlotType_letterHeader"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['letterFooter']"
+              [fieldText]="'letterFooter'"
+              [fieldValue]="item.letterFooter"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.LetterFooter'"
+              name="AppointmentSlotType_letterFooter"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['letterLeft']"
+              [fieldText]="'letterLeft'"
+              [fieldValue]="item.letterLeft"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.LetterLeft'"
+              name="AppointmentSlotType_letterLeft"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-textbox
+              [fControl]="PaperSettingformgroup.controls['letterRight']"
+              [fieldText]="'letterRight'"
+              [fieldValue]="item.letterRight"
+              (onTextValueChange)="onTextValueChange($event)"
+              [inputType]="'text'"
+              [lableinputmask]="'ApplicationConfigurations.LetterRight'"
+              name="AppointmentSlotType_letterRight"
+              (keypress)="allowOnlyDigits($event)"
+              (paste)="blockNonDigitPaste($event)"
+              (input)="removeNonDigitInput($event)"
+            >
+            </gc-mat-textbox>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

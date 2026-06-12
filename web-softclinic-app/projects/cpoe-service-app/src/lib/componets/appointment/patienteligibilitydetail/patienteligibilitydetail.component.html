@@ -1,0 +1,152 @@
+<form [formGroup]="PatientEligibilityDetailformGroup" class="needs-validation" *ngIf="item">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card Patient-eligibility-section">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <mat-radio-group aria-label="Select an option" #radioGroup="matRadioGroup"
+                                [(ngModel)]="item.eligibilityType" formControlName="EligibilityType"
+                                name="item_eligibilityType" formControlName="EligibilityType">
+                                <mat-radio-button [value]="1" (change)="onEligibilityTypeChange($event.target.value)">
+                                    {{translationService.translate("PatientEligibilityDetail.SelfPayingPatient")}}
+                                </mat-radio-button>
+                                &nbsp;&nbsp;
+                                <mat-radio-button [value]="2" (change)="onEligibilityTypeChange($event.target.value)">
+                                    {{translationService.translate("PatientEligibilityDetail.InsuredPatient")}}
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                    <!-- <div *ngIf="item.eligibilityType==2" class="form-row pt-15">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isAppointmentEligibility" class="custom-control-input"
+                                        (change)="onAppointmentEligibility(item)"
+                                        [checked]="item.isAppointmentEligibility"
+                                        formControlName="IsAppointmentEligibility" /><label
+                                        for="isAppointmentEligibility" class="custom-control-label form-check-label"
+                                        translate>PatientEligibilityDetail.AppointmentEligibility</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox
+                                    [fControl]="PatientEligibilityDetailformGroup.controls['EligibilityCode']"
+                                    [fieldText]="'eligibilityCode'" [fieldValue]="item.eligibilityCode"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientEligibilityDetail.EligibilityCode'"
+                                    name="PatientEligibilityDetail_EligibilityCode" [maxLength]="20"
+                                    [isRequired]="IseligibilityType">
+                                </gc-mat-textbox>
+
+                                <!-- <label for="eligibilityCode" class="asterisk_input"
+                                    translate>PatientEligibilityDetail.EligibilityCode</label>
+                                <input formControlName="EligibilityCode" type="text" class="form-control"
+                                    id="eligibilityCode" [ngClass]="{
+                                  'is-invalid': submitted && f.EligibilityCode.errors
+                                }" [(ngModel)]="item.eligibilityCode" placeholder="Eligibility Code" maxlength="20"name="item_eligibilityCode" placeholder="Eligibility Code" maxlength="20" />
+                                <div *ngIf="submitted && f.EligibilityCode.errors" class="invalid-feedback">
+                                    <div *ngIf="f.EligibilityCode.errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="PatientEligibilityDetailformGroup.get('EligibilityCode').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(PatientEligibilityDetailformGroup.get("EligibilityCode").errors?.serverError)}}</label>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="item.eligibilityType==2" class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox
+                                    [fControl]="PatientEligibilityDetailformGroup.controls['EligibilityName']"
+                                    [fieldText]="'eligibilityName'" [fieldValue]="item.eligibilityName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientEligibilityDetail.EligibilityName'"
+                                    name="PatientEligibilityDetail_EligibilityName" [maxLength]="20"
+                                    [isRequired]="IseligibilityType">
+                                </gc-mat-textbox>
+
+                                <!-- <label for="eligibilityName" class="asterisk_input"
+                                    translate>PatientEligibilityDetail.EligibilityName</label>
+                                <input formControlName="EligibilityName" type="text" class="form-control"
+                                    id="eligibilityName" [ngClass]="{
+                                      'is-invalid': submitted && f.EligibilityName.errors
+                                    }" [(ngModel)]="item.eligibilityName" placeholder="Eligibility Name"name="item_eligibilityName" placeholder="Eligibility Name"
+                                    maxlength="20" />
+                                <div *ngIf="submitted && f.EligibilityName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.EligibilityName.errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="PatientEligibilityDetailformGroup.get('EligibilityName').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(PatientEligibilityDetailformGroup.get("EligibilityName").errors?.serverError)}}</label>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="PatientEligibilityDetailformGroup.controls['SponsorType']"
+                                    [fieldText]="'sponsorType'" [fieldValue]="item.sponsorType"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientEligibilityDetail.SponsorType'"
+                                    name="PatientEligibilityDetail_SponsorType" [maxLength]="20"
+                                    [isRequired]="IseligibilityType">
+                                </gc-mat-textbox>
+
+                                 <label for="sponsorType" class="asterisk_input"
+                                    translate>PatientEligibilityDetail.SponsorType</label>
+                                <input formControlName="SponsorType" type="text" class="form-control" id="sponsorType"
+                                    [ngClass]="{
+                                      'is-invalid': submitted && f.SponsorType.errors
+                                    }" [(ngModel)]="item.sponsorType" placeholder="Sponsor Type" maxlength="20"name="item_sponsorType" placeholder="Sponsor Type" maxlength="20" />
+                                <div *ngIf="submitted && f.SponsorType.errors" class="invalid-feedback">
+                                    <div *ngIf="f.SponsorType.errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="PatientEligibilityDetailformGroup.get('SponsorType').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(PatientEligibilityDetailformGroup.get("SponsorType").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div [style.visibility]="item.eligibilityType == 2 ? 'visible' : 'hidden'"
+                        [style.display]="item.eligibilityType == 2 ? 'block' : 'none'" class="form-row pt-15">
+                        <gc-mat-inline-editable-table #listTable class="col-md-12" [deleteButton]="false"
+                            [showActionColumn]=false [downloadButton]="false" rowHeight="40px" headerFontColor="#6666a7"
+                            headerBgColor="#eaf3f1" [editButton]=false footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                            HeaderText="" [showFooterRow]="false" headerFontSize="15px">
+                            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="active"
+                                columnWidth="50px">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                    <mat-radio-group #radioGroup="matRadioGroup" name="item_Ins"
+                                        formControlName="Active">
+                                        <mat-radio-button value="Active" (change)="onRadioChange(row,'Active')"
+                                            [checked]="row.organizationName === item.organisationId">
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                column-title="PatientInsurance.OrganizationName" bind="orgName" orderBy="orgName"
+                                [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                                column-title="PatientInsurance.SponsorType" bind="sponsorType" orderBy="sponsorType"
+                                [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

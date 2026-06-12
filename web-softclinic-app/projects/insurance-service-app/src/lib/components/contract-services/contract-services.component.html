@@ -1,0 +1,179 @@
+<form class="form-row" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="col-md-12 col-sm-12 col-xl-7">
+                    <gc-mat-textbox class="form-details" [fControl]="formGroup.controls['ContractCode']"
+                        [lableinputmask]="'Insurance.ContractCode'" name="ContractOrganisation_ContractCode"
+                        [isRequired]="false">
+                    </gc-mat-textbox>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <label class="form-radio" translate>Insurance.ContractType
+                    </label>
+                    <mat-radio-group class="form-radios" #radioGroup="matRadioGroup" name="item_type">
+                        <mat-radio-button value="ISCASH" [checked]="true" class="form-details">
+                            <label translate> BillingMain.Cash </label>
+                        </mat-radio-button>
+                        <mat-radio-button value="ISCREDIT" class="form-details form-radios">
+                            <label translate> Common.Credit </label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-7">
+                    <gc-mat-textbox class="form-text" [fControl]="formGroup.controls['ContractName']"
+                        [lableinputmask]="'Insurance.ContractName'" name="ContractOrganisation_ContractName"
+                        [isRequired]="false">
+                    </gc-mat-textbox>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-7">
+                    <gc-mat-select class="dropdown" #sponser value="id2" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['SponsorName']" [lableinputmask]="'Insurance.SponsorName'"
+                        name="contractOrganisation_SponsorName" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-7">
+                    <gc-mat-select class="dropdown" #sponser value="id3" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['DebtorName']" [lableinputmask]="'Insurance.DebtorName'"
+                        name="contractOrganisation_DebtorName" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row" style="margin-top: 5%;">
+                    <div class="col-md-12 col-sm-12 col-xl-2">
+                        <div class="custom-checkbox custom-control form-group">
+                            <input type="checkbox" id="checkfacility" checked="true" />
+                            <label translate>Common.Active</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-5">
+                        <button class="btn btn-add professional-btn mb-2" style="margin-left: 22px;" disabled>
+                            <label translate> Insurance.PrintContract</label>
+                        </button>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <button class="btn btn-add professional-btn mb-2">
+                            <label translate> Insurance.CopyContract</label>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-8" style="margin-top: 2%;">
+                    <div class="position-relative form-group">
+                        <label class="form-detail" translate for="Insurance.ContractClasses">
+                            Insurance.ContractClasses</label>
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <ng-multiselect-dropdown name="services" id="id" [data]="weekdayslist"
+                                    [settings]="dropdownSettings">
+                                </ng-multiselect-dropdown>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <mat-accordion class="example-headers-align" [multi]="true">
+                    <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                        <mat-expansion-panel-header header style="background: whitesmoke;">
+                            <mat-panel-title translate>
+                                Insurance.ServiceInclusion
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div class="col-md-12">
+                            <div class="form-row">
+                                <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex">
+                                    <mat-tab label="Service Groups">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <ins-service-groups></ins-service-groups>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab label="Service">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <ins-service></ins-service>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <mat-accordion class="example-headers-align" [multi]="true">
+                    <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+                        <mat-expansion-panel-header header style="background: whitesmoke;">
+                            <mat-panel-title translate>
+                                Insurance.ItemsInclusion
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div class="col-md-12">
+                            <div class="form-row">
+                                <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndexs">
+                                    <mat-tab label="Item Type">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <ins-item-type></ins-item-type>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab label="Item">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <ins-item></ins-item>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <mat-accordion class="example-headers-align" [multi]="true">
+                    <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" hideToggle="false">
+                        <mat-expansion-panel-header header style="background: whitesmoke;">
+                            <mat-panel-title translate>
+                                Insurance.ContractAudit
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div class="card-body">
+                            <div class=" form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <ins-contract-audit></ins-contract-audit>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12">
+                            <div class="form-row">
+                                <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndexs">
+                                    <mat-tab label="Item Type">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <ins-contract-audit></ins-contract-audit>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </div>
+                        </div> -->
+                    </mat-expansion-panel>
+                </mat-accordion>
+            </div>
+        </div>
+        <div class="form-row button-footer">
+            <div class="col-md-12" style="margin-left: 80%;">
+                <button class="btn btn-add professional-btn mr-2">
+                    <label translate> Common.Save</label>
+                </button>
+                <button class="btn btn-add professional-btn mr-2">
+                    <label translate> Common.Cancel</label>
+                </button>
+                <button class="btn btn-secondary" (click)="close()">
+                    <label translate> Common.Close</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</form>

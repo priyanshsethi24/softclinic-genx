@@ -1,0 +1,138 @@
+<div class="form-group template-section">
+
+    <gc-mat-inline-editable-table #listOfValueTable class="col-md-12 template-sectionblockform" [createButton]="true"
+        [HeaderText]="'TamplateSectionBlockDetail.TemplateSection'" (onCreateClick)="additem()">
+
+        <!-- <gc-mat-inline-editable-table-custom-column column-title="Common.SrNo" bind="srno">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.srno}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.srno"name="row_srno"
+                            [ngModelOptions]="{standalone: true}">
+                    </div>
+                    <span>{{geterror(rowNumber,'srno')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column> -->
+        <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno" orderBy="srno"
+            [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column> -->
+
+        <gc-mat-inline-editable-table-custom-column column-title="TamplateSectionBlockDetail.sectionblockPortletname"
+            [fControl]="templateSectionBlockForm.controls['SectionblockPortletName']" bind="sectionblockPortletname">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getPortletName(row.sectionblockPortletname) }} </span>
+                <div *ngIf="editMode">
+                    <mat-form-field appearance="outline">
+                        <mat-select [(ngModel)]="row.sectionblockPortletname" (selectionChange)="ChangeNumber(row)"
+                            name="row_sectionblockPortletname" [formControl]="fControl">
+                            <mat-option *ngFor="let data of portletData" [value]="data.id">{{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="templateSectionBlockForm.controls['SectionblockPortletName'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label class="asterisk_input" translate> Common.Required </label>
+                    </div>
+                </div>
+                <span>{{geterror(rowNumber,'sectionblockPortletname')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="TamplateSectionBlockDetail.customizedSectionname"
+            [fControl]="templateSectionBlockForm.controls['CustomizedSectionName']" bind="customizedSectionname">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                <span *ngIf="!editMode">{{ row.customizedSectionname }} </span>
+                <div *ngIf="editMode">
+                    <mat-form-field appearance="outline">
+                        <input matInput [formControl]="fControl" name="customizedSectionname" type="text"
+                            [(ngModel)]="row.customizedSectionname" name="row_customizedSectionname">
+                    </mat-form-field>
+
+                    <div *ngIf="templateSectionBlockForm.controls['CustomizedSectionName'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label class="asterisk_input" translate> Common.Required </label>
+                    </div>
+                </div>
+                <span>
+                    {{geterror(rowNumber,'customizedSectionname')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="TamplateSectionBlockDetail.multipleColumninrow"
+            [fControl]="templateSectionBlockForm.controls['multipleColumninrow']" bind="multipleColumninrow"
+            [columnWidth]="'150px'">
+            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                <span *ngIf="!editMode">{{row.multipleColumninrow}} </span>
+                <mat-checkbox *ngIf="editMode" [(ngModel)]="row.multipleColumninrow" [formControl]="fControl"
+                    name="row_multipleColumninrow">
+                    <label translate>TamplateSectionBlockDetail.multipleColumninrow</label>
+                </mat-checkbox>
+
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+
+        <gc-mat-inline-editable-table-custom-column column-title="TamplateSectionBlockDetail.MandatorySignTemplate"
+            [fControl]="templateSectionBlockForm.controls['ismandatorySigntamplate']" bind="ismandatorySigntamplate"
+            [columnWidth]="'150px'">
+            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                <span *ngIf="!editMode">{{row.ismandatorySigntamplate}} </span>
+                <mat-checkbox *ngIf="editMode" [(ngModel)]="row.ismandatorySigntamplate" [formControl]="fControl"
+                    name="row_ismandatorySigntamplate">
+                    <label translate>TamplateSectionBlockDetail.MandatorySignTemplate</label>
+                </mat-checkbox>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="IdentificationTypes.Sequence" bind="sequence"
+            [columnWidth]="'90px'">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                <span *ngIf="!editMode">{{row.sequence}} </span>
+                <div appearance="outline" *ngIf="editMode">
+                    <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.sequence"
+                        name="row_sequence" [ngModelOptions]="{standalone: true}">
+                </div>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <ng-container *ngIf="userWebhookDetails?.expPdfSopnoteMobApp">
+            <gc-mat-inline-editable-table-custom-column column-title="TamplateSectionBlockDetail.isSyncPortlet"
+                [fControl]="templateSectionBlockForm.controls['isSyncPortlet']" bind="isSyncPortlet">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.isSyncPortlet}} </span>
+                    <mat-checkbox *ngIf="editMode" [(ngModel)]="row.isSyncPortlet" name="row_isSyncPortlet"
+                        (change)="onSelectFilterCheckbox($event,row)" [formControl]="fControl">
+                        <label translate>TamplateSectionBlockDetail.isSyncPortlet</label>
+                    </mat-checkbox>
+                    <!-- <input type="checkbox" [(ngModel)]="row.isSyncPortlet"
+                        (change)="onSelectFilterCheckbox($event,row)" />
+                    <label translate>TamplateSectionBlockDetail.isSyncPortlet</label> -->
+
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title=" TamplateSectionBlockDetail.expPDFMOBSequence"
+                [fControl]="templateSectionBlockForm.controls['expPDFMOBSequence']" bind="expPDFMOBSequence">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                    <span *ngIf="!editMode">{{ row.expPDFMOBSequence }} </span>
+                    <div *ngIf="editMode">
+                        <mat-form-field appearance="outline">
+                            <input matInput name="expPDFMOBSequence" type="number" [(ngModel)]="row.expPDFMOBSequence"
+                                name="row_expPDFMOBSequence" [disabled]="!row.isSyncPortlet"
+                                [required]="row.isSyncPortlet">
+                        </mat-form-field>
+
+                        <!-- <div *ngIf="templateSectionBlockForm.controls['expPDFMOBSequence'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label class="asterisk_input" translate> Common.Required </label>
+                        </div>-->
+                    </div>
+                    <!-- <span *ngIf="row.isSyncPortlet">
+                        {{geterror(rowNumber,'expPDFMOBSequence')}}</span> -->
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </ng-container>
+    </gc-mat-inline-editable-table>
+</div>

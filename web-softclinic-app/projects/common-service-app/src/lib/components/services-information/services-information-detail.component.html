@@ -1,0 +1,203 @@
+<form [formGroup]="ServiceInfoformGroup" class="needs-validation" novalidate>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-select #ServiceCategoryList [selected]="item.serviceCategoryId" value="id" title="name"
+          (selectionChange)="onServiceCategoryIdSelection($event)" cssClass="form-control"
+          [lableinputmask]="'ServiceInformation.ServiceCategory'" [isRequired]="'false'"
+          name="ServiceInformation_ServiceCategory'" [fControl]="ServiceInfoformGroup.controls['ServiceCategoryId']"
+          [showError]="submitted">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-select #ApplicableList [selected]="item.applicableGender" [dataSource]="ApplicableGenderData" value="id"
+          title="name" (selectionChange)="onapplicableGenderSelection($event)" cssClass="form-control"
+          [fControl]="ServiceInfoformGroup.controls['ApplicableGender']" [showError]="submitted"
+          [lableinputmask]="'ServiceInformation.ApplicableGender'" name="ServiceInformation_ApplicableGender">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-select #ApplicableVisitTypeList [selected]="item.applicableVisitTypeId"
+          [dataSource]="ApplicableVisitTypeData" value="id" title="name"
+          [lableinputmask]="'ServiceInformation.ApplicableVisitType'" name="ServiceInformation_ApplicableVisitType"
+          (selectionChange)="onApplicableTypeSelection($event)" cssClass="form-control"
+          [fControl]="ServiceInfoformGroup.controls['ApplicableVisitTypeId']" [showError]="submitted">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-select [canDisable]="!servicesService.SOVType" #ServiceOpVisitTypeList
+          [isRequired]="servicesService.SOVType" [selected]="item.serviceOpVisitTypeId"
+          [dataSource]="ServiceOpVisitTypeData" value="id" title="name"
+          (selectionChange)="onServiceOpVisitTypeSelection($event)" cssClass="form-control"
+          [lableinputmask]="'ServiceInformation.ServiceOpVisitType'" name="ServiceInformation_ServiceOpVisitType"
+          [fControl]="ServiceInfoformGroup.controls['ServiceOpVisitTypeId']" [showError]="submitted">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-select #BloodComponentDatalist [canDisable]="!servicesService.BloodComponentDisable"
+          [selected]="item.bloodComponentId" value="id" title="name"
+          (selectionChange)="onBloodComponentSelection($event)" cssClass="form-control"
+          [isRequired]="servicesService.BloodComponentDisable" [lableinputmask]="'ServiceInformation.BloodComponent'"
+          name="ServiceInformation_BloodComponent" [fControl]="ServiceInfoformGroup.controls['BloodComponentId']"
+          [showError]="submitted">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="ServiceInfoformGroup.controls['EstimatedTimeToPerform']" [isRequired]="false"
+          [fieldText]="'estimatedTimeToPerform'" [fieldValue]="item.estimatedTimeToPerform"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceInformation.EstimatedTimeToPerform'"
+          name="ServiceInformation_EstimatedTimeToPerform" [maxLength]="15" [inputType]="'number'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-cent is requiredontrol form-group form-check">
+          <input #chkEnable ngModel type="checkbox" id="isLimitedPeriodService" class="custom-control-input"
+            (change)="isLimitedPeriodServiceChanged(item,'isLimitedPeriodService')"
+            [checked]="item.isLimitedPeriodService" /><label for="isLimitedPeriodService"
+            class="custom-control-label form-check-label" translate>ServiceInformation.IsLimitedPeriodService</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mask-date-input [disabled]="LimitedPeriodServicedisabled" #dateControlregistrationDate
+          [inputvalue]="item.toDateAndTime" [fControl]="ServiceInfoformGroup.controls['FromDateAndTime']"
+          [showError]="submitted" (onDateValueChange)="onDateChange($event,'FromDateAndTime')"
+          [lableinputmask]="'ResourceCalendar.FromDate'" name="ResourceCalendar_FromDate" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-2" style="
+    margin-top: -2%;">
+      <div class="position-relative form-group">
+        <gc-mat-time [fControl]="ServiceInfoformGroup.controls['fromTime']" [fieldText]="'fromTime'"
+          [fieldValue]="item.fromTime" (onTimeValueChange)="onTimeValueChange($event)"
+          [disabled]="LimitedPeriodServicedisabled" [lableinputmask]="'ResourceCalendar.FromTime'"
+          name="ResourceCalendar_FromTime" [isRequired]="false">
+        </gc-mat-time>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mask-date-input [disabled]="LimitedPeriodServicedisabled" #dateControlregistrationDate
+          [inputvalue]="item.toDateAndTime" [fControl]="ServiceInfoformGroup.controls['ToDateAndTime']"
+          [showError]="submitted" (onDateValueChange)="onDateChange($event,'ToDateAndTime')"
+          [lableinputmask]="'ResourceCalendar.ToDate'" name="ResourceCalendar_ToDate" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-2" style="
+    margin-top: -2%;">
+      <div class="position-relative form-group">
+        <gc-mat-time [fControl]="ServiceInfoformGroup.controls['toTime']" [fieldText]="'toTime'"
+          [fieldValue]="item.toTime" (onTimeValueChange)="onTimeValueChange($event)"
+          [lableinputmask]="'ResourceCalendar.ToTime'" name="ResourceCalendar_ToTime" [isRequired]="false"
+          [disabled]="LimitedPeriodServicedisabled">
+        </gc-mat-time>
+      </div>
+    </div>
+
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input type="checkbox" id="isAssociatedWithOthers" class="custom-control-input" (change)="
+              AssociatedWithOthersChanged(
+                item,
+                'isAssociatedWithOthers'
+              )
+            " [checked]="item.isAssociatedWithOthers" /><label for="isAssociatedWithOthers" translate
+            class="custom-control-label form-check-label">ServiceInformation.IsAssociatedWithOthers</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="associatedService" translate>ServiceInformation.AssociatedService</label> -->
+
+        <gc-mat-select #AssosiatedServiceDatalist [canDisable]="!AssociatedServicedisabled"
+          [selected]="item.associatedServiceId" value="id" title="name"
+          (selectionChange)="onassociatedServicSelection($event)" cssClass="form-control"
+          [lableinputmask]="'ServiceInformation.AssociatedService'" name="ServiceInformation_AssociatedService"
+          [isRequired]="false" [fControl]="ServiceInfoformGroup.controls['AssociatedServiceId']"
+          [showError]="submitted">
+        </gc-mat-select>
+
+        <!-- <div *ngIf="submitted && ServiceInfoformGroup.controls['AssociatedServiceId'].errors" class="invalid-feedback">
+          <div *ngIf="ServiceInfoformGroup.controls['AssociatedServiceId'].errors.required">
+            <label translate>ServiceInformation.AssociatedServiceReq</label>
+          </div>
+        </div>
+        <div *ngIf="ServiceInfoformGroup.controls['AssociatedServiceId'].errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(ServiceInfoformGroup.controls["AssociatedServiceId"].errors?.serverError)}}</label>
+        </div> -->
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-8">
+      <div class="position-relative form-group">
+        <!-- <label for="serviceDescription" translate>ServiceInformation.ServiceDescription</label>
+
+        <input type="text" class="form-control" id="serviceDescription" [(ngModel)]="item.serviceDescription"name="item_serviceDescription"
+          formControlName="ServiceDescription" [ngClass]="{
+          'is-invalid': submitted && ServiceInfoformGroup.controls['ServiceDescription'].errors
+        }" placeholder="{{translationService.translate('ServiceInformation.ServiceDescriptionPH')}}" />
+        <div *ngIf="ServiceInfoformGroup.controls['ServiceDescription'].errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(ServiceInfoformGroup.controls["ServiceDescription"].errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="ServiceInfoformGroup.controls['ServiceDescription']" [isRequired]="false"
+          [fieldText]="'serviceDescription'" [fieldValue]="item.serviceDescription"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceInformation.ServiceDescription'"
+          name="ServiceInformation_ServiceDescription" [inputType]="'text'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-8">
+      <div class="position-relative form-group">
+        <!-- <label for="specialInstructions" translate>ServiceInformation.SpecialInstructions</label>
+
+        <input type="text" class="form-control" id="specialInstructions" [(ngModel)]="item.specialInstructions"name="item_specialInstructions"
+          formControlName="SpecialInstructions" [ngClass]="{
+          'is-invalid': submitted && ServiceInfoformGroup.controls['SpecialInstructions'].errors
+        }" placeholder="{{translationService.translate('ServiceInformation.SpecialInstructionsPH')}}" />
+        <div *ngIf="ServiceInfoformGroup.controls['SpecialInstructions'].errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(ServiceInfoformGroup.controls["SpecialInstructions"].errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="ServiceInfoformGroup.controls['SpecialInstructions']" [isRequired]="false"
+          [fieldText]="'specialInstructions'" [fieldValue]="item.specialInstructions"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceInformation.SpecialInstructions'"
+          name="ServiceInformation_SpecialInstructions" [inputType]="'text'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="services" translate>ServiceInformation.SelectService</label>
+        <ng-multiselect-dropdown [ngModelOptions]="{standalone: true}" name="services" id="id" [data]="servicesData"
+          [(ngModel)]="item.serviceIds" [settings]="dropdownSettings" (onSelect)="onItemSelect($event,true)"
+          (onDeSelect)="onItemSelect($event,false)">
+        </ng-multiselect-dropdown>
+      </div>
+    </div>
+  </div>
+</form>

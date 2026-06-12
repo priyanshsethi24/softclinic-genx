@@ -1,0 +1,173 @@
+<form [formGroup]="formGroup">
+
+    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="DepositReportSpinner" [fullScreen]="false"
+        bdColor="transparent"></ngx-spinner>
+
+    <div class="form-row form-radios">
+        <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #facilityName value="id" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['FacilityName']" (selectionChange)="selectChangeHandler($event)"
+                    [lableinputmask]="'CurrencyConversationRate.FacilityName'"
+                    name="CurrencyConversationRate_FacilityName" [selected]="item.facilityId" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div> -->
+
+        <div class="col-md-2 column1-5 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+                    [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="item.fromDate"
+                    (onDateValueChange)="onDateChange($event,'FromDate')" name="BillingMain_FromDate"
+                    [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-2 column1-5 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+                    [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="item.toDate" name="BillingMain_ToDate"
+                    (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #visitTypedata value="id" title="displayName" [dataSource]="VisitTypeData"
+                    cssClass="form-control" [fControl]="formGroup.controls['VisitType']"
+                    (selectionChange)="visitTypeChangeHandler($event)" [lableinputmask]="'BillingMain.VisitType'"
+                    name="BillingMain_VisitType" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+
+        <div class="col-xm-1">
+            <div class="pull-right ">
+                <button class="btn btn btn-add professional-btn mt-1" (click)="search(item)">
+                    <mat-icon>search</mat-icon>
+                    <span translate> Common.Search</span>
+                </button>
+            </div>
+        </div>
+        <div class="col-xm-1">
+            <div class="pull-right ">
+                <button class="btn btn btn-add professional-btn mt-1" (click)="clearData()">
+                    <mat-icon>clear</mat-icon>
+                    <span translate> Common.Clear</span>
+                </button>
+            </div>
+        </div>
+        <general-page-title class="mobile-title-head export-button mt-1" heading="mainBilling.Title"
+            [exportButton]="true" (onExportClick)="ExportCSV($event)" [createButton]="false">
+        </general-page-title>
+    </div>
+
+
+
+    <div>
+        <mat-radio-group [(ngModel)]="filterType" (change)="onFilterChange($event)" class="mat-radio-group">
+
+            <mat-radio-button value="DepositReport" class="mat-radio-button" [checked]="true" style="margin-left: 8px;">
+                <label class="form-details button-margin" translate>
+                    Common.DepositReport
+                </label>
+            </mat-radio-button>
+
+            <mat-radio-button value="DepositRefund" class="mat-radio-button" style="margin-left: 11px;">
+                <label class="form-details button-margin" translate>
+                    Common.DepositRefund
+                </label>
+            </mat-radio-button>
+
+            <mat-radio-button value="DepositUtilized" class="mat-radio-button" style="margin-left: 11px;">
+                <label class="form-details button-margin" translate>
+                    Common.DepositUtilized
+                </label>
+            </mat-radio-button>
+        </mat-radio-group>
+    </div>
+    <br>
+    <br>
+
+    <gc-mat-table #DepositReportTable [showActionFilter]="false" [showActionColumn]="false" [actionColumnsList]="false"
+        [ngClass]="filterType == 'DepositReport'? 'd-block':'d-none'" [listName]="tableListName">
+
+        <gc-text-column column-title="Receiptlist.PatientCrNo" bind="crno" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.AdmissionId" bind="admissionId" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.patientname" bind="patientName" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.DepositDate" bind="depositDate"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DepositType" bind="depositType"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DepositNo" bind="code"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.AdmissionStatus" bind="admissionStatus"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.Amount" bind="depositAmount"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DoctoName" bind="doctorName"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.PaymentType" bind="paymentType"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+    </gc-mat-table>
+
+    <gc-mat-table #DepositRefundTable [showActionFilter]="false" [showActionColumn]="false" [actionColumnsList]="false"
+        [ngClass]="filterType == 'DepositRefund'? 'd-block':'d-none'" [listName]="tableListName">
+
+        <gc-text-column column-title="Receiptlist.PatientCrNo" bind="crno" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.patientname" bind="patientName" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.RefundDate" bind="refundDate"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DepositType" bind="depositType"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DepositNo" bind="code"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.RefundAmount" bind="refundAmount"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+    </gc-mat-table>
+
+    <gc-mat-table #DepositUtilizedTable [showActionFilter]="false" [showActionColumn]="false"
+        [actionColumnsList]="false" [ngClass]="filterType == 'DepositUtilized'? 'd-block':'d-none'"
+        [listName]="tableListName">
+
+        <gc-text-column column-title="Receiptlist.PatientCrNo" bind="crno" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.patientname" bind="patientName" [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.DepositDate" bind="depositDate"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DepositNo" bind="code"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.DepositType" bind="depositType"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Common.UtilizeAmount" bind="utilizedAmount"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+    </gc-mat-table>
+
+</form>

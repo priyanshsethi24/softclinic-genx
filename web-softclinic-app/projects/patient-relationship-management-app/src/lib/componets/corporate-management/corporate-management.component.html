@@ -1,0 +1,177 @@
+<div class="main-card mb-3 card">
+<div class="card-body">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="pfm-page-title mb-0">Corporate Management</h2>
+    <button type="button" class="btn btn-add professional-btn" (click)="openCreateClient()" *ngIf="activeTab === 'clients'">
+      <mat-icon class="btn-icon">add</mat-icon> New Client
+    </button>
+    <button type="button" class="btn btn-add professional-btn" (click)="openCreateDoctor()" *ngIf="activeTab === 'doctors'">
+      <mat-icon class="btn-icon">add</mat-icon> New Referral Doctor
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link" [class.active]="activeTab === 'clients'" (click)="switchTab('clients')" href="javascript:void(0)">Corporate Clients</a></li>
+    <li class="nav-item"><a class="nav-link" [class.active]="activeTab === 'doctors'" (click)="switchTab('doctors')" href="javascript:void(0)">Referral Doctors</a></li>
+  </ul>
+
+  <!-- Corporate Clients Tab -->
+  <div *ngIf="activeTab === 'clients'">
+    <!-- Filters -->
+    <div class="pfm-filters-row mb-3">
+      <div class="pfm-filter-group">
+        <gc-mat-select cssClass="form-control" [dataSource]="contractTypeOptions" value="id" title="displayName"
+          [fControl]="filterForm.controls['ContractType']" [selected]="filterContractType" [canSelectFirstOne]="true"
+          [showSelectOption]="false" [lableinputmask]="'Contract Type'" [isRequired]="false"
+          (selectionChange)="onContractTypeChange($event)"></gc-mat-select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="pfm-table-wrap">
+      <table class="pfm-table" role="grid">
+        <thead>
+          <tr>
+            <th>Company Name</th>
+            <th>Contract Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Discount %</th>
+            <th>Max Employees</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of clients" class="pfm-data-row">
+            <td>{{ item.companyName || '—' }}</td>
+            <td>{{ item.contractType || '—' }}</td>
+            <td>{{ item.contractStartDate | date:'mediumDate' }}</td>
+            <td>{{ item.contractEndDate | date:'mediumDate' }}</td>
+            <td>{{ item.discountPercentage || 0 }}%</td>
+            <td>{{ item.maxEmployees || '—' }}</td>
+            <td class="pfm-actions-cell">
+              <button class="btn btn-sm btn-outline-primary mr-1" (click)="openEditClient(item)" matTooltip="Edit"><mat-icon class="btn-icon-sm">edit</mat-icon></button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteClient(item.id!)" matTooltip="Delete"><mat-icon class="btn-icon-sm">delete</mat-icon></button>
+            </td>
+          </tr>
+          <tr *ngIf="clients.length === 0 && !clientLoading"><td colspan="7" class="text-center">No corporate clients found.</td></tr>
+          <tr *ngIf="clientLoading"><td colspan="7" class="text-center">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pfm-pagination" *ngIf="clientTotalCount > 0">
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="clientPage <= 1" (click)="onClientPageChange(clientPage - 1)">Prev</button>
+      <span class="mx-2">Page {{ clientPage }} of {{ clientTotalPages }} ({{ clientTotalCount }} records)</span>
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="clientPage >= clientTotalPages" (click)="onClientPageChange(clientPage + 1)">Next</button>
+    </div>
+  </div>
+
+  <!-- Referral Doctors Tab -->
+  <div *ngIf="activeTab === 'doctors'">
+    <div class="pfm-table-wrap">
+      <table class="pfm-table" role="grid">
+        <thead>
+          <tr>
+            <th>Doctor Name</th>
+            <th>Specialty</th>
+            <th>Hospital</th>
+            <th>Commission %</th>
+            <th>Total Referrals</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of doctors" class="pfm-data-row">
+            <td>{{ item.doctorName || '—' }}</td>
+            <td>{{ item.specialty || '—' }}</td>
+            <td>{{ item.hospital || '—' }}</td>
+            <td>{{ item.commissionPercentage || 0 }}%</td>
+            <td>{{ item.totalReferrals || 0 }}</td>
+            <td class="pfm-actions-cell">
+              <button class="btn btn-sm btn-outline-primary mr-1" (click)="openEditDoctor(item)" matTooltip="Edit"><mat-icon class="btn-icon-sm">edit</mat-icon></button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteDoctor(item.id!)" matTooltip="Delete"><mat-icon class="btn-icon-sm">delete</mat-icon></button>
+            </td>
+          </tr>
+          <tr *ngIf="doctors.length === 0 && !doctorLoading"><td colspan="6" class="text-center">No referral doctors found.</td></tr>
+          <tr *ngIf="doctorLoading"><td colspan="6" class="text-center">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pfm-pagination" *ngIf="doctorTotalCount > 0">
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="doctorPage <= 1" (click)="onDoctorPageChange(doctorPage - 1)">Prev</button>
+      <span class="mx-2">Page {{ doctorPage }} of {{ doctorTotalPages }} ({{ doctorTotalCount }} records)</span>
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="doctorPage >= doctorTotalPages" (click)="onDoctorPageChange(doctorPage + 1)">Next</button>
+    </div>
+  </div>
+
+  <!-- Corporate Client Modal -->
+  <div class="cm-modal-overlay" *ngIf="showClientForm" (click)="closeClientForm()">
+    <div class="cm-modal" (click)="$event.stopPropagation()">
+      <div class="cm-modal-header">
+        <h2 class="cm-modal-title">{{ editingClientId ? 'Edit' : 'New' }} Corporate Client</h2>
+        <button type="button" class="cm-modal-close" (click)="closeClientForm()">&times;</button>
+      </div>
+      <div class="cm-modal-body">
+        <div class="row">
+          <div class="col-6 form-group"><label>Company Name *</label><input class="form-control" [(ngModel)]="clientFormData.companyName" /></div>
+          <div class="col-6 form-group"><label>Contract Type</label>
+            <select class="form-control" [(ngModel)]="clientFormData.contractType">
+              <option *ngFor="let t of contractTypeOptions" [value]="t.id">{{ t.displayName }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Start Date</label><input class="form-control" type="date" [(ngModel)]="clientFormData.contractStartDate" /></div>
+          <div class="col-6 form-group"><label>End Date</label><input class="form-control" type="date" [(ngModel)]="clientFormData.contractEndDate" /></div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Discount %</label><input class="form-control" type="number" [(ngModel)]="clientFormData.discountPercentage" /></div>
+          <div class="col-6 form-group"><label>Max Employees</label><input class="form-control" type="number" [(ngModel)]="clientFormData.maxEmployees" /></div>
+        </div>
+        <div class="form-group"><label>Contact Person</label><input class="form-control" [(ngModel)]="clientFormData.contactPerson" /></div>
+        <div class="form-group"><label>Contact Email</label><input class="form-control" type="email" [(ngModel)]="clientFormData.contactEmail" /></div>
+      </div>
+      <div class="cm-modal-footer">
+        <button class="btn btn-secondary professional-btn" (click)="closeClientForm()">Cancel</button>
+        <button class="btn btn-add professional-btn" (click)="saveClient()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Referral Doctor Modal -->
+  <div class="cm-modal-overlay" *ngIf="showDoctorForm" (click)="closeDoctorForm()">
+    <div class="cm-modal" (click)="$event.stopPropagation()">
+      <div class="cm-modal-header">
+        <h2 class="cm-modal-title">{{ editingDoctorId ? 'Edit' : 'New' }} Referral Doctor</h2>
+        <button type="button" class="cm-modal-close" (click)="closeDoctorForm()">&times;</button>
+      </div>
+      <div class="cm-modal-body">
+        <div class="row">
+          <div class="col-6 form-group"><label>Doctor Name *</label><input class="form-control" [(ngModel)]="doctorFormData.doctorName" /></div>
+          <div class="col-6 form-group"><label>Specialty</label><input class="form-control" [(ngModel)]="doctorFormData.specialty" /></div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Hospital</label><input class="form-control" [(ngModel)]="doctorFormData.hospital" /></div>
+          <div class="col-6 form-group"><label>Commission %</label><input class="form-control" type="number" [(ngModel)]="doctorFormData.commissionPercentage" /></div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Phone</label><input class="form-control" [(ngModel)]="doctorFormData.phone" /></div>
+          <div class="col-6 form-group"><label>Email</label><input class="form-control" type="email" [(ngModel)]="doctorFormData.email" /></div>
+        </div>
+      </div>
+      <div class="cm-modal-footer">
+        <button class="btn btn-secondary professional-btn" (click)="closeDoctorForm()">Cancel</button>
+        <button class="btn btn-add professional-btn" (click)="saveDoctor()">Save</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>

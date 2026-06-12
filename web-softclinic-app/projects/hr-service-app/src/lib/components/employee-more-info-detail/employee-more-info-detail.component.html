@@ -1,0 +1,139 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf="item">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="relationshipPrefix" class="asterisk_input"
+                    translate>EmployeeMoreInfo.RelationshipPrefix</label> -->
+                <gc-mat-select #NationalityList [selected]="item.nationality"
+                    [fControl]="formGroup.controls['Nationality']" value="id" title="name"
+                    (selectionChange)="onnationalitySelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeMoreInfo.Nationality'" name="EmployeeMoreInfo_Nationality"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="nationality" translate>EmployeeMoreInfo.Nationality</label> -->
+                <gc-mat-select #ReligionList [selected]="item.religion" value="id" title="name"
+                    [fControl]="formGroup.controls['Religion']" (selectionChange)="onreligionSelection($event)"
+                    cssClass="form-control" [lableinputmask]="'EmployeeMoreInfo.Religion'"
+                    name="EmployeeMoreInfo_Religion" [isRequired]="false">
+                </gc-mat-select>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #MaritalStatusList [selected]="item.maritalStatus" value="id" title="name"
+                    [fControl]="formGroup.controls['MaritalStatus']"
+                    (selectionChange)="onmaritalStatusDataSelection($event)" cssClass="form-control"
+                    [lableinputmask]="'EmployeeMoreInfo.MaritalStatus'" name="EmployeeMoreInfo_MaritalStatus"
+                    [isRequired]="false">
+                </gc-mat-select>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #BloodGroupList [selected]="item.bloodGroup" value="id" title="name"
+                    [fControl]="formGroup.controls['BloodGroup']" (selectionChange)="onbloodGroupDataSelection($event)"
+                    cssClass="form-control" [lableinputmask]="'EmployeeMoreInfo.BloodGroup'"
+                    name="EmployeeMoreInfo_BloodGroup" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-8">
+            <div class="position-relative form-group">
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <!--<label for="crnumber" translate>EmployeeMoreInfo.crnumber</label>-->
+                <div class="input-group">
+                    <input id="crnumber" #instance="ngbTypeahead" formControlName="crnumber"
+                        [ngClass]="{'is-invalid': submitted && EmpMoreInformationFromGroup.crnumber.errors }"
+                        placeholder="{{translationService.translate('EmployeeMoreInfo.crnumber')}}"
+                        (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                        type="text" class=" form-control more_info_input" id="crnumber" [ngbTypeahead]="search"
+                        [(ngModel)]="item.crnumber" [inputFormatter]="formatter" (blur)="ClearFieldBasedNoCRNo()"
+                        name="item_crnumber" [inputFormatter]="formatter" (blur)="ClearFieldBasedNoCRNo()"
+                        [resultTemplate]="rt" maxlength="50" (selectItem)="onMothercrnochange($event)" />
+                </div>
+                <div *ngIf="submitted && EmpMoreInformationFromGroup.crnumber.errors"
+                    class="invalid-feedback showerror">
+                    <div *ngIf="EmpMoreInformationFromGroup.crnumber.errors.incorrect">
+                        <label translate>EmployeeMoreInfo.crnumberinvalid</label>
+                    </div>
+                </div>
+                <div *ngIf="formGroup.get('crnumber').errors?.serverError" class="invalid-feedback">
+                    <label>{{translationService.translate(formGroup.get("crnumber").errors?.serverError)}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="card-footer">
+            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <label translate>EmployeeMoreInfo.GaurdianInfo</label>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="prefix" class="asterisk_input" translate>EmployeeMoreInfo.Prefix</label> -->
+                <gc-mat-select #RelationshipPrefixList [selected]="item.relationshipPrefix" value="id" title="name"
+                    (selectionChange)="onRelationshipSelection($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['Relationship']" [showError]="submitted" [isRequired]="true"
+                    [lableinputmask]="'EmployeeMoreInfo.RelationshipPrefix'" name="EmployeeMoreInfo_RelationshipPrefix">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <div class="col-md-4 dep_prefix">
+                    <gc-mat-select #PrefixList [selected]="item.prefix" value="id" title="name"
+                        (selectionChange)="onprefixDataSelection($event)" cssClass="form-control"
+                        [fControl]="formGroup.controls['Prefix']" [showError]="submitted" [isRequired]="true"
+                        [lableinputmask]="'EmployeeMoreInfo.Prefix'" name="EmployeeMoreInfo_Prefix">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-8 dep_firstname">
+                    <gc-mat-textbox [fControl]="formGroup.controls['GuardianFirstName']" [fieldText]="'firstName'"
+                        [fieldValue]="item.firstName" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'EmployeeMoreInfo.GuardianFirstName'"
+                        name="EmployeeMoreInfo_GuardianFirstName" [maxLength]="50" [isRequired]="false">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['GuardianMiddleName']" [fieldText]="'middleName'"
+                    [fieldValue]="item.middleName" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'EmployeeMoreInfo.GuardianMiddleName'" name="EmployeeMoreInfo_GuardianMiddleName"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['GuardianLastName']" [fieldText]="'lastName'"
+                    [fieldValue]="item.lastName" (onTextValueChange)="onTextValueChange($event)" [isRequired]="false"
+                    [lableinputmask]="'EmployeeMoreInfo.GuardianLastName'" name="EmployeeMoreInfo_GuardianLastName">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+</form>

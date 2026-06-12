@@ -1,0 +1,95 @@
+<general-page-title heading="OpeningStock.OpeningStockTitle" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+<!-- <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true">
+
+    <gc-text-column column-title="Item.ItemName" bind="itemName" [columnWidth]="common.maxWidth" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="DrugGeneric.UOM" bind="uomName" [columnWidth]="common.lowWidth" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="GoodsReceipt.ReceivedQty" bind="receivedQty" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.AcceptedQty" bind="acceptedQty" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.RejectedQty" bind="rejectedQty" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="GoodsReceipt.PurchaseRate" bind="purchaseRate" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.BasicAmount" bind="purchaseAmount" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.TaxStructure" bind="taxStructureName" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.TaxAmount" bind="taxAmount" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.DiscountPer" bind="discountPer" [columnWidth]="common.lowWidth"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table> -->
+
+<perfect-scrollbar class="h-100">
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [showPagination]="false"
+        [showFooterRow]="true" footerBgColor="#EEFAE6" footerFontColor="#c52e2e" [listName]="tableListName">
+
+        <gc-text-column column-title="Item.ItemName" bind="itemName" [columnWidth]="common.maxWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Item.BatchNumber" bind="batchNumber" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="DrugGeneric.UOM" bind="uomName" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Drug.Quantity" bind="receivedQty" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+
+        <gc-text-column column-title="GoodsReceipt.BasicAmount" bind="purchaseAmount" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.DiscountPer" bind="discountPer" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.DiscountAmt" bind="discountAmount" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.DiscountPerTwo" bind="discountPerTwo" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.DiscountAmtTwo" bind="discountAmountTwo"
+            [columnWidth]="common.lowWidth" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.TaxableAmt" bind="taxableValue" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.TaxStructure" bind="taxStructureName" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.TaxAmount" bind="taxAmtValue" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.GrandTotal" bind="grandTotal" [columnWidth]="common.lowWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</perfect-scrollbar>
+<!-- 
+<div>Total Items : <span><b>{{itotalitems}}</b></span></div>
+<div>Total Amount : <span><b>{{itotalAmount | number : '1.2-2' }}</b></span></div>
+<div>Total Tax : <span><b>{{itotalTax | number : '1.2-2' }}</b></span></div>
+<div>Grand Total : <span><b>{{igrandTotal | number : '1.2-2' }}</b></span></div> -->
+
+<ng-template #modalContent let-close="close">
+    <invt-goods-items-add [editItem]="edititem" [itemcheck]="itemcheck" [itemFreeOnList]="itemFreeOnList"
+        (closeModal)="OnModalContentClose($event)">
+    </invt-goods-items-add>
+</ng-template>

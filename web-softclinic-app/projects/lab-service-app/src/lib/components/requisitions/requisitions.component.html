@@ -1,0 +1,272 @@
+<!-- Add Button commented as per new lab flow changes -->
+<!-- <div class="form-row">
+    <div class="col-md-11"></div>
+    <button type="button" class=" btn btn-primary ml-5 addbtn" (click)="create()">
+        <label class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</label>
+    </button>
+</div> -->
+<div class="row" id="generalcontent">
+  <div class="col-md-12">
+    <form class="needs-validation" novalidate [formGroup]="formGroup">
+      <div class="form-row">
+        <div class="col-md-12">
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <gc-mat-select #hospitall [selected]="itemSearch.facilityId" value="id" title="name"
+                [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                (selectionChange)="onFacilitySelection($event)" cssClass="form-control" [isRequired]="false"
+                [fControl]="formGroup.controls['facilityId']" [showSelectOption]="false">
+              </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <gc-mask-date-input [inputvalue]="itemSearch.fromDate" [fControl]="formGroup.controls['fromDate']"
+                (onDateValueChange)="onDateChange($event, 'FromDate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+                name="ResourceCalendar_fromDate" [isRequired]="false">
+              </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <gc-mask-date-input [inputvalue]="itemSearch.toDate" [fControl]="formGroup.controls['toDate']"
+                (onDateValueChange)="onDateChange($event, 'ToDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                name="ResourceCalendar_toDate" [isRequired]="false">
+              </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <gc-mat-select #visitType [selected]="itemSearch.visitType" value="displayName" title="displayName"
+                (selectionChange)="visitTypeChangeHandler($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['VisitType']" [lableinputmask]="'BillingMain.VisitType'"
+                name="BillingMain_VisitType" [isRequired]="false">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3 mt-20">
+              <gc-mat-select #requisitionStatus [selected]="itemSearch.requisitionStatus"
+                [dataSource]="RequisitionStatus" value="id" title="displayName"
+                (selectionChange)="requisitionStatusChangeHandler($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['RequisitionStatus']" [lableinputmask]="'Common.RequisitionStatus'"
+                name="BillingMain_requisitionStatus" [isRequired]="false">
+              </gc-mat-select>
+            </div>
+
+            <ng-template #rt let-r="result" let-t="term">
+              <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <div class="col-md-12 col-sm-12 col-xl-3 mt-3 patient-20 setPatinet Patient-input-visibil">
+              <div class="position-relative form-group">
+                <!-- <label for="patientName" translate>Common.PatientName</label> -->
+                <psa-patientinfo-search #patientInfoComponent [item]="patientInfo" [IsVisibilitySelectPatient]="true"
+                  (CallBackPatientInfo)="CallBackPatientInfo($event)" [IsVisibilityCRVisit]="true"
+                  [HideVisibilityAddPatient]="true" [text]="text" [IsDisabledVisitTypeId]="false"
+                  [IsDisabledvisitNumberId]="false" [canDisable]="false" (ClearData)="clearSelection('clearCard')"
+                  [IsVisibilityVisit]="false" [IsLoadAppointmentList]="true" [consultingdoctorData]="doctorData"
+                  [isAppointment]="isAppointment">
+                </psa-patientinfo-search>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-6 mt-3 fourbutton">
+              <div class="left-btn">
+                <button class="btn btn-add professional-btn mt-2 ml-2" (click)="searchAdmission(itemSearch)">
+                  <mat-icon>search</mat-icon>
+                  <span translate> Common.Search</span>
+                </button>
+                <button class="btn btn-add professional-btn mt-2 ml-2" (click)="clear()">
+                  <mat-icon>clear</mat-icon>
+                  <span translate> Common.Clear</span>
+                </button>
+                <button type="button" class="btn btn-add professional-btn mt-2 ml-2" (click)="createInvoiceForLab()">
+                  <mat-icon>note_add</mat-icon>
+                  <span class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.CreateInvoice</span>
+                </button>
+              </div>
+              <general-page-title class="ml-2" [ngClass]="
+                  isAddButtonEnable ? 'mobile-title-head' : 'mobile-title'
+                " heading="SubMenu.LabRequisitions" [exportButton]="
+                  this.module &&
+                  this.module == 'labrequisitions' &&
+                  !isDashboard
+                " (onExportClick)="ExportCSV($event)" (onCreateClick)="create()">
+              </general-page-title>
+
+              <!--  <general-page-title [ngClass]="isAddButtonEnable ? 'mobile-title-head' : 'mobile-title'"
+                                heading="SubMenu.LabRequisitions"
+                                [createButton]="(this.module && this.module == 'labrequisitions') && isAddButtonEnable"
+                                [exportButton]="(this.module && this.module == 'labrequisitions') && !isDashboard"
+                                (onExportClick)="ExportCSV($event)" (onCreateClick)="create()">
+                            </general-page-title> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row">
+  <div class="form-inline ml-2">
+    <input [style.background]="'#FFC5E2'" class="Confirmed mr-2" [disabled]="true" />
+    <label for="favcolor" translate>LabRequisitions.SampleColected</label>
+  </div>
+  <div class="form-inline ml-1">
+    <input [style.background]="'#FFA2A6'" class="Confirmed mr-2" [disabled]="true" />
+    <label for="favcolor" translate>LabRequisitions.SampleReceived</label>
+  </div>
+  <div class="form-inline ml-1">
+    <input [style.background]="'#B4E8FF'" class="Confirmed mr-2" [disabled]="true" />
+    <label for="favcolor" translate>LabRequisitions.ResultEntered</label>
+  </div>
+  <div class="form-inline ml-1">
+    <input [style.background]="'#D4CC45'" class="Confirmed mr-2" [disabled]="true" />
+    <label for="favcolor" translate>LabRequisitions.ResultCertified</label>
+  </div>
+  <div class="form-inline ml-1">
+    <input [style.background]="'#92FFB2'" class="Confirmed mr-2" [disabled]="true" />
+    <label for="favcolor" translate>LabRequisitions.ResultPrinted</label>
+  </div>
+</div>
+<!-- <general-page-title class=" mobile-title-head" heading="SubMenu.LabRequisitions" [createButton]="false"
+    [exportButton]="!isDashboard" (onExportClick)="ExportCSV($event)" (onCreateClick)="create()">
+</general-page-title> -->
+<div id="generalcontent">
+  <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="!isDashboard"
+    [showActionColumn]="true" [showPagination]="isPagination" [actionalign]="'right'" [actionColumnsList]="
+      this.module && this.module == 'dashboard'
+        ? dashboardActionColumns
+        : actionColumns
+    " [showSrNoColumn]="false" [listName]="tableListName">
+    <gc-text-column column-title="BillingMain.CRNO" bind="code" orderBy="code" isFilterAllowed="true"
+      [isDefaultColumn]="true" [visible]="true" serviceName="patientserviceodataurl" filterFieldName="code"
+      [columnWidth]="common.width" controllerRoute="/patientregistrations">
+    </gc-text-column>
+    <gc-text-column column-title="Common.VisitNumber" bind="visitNumberId" orderBy="visitNumberId"
+      isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Visit.VisitType" bind="visitTypeId" isFilterAllowed="false" [isDefaultColumn]="false"
+      [visible]="true" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentList.patientName" bind="name" orderBy="patientId" isFilterAllowed="true"
+      [isDefaultColumn]="true" [visible]="true" serviceName="patientserviceurl" filterFieldName="name"
+      [columnWidth]="common.largeWidth" controllerRoute="/patientregistration/getencpatientlist">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentList.AgeGender" bind="AgeCalculate" isFilterAllowed="false"
+      [isDefaultColumn]="true" [visible]="true" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="LabReport.Investigation" bind="investigation" isFilterAllowed="false"
+      [isDefaultColumn]="true" [visible]="true" [columnWidth]="common.largeWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PointOfSale.RequestedOn" bind="requisitionEntryDate" isFilterAllowed="true"
+      [isDefaultColumn]="false" [columnWidth]="common.largeWidth">
+    </gc-text-column>
+    <gc-text-column column-title="LabRequisitions.SampleColectedOn" bind="sampleCollectionDate" isFilterAllowed="true"
+      [isDefaultColumn]="false" [columnWidth]="common.largeWidth">
+    </gc-text-column>
+    <gc-text-column *ngIf="!islabConfigBasic" column-title="PointOfSale.AccessionNo" bind="sampleNumber"
+      isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column *ngIf="islabConfigBasic" column-title="PointOfSale.SampleNo" bind="sampleNumber"
+      isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PointOfSale.SampleNo" bind="dtlSampleNumber" isFilterAllowed="true"
+      [visible]="islabConfigBasic ? false : true" [isDefaultColumn]="false" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="LabReport.CollectionDateTime" bind="displayCollectionDatetime"
+            isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="common.maxWidth">
+        </gc-text-column> -->
+    <gc-text-column column-title="PointOfSale.PrescribedBy" bind="doctorName" orderBy="doctorName"
+      isFilterAllowed="true" [isDefaultColumn]="isVisibleColumn" [visible]="isVisibleColumn"
+      serviceName="hrserviceodataurl" filterFieldName="displayName" [columnWidth]="common.mediumWidth"
+      controllerRoute="/employeemasters">
+    </gc-text-column>
+    <gc-text-column column-title="DWB.PreparedBy" bind="preparedBy" orderBy="createdBy" isFilterAllowed="true"
+      [isDefaultColumn]=true [visible]=true serviceName="userserviceurl" filterFieldName="displayName"
+      [columnWidth]="common.maxWidth" controllerRoute="/users/basicinfofiltername">
+    </gc-text-column>
+    <gc-text-column column-title="PointOfSale.Result" bind="result" orderBy="result" isFilterAllowed="true"
+      [isDefaultColumn]="false" [visible]="true" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PointOfSale.Certified" bind="certified" orderBy="certified" isFilterAllowed="false"
+      [isDefaultColumn]="isVisibleColumn" [visible]="isVisibleColumn" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PointOfSale.Priority" bind="priorityText" isFilterAllowed="false"
+      [isDefaultColumn]="isVisibleColumn" [visible]="isVisibleColumn" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PointOfSale.EntryFrom" bind="entryForm" isFilterAllowed="false"
+      [isDefaultColumn]="isVisibleColumn" [visible]="isVisibleColumn" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+  </gc-mat-table>
+
+  <div class="card-body">
+    <ng-template #content let-c="close" let-d="dismiss">
+      <!-- <div class="modal-header">
+                <label class="modal-title">{{translationService.translate(popupHeader)}}</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <lab-lab-result-entry (onCloseModel)="onBackClick($event)" [item]='resultTypeItem'
+                    [isCertified]='isCertified'></lab-lab-result-entry>
+            </div> -->
+    </ng-template>
+  </div>
+</div>
+<div class="hide" [hidden]="!jsonvalue">
+  <lab-investigation-report-print [jsonvalue]="jsonvalue" #printInvestigation>
+  </lab-investigation-report-print>
+</div>
+<div class="hide" [hidden]="!jsonvalue">
+  <lab-investigation-report-print2 [jsonvalue]="jsonvalue" #printInvestigation2>
+  </lab-investigation-report-print2>
+</div>
+<gc-printpreview #preview *ngIf="contentdata" [ToUserMail]="ToUserMail" [fileNameOfPdf]="fileNameOfPdf"
+  [content]="contentdata" [footerApplicable]="footerApplication" [header]="htmlHeaderData"
+  [defaultfooter]="defaultfooter" [data]="'lab'" [labHeader]="labHeader">
+</gc-printpreview>
+
+<ng-template #modalContent let-close="close">
+  <lab-requisition-sample-collection [samplePatientid]="samplePatientid" [routeid]="routeid" [item]="item"
+    (closeModal)="OnModalContentClose()">
+  </lab-requisition-sample-collection>
+</ng-template>
+
+<ng-template #barcodeModalContent let-close="close" let-d="dismiss">
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div id="barcode-container">
+    <!-- The container for the barcode -->
+    <div class="barcodeDiv barcode-label-stack">
+      <p class="barTextTop">
+        {{ barcodeDetails.code + " " }}{{ barcodeDetails.name }}
+      </p>
+      <!-- <p class="dynemicTxtLeft">Tube type name</p> -->
+      <svg id="barcode" class="barcode-svg"></svg>
+      <!-- <p class="dynemicTxt">98998989DMRY</p> -->
+      <div class="barcode-label-footer">
+        <span class="barText">Date: {{ barcodeDetails.collectionDatetime | date : "dd MMM yy" }} {{
+          barcodeDetails.investigation }}</span>
+      </div>
+    </div>
+  </div>
+  <button (click)="printBarcode()" id="printBtn">Print</button>
+</ng-template>
+
+<!-- Preview Modal -->
+<ng-template #previewModal>
+  <div class="modal-header">
+    <h5 class="modal-title">File Preview</h5>
+    <button type="button" class="close" (click)="closeModal()">
+      <span>&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="preview-container">
+      <iframe [src]="previewFile" class="preview-iframe" style="width: 100%; height: 70vh; border: none;"></iframe>
+      <div *ngIf="previewFileType === 'other'" class="preview-message">
+        <p>Preview not available for this file type. Please download to view.</p>
+      </div>
+    </div>
+  </div>
+</ng-template>

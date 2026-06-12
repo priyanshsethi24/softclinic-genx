@@ -1,0 +1,42 @@
+<general-page-title class="mobile-title-head" heading="PatientOrderList.Title" [exportButton]="true"
+    (onExportClick)="ExportCSV($event)">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [showActionColumn]="true" [listName]="tableListName">
+    <gc-text-column column-title="PatientOrderList.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/ordermasters" [isDefaultColumn]=true [visible]=true detailColumnClass="col-md-1"
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PatientOrderList.OrderDate" bind="orderDate" orderBy="orderDate"
+        [isDefaultColumn]=false [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.PatientName" bind="name" serviceName="patientserviceurl"
+        filterFieldName="displayName" controllerRoute="/patientregistration/getencpatientlist" orderBy="patientId"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentList.AgeGender" bind="AgeCalculate" isFilterAllowed="false"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PatientOrderList.OrderStatus" bind="orderStatus" serviceName="cpoeserviceodataurl"
+        isFilterAllowed="false" orderBy="orderStatus" [isDefaultColumn]=false [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PatientOrderList.DoctorName" bind="doctorName" serviceName="hrserviceodataurl"
+        isFilterAllowed="true" filterFieldName="displayName" controllerRoute="/employeemasters" orderBy="doctorId"
+        [isDefaultColumn]=false [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="Common.VisitNumber" bind="visitNumberId" serviceName="cpoeserviceodataurl"
+    controllerRoute="/ordermasters" orderBy="visitNumberId" [isDefaultColumn]=false [visible]=true>
+</gc-text-column>
+<gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true
+[visible]=true></gc-text-column> -->
+</gc-mat-table>
+
+<div class="hide">
+    <cpoe-patient-order-print #patientorderPrint [medicationDataVisibility]="true" [consumableDataVisibility]="true"
+        [laboratoryDataVisibility]="true">
+    </cpoe-patient-order-print>
+</div>
+<gc-printpreview id="printviewdatacontent" *ngIf="contentdata" [ToUserMail]="ToUserMail" [fileNameOfPdf]="fileNameOfPdf"
+    [content]="contentdata" [header]="htmlHeaderData">
+</gc-printpreview>

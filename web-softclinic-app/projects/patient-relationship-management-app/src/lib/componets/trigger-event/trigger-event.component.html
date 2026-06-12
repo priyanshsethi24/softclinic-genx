@@ -1,0 +1,203 @@
+<general-page-title class="mobile-title-head" heading="TriggerEvent" [createButton]="false"
+  (onCreateClick)="navigateToCreate()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+  <button type="button" class="btn btn-add professional-btn" (click)="navigateToCreate()">
+    <mat-icon class="btn-icon">add</mat-icon>
+    <span class="font-weight-bold" translate>Common.AddNew</span>
+  </button>
+</div>
+
+<div class="main-card mb-3 card">
+  <div class="card-body">
+    <gc-mat-table
+      #triggerTable
+      [listName]="'TriggerEventList'"
+      (onFilterSelected)="onFilterSelect($event)"
+      [showActionFilter]="true"
+      [showSrNoColumn]="true"
+      [showActionColumn]="true"
+      [actionColumnsList]="actionColumns"
+      [actionalign]="'center'"
+      [showPagination]="true"
+      noDataFoundString="No trigger events found."
+      rowHeight="40px">
+
+      <gc-text-column column-title="PF_TriggerEventHeader" bind="name" [columnWidth]="'260px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+      <gc-text-column column-title="FDB_DurationLabel" bind="delayDisplay" [columnWidth]="'140px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="PF_FormNameHeader" bind="formNameDisplay" [columnWidth]="'220px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+      <gc-text-column column-title="NotificationChannelSetting.Category" bind="categoryDisplay" [columnWidth]="'160px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+      <gc-text-column column-title="NotificationChannelSetting.SubCategory" bind="subCategoryDisplay" [columnWidth]="'160px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+      <gc-text-column column-title="NotificationChannelSetting.WahtsApp" bind="whatsappDisplay" [columnWidth]="'120px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="NotificationChannelSetting.SMS" bind="smsDisplay" [columnWidth]="'110px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="NotificationChannelSetting.Email" bind="emailDisplay" [columnWidth]="'110px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="Common.Status" bind="statusDisplay" [columnWidth]="'120px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    </gc-mat-table>
+  </div>
+</div>
+
+<ng-template #createEditForm>
+  <div class="te-card te-detail-shell">
+    <div class="modal-header">
+      <div class="modal-title">
+        <label>{{ isEditMode ? 'Edit Trigger Event' : 'Add Trigger Event' }}</label>
+        <div class="float-right">
+          <button type="button" class="close close-ap-cross" (click)="closeModal()">
+            <label class="modal-title">&times;</label>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-body pb-0">
+      <div class="col-sm-12 col-xl-12" style="margin-top:10px;">
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-textbox
+                [fControl]="pageFormGroup.controls['TriggerEventHeader']"
+                [fieldText]="'TriggerEventHeader'"
+                [lableinputmask]="'PF_TriggerEventHeader'"
+                [isRequired]="true"
+                [showError]="false"
+                [fieldValue]="pageFormGroup.controls['TriggerEventHeader'].value"
+                >
+              </gc-mat-textbox>
+              <div class="invalid-feedback" *ngIf="formSubmitted && !(pageFormGroup.controls['TriggerEventHeader'].value || '').toString().trim()">
+                <label translate>Common.Required</label>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-textbox
+                [fControl]="pageFormGroup.controls['DelayMinutes']"
+                [fieldText]="'DelayMinutes'"
+                [lableinputmask]="'FDB_DurationLabel'"
+                [inputType]="'number'"
+                [isRequired]="false"
+                [showError]="false"
+                [fieldValue]="pageFormGroup.controls['DelayMinutes'].value">
+              </gc-mat-textbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-select
+                cssClass="form-control"
+                [dataSource]="feedbackFormOptions"
+                value="id"
+                title="displayName"
+                [fControl]="pageFormGroup.controls['FeedbackFormId']"
+                [selected]="pageFormGroup.controls['FeedbackFormId'].value"
+                [canSelectFirstOne]="false"
+                [showSelectOption]="true"
+                [lableinputmask]="'PF_FormNameHeader'"
+                [isRequired]="false">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-status
+                name="status"
+                [selected]="pageFormGroup.controls['Status'].value"
+                [formGroup]="pageFormGroup"
+                (statusChange)="onStatusChange($event)"
+                [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-select
+                cssClass="form-control"
+                [dataSource]="categoryOptions"
+                value="id"
+                title="displayName"
+                [fControl]="pageFormGroup.controls['Category']"
+                [selected]="pageFormGroup.controls['Category'].value"
+                [canSelectFirstOne]="false"
+                [showSelectOption]="true"
+                [lableinputmask]="'NotificationChannelSetting.Category'"
+                [isRequired]="false"
+                (onSelected)="onCategorySelected($event)">
+              </gc-mat-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <gc-mat-select
+                cssClass="form-control"
+                [dataSource]="subCategoryOptions"
+                value="id"
+                title="displayName"
+                [fControl]="pageFormGroup.controls['SubCategory']"
+                [selected]="pageFormGroup.controls['SubCategory'].value"
+                [canSelectFirstOne]="false"
+                [showSelectOption]="true"
+                [lableinputmask]="'NotificationChannelSetting.SubCategory'"
+                [isRequired]="false"
+                [canDisable]="false">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+              <label class="d-block" translate>NotificationChannelSetting.CommunicationChannel</label>
+              <div class="custom-control custom-checkbox te-check mr-3 mb-2">
+                <input
+                  type="checkbox"
+                  [formControl]="pageFormGroup.controls['WhatsApp']"
+                  id="te-check-whatsapp"
+                  class="custom-control-input"
+                />
+                <label for="te-check-whatsapp" class="custom-control-label">WhatsApp</label>
+              </div>
+
+              <div class="custom-control custom-checkbox te-check mr-3 mb-2">
+                <input
+                  type="checkbox"
+                  [formControl]="pageFormGroup.controls['Sms']"
+                  id="te-check-sms"
+                  class="custom-control-input"
+                />
+                <label for="te-check-sms" class="custom-control-label">SMS</label>
+              </div>
+
+              <div class="custom-control custom-checkbox te-check mb-2">
+                <input
+                  type="checkbox"
+                  [formControl]="pageFormGroup.controls['Email']"
+                  id="te-check-email"
+                  class="custom-control-input"
+                />
+                <label for="te-check-email" class="custom-control-label">Email</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer modal-footer-fixed">
+      <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+          <button class="btn btn-add professional-btn mr-2" type="button" (click)="savePageForm()">
+            <span translate>Common.Save</span>
+          </button>
+          <button class="btn btn-secondary professional-btn" type="button" (click)="closeModal()">
+            <span translate>Common.Cancel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

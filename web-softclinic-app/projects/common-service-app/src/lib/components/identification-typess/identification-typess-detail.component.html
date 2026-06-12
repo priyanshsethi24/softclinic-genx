@@ -1,0 +1,102 @@
+<div class="modal-header">
+    <!-- <general-page-title heading="IdentificationTypes.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title> -->
+
+    <div class="modal-title">
+        <label>{{translationService.translate("IdentificationTypes.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                            [submitted]="submitted" serviceName="commonserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            [lableinputmask]="'IdentificationTypes.Code'"
+                                            name="IdentificationTypes_Code" controllerRoute="/tenantcodeconfiguraton">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+
+
+                                        <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                            [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                            [disbleForm]="false">
+                                        </gc-status>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Types']" [fieldText]="'types'"
+                                            [fieldValue]="item.types" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'IdentificationTypes.Types'"
+                                            name="IdentificationTypes_Types" [maxLength]="50" [inputType]="'text'">
+                                        </gc-mat-textbox>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['DisplaySequence']"
+                                        [fieldText]="'displaySequence'" [fieldValue]="item.displaySequence"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'IdentificationTypes.Sequence'"
+                                        name="IdentificationTypes_Sequence" [maxLength]="100"
+                                        [patternValidationMsg]="'IdentificationTypes.DisplaySequenceLessLength'"
+                                        [inputType]="'number'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+
+
+                            <!--<div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>-->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

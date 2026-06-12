@@ -1,0 +1,22 @@
+<general-page-title heading="QuestionMaster.Title" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+<div class="form-row">
+    <div class="col-md-11"></div>
+    <button type="button" class=" btn btn-primary ml-5 addbtn" (click)="create()">
+        <label class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</label>
+    </button>
+</div>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/questionmasters" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="QuestionMaster.Question" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/questionmasters" orderBy="name" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="QuestionMaster.AnswerType" bind="answerType" serviceName="cpoeserviceodataurl"
+        controllerRoute="/questionmasters" orderBy="answertype" [isDefaultColumn]=true [visible]=true></gc-text-column>
+
+</gc-mat-table>

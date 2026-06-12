@@ -1,0 +1,308 @@
+<div class="modal-header">
+  <!-- <general-page-title heading="Facility.Title" [formGroup]="formGroup" [backButton]="true" (click)="onBackClick()">
+  </general-page-title> -->
+  <div class="modal-title">
+    <label>{{translationService.translate("Facility.Title")}}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="h-78">
+    <div class="row">
+      <div class="col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation facilities-detail-section" novalidate>
+          <mat-tab-group>
+            <mat-tab label="{{facilitylable}}">
+              <div class="row mx-auto mt-10">
+                <div class="col-md-9">
+                  <div class="form-row">
+                    <div class="col-md-12">
+                      <div class="form-row">
+                        <div class="col-md-6">
+                          <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['Code']" [fieldText]="'code'"
+                              [fieldValue]="item.code" (onTextValueChange)="onTextValueChange($event)"
+                              [lableinputmask]="'Facility.FacilityCode'" [maxLength]="50" [inputType]="'text'"
+                              name="Facility_FacilityCode'" [canDisable]="true">
+                            </gc-mat-textbox>
+                          </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                          <div class="position-relative form-group">
+
+                            <gc-mat-textbox [fControl]="formGroup.controls['LicenceNumber']"
+                              [fieldText]="'licenceNumber'" [fieldValue]="item.licenceNumber"
+                              (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.LicenceNumber'"
+                              name="Common_LicenceNumber" [maxLength]="25" [inputType]="'text'" [isRequired]="false"
+                              [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                            </gc-mat-textbox>
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-row">
+                        <div class="col-md-6">
+                          <div class="position-relative form-group">
+                            <ng-template #rt let-r="result" let-t="term">
+                              <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <div class="position-relative form-group facilitylable-box">
+                              <!--   <label for="facilityDisplayName" class="asterisk_input"
+                                translate>Facility.FacilityName</label> -->
+                              <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                                formControlName="Name" placeholder="{{
+                                translationService.translate('Facility.FacilityName')
+                              }}" [ngClass]="{'is-invalid': submitted && f.Name.errors }"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                type="text" class=" form-control" id="displayName" [ngbTypeahead]="search"
+                                [ngModel]="selectedLocationName" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                maxlength="80" (selectItem)="onFacilityNamechange($event)"
+                                (blur)="onLocationNameBlur($event)" />
+                              <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                <div *ngIf="f.Name.errors.required">
+                                  <label translate> Facility.FacilityNameReq </label>
+                                </div>
+                                <div *ngIf="f.Name.errors.mustMatch">
+                                  <label translate> Facility.ValidFacilityName </label>
+                                </div>
+                              </div>
+                              <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                          <div class="position-relative form-group">
+
+                            <gc-mat-textbox [fControl]="formGroup.controls['FacilityTaxNo']"
+                              [fieldText]="'facilityTaxNo'" [fieldValue]="item.facilityTaxNo"
+                              (onTextValueChange)="onTextValueChange($event)"
+                              [lableinputmask]="'Facility.FacilityTaxNo'" [maxLength]="50" [inputType]="'text'"
+                              name="Facility_FacilityTaxNo'" [isRequired]="false">
+                            </gc-mat-textbox>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                          <div class="position-relative form-group">
+                            <gc-mat-select #FacilityTypeList [selected]="item.facilityTypeId"
+                              [dataSource]="FacilityTypeData" [canDisable]="true" value="id" title="name"
+                              (selectionChange)="onfacilityTypeSelection($event)" cssClass="form-control"
+                              [fControl]="formGroup.controls['FacilityTypeId']" [showError]="submitted"
+                              [lableinputmask]="'Facility.FacilityType'" name="Facility_FacilityType"
+                              [isRequired]="true">
+                            </gc-mat-select>
+                          </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                          <div class="position-relative form-group">
+
+                            <gc-mat-textbox [fControl]="formGroup.controls['FacilityShortName']"
+                              [fieldText]="'facilityShortName'" [fieldValue]="item.facilityShortName"
+                              (onTextValueChange)="onTextValueChange($event)"
+                              [lableinputmask]="'Facility.FacilityShortName'" [maxLength]="25" [inputType]="'text'"
+                              name="Facility_FacilityShortName'" [patternValidationMsg]="'Common.OnlyAlpha'"
+                              [isRequired]="false">
+                            </gc-mat-textbox>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="form-row">
+                        <div class="col-md-12">
+                          <gc-general-vendor-contact-detail *ngIf="item && item.facilityAddress"
+                            [item]="item.facilityAddress" [isPostBox]="false"
+                            [ContactDetailformGroup]="facilityAddressformGroup" [submitted]="submitted">
+                          </gc-general-vendor-contact-detail>
+                        </div>
+                      </div>
+                      <div class="form-row">
+                        <div class="col-md-6">
+                          <gc-mat-textbox [fControl]="formGroup.controls['Website']" [fieldText]="'website'"
+                            [fieldValue]="item.website" (onTextValueChange)="onTextValueChange($event)"
+                            [patternValidationMsg]="'Common.CorrectWebsite'" [lableinputmask]="'Common.Website'"
+                            name="Common_Website" [maxLength]="25" [inputType]="'email'" [isRequired]="false">
+                          </gc-mat-textbox>
+                        </div>
+
+                        <div class="col-md-6">
+                          <gc-mat-select #BaseCurrencyList [selected]="item.basecurrencyid" value="id" title="name"
+                            (selectionChange)="onbaseCurrencyIdSelection($event)" cssClass="form-control"
+                            [lableinputmask]="'Facility.BaseCurrency'" name="Facility_BaseCurrency"
+                            [fControl]="formGroup.controls['BaseCurrencyId']" [showError]="submitted"
+                            [isRequired]="true">
+                          </gc-mat-select>
+                        </div>
+
+                      </div>
+                      <div class="form-row">
+                        <div class="col-md-6">
+                          <label for="letterheadImage" translate>Facility.letterheadImage</label>
+                          <div *ngIf="item.base64LetterHead" class="overlay iteam-pay">
+                            <a class="float-right mr-4" (click)="deleteHeaderimage(headerimg)"><i
+                                class="fa fa-close light-red"></i>
+                            </a><br />
+                            <img [src]="item.base64LetterHead" class="iteam-pay-1" />
+                          </div>
+                          <form id="fileupload" action="#" method="POST" enctype="multipart/form-data">
+                            <div class="row files" id="files1">
+                              <span class="btn btn-default btn-file">
+                                <input class="input-file-h" #headerimg (change)="Headerpicked($event)" type="file"
+                                  #imagefile />{{item.headerName}}
+                              </span>
+                            </div>
+                          </form>
+                        </div>
+                        <div class="col-md-6">
+                          <label translate>Facility.FooterImage</label>
+                          <div *ngIf="item.base64FooterHead" class="overlay iteam-pay">
+                            <a class="float-right mr-4" (click)="deleteFooterimage(footerimg)"><i
+                                class="fa fa-close light-red"></i>
+                            </a><br />
+                            <img [src]="item.base64FooterHead" class="iteam-pay-1" />
+                          </div>
+                          <form id="fileupload" action="#" method="POST" enctype="multipart/form-data">
+                            <div class="row files" id="files1">
+                              <span class="btn btn-default btn-file">
+                                <input class="input-file-h" #footerimg (change)="Footerpicked($event)" type="file"
+                                  #imagefile />{{item.footerName}}
+                              </span>
+                            </div>
+                          </form>
+                        </div>
+
+                      </div>
+
+
+
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-3 col-xl-3">
+                  <div class="mt-54">
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                      (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                    </gc-status>
+                    <div class="form-group">
+
+                      <div *ngIf="item.base64LogoString" class="overlay iteam-pay">
+                        <a class="float-right mr-4" (click)="deleteimage(photovariable)"><i
+                            class="fa fa-close light-red"></i>
+                        </a><br />
+                        <img [src]="item.base64LogoString" class="iteam-pay-1" />
+
+                      </div>
+
+                      <!-- <input id="aa" class="input-file-h" #photovariable (change)="picked($event)" type="file"
+                        #imagefile />
+                      <label id="fileLabel">No Choose file</label> -->
+                      <form id="fileupload" action="#" method="POST" enctype="multipart/form-data">
+
+                        <div class="row files" id="files1">
+                          <span class="btn btn-default btn-file">
+
+                            <input class="input-file-h" #photovariable (change)="picked($event)" type="file"
+                              #imagefile />{{item.logoName}}
+                          </span>
+
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{contactlable}}">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-facility-contact-person-details *ngIf="item && item.facilityContactPersonDetail"
+                    [item]="item.facilityContactPersonDetail"
+                    [facilityContactDetailformGroup]="facilityContactDetailformGroup" [submitted]="submitted">
+                  </cmn-facility-contact-person-details>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{specialitylable}}">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <div class="form-row ">
+                    <div class="col-md-12 col-sm-12 col-xl-4 ml-32">
+                      <div class="position-relative form-group ">
+                        <!-- <label for="Specialty" translate>Facility.Specialty</label>
+                        <ng-multiselect-dropdown [ngModelOptions]="{standalone: true}" name="name" id="id"
+                          [data]="specilitesTypeData" [settings]="dropdownSettings" [(ngModel)]="item.specilitesTypeId"name="item_specilitesTypeId">
+                        </ng-multiselect-dropdown> -->
+                        <gc-mat-select-multiple [selected]="item.specilitesTypeId" [dataSource]="specilitesTypeData"
+                          [canDisable]="false" value="id" title="displayName" [lableinputmask]="'Facility.Specialty'"
+                          name="Facility_Specialty" [fControl]="formGroup.controls['specilitesTypeId']"
+                          (selectionChange)="SelectedspecilitesTypeId($event)" [isRequired]="false">
+                        </gc-mat-select-multiple>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{weeklyofflable}}">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                      <div class="position-relative form-group weeklyoff-section">
+                        <mat-selection-list formControlName="WeekDaysList"
+                          [ngClass]="{'is-invalid': submitted && f.WeekDaysList.errors}" #days
+                          [(ngModel)]="item.weeklyOffDay" (selectionChange)="onSelection($event, days.selectedOptions)"
+                          name="item.weeklyOffDay">
+                          <mat-list-option *ngFor="let day of weeklyOffDay" id="weekdays" [value]="day">
+                            {{ day }}
+                          </mat-list-option>
+                        </mat-selection-list>
+                        <mat-error *ngIf="f.WeekDaysList.hasError('required')">
+                          <label translate>ServiceInformation.WeekDaysListReq</label>
+                        </mat-error>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{affiliationslable}}">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <cmn-facility-affiliation-org-details *ngIf="item && item.facilityAffiliationOrgDetail"
+                    [item]="item.facilityAffiliationOrgDetail" [facilityAffilitionformGroup]="
+                          facilityAffilitionformGroup
+                        " [submitted]="submitted">
+                  </cmn-facility-affiliation-org-details>
+                </div>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+
+        </form>
+      </div>
+
+    </div>
+  </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button id="btnSaveId" [disabled]="submitted" class="btn btn-add professional-btn mr-2" type="submit"
+        (click)="save()">
+        <label translate> Common.Save</label>
+      </button>
+      <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

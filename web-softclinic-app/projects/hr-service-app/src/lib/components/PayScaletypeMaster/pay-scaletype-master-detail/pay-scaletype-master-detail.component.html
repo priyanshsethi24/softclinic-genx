@@ -1,0 +1,167 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("PayScaletypeMaster.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0 mt-10">
+    <form [formGroup]="formGroup" class="needs-validation">
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <!-- <gc-mat-textbox [fControl]="formGroup.controls['PayScaletypeCode']" [fieldText]="'payScaletypeCode'"
+                        [fieldValue]="item?.payScaletypeCode" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Code'" (keypress)="validateKeyPress($event)"
+                        (input)="validateInput($event)" [maxLength]="15" [inputType]="'text'" name="Common_Code'"
+                        [isRequired]="true">
+                    </gc-mat-textbox> -->
+
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                        serviceName="hrserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                        controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'" name="Common_Code">
+                    </gc-maskinput>
+
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['PayScaletype']" [fieldText]="'payScaletype'"
+                        [fieldValue]="item?.payScaletype" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Name'" [maxLength]="50" [inputType]="'text'" name="Common_Name'"
+                        [isRequired]="true">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-status name="status" *ngIf="item?.status" [selected]="item?.status" [formGroup]="formGroup"
+                    (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status>
+            </div>
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="item?.taxableType" value="id" title="displayName" name="taxableType"
+                        cssClass="form-control" (selectionChange)="onSelectionChange($event,'TaxableType')"
+                        [fControl]="formGroup.controls['TaxableType']"
+                        [lableinputmask]="'PayScaletypeMaster.TaxableType'" [dataSource]="taxableTypeOptions"
+                        [isRequired]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="item?.payType" value="id" title="displayName" name="payType"
+                        cssClass="form-control" (selectionChange)="onSelectionChange($event,'PayType')"
+                        [fControl]="formGroup.controls['PayType']" [lableinputmask]="'PayScaletypeMaster.Type'"
+                        [dataSource]="payTypeOptions" [isRequired]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="item?.payPeriod" value="id" title="displayName" name="payPeriod"
+                        cssClass="form-control" (selectionChange)="onSelectionChange($event,'PayPeriod')"
+                        [fControl]="formGroup.controls['PayPeriod']" [lableinputmask]="'PayScaletypeMaster.Period'"
+                        [dataSource]="payPeriodOptions" [isRequired]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-md-8 col-sm-12 col-xl-8">
+                <gc-mat-textarea [fControl]="formGroup.controls['Formula']" [fieldText]="'formula'"
+                    [fieldValue]="item?.formula" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PayScaletypeMaster.Formula'" name="Formula" [isRequired]="false">
+                </gc-mat-textarea>
+            </div>
+            <div class="col-md-2 col-sm-12 col-xl-2">
+                <button class="btn btn-sm btn-primary mt-4" type="button"
+                    style="width: 30px; height: 30px; padding: 2px;" (click)="openFormulaDialog()">
+                    <mat-icon style="font-size: 16px;">edit</mat-icon>
+                </button>
+                &nbsp;
+                <button class="btn btn-sm btn-primary mt-4" type="button"
+                    style="width: 30px; height: 30px; padding: 2px;" (click)="ClearFormula()">
+                    <mat-icon style="font-size: 16px;">delete</mat-icon>
+                </button>
+
+            </div>
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['Description']" [fieldText]="'description'"
+                        [fieldValue]="item?.description" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Description'" name="description" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #formulamodelcnt let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">Formula Configuration Tool</label>
+
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <div class="form-row mt-3">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative">
+                    <gc-mat-select [selected]="item?.formulafor" value="id" title="displayName" name="payScaletype"
+                        (selectionChange)="onPayScaleTypeChange($event)" [fControl]="formGroup.controls['FormulaFor']"
+                        [lableinputmask]="'PayScaletypeMaster.FormulaFor'" [dataSource]="payScaleTypeData"
+                        [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <br />
+            <div class="col-md-12 col-sm-12 col-xl-12" style="margin-bottom: 12px;">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['FormulaForData']" [fieldText]="'formulafordata'"
+                        [fieldValue]="item.formulafordata" (onTextValueChange)="onFormulaForDataChange($event)"
+                        [lableinputmask]="'PayScaletypeMaster.Formula'" name="formulafordata" [isRequired]="false"
+                        (keydown)="onKeyPressValidate($event)" (paste)="onPasteValidate($event)">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="ConfirmFormulaData()">
+                    <label> Confirm </label>
+                </button>
+                <button class="btn btn-secondary professional-btn mr-2" type="submit"
+                    (click)="confirmAndClearFormulaData()">
+                    <label> Clear </label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,45 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="admissiondischargespinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+
+<div>
+    <general-page-title class="mobile-title-head" heading="serviceGroupTitle" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+    </general-page-title>
+</div>
+
+<gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+
+    <gc-text-column [visible]="serviceGroupName !== 'DISCHARGE' && serviceGroupName !== 'TotalDischarge'"
+        column-title="AdmissionandDischarge.AdmissionDate" bind="admissionDate">
+    </gc-text-column>
+
+    <gc-text-column [visible]="serviceGroupName !== 'ADMISSION' && serviceGroupName !== 'TotalAdmitted'"
+        column-title="AdmissionandDischarge.DischargeDate" bind="dischargeDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentList.patientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentMetaData.DoctorName" bind="doctorName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.WardName" bind="wardName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.BedClassName" bind="bedClassName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.RoomName" bind="roomName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.BedName" bind="bedName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.AdmissionStatus" bind="admissionStatus">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdmissionandDischarge.AdmittingConsultantName" bind="admittingConsultantName">
+    </gc-text-column>
+
+</gc-mat-table>

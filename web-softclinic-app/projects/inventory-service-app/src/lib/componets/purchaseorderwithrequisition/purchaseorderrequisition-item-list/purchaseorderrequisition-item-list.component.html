@@ -1,0 +1,160 @@
+<div class="row mt-2 float-right mr-4">
+    <button class="btn btn-add professional-btn" type="submit" (click)="loadRequisition()"
+        [disabled]="disableLoadRequisitionButton">
+        <label translate>PurchaseOrder.LoadRequest</label>
+    </button>
+</div>
+
+<perfect-scrollbar class="h-100">
+
+    <gc-mat-inline-editable-table class="billing-action-table" #listTable rowHeight="24px" footerRowHeight="26px"
+        headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+        [editButton]=true [showFooterRow]="true" headerFontSize="10px" [showActionColumn]=true [deleteButton]="true"
+        (onRowEditClick)="onRowEditClick($event)" (onRowEditBind)="onRowEditBind($event)" tableMaxHeight>
+
+        <gc-mat-inline-editable-table-text-column column-title="Item.ItemName" bind="itemName" columnWidth="200px"
+            [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="DrugGeneric.UOM" bind="uomName" columnWidth="100px"
+            [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="PORequisition.ApprovedQty" bind="approvedQty"
+            columnWidth="100px" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="PurchaseOrder.POQuantity" bind="receivedQty"
+            columnWidth="100px">
+            <ng-template let-row="row" let-editMode="editMode">
+                <mat-form-field appearance="outline">
+                    <input type="number" matInput name="row_quantity" [ngModel]="row.receivedQty" [disabled]="!editMode"
+                        (change)="onTextValueChange('receivedQty', $event, row)" #qtyCtrl="ngModel">
+                </mat-form-field>
+            </ng-template>
+
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="GoodsReceipt.PurchaseRate" bind="purchaseRate"
+            columnWidth="100px">
+            <ng-template let-row="row" let-editMode="editMode">
+
+                <mat-form-field appearance="outline">
+                    <input type="number" matInput name="row_quantity" [ngModel]="row.purchaseRate"
+                        (change)="onRateValueChange($event, row)" [disabled]="!editMode">
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="GoodsReceipt.BasicAmount" bind="purchaseAmount"
+            columnWidth="100px" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="GoodsReceipt.DiscountPer" bind="discountPer"
+            columnWidth="100px">
+            <ng-template let-row="row" let-editMode="editMode">
+
+                <mat-form-field appearance="outline">
+                    <input type="number" matInput name="row_quantity" maxlength="5" [ngModel]="row.discountPer"
+                        (change)="onTextValueChange('discountPer', $event, row)"
+                        [disabled]="!editMode || row.purchaseRate == 0 || row.purchaseRate == '0.000'">
+                </mat-form-field>
+
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="GoodsReceipt.DiscountAmt" bind="discountAmount"
+            columnWidth="100px">
+            <ng-template let-row="row" let-editMode="editMode">
+
+                <mat-form-field appearance="outline">
+                    <input type="number" matInput name="row_quantity" maxlength="5" [ngModel]="row.discountAmount"
+                        (change)="onTextValueChange('discountAmount', $event, row)"
+                        [disabled]="!editMode || row.purchaseRate == 0 || row.purchaseRate == '0.000'">
+                </mat-form-field>
+
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="GoodsReceipt.DiscountPerTwo" bind="discountPerTwo"
+            columnWidth="100px">
+            <ng-template let-row="row" let-editMode="editMode">
+
+                <mat-form-field appearance="outline">
+                    <input type="number" matInput name="row_quantity" maxlength="5" [ngModel]="row.discountPerTwo"
+                        (change)="onTextValueChange('discountPerTwo', $event, row)"
+                        [disabled]="!editMode || row.purchaseRate == 0 || row.purchaseRate == '0.000'">
+                </mat-form-field>
+
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="GoodsReceipt.DiscountAmtTwo" bind="discountAmountTwo"
+            columnWidth="130px">
+            <ng-template let-row="row" let-editMode="editMode">
+
+                <mat-form-field appearance="outline">
+                    <input type="number" matInput name="row_quantity" maxlength="5" [ngModel]="row.discountAmountTwo"
+                        (change)="onTextValueChange('discountAmountTwo', $event, row)"
+                        [disabled]="!editMode || row.purchaseRate == 0 || row.purchaseRate == '0.000'">
+                </mat-form-field>
+
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="GoodsReceipt.TaxableAmt" bind="taxableValue"
+            [isEditable]=false columnWidth="150px">
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="GoodsReceipt.TaxStructure" bind="taxStructureName"
+            [isEditable]=false columnWidth="150px">
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="GoodsReceipt.TaxAmount" bind="taxAmtValue"
+            [isEditable]=false columnWidth="150px">
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-text-column column-title="GoodsReceipt.GrandTotal" bind="grandTotal"
+            [isEditable]=false columnWidth="150px">
+        </gc-mat-inline-editable-table-text-column>
+
+    </gc-mat-inline-editable-table>
+
+    <!-- <div>Total Items : <span><b>{{itotalitems}}</b></span></div>
+    <div>Total Amount : <span><b>{{itotalAmount | number : '1.2-2'}}</b></span></div>
+    <div>Discount Amount : <span><b>{{idiscountAmount | number : '1.2-2'}}</b></span></div>
+    <div>Total Tax : <span><b>{{itotalTax | number : '1.2-2'}}</b></span></div>
+    <div>Grand Total : <span><b>{{igrandTotal | number : '1.2-2'}}</b></span></div> -->
+
+</perfect-scrollbar>
+
+<ng-template #modalContent let-close="close">
+    <invt-purchase-items-add [editItem]="edititem" [itemcheck]="itemcheck" [itemFreeOnList]="itemFreeOnList"
+        (closeModal)="OnModalContentClose($event)">
+    </invt-purchase-items-add>
+</ng-template>
+
+<ng-template class="modal-content" #loadmodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>PurchaseOrder.LoadRequest</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <invt-purchase-order-load-requisition [item]="itemcheck" [itemDetail]="item"
+                (closeModal)="OnloadModalClose($event)"></invt-purchase-order-load-requisition>
+            <!-- <invt-purchase-order-load-requisition [item]="itemInvoice" (closeModal)="OnloadModalClose($event)"
+                [DoctorItems]="DoctorItems" [serviceTax]="serviceTax" [InvoiceServiceItemData]="invoiceServiceItemData"
+                [ServiceGroupItems]="ServiceGroupItems" [opdBedClassId]="opdBedClassId"></invt-purchase-order-load-requisition> -->
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+
+<ng-template #modalContents let-close="close">
+    <invt-goods-item-tax [item]="itemStock" [backdata]="itemcheck" (onGetdata)="getItemNew($event)"
+        (closeModal)="OnModalContentCloses($event)">
+    </invt-goods-item-tax>
+</ng-template>

@@ -1,0 +1,69 @@
+<div>
+    <general-page-title heading="StockTransfer.StockTransfer" [createButton]="false" (onCreateClick)="create()">
+    </general-page-title>
+
+    <div class="form-row" *ngIf="showFilter">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <gc-mask-date-input id="fromdate" [inputvalue]="fromdate" #dateControlstartDate
+                [fControl]="formGroup.controls['fromdate']" (onDateValueChange)="onDateChange($event , 'FromDate')"
+                [lableinputmask]="'ResourceCalendar.fromDate'" name="patientList_fromdate" [isRequired]="false">
+            </gc-mask-date-input>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <gc-mask-date-input id="todate" [inputvalue]="todate" #dateControlendDate
+                [fControl]="formGroup.controls['todate']" (onDateValueChange)="onDateChange($event , 'ToDate')"
+                [lableinputmask]="'ResourceCalendar.toDate'" name="patientList_todate" [isRequired]="false">
+            </gc-mask-date-input>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #storelist [dataSource]="storeData" [selected]="storeId" value="id" title="name"
+                    id="storeId" cssClass="form-control" [lableinputmask]="'GstReports.Store'" [isRequired]="true"
+                    [fControl]="formGroup.controls['storeId']" (selectionChange)="onStoreChange($event)">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select [dataSource]="documentStatusData" [selected]="documentStatus" #documentstatus value="id"
+                    title="name" id="documentStatus" cssClass="form-control"
+                    [lableinputmask]="'OpeningStock.DocumentStatus'" [isRequired]="true"
+                    [fControl]="formGroup.controls['documentStatus']"
+                    (selectionChange)="onDocumentStatusChange($event)">
+                </gc-mat-select>
+            </div>
+        </div>
+        <button type="button" class="btn btn-add professional-btn mt-2 ml-2" (click)="search()">
+            <label translate> Common.Search</label>
+        </button>
+    </div>
+
+    <div class="d-flex justify-content-end align-items-center mb-3">
+        <button type="button" class="btn btn-add professional-btn" (click)="create()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+        <fa-icon [icon]="faFilter" class="ml-2 fa-icon" style="color: #2e5984;" matTooltip="Filters"
+            (click)="onFilterSelect()"></fa-icon>
+    </div>
+
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+        <gc-text-column column-title="OpeningStock.DocumentNumber" bind="code" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentDate" bind="documentDateShow" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.SourceStore" bind="sourceStoreName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.DestinationStore" bind="destinationStoreName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatusName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.StockTransferBy" bind="transferredByName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>

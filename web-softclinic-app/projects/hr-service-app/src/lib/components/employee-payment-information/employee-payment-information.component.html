@@ -1,0 +1,83 @@
+<form class="needs-validation" [formGroup]="formGroup">
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['account_holder_name']"
+                    [fieldText]="'account_holder_name'" [fieldValue]="item.account_holder_name"
+                    [lableinputmask]="'BankDetails.AccountHolderName'" name="BankDetails_account_holder_name"
+                    [isRequired]="false" (onTextValueChange)="onTextValueChange($event)" [autocomplete]="'off'">
+                </gc-mat-textbox>
+            </div>
+
+
+
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item?.bankId" value="id" title="name" name="bankId" cssClass="form-control"
+                    (selectionChange)="onBankChnageChange($event)" [fControl]="formGroup.controls['bankId']"
+                    [lableinputmask]="'BankDetails.BankName'" [dataSource]="bankData" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="form-row">
+
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['accountNo']" [fieldText]="'accountNo'"
+                    [fieldValue]="item.accountNo" (onTextValueChange)="onTextValueChange($event)"
+                    [inputType]="'password'" [lableinputmask]="'BankDetails.AccountNo'" name="BankDetails_AccountNo"
+                    [isRequired]="false" [autocomplete]="'off'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['conf_account_no']" [fieldText]="'conf_account_no'"
+                    [fieldValue]="item.conf_account_no" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'BankDetails.confirmAccountNo'" name="BankDetails_conf_account_no"
+                    [isRequired]="false" [autocomplete]="'off'">
+                </gc-mat-textbox>
+                <div *ngIf="submitted && formGroup.controls['conf_account_no'].errors"
+                    class="invalid-feedback showerror">
+                    <div *ngIf="formGroup.controls['conf_account_no'].errors.CustomError">
+                        <label translate>Account and confirm account do not match</label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['iFSCCode']" [fieldText]="'iFSCCode'"
+                    [fieldValue]="item.ifscCode" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'BankDetails.IFSCCode'" name="iFSCCode" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <mat-radio-group [(ngModel)]="item.account_type" name="account_type"
+                    (change)="onAccountTypeChange($event)">
+                    <mat-radio-button value="saving" [checked]="item.account_type == 'saving'">Saving</mat-radio-button>
+                    <mat-radio-button value="current"
+                        [checked]="item.account_type == 'current'">Current</mat-radio-button>
+                </mat-radio-group>
+
+            </div>
+        </div>
+
+    </div>
+
+</form>

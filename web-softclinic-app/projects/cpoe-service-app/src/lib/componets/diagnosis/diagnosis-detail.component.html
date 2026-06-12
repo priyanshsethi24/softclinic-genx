@@ -1,0 +1,260 @@
+<!-- <general-page-title heading="Diagnosis.Title" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title> -->
+<div class="row">
+    <input type="hidden" for="id" [(ngModel)]="item.id" name="item_id" />
+    <input type="hidden" for="parentId" [(ngModel)]="item.parentId" name="item_parentId" />
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="districtName" translate>Diagnosis.Terminology</label> -->
+
+                                <gc-mat-select autofocus #terminologylist cssClass="form-control" id="TerminologyId"
+                                    [fControl]="formGroup.controls['TerminologyId']" #terminologyId
+                                    [showError]="submitted" [selected]="item.terminologyId"
+                                    (selectionChange)="selectterminologyId($event)" value="id" title="name"
+                                    name="TerminologyId" [showSelectOption]=true
+                                    [lableinputmask]="'Diagnosis.Terminology'" name="Diagnosis_Terminology"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+
+                                <!-- <div *ngIf="submitted && formGroup.controls['TerminologyId'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['TerminologyId'].errors.required">
+                                        <label translate> Diagnosis.TerminologyReq </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('TerminologyId').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("TerminologyId").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="hierarchyLevel" class="asterisk_input"
+                                    translate>Diagnosis.HierarchyLevel</label>
+                                <input formControlName="HierarchyLevel" type="number" class="form-control"
+                                    id="hierarchyLevel" [ngClass]="{
+                'is-invalid': submitted && f.HierarchyLevel.errors
+              }" [(ngModel)]="item.hierarchyLevel"name="item_hierarchyLevel"
+                                    placeholder="{{translationService.translate('Diagnosis.HierarchyLevel')}}"
+                                    (input)="getprentdata(item.hierarchyLevel)" min="1" max="4" />
+                                <div *ngIf="submitted && f.HierarchyLevel.errors" class="invalid-feedback">
+                                    <div *ngIf="f.HierarchyLevel.errors.required">
+                                        <label translate> Diagnosis.HierarchyLevelReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('HierarchyLevel').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("HierarchyLevel").errors?.serverError)}}</label>
+                                </div> -->
+
+                                <gc-mat-textbox autofocus [fControl]="formGroup.controls['HierarchyLevel']"
+                                    [fieldText]="'hierarchyLevel'" [fieldValue]="item.hierarchyLevel"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Diagnosis.HierarchyLevel'" name="Diagnosis_HierarchyLevel"
+                                    [isRequired]="true" [inputType]="'number'"
+                                    [CustomErrorValidationMsg]="'Diagnosis.HierarchyLevel1to4'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="description" class="asterisk_input" translate>Diagnosis.Description</label>
+                                <input formControlName="Description" type="text" class="form-control" id="description"
+                                    [ngClass]="{
+                'is-invalid': submitted && f.Description.errors
+              }" [(ngModel)]="item.description"name="item_description"
+                                    placeholder="{{translationService.translate('Diagnosis.Description')}}" />
+                                <div *ngIf="submitted && f.Description.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Description.errors.required">
+                                        <label translate> Diagnosis.DescriptionReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Description').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Description").errors?.serverError)}}</label>
+                                </div> -->
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['Description']"
+                                    [fieldText]="'description'" [fieldValue]="item.description"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [CustomErrorValidationMsg]="'Diagnosis.descriptionValidation'"
+                                    [lableinputmask]="'Diagnosis.Description'" name="Diagnosis_Description"
+                                    [isRequired]="true">
+                                </gc-mat-textbox>
+                                <div *ngIf="formGroup.get('Description').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Description").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="alias" translate>Diagnosis.Alias</label>
+                                <input formControlName="Alias" type="text" class="form-control" id="alias" [ngClass]="{
+                    'is-invalid': submitted && f.Alias.errors
+                  }" [(ngModel)]="item.alias" placeholder="{{translationService.translate('Diagnosis.Alias')}}"name="item.alias" placeholder="{{translationService.translate('Diagnosis_Alias')}}" /> -->
+                                <!-- <div *ngIf="submitted && f.Alias.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Alias.errors.required">
+                                        <label translate> Diagnosis.AliasReq</label>
+                                    </div>
+                                </div> -->
+                                <!-- <div *ngIf="formGroup.get('Alias').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Alias").errors?.serverError)}}</label>
+                                </div> -->
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['Alias']" [fieldText]="'alias'"
+                                    [fieldValue]="item.alias" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Diagnosis.Alias'" name="Diagnosis_Alias" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="parent" [ngClass]="{'asterisk_input': !propertydisable}"
+                                    translate>Diagnosis.Parent</label> -->
+                                <gc-mat-select cssClass="form-control" id="parent" [canDisable]="propertydisable"
+                                    [fControl]="formGroup.controls['Parent']" #parent [showError]="submitted"
+                                    [selected]="item.parentId" (selectionChange)="selectdiagnosisData($event)"
+                                    [dataSource]="parentDiagnosisData" value="id" title="name" name="parent"
+                                    [showSelectOption]=true [lableinputmask]="'Diagnosis.Parent'"
+                                    name="Diagnosis_Parent" [isRequired]="!propertydisable">
+                                </gc-mat-select>
+
+                                <!-- <div *ngIf="submitted && f.Parent.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.Parent.errors.required">
+                                        <label translate>Diagnosis.ParentReq</label>
+                                    </div>
+                                </div> -->
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="question" class="asterisk_input" translate>Diagnosis.Property</label> -->
+
+                                <gc-mat-select [canDisable]="item.disable" #propertytypeDataList
+                                    [selected]="item.property" [fControl]="formGroup.controls['Property']"
+                                    [dataSource]="propertytypeData" [showError]="submitted" value="id" title="name"
+                                    (selectionChange)="propertytype($event)" cssClass="form-control"
+                                    [lableinputmask]="'Diagnosis.Property'" name="Diagnosis_Property"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+
+                                <!-- <div *ngIf="submitted && f.Property.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.Property.errors?.required">
+                                        <label translate>Diagnosis.PropertyReq</label>
+                                    </div>
+                                    <div *ngIf="f.Property.errors.mustMatch">
+                                        <label translate> Diagnosis.DuplicateChepter </label>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="status" translate>Common.Status</label> -->
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" formControlName="Sensitive" id="sensitive"
+                                        class="custom-control-input" (change)="onchargesensitiveChange(item)"
+                                        [checked]="item.sensitive" /><label for="sensitive"
+                                        class="custom-control-label form-check-label"
+                                        translate>Diagnosis.Sensitive</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="status" translate>Common.Status</label> -->
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" formControlName="Notifiable" id="notifiable"
+                                        class="custom-control-input" (change)="onchargenotifiableChange(item)"
+                                        [checked]="item.notifiable" /><label for="notifiable"
+                                        class="custom-control-label form-check-label"
+                                        translate>Diagnosis.Notifiable</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <!-- <label for="Remark" translate>Diagnosis.Remark</label>
+                                <textarea formControlName="Remark" type="text" class="form-control" id="Remark"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Remark.errors
+                  }" [(ngModel)]="item.remark"name="item_remark"
+                                    placeholder="{{translationService.translate('Diagnosis.Remark')}}"></textarea>
+                                <div *ngIf="submitted && f.Remark.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Remark.errors.required">
+                                        <label translate> Diagnosis.ParentReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Remark').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Remark").errors?.serverError)}}</label>
+                                </div> -->
+
+                                <gc-mat-textarea [fControl]="formGroup.controls['Remark']" [fieldText]="'remark'"
+                                    [fieldValue]="item.remark" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'Diagnosis.Remark'" name="Diagnosis_Remark" [maxLength]="1000"
+                                    [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row diagnosis-data-section">
+                        <div class="col-md-12">
+                            <cpoe-diagnosis-data #DiagnosisDataComponent [item]="item.diagnosisData"
+                                [inclusionsItem]="item.inclusionsItem" [exclusionsItem]="item.exclusionsItem">
+                            </cpoe-diagnosis-data>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

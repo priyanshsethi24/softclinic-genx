@@ -1,0 +1,343 @@
+<form [formGroup]="formGroup" class="needs-validation requisitions-detail-section" id="mainform">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <psa-patientinfo-search #patientInfoComponent class="patientInfo-search1" *ngIf="item" [item]="item"
+                    [IsVisibilitySelectPatient]="isVisibilitySelectPatient" [IsVisibilityCRVisit]="true"
+                    [HideVisibilityAddPatient]="false" [text]="text" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                    (CallBackGetCrNo)="CallBackGetCrNo($event)" (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                    [IsLoadAppointmentList]="false" [canDisable]="editInvoice" [IsVisibilityVisit]="false"
+                    (ClearData)="clearSelection($event, 'clearCard')" (keypress)="HideVisibilityAddPatient()"
+                    (CallBackGetPatientId)="CallBackGetPatientId($event)" (getPateintClick)="getPateintClick($event)"
+                    [canDisable]="isDisableDisabled" [patientType]="patientType" [consultingdoctorData]="doctorData"
+                    [admissionStatus]="admissionStatus">
+                </psa-patientinfo-search>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2 mt-2">
+            <div class="position-relative form-group">
+                <mat-radio-group #radioGroup="matRadioGroup" formControlName="patientType">
+                    <mat-radio-button value="IPD" (change)="radioChange('IPD')"
+                        [checked]="item.patientType && item.patientType == 'IPD'"
+                        [disabled]="ipIssueflag != undefined && ipIssueflag == false">
+                        <label for="billType" translate>Pharmacy.IPD</label>
+                    </mat-radio-button>
+                    &nbsp;
+                    <mat-radio-button value="OPD" [checked]="item.patientType && item.patientType == 'OPD'"
+                        (change)="radioChange('OPD')">
+                        <label for="Formattwo" translate>Pharmacy.OPD</label>
+                    </mat-radio-button>&nbsp;
+                    <mat-radio-button value="WalkIn" [checked]="item.patientType && item.patientType == 'WalkIn'"
+                        (change)="radioChange('WalkIn')">
+                        <label for="Formattwo" translate>Pharmacy.WalkIn</label>
+                    </mat-radio-button>&nbsp;
+                </mat-radio-group>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3 mt-1" *ngIf="showaddPatient">
+            <div class="position-relative">
+                <general-page-title class=" mobile-title-head" heading="SubMenu.LabRequisitions" [createButton]="false"
+                    [exportButton]="false" (onCreateClick)="create()">
+
+                </general-page-title>
+                <!--  <button type="button" class="btn btn-add professional-btn" (click)="create()">
+                    <label class="font-weight-bold" class="mt-0 margin-bottom"
+                        translate>Appointmentdetail.AddPatient</label>
+                </button> -->
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1 mt-2 " *ngIf="showAddressBtn">
+            <button class="btn btn-primary" type="submit" (click)="addressDetail(addresscontent)">
+                <label translate>SubMenu.Address</label>
+            </button>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3 mt-2">
+            <div class="wpaer-btn" style="float: right;">
+                <gc-button-dropdown mainBtnText="Common.Save" [optionBtn]="optionArray"
+                    className="btn btn-add professional-btn" (OutClickChange)="CallBackOptionBtnClick($event)"
+                    [disabled]="btnSaveDisable" [isToggleVisible]="!btnSaveDisable">
+                    <!--*ngIf="!btnSaveDisable"  hide when clicked -->
+                </gc-button-dropdown>
+                <button class="btn btn-add professional-btn mr-1 ml-1" (click)="onClearSelect()">
+                    <span translate> Common.Clear</span>
+                </button>
+
+                <button class="btn btn-add professional-btn mr-1 ml-1" (click)="onBackClick()">
+                    <span translate> Common.Close</span>
+                </button>
+                <!--  <gc-general-cancel-button [formGroup]="formGroup" [label]="'Close'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button> -->
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-maskinput [module]="'PHARMACYREQUISITION'" [code]="item.code" [formGroup]="formGroup"
+                    [submitted]="submitted" serviceName="pharmacyServiceUrl" [lableinputmask]="'Common.Code'"
+                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3 ">
+            <div class="position-relative form-group prtient-detail-referr">
+                <label class="asterisk_input" translate>Serviceslist.PrescribeDoctor</label>
+                <gc-general-ng-select [items]="PrescribeDoctorData" [isRequiredAddFuntion]="true"
+                    [selected]="item.referredBy" (addNewClick)="addCustomUser($event)" cssClass="form-control"
+                    (selectionChange)="oneferredBySelection($event)" [fControl]="formGroup.controls['referredBy']"
+                    name="Serviceslist_PrescribeDoctor">
+                </gc-general-ng-select>
+                <button id="btnopen" class="btn btn-primary hide" (click)="openLarge(content)"></button>
+                <ng-template #content let-c="close" let-d="dismiss">
+                    <div class="modal-header">
+                        <label class="modal-title" translate>PatientReffereal.ReferralDetail</label>
+                        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <perfect-scrollbar class="centre_padding">
+                            <cmn-referralss-detail [isVisibleTitle]="false" [referredname]="referredByName"
+                                (onSaveClick)="onSave($event)" (onCancelClick)="onCancel()">
+                            </cmn-referralss-detail>
+                        </perfect-scrollbar>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <label class="asterisk_input" translate>Pharmacy.BillType</label>
+            <div class="position-relative form-group">
+                <mat-radio-group #radioGroup="matRadioGroup" formControlName="billType" [(ngModel)]="billType"
+                    (change)="onBillTypeChange($event)" [disabled]="patientType == 'IPD'? true : true">
+                    <mat-radio-button value="Cash">
+                        <label for="billType" translate>BillingMain.Cash</label>
+                    </mat-radio-button>
+                    &nbsp;
+                    <mat-radio-button value="Credit">
+                        <label for="Formattwo" translate>Common.Credit</label>
+                    </mat-radio-button>&nbsp;
+                </mat-radio-group>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row" *ngIf="ipdFacilityShow">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item.ipdPos.facilityId" value="id" title="name"
+                    [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                    [dataSource]="hospitalData" cssClass="form-control"
+                    [fControl]="ipdPosFormGroup.controls['facilityId']" [isRequired]="true"
+                    [canDisable]="item.patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="wardId" [fControl]="ipdPosFormGroup.controls['wardId']"
+                    [selected]="item.ipdPos.wardId" value="id" title="name" name="wardId" [showSelectOption]=true
+                    [dataSource]="wardData" [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward"
+                    [isRequired]="true" [canDisable]="item.patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="roomId" [fControl]="ipdPosFormGroup.controls['roomId']"
+                    [selected]="item.ipdPos.roomId" value="id" title="name" name="roomId" [showSelectOption]=true
+                    [dataSource]="roomData" [lableinputmask]="'AdmissionList.Room'" name="AdmissionList_Room"
+                    [isRequired]="true" [canDisable]="item.patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="bedClassId" [selected]="item.ipdPos.bedClassId"
+                    [fControl]="ipdPosFormGroup.controls['bedClassId']" value="id" title="name" [showSelectOption]=true
+                    [dataSource]="bedClassData" [lableinputmask]="'SubMenu.BedClass'" name="AdmissionList_BedClass"
+                    [isRequired]="true" [canDisable]="item.patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item.ipdPos.bedId" [fControl]="ipdPosFormGroup.controls['bedId']" value="id"
+                    title="name" cssClass="form-control" [lableinputmask]="'AdmissionList.Bed'" [dataSource]="bedData"
+                    [isRequired]="true" [canDisable]="item.patientType == 'IPD'">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row" [ngClass]="showPatientDetails ? 'show-details':'hide-details'">
+        <div class="col-md-12 col-sm-12 col-xl-3 ">
+            <div class="position-relative form-group">
+                <div class="col-md-4 dep_prefix">
+                    <gc-mat-select id="patientprefixId" #PatientprefixIdDDL [canDisable]="disablefield"
+                        [selected]="patregiModel.patientprefixId" value="id" title="name" [dataSource]="PrefixTypeData"
+                        (selectionChange)="onPatientPrefixSelectedChange($event)" cssClass="form-control"
+                        [fControl]="patientFormGroup.controls['patientprefixId']" [showError]="submitted"
+                        [lableinputmask]="'SubMenu.PatientPrefix'" name="Serviceslist_PatientprefixId"
+                        [isRequired]="!isWalkinPatient">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-8 dep_firstname">
+                    <gc-mat-textbox id="firstName" [fControl]="patientFormGroup.controls['firstName']"
+                        [fieldText]="'firstName'" [fieldValue]="patregiModel.firstName" [canDisable]="disablefield"
+                        (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Requisitions.FirstName'"
+                        name="Serviceslist_FirstName" [maxLength]="50">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="middleName" [fControl]="patientFormGroup.controls['middleName']"
+                    [fieldText]="'middleName'" [fieldValue]="patregiModel.middleName"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Requisitions.MiddleName'"
+                    name="Serviceslist_MiddleName" [maxLength]="50" [canDisable]="disablefield" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="lastName" [fControl]="patientFormGroup.controls['lastName']"
+                    [fieldText]="'lastName'" [fieldValue]="patregiModel.lastName"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Requisitions.LastName'"
+                    name="Serviceslist_LastName" [maxLength]="50" [canDisable]="disablefield"
+                    [isRequired]="!isWalkinPatient">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-select id="gender" #GenderDDL [selected]="patregiModel.gender" value="id" title="name"
+                    (selectionChange)="onGenderSelectedChange($event)" cssClass="form-control" [dataSource]="GenderData"
+                    [fControl]="patientFormGroup.controls['gender']" [lableinputmask]="'Common.Gender'"
+                    name="Common_Gender" [isRequired]="!isWalkinPatient">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="year" #Year [fControl]="patientFormGroup.controls['year']" [maxLength]="3"
+                    [fieldText]="'ageyear'" [fieldValue]="patregiModel.age" (onTextValueChange)="setdob($event)"
+                    [showError]="submitted" [CustomErrorValidationMsg]="'Common.maxvalidation'" name="Serviceslist_Year"
+                    [lableinputmask]="'Serviceslist.Year'" [isRequired]="!isWalkinPatient" [canDisable]="disablefield">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="MobileNo" [fControl]="patientFormGroup.controls['mobileNo']"
+                    [fieldText]="'mobileNo'" (onTextValueChange)="onTextValueChange($event)"
+                    [fieldValue]="item.mobileNo" name="Serviceslist_MobileNo" [lableinputmask]="'Serviceslist.MobileNo'"
+                    [maxLength]="50" [isRequired]="!isWalkinPatient" [patternValidationMsg]="'Common.InvalidMobileNo'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row" [ngClass]="showPatientDetails ? 'show-details':'hide-details'">
+        <div class="col-md-12 col-sm-12 col-xl-3 ">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="Email" [fControl]="patientFormGroup.controls['emailId']" [fieldText]="'emailId'"
+                    (onTextValueChange)="onTextValueChange($event)" name="Serviceslist_Email"
+                    [fieldValue]="patientContactDetail.emailId" [lableinputmask]="'Serviceslist.Email'" [maxLength]="50"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-3 ">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="Address" [fControl]="patientFormGroup.controls['address']" [fieldText]="'address'"
+                    (onTextValueChange)="onTextValueChange($event)" name="Serviceslist_Address"
+                    [fieldValue]="patientContactDetail.address" [lableinputmask]="'Common.Address'" [maxLength]="500"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <!-- <div class="col-md-12 col-md-12 col-xl-3 mt-3">
+            <button class="btn btn-primary" type="submit" (click)="savePatientinfo($event)">
+                <label translate>Pharmacy.SavePatientInfo</label>
+            </button>
+        </div> -->
+    </div>
+    <div class="row">
+        <div class="col-md-12 patient-info">
+            <gc-patient-info [item]="item">
+            </gc-patient-info>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <pharmacy-search-item #inventoryList (changesInOrder)="changesInOrder($event)"
+                    (setItemPayment)="setCollectedPriceByServiceList($event)"
+                    (setItemPaymentValue)="setCollectedPrice()" [serviceTax]='serviceTax' [item]='item.inventoryItems'
+                    [taxid]='taxid' [dispensetype]='billType' [isLineWiseDiscount]="isLineWiseDiscount"
+                    [currentStore]="currentStore" [currentfacility]="currentfacility"
+                    (onAddButtonDisable)="onAddButtonDisable($event)" [posItem]="item" [disableField]="disableField">
+                </pharmacy-search-item>
+            </div>
+        </div>
+    </div>
+    <div class="form-row" id="patientOrder" *ngIf="patientType == 'OPD' || patientType == 'WalkIn'">
+        <div class="col-md-12" *ngIf="roundOff">
+            <gc-paymentwith-option #paymentComponent [item]="item" [formGroup]="formGroup"
+                (OnAddBank)="OnAddBankfun($event,bankcontent)" (paymentType)="paymentTypes($event)"
+                (onDiscountTypeChange)="discountTypeChange($event)" [addDisable]="addDisable"
+                (onDipositClose)="onDepositClose($event)" [roundOff]="roundOff"
+                (onDiscountValueChange)="headerDiscountValueChange($event)">
+            </gc-paymentwith-option>
+        </div>
+    </div>
+    <div class="form-row mb-20" *ngIf="patientType == 'OPD' || patientType == 'WalkIn'">
+        <div class="col-md-12 col-sm-12 col-xl-12 mt-10">
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <ng-template #addresscontent let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>PatientOrder.DeliveryAddress</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="position-unset">
+                    <psa-patient-address-list [item]="item" (CallBackOnSuccess)="handlePatientAddress($event)">
+
+                    </psa-patient-address-list>
+                    <!-- <gc-patien-list [HideVisibilityAddPatient]="HideVisibilityAddPatient" [item]="text"
+                        [patientItemType]="patientType" (onPatientSelect)="onPatientDetailSelect($event)"
+                        (onCancle)="onCancel()">
+                    </gc-patien-list> -->
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+    </div>
+</form>
+
+<ng-template #bankcontent let-c="close" id="mainform" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+        <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <acc-bank-detail [bankName]="bankName" (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+        </acc-bank-detail>
+    </div>
+</ng-template>
+
+<div class="hide">
+    <acc-invoice-print [jsonvalue]="jsonvalue" [consultant]="false" #printinvoiceorder></acc-invoice-print>
+</div>
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf" (onCloseClick)="onCloseprintpreviewClick($event)">
+    </gc-pdf-viewer>
+</div>

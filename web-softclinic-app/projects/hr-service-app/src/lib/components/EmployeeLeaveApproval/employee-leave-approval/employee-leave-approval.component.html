@@ -1,0 +1,41 @@
+<general-page-title class="mobile-title-head" heading="SubMenu.EmployeeLeaveApproval" [createButton]="false">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+
+    <gc-text-column column-title="EmployeeLeaveRequest.EmployeeLeaveRequestCode" bind="code" orderBy="code"
+        [isDefaultColumn]=true [visible]=true serviceName="hrserviceodataurl" controllerRoute="/employeeleaverequest"
+        isFilterAllowed="true" filterFieldName="code"></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.Employee" bind="employeeName" orderBy="employeeName"
+        [isDefaultColumn]=true [visible]=true serviceName="hrserviceodataurl" controllerRoute="/employeemasters"
+        filterFieldName="name" isFilterAllowed="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.LeaveStartDate" bind="leaveStartDate" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.LeaveEndDate" bind="leaveEndDate" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.LeaveType" bind="leaveType" orderBy="leaveType"
+        [isDefaultColumn]=true [visible]=true serviceName="hrserviceodataurl" controllerRoute="/leavetypemaster"
+        filterFieldName="leavetype" isFilterAllowed="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.LeaveReason" bind="leaveReason" orderBy="leaveReason"
+        [isDefaultColumn]=true [visible]=true serviceName="hrserviceodataurl" controllerRoute="/leavereasonmaster"
+        filterFieldName="leaveReason" isFilterAllowed="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.TotalDays" bind="totalDays" orderBy="totalDays"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.LeaveStatus" bind="leaveStatus" orderBy="leaveStatus"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveRequest.Remarks" bind="remarks" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+</gc-mat-table>

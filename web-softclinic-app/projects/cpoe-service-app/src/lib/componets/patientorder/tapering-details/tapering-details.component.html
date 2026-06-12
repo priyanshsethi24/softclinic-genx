@@ -1,0 +1,399 @@
+<div class="row">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="col-md-6">
+            <div class="main-card mb-3 border-top-1">
+                <div class="card-body">
+                    <div class="form-row mb-3">
+                        <label for="displaylable" class="lable-patienteligi">{{mediItem.displayMedication}}</label>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-1">
+                            <div class="position-relative form-group">
+                                <label for="dose" translate>TaperingDetails.Dose</label>
+                                <input formControlName="Dose" type="text" class="form-control" id="dose" [ngClass]="{
+                    'is-invalid': submitted && f.Dose.errors
+                  }" [(ngModel)]="item.dose" placeholder="{{translationService.translate('TaperingDetails.Dose')}}"
+                                    name="item.dose"
+                                    placeholder="{{translationService.translate('TaperingDetails_Dose')}}" required />
+                                <div *ngIf="submitted && f.Dose.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Dose.errors.required">
+                                        <label translate> TaperingDetails.DoseReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Dose').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Dose").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="position-relative form-group">
+                                <label for="doseuom" class="asterisk_input" translate>TaperingDetails.Unit</label>
+
+
+
+                                <gc-mat-select cssClass="form-control" id="doseuom"
+                                    [fControl]="formGroup.controls['Unit']" #doseuom [showError]="submitted"
+                                    [selected]="item.doseuom" (selectionChange)="selectdoseuom($event)"
+                                    [dataSource]="doseuomData" value="id" title="name" name="doseuom"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && f.Unit.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Unit.errors.required">
+                                        <label translate> TaperingDetails.UnitReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Unit').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Unit").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="position-relative form-group">
+                                <label for="routeofadministration" class="asterisk_input"
+                                    translate>TaperingDetails.RouteOfAdministration</label>
+
+
+                                <gc-mat-select cssClass="form-control" id="routeofadministration"
+                                    [fControl]="formGroup.controls['RouteOfAdministration']" #routeofadministration
+                                    [showError]="submitted" [selected]="item.routeofadministration"
+                                    (selectionChange)="selectrouteofadministration($event)"
+                                    [dataSource]="routeofadministrationData" value="id" title="displayName"
+                                    name="routeofadministration" [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <!-- <select id="routeofadministration" formControlName="RouteOfAdministration"
+                                    class="form-control" [(ngModel)]="item.routeofadministration" [ngClass]="name="item_routeofadministration" [ngClass]="{
+                                        'is-invalid': submitted && f.RouteOfAdministration.errors
+                                      }" required>
+                                    <option *ngFor="let data of routeofadministrationData" [ngValue]="data.id">
+                                        {{ data.displayName }}</option>
+                                    >
+                                </select> -->
+                                <div *ngIf="submitted && f.RouteOfAdministration.errors" class="invalid-feedback">
+                                    <div *ngIf="f.RouteOfAdministration.errors.required">
+                                        <label translate> TaperingDetails.RouteOfAdministrationReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('RouteOfAdministration').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("RouteOfAdministration").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="position-relative form-group">
+                                <label for="frequency" class="asterisk_input"
+                                    translate>TaperingDetails.Frequency</label>
+
+
+
+                                <gc-mat-select cssClass="form-control" id="frequency"
+                                    [fControl]="formGroup.controls['Frequency']" #frequency [showError]="submitted"
+                                    [selected]="item.frequency" (selectionChange)="selectfrequency($event)"
+                                    [dataSource]="frequencyData" value="id" title="name" name="frequency"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && f.Frequency.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Frequency.errors.required">
+                                        <label translate> TaperingDetails.FrequencyReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Frequency').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Frequency").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label class="asterisk_input" for="startdateandtime"
+                                    translate>TaperingDetails.StartDateTime</label>
+                                <div class="col-md-12">
+                                    <div class="form-row">
+                                        <div class="col-md-8">
+                                            <input formControlName="StartDateTime" type="date" [ngClass]="{
+                                    'is-invalid': submitted && f.StartDateTime.errors
+                                  }" class="form-control" id="startdateandtime"
+                                                [ngModel]="item.startdateandtime | date: 'yyyy-MM-dd'"
+                                                [(ngModel)]="item.startdateandtime" name="item_startdateandtime" />
+
+
+
+
+                                            <div *ngIf="submitted && f.StartDateTime.errors" class="invalid-feedback">
+                                                <div *ngIf="f.StartDateTime.errors.required">
+                                                    <label translate> TaperingDetails.StartDateTimeReq</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <!-- <input type="time" class="form-control" id="startTime"
+                                                [(ngModel)]="item.startTime" formControlName="StartTime"name="item_startTime" formControlName="StartTime"
+                                                [ngClass]="{'is-invalid': submitted && f.OrderTime.errors}" /> -->
+                                            <gc-mat-time [fControl]="formGroup.controls['StartTime']"
+                                                [fieldText]="'startTime'" [fieldValue]="item.startTime"
+                                                (onTimeValueChange)="onTimeValueChange($event)"
+                                                [lableinputmask]="'PatientAllergyMaster.modifiedTime'"
+                                                name="PatientAllergyMaster_modifiedTime">
+                                            </gc-mat-time>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('StartDateTime').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{
+                                        translationService.translate(formGroup.get("StartDateTime").errors?.serverError)
+                                        }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-6">
+            <div class="main-card mb-3 border-top-1">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-2">
+                            <div class="position-relative form-group">
+
+
+
+                                <gc-mat-select cssClass="form-control" id="taper"
+                                    [fControl]="formGroup.controls['Taper']" #taper [showError]="submitted"
+                                    [selected]="item.taper" (selectionChange)="selecttaper($event)"
+                                    [dataSource]="taperData" value="id" title="name" name="taper"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && f.Taper.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Taper.errors.required">
+                                        <label translate> TaperingDetails.TaperReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Taper').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Taper").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-1 pt-10">
+                            <div class="position-relative form-group">
+                                <label>by</label>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="position-relative form-group">
+                                <input formControlName="DoseDays" type="text" class="form-control" id="doseDays"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.DoseDays.errors
+                  }" [(ngModel)]="item.doseDays" name="item_doseDays"
+                                    placeholder="{{translationService.translate('TaperingDetails.DoseDays')}}"
+                                    required />
+                                <div *ngIf="submitted && f.DoseDays.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DoseDays.errors.required">
+                                        <label translate> TaperingDetails.DoseDaysReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('DoseDays').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DoseDays").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="doseuomDays"
+                                    [fControl]="formGroup.controls['DoseuomDays']" #doseuomDays [showError]="submitted"
+                                    [selected]="item.doseuomDays" (selectionChange)="selectdoseuomDays($event)"
+                                    [dataSource]="doseuomDaysData" value="id" title="name" name="doseuomDays"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && f.DoseuomDays.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DoseuomDays.errors.required">
+                                        <label translate> TaperingDetails.DoseuomDaysReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('DoseuomDays').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DoseuomDays").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-1 pt-10">
+                            <div class="position-relative form-group">
+                                <label>every</label>
+                            </div>
+                        </div>
+                        <div class="col-md-1">
+                            <div class="position-relative form-group">
+                                <input formControlName="Duration" type="number" class="form-control" id="duration"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Duration.errors
+                  }" [(ngModel)]="item.duration" name="item_duration"
+                                    placeholder="{{translationService.translate('TaperingDetails.Duration')}}"
+                                    required />
+                                <div *ngIf="submitted && f.Duration.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Duration.errors.required">
+                                        <label translate> TaperingDetails.DurationReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Duration').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Duration").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="position-relative form-group">
+
+
+
+                                <gc-mat-select cssClass="form-control" id="durationuom"
+                                    [fControl]="formGroup.controls['Durationuom']" #durationuom [showError]="submitted"
+                                    [selected]="item.durationuom" (selectionChange)="selectdurationuom($event)"
+                                    [dataSource]="durationuomData" value="id" title="name" name="durationuom"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && f.Durationuom.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Durationuom.errors.required">
+                                        <label translate> TaperingDetails.DurationuomReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Durationuom').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Durationuom").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-5">
+                            <div class="form-row">
+                                <div class="main-card mb-3 border-top-1">
+                                    <div class="card-body">
+                                        <div class="form-row">
+                                            <div class="col-md-5 pt-10">
+                                                <label>Final Dose :</label>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <input formControlName="Finaldose" type="text" class="form-control"
+                                                        id="finaldose" [ngClass]="{
+                                    'is-invalid': submitted && f.Finaldose.errors
+                                  }" [(ngModel)]="item.finaldose" name="item_finaldose"
+                                                        placeholder="{{translationService.translate('TaperingDetails.Finaldose')}}"
+                                                        required />
+                                                    <div *ngIf="submitted && f.Finaldose.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="f.Finaldose.errors.required">
+                                                            <label translate> TaperingDetails.FinaldoseReq</label>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="formGroup.get('Finaldose').errors?.serverError"
+                                                        class="invalid-feedback">
+                                                        <label>{{translationService.translate(formGroup.get("Finaldose").errors?.serverError)}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="position-relative form-group">
+
+
+
+                                                    <gc-mat-select cssClass="form-control" id="finaldoseuom"
+                                                        [fControl]="formGroup.controls['Finaldoseuom']" #finaldoseuom
+                                                        [showError]="submitted" [selected]="item.finaldoseuom"
+                                                        (selectionChange)="selectfinaldoseuom($event)"
+                                                        [dataSource]="finaldoseuomData" value="id" title="name"
+                                                        name="finaldoseuom" [showSelectOption]=true>
+                                                    </gc-mat-select>
+
+                                                    <div *ngIf="submitted && f.Finaldoseuom.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="f.Finaldoseuom.errors.required">
+                                                            <label translate> TaperingDetails.FinaldoseuomReq</label>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="formGroup.get('Finaldoseuom').errors?.serverError"
+                                                        class="invalid-feedback">
+                                                        <label>{{translationService.translate(formGroup.get("Finaldoseuom").errors?.serverError)}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <button class="btn btn-add  professional-btn mr-2" (click)="calculateTaperingDose()">
+                                    <label>Calculate Tapering Dose steps >></label>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="main-card mb-3 border-top-1">
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="col-md-6">
+                                            <mat-radio-group [(ngModel)]="item.stopfinaldoseafter"
+                                                name="item_stopfinaldoseafter" #radioGroup="matRadioGroup"
+                                                [ngModelOptions]="{ standalone: true }">
+                                                &nbsp; &nbsp;<mat-radio-button value="1" (change)="radioChange('1')">
+                                                    Stop final dose after
+                                                </mat-radio-button>
+                                                <br /><br />
+                                                &nbsp; &nbsp;<mat-radio-button value="2" (change)="radioChange('2')">
+                                                    Continue until intructed to stop
+                                                </mat-radio-button>
+                                            </mat-radio-group>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input formControlName="DurationDays" type="number" class="form-control"
+                                                id="durationDays" [ngClass]="{
+                                                        'is-invalid': submitted && f.DurationDays.errors
+                                                    }" [(ngModel)]="item.durationDays" name="item_durationDays"
+                                                placeholder="{{translationService.translate('TaperingDetails.DurationDays')}}"
+                                                required />
+                                        </div>
+                                        <div class="col-md-3">
+
+
+
+                                            <gc-mat-select cssClass="form-control" id="durationuomDays"
+                                                [fControl]="formGroup.controls['DurationuomDays']" #durationuomDays
+                                                [showError]="submitted" [selected]="item.durationuomDays"
+                                                (selectionChange)="selectdurationuomDays($event)"
+                                                [dataSource]="durationuomDaysData" value="id" title="name"
+                                                name="durationuomDays" [showSelectOption]=true>
+                                            </gc-mat-select>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <gc-mat-table #listTable [showActionColumn]="false" [showActionFilter]="false" [listName]="tableListName">
+                <gc-text-column column-title="TaperingDetails.Dose" bind="dose" orderBy="dose" [isDefaultColumn]=true
+                    [visible]=true></gc-text-column>
+                <gc-text-column column-title="TaperingDetails.Unit" bind="doseuom" orderBy="doseuom"
+                    [isDefaultColumn]=true [visible]=true>
+                </gc-text-column>
+                <gc-text-column column-title="TaperingDetails.Route" bind="routeofadministration"
+                    orderBy="routeofadministration" [isDefaultColumn]=true [visible]=true></gc-text-column>
+                <gc-text-column column-title="TaperingDetails.Frequency" bind="frequency" orderBy="frequency"
+                    [isDefaultColumn]=true [visible]=true></gc-text-column>
+                <gc-text-column column-title="TaperingDetails.StartDateTime" bind="startdateandtime"
+                    orderBy="startdateandtime" [isDefaultColumn]=true [visible]=true></gc-text-column>
+                <gc-text-column column-title="TaperingDetails.LastDoseDateAndTime" bind="enddateandtime"
+                    orderBy="enddateandtime" [isDefaultColumn]=true [visible]=true></gc-text-column>
+                <gc-text-column column-title="TaperingDetails.NoOfDose" bind="noofdose" orderBy="noofdose"
+                    [isDefaultColumn]=true [visible]=true></gc-text-column>
+            </gc-mat-table>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,29 @@
+<general-page-title class="mobile-title-head" heading="SpecimenRemarks.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=true
+        serviceName="labserviceodataurl" controllerRoute="/specimenremarks" filterAutoStartAfter="1" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SpecimenRemarks.SpecimenRemarks" bind="displayName" serviceName="labserviceodataurl"
+        controllerRoute="/specimenremarks" orderBy="name" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Comments" bind="comments" orderBy="comments" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <!-- [isDetailColumn]=true detailColumnClass="col-md-12" -->
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+    <lab-specimen-remarks-detail [item]="item" (closeModal)="OnModalContentClose()"></lab-specimen-remarks-detail>
+</ng-template>

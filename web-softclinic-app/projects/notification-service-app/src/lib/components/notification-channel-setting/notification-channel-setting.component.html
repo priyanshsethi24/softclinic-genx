@@ -1,0 +1,361 @@
+<!-- <general-page-title class="mobile-title-head" heading="UserRole.Title" [formGroup]="fGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title> -->
+<div class="row">
+    <div class="col-md-12">
+        <mat-tab-group>
+            <mat-tab *ngFor="let itemData of notificationForEnum" label="{{itemData.name}}">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                            <div class="container col-md-12">
+                                <div class="row">
+                                    <div class="col-sm-3 border bg-light">
+                                        <label translate>NotificationChannelSetting.Category</label>
+                                    </div>
+                                    <div class="col-sm-3 border bg-light">
+                                        <label translate>NotificationChannelSetting.SubCategory</label>
+                                    </div>
+
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.SMS</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Email</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.WahtsApp</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Web</label>
+                                    </div>
+                                    <div *ngIf="itemData.id == 'OTHER'" class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Action</label>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngFor="let module of groupedItems[itemData.id]; let i = index">
+                                    <div class="container col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-3 border">
+                                                {{module.category | titlecase }}
+                                            </div>
+                                            <div class="col-sm-3 border">
+                                                {{module.subCategoryDisplayName | titlecase }}
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.smsSettings"
+                                                    (change)="onChangeItem('smsSettings',itemData.id, i)"
+                                                    type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.emailSettings"
+                                                    (change)="onChangeItem('emailSettings',itemData.id, i)"
+                                                    type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.whatsappSettings"
+                                                    (change)="onChangeItem('whatsappSettings',itemData.id, i)"
+                                                    type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.webSettings"
+                                                    (change)="onChangeItem('webSettings',itemData.id, i)"
+                                                    type="checkbox" />
+                                            </div>
+                                            <div *ngIf="itemData.id == 'OTHER'" class="col-sm border">
+                                                <fa-icon [icon]="faEdit"
+                                                    (click)="openModal(content, groupedItems[itemData.id], i, itemData.id)"></fa-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </mat-tab>
+            <!-- <mat-tab label="{{doctorLabel}}">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                            <div class="container col-md-12">
+                                <div class="row align-items-start">
+                                    <div class="col-sm-4 border bg-light">
+                                        <label translate>NotificationChannelSetting.Category</label>
+                                    </div>
+                                    <div class="col-sm-4 border bg-light">
+                                        <label translate>NotificationChannelSetting.SubCategory</label>
+                                    </div>
+
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.SMS</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Email</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.WahtsApp</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Web</label>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngFor="let module of item; let i = index">
+                                    <div class="container col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-4 border">
+                                                {{module.category | titlecase }}
+                                            </div>
+                                            <div class="col-sm-4 border">
+                                                {{module.subCategoryDisplayName | titlecase }}
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.smsSettings"
+                                                    (change)="onChangeItem('smsSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.emailSettings"
+                                                    (change)="onChangeItem('emailSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.whatsappSettings"
+                                                    (change)="onChangeItem('whatsappSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.webSettings"
+                                                    (change)="onChangeItem('webSettings',i)" type="checkbox" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </mat-tab> -->
+            <!-- <mat-tab label="{{refDotorLabel}}">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                            <div class="container col-md-12">
+                                <div class="row align-items-start">
+                                    <div class="col-sm-4 border bg-light">
+                                        <label translate>NotificationChannelSetting.Category</label>
+                                    </div>
+                                    <div class="col-sm-4 border bg-light">
+                                        <label translate>NotificationChannelSetting.SubCategory</label>
+                                    </div>
+
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.SMS</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Email</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.WahtsApp</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Web</label>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngFor="let module of item; let i = index">
+                                    <div class="container col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-4 border">
+                                                {{module.category | titlecase }}
+                                            </div>
+                                            <div class="col-sm-4 border">
+                                                {{module.subCategoryDisplayName | titlecase }}
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.smsSettings"
+                                                    (change)="onChangeItem('smsSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.emailSettings"
+                                                    (change)="onChangeItem('emailSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.whatsappSettings"
+                                                    (change)="onChangeItem('whatsappSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.webSettings"
+                                                    (change)="onChangeItem('webSettings',i)" type="checkbox" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </mat-tab> -->
+            <!-- <mat-tab label="{{otherLabel}}">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                            <div class="container col-md-12">
+                                <div class="row align-items-start">
+                                    <div class="col-sm-4 border bg-light">
+                                        <label translate>NotificationChannelSetting.Category</label>
+                                    </div>
+                                    <div class="col-sm-4 border bg-light">
+                                        <label translate>NotificationChannelSetting.SubCategory</label>
+                                    </div>
+
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.SMS</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Email</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.WahtsApp</label>
+                                    </div>
+                                    <div class="col-sm border bg-light">
+                                        <label translate>NotificationChannelSetting.Web</label>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngFor="let module of item; let i = index">
+                                    <div class="container col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-4 border">
+                                                {{module.category | titlecase }}
+                                            </div>
+                                            <div class="col-sm-4 border">
+                                                {{module.subCategoryDisplayName | titlecase }}
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.smsSettings"
+                                                    (change)="onChangeItem('smsSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.emailSettings"
+                                                    (change)="onChangeItem('emailSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.whatsappSettings"
+                                                    (change)="onChangeItem('whatsappSettings',i)" type="checkbox" />
+                                            </div>
+                                            <div class="col-sm border">
+                                                <input id="name" [checked]="module.webSettings"
+                                                    (change)="onChangeItem('webSettings',i)" type="checkbox" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </mat-tab> -->
+        </mat-tab-group>
+    </div>
+    <div class="card-footer">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card-body">
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>NotificationChannelSetting.Other</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <div class="container col-md-12">
+                    <!-- Form Fields -->
+                    <div class="form-container">
+                        <!-- SMS Textarea -->
+                        <div class="form-group row mb-3" *ngIf="smsFlag || whatsappFlag">
+                            <label for="sms" class="col-sm-2 col-form-label" translate>
+                                NotificationChannelSetting.SMSWHA
+                            </label>
+                            <div class="col-sm-9">
+                                <textarea id="sms" class="form-control" rows="3"
+                                    placeholder="Enter SMS numbers, separated by commas" [(ngModel)]="smsInput"
+                                    (keypress)="validateNumberAndSpecialChar($event)"></textarea>
+                            </div>
+                            <!-- <div class="col-sm-4">
+                                <span ngbPopover="You see, I show up on hover!" triggers="mouseenter:mouseleave"
+                                    popoverTitle="Pop title" placement="right">
+                                    <fa-icon [icon]="faInfo"></fa-icon>
+                                </span>
+                            </div> -->
+                        </div>
+                        <div class="form-group row mb-3" *ngIf="smsFlag || whatsappFlag">
+                            <ol style="color:red" class="col-sm-12 ml-2">
+                                <li translate>NotificationChannelSetting.SMSMsg</li>
+                                <li translate>NotificationChannelSetting.SMSMsgTwo</li>
+                            </ol>
+                        </div>
+                        <!-- Email Textarea -->
+                        <div class="form-group row mb-3" *ngIf="emailFlag">
+                            <label for="email" class="col-sm-2 col-form-label" translate>
+                                NotificationChannelSetting.Email
+                            </label>
+                            <div class="col-sm-9">
+                                <textarea id="email" class="form-control" rows="3"
+                                    placeholder="Enter email addresses, separated by commas" [(ngModel)]="emailInput"
+                                    (input)="onInput('email')"></textarea>
+                            </div>
+                            <!-- <div class="col-sm-4">
+                                <span class="info-icon" tooltip="Enter email addresses separated by commas.">
+                                    <fa-icon [icon]="faInfo"></fa-icon>
+                                </span>
+                            </div> -->
+                        </div>
+                        <div class="form-group row mb-3" *ngIf="emailFlag">
+                            <ol style="color:red" class="col-sm-12 ml-2">
+                                <li translate>NotificationChannelSetting.EmailMsg</li>
+                            </ol>
+                        </div>
+                        <!-- WhatsApp Textarea -->
+                        <!-- <div class="form-group row mb-3" *ngIf="whatsappFlag">
+                            <label for="whatsapp" class="col-sm-2 col-form-label">
+                                WHATSAPP
+                            </label>
+                            <div class="col-sm-9">
+                                <textarea id="whatsapp" class="form-control" rows="3"
+                                    placeholder="Enter WhatsApp numbers, separated by commas"
+                                    [(ngModel)]="whatsappInput"
+                                    (keypress)="validateNumberAndSpecialChar($event)"></textarea>
+                            </div>
+                            <div class="col-sm-2">
+                                <span class="info-icon"
+                                    tooltip="Enter WhatsApp numbers separated by commas. Valid formats include digits, '+' and ','">
+                                    <fa-icon [icon]="faInfo"></fa-icon>
+                                </span>
+                            </div> 
+                        </div> -->
+                    </div>
+                    <!-- Save Button -->
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="btn btn-add professional-btn" (click)="saveModal()"
+                            translate>NotificationChannelSetting.Save</button>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>

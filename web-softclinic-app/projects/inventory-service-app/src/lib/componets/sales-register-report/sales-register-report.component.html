@@ -1,0 +1,87 @@
+<div class="form-row">
+    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="saleReportSpinner" [fullScreen]="false"
+        bdColor="transparent"></ngx-spinner>
+
+    <div class="col-md-2">
+        <gc-mask-date-input [fControl]="formGroup.controls['FormDate']" [inputvalue]="fromdate"
+            (onDateValueChange)="onDateChange($event,'fromdate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+            name="ResourceCalendar_fromDate" [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-2">
+        <gc-mask-date-input [fControl]="formGroup.controls['ToDate']" [inputvalue]="todate"
+            (onDateValueChange)="onDateChange($event,'todate')" [lableinputmask]="'ResourceCalendar.toDate'"
+            name="ResourceCalendar_toDate" [isRequired]="true">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-2">
+        <gc-mat-select value="id" title="displayName" [selected]="storeId" cssClass="form-control"
+            [fControl]="formGroup.controls['StoreId']" (selectionChange)="selectStoreChangeHandler($event)"
+            [lableinputmask]="'GstReports.StoreName'" [dataSource]="storeData" [isRequired]="true">
+        </gc-mat-select>
+    </div>
+
+    <div class="col-xm-1">
+        <div class="pull-right ">
+            <button class="btn btn-primary" (click)="searchingbutton()">
+                <label translate> Common.Search</label>
+            </button>
+        </div>
+    </div>
+    <div class="col-xm-1">
+        <div class="pull-right ">
+            <button class="btn btn-primary" (click)="clear()">
+                <label translate> Common.Clear</label>
+            </button>
+        </div>
+    </div>
+
+    <div class="col-xm-1">
+        <div class="left-btn" style="text-align: left;">
+            <button class="btn btn-primary" (click)="ExportCSV($event)">
+                <i aria-hidden="true" class="fa fa-file-excel-o mr-2"></i>
+                <label translate> Common.Export</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<gc-mat-table #listTable [actionColumnsList]="false" [showActionFilter]="true" [listName]="tableListName"
+    (onFilterSelected)="onFilterSelect($event)">
+    <gc-text-column column-title="BillingMain.BillNo" bind="billNo" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Billing.BillDate" bind="billDate" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="mainBilling.patientname" bind="patientName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.CaseType" bind="caseType" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.DoctorName" bind="doctorName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Medicationdetails.MedicineName" bind="medicineName" [isDefaultColumn]=true
+        [visible]=true isFilterAllowed="true" serviceName="inventoryserviceodataurl" controllerRoute="/items"
+        filterFieldName="displayName">
+    </gc-text-column>
+    <gc-text-column column-title="Item.HSNCode" bind="hsnCode" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Medicationdetails.MedicineType" bind="medicineType" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.BatchNo" bind="batchNo" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.ExpiryDate" bind="expiryDate" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="DurationMaster.Qty" bind="qty" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockExpiryReport.MRP" bind="mrp" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.DisplayNetAmount" bind="netAmount" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.PriceOn" bind="priceOn" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.PurchaseRate" bind="purchasePrice" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.PurchaseAmount" bind="purchaseAmount" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

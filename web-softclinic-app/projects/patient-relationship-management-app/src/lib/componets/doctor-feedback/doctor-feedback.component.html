@@ -1,0 +1,259 @@
+<mat-card class="mb-3">
+  <mat-card-content>
+
+    <!-- Page Title -->
+    <div class="df-page-header mb-3">
+      <h2 class="df-page-title">
+        <mat-icon class="df-title-icon">person</mat-icon>
+        Doctor-Wise Feedback
+      </h2>
+      <p class="df-page-desc">View patient satisfaction ratings and NPS scores by doctor.</p>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="fdb-kpi-row">
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--total"><mat-icon>group</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : totalDoctors }}</span>
+          <span class="fdb-kpi-label">Doctors Reviewed</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--rating"><mat-icon>star</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : overallAvgRating }}/5</span>
+          <span class="fdb-kpi-label">Overall Avg Rating</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--nps"><mat-icon>trending_up</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : overallNps }}</span>
+          <span class="fdb-kpi-label">Avg Doctor NPS</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--rate"><mat-icon>assignment_turned_in</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : totalResponses }}</span>
+          <span class="fdb-kpi-label">Total Responses</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="fdb-filters mb-3">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-3 mb-2">
+          <gc-mat-textbox
+            [fControl]="filtersForm.controls['DoctorName']"
+            lableinputmask="Search Doctor Name"
+            [isRequired]="false"
+            (onTextValueChange)="onDoctorNameChange($event)">
+          </gc-mat-textbox>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mat-select
+            cssClass="form-control"
+            [dataSource]="visitTypeOptions"
+            value="id"
+            title="displayName"
+            [fControl]="filtersForm.controls['VisitType']"
+            [selected]="filtersForm.controls['VisitType'].value"
+            [canSelectFirstOne]="false"
+            [showSelectOption]="false"
+            lableinputmask="Visit Type"
+            [isRequired]="false"
+            (selectionChange)="onVisitTypeSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mat-select
+            cssClass="form-control"
+            [dataSource]="durationOptions"
+            value="id"
+            title="displayName"
+            [fControl]="filtersForm.controls['Duration']"
+            [selected]="filtersForm.controls['Duration'].value"
+            [canSelectFirstOne]="false"
+            [showSelectOption]="false"
+            lableinputmask="Duration"
+            [isRequired]="false"
+            (selectionChange)="onDurationSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mask-date-input
+            [inputvalue]="filtersForm.controls['StartDate'].value"
+            [fControl]="filtersForm.controls['StartDate']"
+            [showError]="false"
+            lableinputmask="Start Date"
+            [isRequired]="false"
+            (onDateValueChange)="onStartDateValueChange()">
+          </gc-mask-date-input>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mask-date-input
+            [inputvalue]="filtersForm.controls['EndDate'].value"
+            [fControl]="filtersForm.controls['EndDate']"
+            [showError]="false"
+            lableinputmask="End Date"
+            [isRequired]="false"
+            (onDateValueChange)="onEndDateValueChange()">
+          </gc-mask-date-input>
+        </div>
+        <div class="col-12 col-md-auto mb-2 d-flex align-items-end">
+          <button class="btn btn-add professional-btn" type="button" (click)="clearFilters()">
+            <mat-icon class="btn-icon">clear</mat-icon> Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content: table + detail pane -->
+    <div class="df-main-layout">
+
+      <!-- Doctor Rankings Table -->
+      <div class="df-table-pane">
+        <h3 class="fdb-chart-title">Doctor Performance Rankings</h3>
+        <div class="df-loading" *ngIf="isLoading">Loading…</div>
+        <div class="tablecontainer fdb-table-wrap" *ngIf="!isLoading">
+          <table class="fdb-table" role="grid">
+            <thead>
+              <tr class="fdb-table-header-row">
+                <th class="df-th-rank">#</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th class="text-center">Responses</th>
+                <th class="text-center">Avg Rating</th>
+                <th class="text-center">NPS</th>
+                <th class="text-center">Promoters</th>
+                <th class="text-center">Detractors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let doc of filteredDoctors; let i = index"
+                class="fdb-table-row df-row-clickable"
+                [class.df-row-selected]="selectedDoctor?.doctorId === doc.doctorId"
+                (click)="onDoctorRowClick(doc)">
+                <td class="text-center df-td-rank">{{ i + 1 }}</td>
+                <td>
+                  <div class="df-doctor-name">{{ doc.doctorName }}</div>
+                  <div class="df-doctor-spec text-muted small">{{ doc.specialty }}</div>
+                </td>
+                <td>{{ doc.departmentName || '—' }}</td>
+                <td class="text-center">{{ doc.responseCount }}</td>
+                <td class="text-center">
+                  <span class="df-stars">
+                    <mat-icon *ngFor="let lit of starArray(doc.averageRating)"
+                      class="df-star-icon"
+                      [class.df-star-lit]="lit">star</mat-icon>
+                  </span>
+                  <span class="df-rating-val">{{ doc.averageRating?.toFixed(1) }}/5</span>
+                </td>
+                <td class="text-center">
+                  <span class="df-nps-badge" [ngClass]="npsClass(doc.npsScore)">
+                    {{ formatNps(doc.npsScore) }}
+                  </span>
+                </td>
+                <td class="text-center">{{ doc.promoterCount != null ? doc.promoterCount : '—' }}</td>
+                <td class="text-center">{{ doc.detractorCount != null ? doc.detractorCount : '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="no-record-found fdb-no-records" *ngIf="filteredDoctors.length === 0 && !isLoading">
+            No Records Found
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Detail Pane -->
+      <div class="df-detail-pane" *ngIf="selectedDoctor">
+        <h3 class="fdb-chart-title">{{ selectedDoctor.doctorName }}</h3>
+        <div class="df-detail-meta">
+          <span class="badge badge-light mr-2">{{ selectedDoctor.specialty }}</span>
+          <span class="badge badge-secondary">{{ selectedDoctor.departmentName }}</span>
+        </div>
+
+        <!-- NPS breakdown chart -->
+        <div class="df-nps-breakdown mt-3">
+          <div class="df-nps-score-display" [ngClass]="npsClass(selectedDoctor.npsScore)">
+            <div class="df-nps-value">{{ formatNps(selectedDoctor.npsScore) }}</div>
+            <div class="df-nps-label">Net Promoter Score</div>
+          </div>
+          <div class="df-nps-bars mt-2">
+            <div class="df-nps-bar-row">
+              <span class="df-nps-segment df-segment-promoter">Promoters</span>
+              <div class="df-bar-track">
+                <div class="df-bar df-bar-promoter"
+                  [style.width.%]="(selectedDoctor.promoterCount || 0) / (selectedDoctor.responseCount || 1) * 100">
+                </div>
+              </div>
+              <span class="df-nps-count">{{ selectedDoctor.promoterCount != null ? selectedDoctor.promoterCount : 0 }}</span>
+            </div>
+            <div class="df-nps-bar-row">
+              <span class="df-nps-segment df-segment-passive">Passives</span>
+              <div class="df-bar-track">
+                <div class="df-bar df-bar-passive"
+                  [style.width.%]="(selectedDoctor.passiveCount || 0) / (selectedDoctor.responseCount || 1) * 100">
+                </div>
+              </div>
+              <span class="df-nps-count">{{ selectedDoctor.passiveCount != null ? selectedDoctor.passiveCount : 0 }}</span>
+            </div>
+            <div class="df-nps-bar-row">
+              <span class="df-nps-segment df-segment-detractor">Detractors</span>
+              <div class="df-bar-track">
+                <div class="df-bar df-bar-detractor"
+                  [style.width.%]="(selectedDoctor.detractorCount || 0) / (selectedDoctor.responseCount || 1) * 100">
+                </div>
+              </div>
+              <span class="df-nps-count">{{ selectedDoctor.detractorCount != null ? selectedDoctor.detractorCount : 0 }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Comments -->
+        <div class="df-comments mt-3" *ngIf="selectedDoctor.recentComments?.length">
+          <h4 class="df-comments-title">Recent Patient Comments</h4>
+          <div class="df-comment" *ngFor="let comment of selectedDoctor.recentComments">
+            <mat-icon class="df-comment-icon">format_quote</mat-icon>
+            <span class="df-comment-text">{{ comment }}</span>
+          </div>
+        </div>
+        <div class="df-no-comments mt-2 text-muted small" *ngIf="!selectedDoctor.recentComments?.length">
+          No recent comments for this doctor.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Rating chart -->
+    <div class="fdb-chart-card mt-3" *ngIf="!isLoading && ratingBarData.length">
+      <h3 class="fdb-chart-title">Average Rating by Doctor (Top 10)</h3>
+      <div class="fdb-chart-wrap">
+        <ngx-charts-bar-vertical
+          [view]="chartView"
+          [results]="ratingBarData"
+          [scheme]="chartColorScheme"
+          [xAxis]="true"
+          [yAxis]="true"
+          [showGridLines]="true"
+          [legend]="false"
+          [showDataLabel]="true"
+          [animations]="false"
+          [yScaleMax]="5"
+          [roundDomains]="true"
+          [rotateXAxisTicks]="true"
+          [maxXAxisTickLength]="20"
+          [showXAxisLabel]="true"
+          [showYAxisLabel]="true"
+          xAxisLabel="Doctor"
+          yAxisLabel="Avg Rating (out of 5)">
+        </ngx-charts-bar-vertical>
+      </div>
+    </div>
+
+  </mat-card-content>
+</mat-card>

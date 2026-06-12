@@ -1,0 +1,52 @@
+<div class="app-page-title app-page-title-simple mb-0">
+  <div class="page-title-wrapper">
+    <div class="page-title-heading">Queue Prefix Master</div>
+    <div class="page-title-actions">
+      <button type="button" class="btn btn-add professional-btn d-inline-flex align-items-center" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold">Add New</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div *ngIf="isLoading" class="text-center py-4">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <mat-card class="mb-3" *ngIf="!isLoading">
+      <mat-card-content>
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+          <div class="form-row">
+            <div class="col-12 d-flex flex-wrap align-items-center justify-content-between">
+              <label class="form-details mb-0">Prefix list</label>
+              <button type="button" class="btn btn-add professional-btn btn-sm" (click)="refreshTable()">
+                <mat-icon class="btn-icon">refresh</mat-icon>
+                <span translate>Common.Refresh</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="qm-gc-table-host" *ngIf="!isLoading">
+      <gc-mat-table
+        #prefixTable
+        [actionColumnsList]="prefixActionColumns"
+        [showActionFilter]="false"
+        [showActionColumn]="true"
+        [showPagination]="true"
+        [actionalign]="'right'"
+        [listName]="'Queue-prefix-list'"
+      >
+        <gc-text-column column-title="QueuePrefix.Name" bind="name" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+        <gc-text-column column-title="QueuePrefix.Code" bind="code" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        <gc-text-column column-title="QueuePrefix.PrefixType" bind="prefixType" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        <gc-text-column column-title="QueuePrefix.Status" bind="status" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+      </gc-mat-table>
+    </div>
+  </div>
+</div>

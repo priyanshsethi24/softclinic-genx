@@ -1,0 +1,69 @@
+<!-- Current Token Panel -->
+<div class="row no-gutters mb-2">
+  <div class="col-md-12">
+    <div class="card current-token-card" [ngClass]="{'border-primary': currentToken}">
+      <div class="card-body">
+        <div class="current-token-info" *ngIf="currentToken">
+          <div class="token-number-lg">{{currentToken.tokenNumber}}</div>
+          <div class="patient-name-lg">{{currentToken.patientName}}</div>
+          <div class="current-token-meta">
+            <span class="badge" [ngClass]="getStatusBadgeClass(currentToken.tokenStatus)">{{currentToken.tokenStatus}}</span>
+            <span class="text-muted current-token-cr" *ngIf="currentToken.patientCrNumber">CR: {{currentToken.patientCrNumber}}</span>
+          </div>
+        </div>
+        <div class="current-token-empty" *ngIf="!currentToken">
+          <p class="mb-0 text-muted">No patient currently called. Click <strong>Call Next</strong> to begin.</p>
+        </div>
+        <div class="btn-grid mt-2">
+          <button class="btn btn-add professional-btn" (click)="callNext()"><i class="pe-7s-next-2"></i> Call Next</button>
+          <button class="btn btn-add professional-btn" [disabled]="!currentToken" (click)="recall()"><i class="pe-7s-repeat"></i> Recall</button>
+          <button class="btn btn-add professional-btn" [disabled]="!currentToken || currentToken?.tokenStatus === 'InService'" (click)="markInService()"><i class="pe-7s-user"></i> In Service</button>
+          <button class="btn btn-add professional-btn" [disabled]="!currentToken" (click)="skip()"><i class="pe-7s-right-arrow"></i> Skip</button>
+          <button class="btn btn-add professional-btn" [disabled]="!currentToken" (click)="noShow()"><i class="pe-7s-close-circle"></i> No Show</button>
+          <button class="btn btn-add professional-btn" [disabled]="!currentToken" (click)="complete()"><i class="pe-7s-check"></i> Complete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row no-gutters mb-3">
+  <div class="col-md-12">
+    <mat-card class="mb-0">
+      <mat-card-content>
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+          <div class="form-row align-items-center">
+            <div class="col-md-8">
+              <label class="form-details d-block mb-0">Waiting Queue</label>
+              <span class="badge badge-warning mt-1">{{ getWaitingTokens().length }} waiting</span>
+            </div>
+            <div class="col-md-4 text-md-right mt-2 mt-md-0">
+              <button type="button" class="btn btn-add professional-btn btn-sm" (click)="loadQueue()">
+                <mat-icon class="btn-icon">refresh</mat-icon>
+                <span translate>Common.Refresh</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="qm-gc-table-host">
+  <gc-mat-table
+    #queueTable
+    [showActionFilter]="false"
+    [showActionColumn]="false"
+    [showPagination]="true"
+    [tableMaxHeight]="'none'"
+    [listName]="'Doctor-screen-waiting-queue'"
+  >
+    <gc-text-column column-title="DoctorScreen.Token" bind="tokenNumber" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="DoctorScreen.Patient" bind="patientName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+    <gc-text-column column-title="DoctorScreen.CRNo" bind="patientCrNumber" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="DoctorScreen.Priority" bind="priority" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+    <gc-text-column column-title="DoctorScreen.Status" bind="tokenStatus" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+    <gc-text-column column-title="DoctorScreen.Arrival" bind="arrivalTimeDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+  </gc-mat-table>
+</div>

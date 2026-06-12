@@ -1,0 +1,84 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("Specimen.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="specimenSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner> -->
+<div class="modal-body pb-0 mt-10">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-7">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <!-- <label for="code" class="asterisk_input" translate>Specimen.Code</label> -->
+                            <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                [submitted]="submitted" serviceName="labserviceurl"
+                                (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                [lableinputmask]="'Specimen.Code'" name="Specimen_Code">
+                            </gc-maskinput>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                            (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                        </gc-status>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Specimen.Name'" name="Specimen_Name" [maxLength]="50">
+                            </gc-mat-textbox>
+
+                            <!-- <label for="name" class="asterisk_input" translate>Specimen.Name</label>
+                    <input autofocus formControlName="Name" maxlength="50" type="text" class="form-control"
+                        id="name" [ngClass]="{
+                      'is-invalid': submitted && f.Name.errors
+                    }" [(ngModel)]="item.name"name="item_name"
+                        placeholder="{{translationService.translate('Specimen.Name')}}" required />
+                    <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                        <div *ngIf="f.Name.errors.required">
+                            <label translate> Specimen.NameReq</label>
+                        </div>
+                    </div>
+                    <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                    </div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['Comments']" [fieldText]="'comments'"
+                                [fieldValue]="item.comments" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [lableinputmask]="'Common.Comments'" name="Common_Comments" [maxLength]="1000"
+                                [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

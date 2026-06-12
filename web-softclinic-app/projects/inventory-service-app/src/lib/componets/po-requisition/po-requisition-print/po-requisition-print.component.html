@@ -1,0 +1,164 @@
+<div class="print-wrapper">
+    <div #printreportheader id="printreportheader" *ngIf='facilityPrintRecord'>
+        <div *ngIf="facilityImage">
+            <div class="logo"><img [src]="facilityImage" style="height: 90px;width:100%;float:left" />
+            </div>
+        </div>
+        <div *ngIf="!facilityImage">
+            <div style="float: left;">
+                <div class="logo" *ngIf="facilityPrintRecord.facilityLogo"><img [src]="facilityPrintRecord.facilityLogo"
+                        style="height: 90px;width:150px;float:left" />
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="!this.facilityImage"
+            style="float:right; width:60%; text-align:right;line-height: 20px;font-size: 15px;"><span
+                style="font-size: 25px;font-weight: 700;">{{facilityPrintRecord?.displayName}}</span><br>
+
+            <span *ngIf="facilityPrintRecord.facilityAddress['addressLine1']">
+                {{facilityPrintRecord.facilityAddress['addressLine1']}}
+                {{facilityPrintRecord.facilityAddress['addressLine2']}} {{facilityPrintRecord.city |
+                titlecase }}, {{facilityPrintRecord.state}}, {{facilityPrintRecord.country}}</span><br>
+            <span>Phone: {{facilityPrintRecord.facilityAddress['phoneNumber1']}}, Email:
+                {{facilityPrintRecord.facilityAddress['emailId']}}</span>
+        </div>
+    </div>
+    <div class="blling table-section" id="printelement" #printelement *ngIf="item">
+        <table border="0" cellpadding="5" cellspacing="5" width="100%" class="print-table responsive-table"
+            style="font-family: Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#333; max-width: 950px; border: 0px solid #e0e0e0;">
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="display: block;clear: both;"></div>
+                        <p align="center" style="font-size:15px; font-weight:bolder;">PO REQUISITION</p>
+                        <hr style="color:#666; border:solid 1px #333;">
+                        <div style="float: left;  width: 46%;">
+                            <table width="100%" border="0" cellspacing="0" style="font-size: 13px; line-height: 15px;"
+                                cellpadding="3">
+                                <tr>
+                                    <td align="left" width="40%" valign="middle" style="font-weight: 800;">Document No.
+                                    </td>
+                                    <td width="10%" style="font-weight: 800;"> :</td>
+                                    <td>{{item.code}}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle" style="font-weight: 800;">Document Date
+                                    </td>
+                                    <td width="10%" style="font-weight: 800;">:</td>
+                                    <td>{{item.documentDateShow}}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle" style="font-weight: 800;">Store Name
+                                    </td>
+                                    <td width="10%" style="font-weight: 800;">:</td>
+                                    <td>{{item.storeName}}</td>
+                                </tr>
+                                <tr>
+                                    <td align="left" width="40%" valign="middle" style="font-weight: 800;">Document
+                                        Status
+                                    </td>
+                                    <td width="10%" style="font-weight: 800;">:</td>
+                                    <td>{{item.documentStatus}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="float: left; width: 54%;">
+                            <table width="100%" border="0" cellspacing="0" style="font-size: 13px; line-height: 15px;"
+                                cellpadding="3">
+                                <tbody>
+                                    <tr>
+                                        <td align="left" width="40%" valign="middle" style="font-weight: 800;">Requested
+                                            By
+                                        </td>
+                                        <td width="10%" style="font-weight: 800;">:</td>
+                                        <td>{{item.requestedByName}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" width="40%" valign="middle" style="font-weight: 800;">Remarks
+                                        </td>
+                                        <td width="10%" style="font-weight: 800;">:</td>
+                                        <td>{{item.remarks}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- <div style="float: right;  width: 12%;">
+                        <div *ngIf="jsonvalue">
+                            <gc-general-qrcode [QRJson]="jsonvalue"></gc-general-qrcode>
+                        </div>
+                    </div> -->
+                        <br>
+                        <div style="clear:both"></div>
+                        <hr style="color:#666; border:solid 1px #333;">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <p align="center" style="font-size: 15px; font-weight:bold; margin: 0px;"
+                            *ngIf="item.poRequisitionItemDetail?.length > 0">
+                            REQUISITION ITEMS</p>
+                        <hr>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table style="border-collapse: collapse;" width="100%"
+                            *ngIf="item.poRequisitionItemDetail?.length > 0">
+                            <thead>
+                                <tr style="font-size: 13px;">
+                                    <th width="5%" align="center" valign="middle"
+                                        style="border-bottom: 1px solid #CCC;padding: 7px;">Sr.</th>
+                                    <th width="15%" align="center" valign="middle"
+                                        style="border-bottom: 1px solid #CCC;padding: 7px;">Item Code</th>
+                                    <th width="35%" align="center" valign="middle"
+                                        style="border-bottom: 1px solid #CCC;padding: 7px;">Item Name</th>
+                                    <th width="15%" align="center" valign="middle"
+                                        style="border-bottom: 1px solid #CCC;padding: 7px;">Uom/Unit</th>
+                                    <th width="15%" align="center" valign="middle"
+                                        style="border-bottom: 1px solid #CCC;padding: 7px;">Requested Qty</th>
+                                    <th width="15%" align="center" valign="middle"
+                                        style="border-bottom: 1px solid #CCC;padding: 7px;">Approved Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container *ngFor="let detail of item.poRequisitionItemDetail;let i = index">
+                                    <tr style="font-size: 13px;page-break-inside: auto;break-inside: auto;">
+                                        <td align="center" valign="middle"
+                                            style="border-bottom: 1px solid #CCC;padding: 7px;">{{i + 1}}</td>
+                                        <td align="center" valign="center"
+                                            style="border-bottom: 1px solid #CCC;padding: 7px;">{{detail.itemCode}}</td>
+                                        <td align="center" valign="center"
+                                            style="border-bottom: 1px solid #CCC;padding: 7px;">{{detail.itemName}}</td>
+                                        <td align="center" valign="middle"
+                                            style="border-bottom: 1px solid #CCC;padding: 7px;">{{detail.uomName}}</td>
+                                        <td align="center" valign="center"
+                                            style="border-bottom: 1px solid #CCC;padding: 7px;">{{detail.requestQty}}
+                                        </td>
+                                        <td align="center" valign="center"
+                                            style="border-bottom: 1px solid #CCC;padding: 7px;">{{detail.approvedQty}}
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div #printreportFooter id="printreportFooter">
+        <table>
+            <tbody>
+
+                <div *ngIf="footerImage">
+                    <div class="logo"><img [src]="footerImage" style="height: 90px;width:100%;float:left" />
+                    </div>
+                </div>
+            </tbody>
+
+        </table>
+    </div>
+</div>

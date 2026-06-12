@@ -1,0 +1,32 @@
+<div class="row mx-auto">
+    <div class="col-md-12 col-sm-12 col-xl-5">
+        <div class="position-relative form-group">
+            <div class="custom-checkbox custom-control form-group form-check">
+                <input type="checkbox" id="isResultDerivedWithFormula" formControlName="isResultDerivedWithFormula"
+                    [(ngModel)]="item.isResultDerivedWithFormula" (change)="FormulaCheckChange()"
+                    name="item_isResultDerivedWithFormula" class="custom-control-input"
+                    [checked]="item.isResultDerivedWithFormula" />
+                <label for="isResultDerivedWithFormula" class="custom-control-label form-check-label"
+                    translate>Investigation.InvestigationResultsDerivedWithFormula</label>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mx-auto">
+    <div class="col-md-12 lab-derived-result-list-section">
+        <lab-derived-result-list #DerivedResultListComponent *ngIf="item"
+            [formulaCheckBox]="this.item.isResultDerivedWithFormula" [item]="item.derivedResultList"
+            [formGroup]="formGroup.controls['derivedResultsList']" (popUpCanceled)="FormulaCheckUndo()">
+        </lab-derived-result-list>
+    </div>
+</div>
+<div class="row mx-auto">
+    <div class="col-md-12">
+        <div class="mt-2"
+            [ngClass]="{'disableCustome': item.derivedResultList.length <= 0 || getEditModeStatus() || this.item.isResultDerivedWithFormula == false}">
+            <label class="label-color" translate>Investigation.FormulaConfigurationTool</label>
+            <lab-formula-configuration-tool class="card-body" [formulaCheckBox]="this.item.isResultDerivedWithFormula">
+            </lab-formula-configuration-tool>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,136 @@
+<div class="form-row">
+    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="POSummatyReportSpinner"
+        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+    <div class="col-md-2">
+        <gc-mask-date-input [fControl]="formGroup.controls['FormDate']" [inputvalue]="fromdate"
+            (onDateValueChange)="onDateChange($event,'fromdate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+            name="ResourceCalendar_fromDate" [isRequired]="false">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-2">
+        <gc-mask-date-input [fControl]="formGroup.controls['ToDate']" [inputvalue]="todate"
+            (onDateValueChange)="onDateChange($event,'todate')" [lableinputmask]="'ResourceCalendar.toDate'"
+            name="ResourceCalendar_toDate" [isRequired]="false">
+        </gc-mask-date-input>
+    </div>
+
+
+    <div class="col-xm-1">
+        <div class="pull-right ">
+            <button class="btn btn-primary" (click)="searchingbutton()">
+                <label translate> Common.Search</label>
+            </button>
+        </div>
+    </div>
+    <div class="col-xm-1">
+        <div class="pull-right ">
+            <button class="btn btn-primary" (click)="clear()">
+                <label translate> Common.Clear</label>
+            </button>
+        </div>
+    </div>
+
+    <div class="col-xm-1">
+        <div class="left-btn" style="text-align: left;">
+            <button class="btn btn-primary" (click)="ExportCSV($event)">
+                <i aria-hidden="true" class="fa fa-file-excel-o mr-2"></i>
+                <label translate> Common.Export</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="mat-elevation-z8" *ngIf="dataSource">
+            <div class="tablecontainer">
+                <table #listTable mat-table [dataSource]="dataSource" class="mat-table">
+
+                    <!-- Static Columns -->
+                    <ng-container matColumnDef="displayStoreId">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 80px;">
+                            <div class="header-content">
+                                <span class="header-text">PO NO</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 80px;">{{element.pono}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="reportType">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 93px;">
+                            <div class="header-content">
+                                <span class="header-text">PO Date</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 93px;">{{element.poDate}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="transactionType">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 120px;">
+                            <div class="header-content">
+                                <span class="header-text">Supplier Type</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 120px;">{{element.supplierType}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="displayVendorName">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 150px;">
+                            <div class="header-content">
+                                <span class="header-text">Supplier Name</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 150px;">{{element.supplierName}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="displayStoreName">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 150px;">
+                            <div class="header-content">
+                                <span class="header-text">Store Name</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 150px;">{{element.storeName}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="displayDocumentDate">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 130px;">
+                            <div class="header-content">
+                                <span class="header-text">GSTIN NO</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 130px;">{{element.gstinno}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Dynamic Tax Columns -->
+                    <ng-container *ngFor="let col of dynamicColumns" [matColumnDef]="col.bind">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 100px;">
+                            <div class="header-content">
+                                <span class="header-text">{{col.title}}</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 100px;">{{element[col.bind]}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="netAmt">
+                        <th mat-header-cell *matHeaderCellDef class="professional-header" style="width: 120px;">
+                            <div class="header-content">
+                                <span class="header-text">Net Amount</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" style="width: 120px;">{{element.totalAmount}}</td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+                <div class="no-record-found" *ngIf="totalCount === 0">{{noDataFoundString}}
+                </div>
+            </div>
+            <mat-paginator #paginator [length]="totalCount" [pageSize]="pageSize"
+                [pageSizeOptions]="[10, 20, 50, 100, 200]" [showFirstLastButtons]="true" (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
+    </div>
+</div>

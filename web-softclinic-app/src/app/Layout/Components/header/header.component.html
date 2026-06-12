@@ -1,0 +1,48 @@
+<div [class]="'app-header header-shadow ' + (config$ | async).headerTheme">
+  <div class="logo-src"></div>
+  <div class="app-header__content">
+    <div class="app-header-left">
+      <!-- <app-mega-menu></app-mega-menu> -->
+      <div class="form-row">
+        <div class="col-md-12">
+          <div class="headerTextClass">
+            <em class="{{globals.moduleIcon}}"></em>
+            <!-- <i class="fa fa-angle-left" aria-hidden="true"></i><img src="./assets/images/avatars/icon-1.jpg" alt=""> -->
+            <h3 class="text-themecolor pl-0 font-weight-bold">{{globals.pageHeader}}</h3>
+            <!--  <h3>heena</h3> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-header-right">
+      <button class="btn btn-outline-primary btn-sm mr-2" (click)="onTryBeta()"
+        style="border-radius: 20px; font-weight: 500;" *ngIf="showTryBetaButton">
+        Try Beta
+      </button>
+      <app-user-idle-countdown></app-user-idle-countdown>
+      <app-mega-menu></app-mega-menu>
+      <app-dots></app-dots>
+      <app-user-box></app-user-box>
+    </div>
+  </div>
+  <div class="app-header__mobile-menu mobile-nav-enhancement">
+    <button type="button" class="hamburger close-sidebar-btn hamburger--elastic touch-friendly"
+      [ngClass]="{ 'is-active': globals.toggleSidebarMobile }" (click)="toggleSidebarMobile()"
+      [attr.aria-label]="globals.toggleSidebarMobile ? 'Close navigation menu' : 'Open navigation menu'"
+      [attr.aria-expanded]="globals.toggleSidebarMobile">
+      <span class="hamburger-box">
+        <span class="hamburger-inner"></span>
+      </span>
+    </button>
+  </div>
+  <div class="app-header__menu">
+    <span>
+      <button class="btn-icon btn-icon-only btn btn-primary" [ngClass]="{ 'is-active': globals.toggleHeaderMobile }"
+        (click)="toggleHeaderMobile()">
+        <div class="btn-icon-wrapper">
+          <fa-icon [icon]="faEllipsisV"></fa-icon>
+        </div>
+      </button>
+    </span>
+  </div>
+</div>

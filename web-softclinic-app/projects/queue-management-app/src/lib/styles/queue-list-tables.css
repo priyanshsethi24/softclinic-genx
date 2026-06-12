@@ -1,0 +1,215 @@
+/**
+ * Queue management list tables — visual parity with SoftClinic gc-mat-table / inventory list
+ * (tablecontainer + professional-header blues, row hover, zebra).
+ */
+
+/* gc-mat-table: library uses an empty input for the action column header */
+#generalcontent th.mat-column-actionColumn,
+.qm-gc-table-host th.mat-column-actionColumn {
+  vertical-align: middle;
+}
+
+#generalcontent th.mat-column-actionColumn input,
+.qm-gc-table-host th.mat-column-actionColumn input {
+  display: none;
+}
+
+#generalcontent th.mat-column-actionColumn > div::after,
+.qm-gc-table-host th.mat-column-actionColumn > div::after {
+  content: 'Actions';
+  display: inline-block;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qm-table-shell {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.qm-table-shell .table-responsive {
+  margin: 0;
+}
+
+.qm-table-shell table.qm-data-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.qm-table-shell table.qm-data-table thead th {
+  background: #2e5984;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  padding: 12px 14px;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.qm-table-shell table.qm-data-table thead th:last-child {
+  border-right: none;
+}
+
+.qm-table-shell table.qm-data-table tbody td {
+  padding: 10px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f3f4;
+  background: inherit;
+}
+
+.qm-table-shell table.qm-data-table tbody tr {
+  background: #fff;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qm-table-shell table.qm-data-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.qm-table-shell table.qm-data-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.qm-table-shell table.qm-data-table tbody tr.qm-row-active {
+  background: #e0f2fe;
+}
+
+.qm-table-shell table.qm-data-table tbody tr.qm-row-active:hover {
+  background: #bae6fd;
+}
+
+.qm-table-shell table.qm-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.qm-empty-row td {
+  padding: 2.5rem 1rem !important;
+  text-align: center;
+  color: #64748b !important;
+  font-size: 15px;
+  font-weight: 500;
+  background: #fafbfc !important;
+}
+
+/* Section title above a shell (reports / analytics) */
+.qm-section-head {
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin: 0;
+}
+
+.qm-section-head.d-flex {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qm-table-shell.qm-table-shell--with-head {
+  margin-bottom: 1rem;
+}
+
+/* Toolbar row under page title (badges + buttons) */
+.qm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.qm-toolbar__actions .btn {
+  margin-left: 0.25rem;
+}
+
+.qm-toolbar__actions .btn:first-child {
+  margin-left: 0;
+}
+
+/* --- Material table + paginator (parity with gc-mat-table / inventory & patient lists) --- */
+.qm-mat-table-wrap {
+  background: #fff;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.qm-mat-table-wrap .tablecontainer,
+.qm-tablecontainer-scroll {
+  overflow: auto;
+  max-height: calc(56px + 48px * 12);
+}
+
+.qm-mat-table-wrap table.qm-mat-table {
+  width: 100%;
+}
+
+.qm-mat-table-wrap .mat-header-cell {
+  background: linear-gradient(#ffffff, #e9e9e9) !important;
+  color: #666666 !important;
+  font-weight: 700 !important;
+  font-size: 13px;
+  padding: 12px 10px !important;
+  border-bottom: 1px solid #ddd;
+}
+
+.qm-mat-table-wrap .mat-cell {
+  padding: 10px 10px !important;
+  font-size: 14px;
+  color: #000;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.qm-mat-table-wrap tr.mat-row:nth-child(even) {
+  background-color: #f0f8ff;
+}
+
+.qm-mat-table-wrap tr.mat-row:nth-child(odd) {
+  background-color: #fff;
+}
+
+.qm-mat-table-wrap .mat-row:hover {
+  background-color: #e8f4fc !important;
+}
+
+.qm-mat-table-wrap mat-paginator {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+}
+
+.qm-mat-table-wrap .no-record-found {
+  text-align: center;
+  padding: 24px 16px;
+  color: #64748b;
+  font-weight: 500;
+  background: #fafbfc;
+}
+
+.qm-mat-actions .btn-sm {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.qm-mat-table-wrap tr.mat-row.qm-mat-row-active {
+  background-color: #e0f2fe !important;
+}
+
+.qm-mat-table-wrap tr.mat-row.qm-mat-row-active:hover {
+  background-color: #bae6fd !important;
+}

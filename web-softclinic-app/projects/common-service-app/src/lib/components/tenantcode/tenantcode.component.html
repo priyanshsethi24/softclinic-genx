@@ -1,0 +1,1396 @@
+<general-page-title heading="SubMenu.Tenantcode">
+</general-page-title>
+
+<div class="row">
+	<div class="col-md-12">
+		<mat-accordion class="example-headers-align">
+			<mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Menu.GeneralMasters
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #stateTable (onRowEditClick)="onRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlinePhonewidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlinePhonewidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Common.PatientRegistration
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #patientTable (onRowEditClick)="onPatientRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Menu.PatientAccountingandBilling
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #accoutnigTable (onRowEditClick)="onAccoutingRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 4" (opened)="setStep(4)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Menu.Hr
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #hrTable (onRowEditClick)="onHrRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 5" (opened)="setStep(5)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Menu.Investigation
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #labTable (onRowEditClick)="onLabRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 6" (opened)="setStep(6)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Menu.Pharmacy
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #pharmacyTable (onRowEditClick)="onPharmacyRowEdit($event)"
+						(onRowEditBind)="editEventDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onEventViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationEventChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeStore" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 7" (opened)="setStep(7)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Menu.Inventory
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #inventoryTable (onRowEditClick)="onInventoryRowEdit($event)"
+						(onRowEditBind)="editStoreDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onStoreViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationStoreChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeStore" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 8" (opened)="setStep(8)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Common.ComputerizedPhysicianOrderEntry
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #cpoeTable (onRowEditClick)="onCpoeRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+			<mat-expansion-panel [expanded]="step === 9" (opened)="setStep(9)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Notification.Title
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #notificationTable (onRowEditClick)="onNotificationRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										(keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+
+			<mat-expansion-panel [expanded]="step === 10" (opened)="setStep(10)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Common.IpdService
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #ipdserviceTable (onRowEditClick)="onIpdserviceRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType" (selectionChange)="formatTypeChange(row)">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										[(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+
+
+			<mat-expansion-panel [expanded]="step === 11" (opened)="setStep(11)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Common.InsuranceService
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #insuranceTable (onRowEditClick)="onInsuranceserviceRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType" (selectionChange)="formatTypeChange(row)">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										[(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+
+			<mat-expansion-panel [expanded]="step === 12" (opened)="setStep(12)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Common.AssetManagement
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #assetManagementTable (onRowEditClick)="onAssetManagementRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										[(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+
+			<mat-expansion-panel [expanded]="step === 13" (opened)="setStep(13)" hideToggle="false">
+				<mat-expansion-panel-header>
+					<mat-panel-title translate>
+						Common.MaintenanceManagement
+					</mat-panel-title>
+				</mat-expansion-panel-header>
+				<div class="card-body tenantcode-section">
+					<gc-mat-inline-editable-table #maintenanceTable (onRowEditClick)="onMaintenanceRowEdit($event)"
+						(onRowEditBind)="editDataBind($event)" [deleteButton]="false" [viewButton]="true"
+						(onViewClick)="onViewClick($event)">
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+							[columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeGenerationUsing"
+							bind="codeGenerationUsing" [columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getcodeGenerationType(row.codeGenerationUsing)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.codeGenerationUsing"
+										[disabled]="row?.seriesType === 'MASTER' || row?.seriesType === null || row?.seriesType === ''"
+										(selectionChange)="CodeGenerationChange(row)" name="row_codeGenerationUsing">
+										<mat-option *ngFor="let data of codeGenerationTypeList" [value]="data.id">
+											{{data.displayName}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+								<span *ngIf="!editMode">{{ row.prefix }} </span>
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+								<span>{{geterror(rowNumber,'Prefix')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+							[columnWidth]="common.inlinePhonewidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+										name="row_formatType">
+										<mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+							[columnWidth]="common.inlineLowWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.seperator" name="row_seperator"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+										<mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+							[columnWidth]="common.inlineWidth">
+							<ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+								<span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+										[(ngModel)]="row.codeDigit" name="row_codeDigit"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+								</mat-form-field>
+
+								<span>{{geterror(rowNumber,'CodeDigit')}}</span>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+						<gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+							[isEditable]=false [columnWidth]="common.inlineMaxWidth">
+						</gc-mat-inline-editable-table-text-column>
+						<gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+							[columnWidth]="common.inlinePrefixWidth">
+							<ng-template let-row="row" let-editMode="editMode">
+								<span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+								<mat-form-field appearance="outline" *ngIf="editMode">
+									<mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+										[disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+										<mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+											{{data.name}} </mat-option>
+									</mat-select>
+								</mat-form-field>
+							</ng-template>
+						</gc-mat-inline-editable-table-custom-column>
+					</gc-mat-inline-editable-table>
+				</div>
+			</mat-expansion-panel>
+
+		</mat-accordion>
+	</div>
+</div>
+
+<ng-template #facilitycodeModel let-modalContext="modalContext" let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<label class="modal-title" translate>IPOPReceipts.Title</label>
+		<button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+	<div class="modal-body">
+		<perfect-scrollbar class="h-530">
+			<cmn-tenantcode-facility [facilityCodeSetup]="facilityCodeSetup" (closeModal)="OnModalClose($event)"
+				[viewMode]="viewMode">
+			</cmn-tenantcode-facility>
+		</perfect-scrollbar>
+	</div>
+</ng-template>

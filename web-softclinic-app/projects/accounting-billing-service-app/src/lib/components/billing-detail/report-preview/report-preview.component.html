@@ -1,0 +1,59 @@
+<div class="report-preview-container">
+  <div class="report-header">
+    <h2>Invoice List</h2>
+    <div class="action-buttons">
+      <button class="btn btn-primary" (click)="downloadPDF()" [disabled]="isLoading">
+        <i class="fa fa-download mr-2"></i>
+        <span>Download</span>
+      </button>
+      <button class="btn btn-secondary" (click)="goBack()">
+        <i class="fa fa-arrow-left mr-2"></i>
+        <span>Back</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="report-content" *ngIf="!isLoading && invoiceDetails && invoiceDetails.length > 0">
+    <div class="table-wrapper">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th *ngFor="let col of infodetailColumns" [hidden]="!col.visible" class="table-header">
+              {{ getDisplayLabel(col.label) }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of invoiceDetails">
+            <td *ngFor="let col of infodetailColumns" [hidden]="!col.visible" class="table-cell">
+              <span class="cell-content">{{ row[col.name] }}</span>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="footer-row">
+            <td *ngFor="let col of infodetailColumns; let i = index" [hidden]="!col.visible"
+              class="table-cell footer-cell">
+              <span class="cell-content" [ngSwitch]="col.name">
+                <span *ngSwitchCase="'inoviceTax'">{{ footerTotals.totalTax| number:'1.2-2' }}</span>
+                <span *ngSwitchCase="'inoviceDiscount'">{{ footerTotals.totalDiscount | number:'1.2-2' }}</span>
+                <span *ngSwitchCase="'serviceAmount'">{{ footerTotals.totalAmount | number:'1.2-2' }}</span>
+                <span *ngSwitchCase="'inoviceNetAmount'">{{ footerTotals.totalNet | number:'1.2-2' }}</span>
+                <span *ngSwitchCase="'inovicePaidAmount'">{{ footerTotals.totalPaid | number:'1.2-2' }}</span>
+                <span *ngSwitchCase="'inoviceDueAmount'">{{ footerTotals.totalDue | number:'1.2-2' }}</span>
+                <span *ngSwitchDefault>{{ i === 0 ? 'Total' : '' }}</span>
+              </span>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+    <p>Loading report preview...</p>
+  </div>
+</div>

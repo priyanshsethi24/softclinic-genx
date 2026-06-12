@@ -1,0 +1,130 @@
+<general-page-title class="mobile-title-head" heading="ChiefComplaints.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>ChiefComplaints.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="allergen" class="asterisk_input" translate>ChiefComplaints.Name</label> -->
+                                <!-- <input autofocus formControlName="Complaints" type="text" class="form-control"
+                                    id="Complaints" [ngClass]="{'is-invalid': submitted && f.Complaints.errors}"
+                                    [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('Complaints.NamePH')}}" />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> ChiefComplaints.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Complaints').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Complaints").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textbox autofocus [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" name="Common_Name" [maxLength]="50"
+                                    [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="terminology" class="asterisk_input"
+                                    translate>ChiefComplaints.Speciality</label> -->
+                                <gc-mat-select #specialityDDL #specialitylist [selected]="item.speciality" value="id"
+                                    title="name" (selectionChange)="onSpecialitySelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Speciality']"
+                                    [showError]="submitted" [lableinputmask]="'ChiefComplaints.Speciality'"
+                                    name="ChiefComplaints_Speciality" [isRequired]="false">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && f.Speciality.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.Terminology.errors.required">
+                                        <label translate> ChiefComplaints.SpecialityReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Speciality').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("Speciality").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="terminology" class="asterisk_input"
+                                    translate>ChiefComplaints.Terminology</label> -->
+                                <gc-mat-select #terminologyDDL #terminologylist [selected]="item.terminology" value="id"
+                                    title="name" (selectionChange)="onterminologySelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Terminology']"
+                                    [showError]="submitted" [lableinputmask]="'ChiefComplaints.Terminology'"
+                                    name="ChiefComplaints_Terminology" [isRequired]="false">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && f.Terminology.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.Terminology.errors.required">
+                                        <label translate> ChiefComplaints.TerminologyReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Terminology').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("AnswerType").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="terminologycode" translate>ChiefComplaints.TerminologyCode</label>
+                                <input type="text" disabled formControlName="TerminologyCode" class="form-control"
+                                    id="terminologycode" [(ngModel)]="item.terminologyCode"name="item_terminologyCode"
+                                    placeholder="{{translationService.translate('ChiefComplaints.TerminologyCode')}}" /> -->
+
+                                <gc-mat-textbox autofocus [fControl]="formGroup.controls['TerminologyCode']"
+                                    [fieldText]="'terminologyCode'" [fieldValue]="item.terminologyCode"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'ChiefComplaints.TerminologyCode'"
+                                    name="ChiefComplaints_TerminologyCode" [canDisable]="disableTerminologyCode"
+                                    [isRequired]="requireTerminologyCode">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+<general-page-title heading="CurrencyMaster.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" isFilterAllowed="true" serviceName="commonserviceodataurl"
+        controllerRoute="/currencymasters" orderBy="code" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Name" isFilterAllowed="true" bind="displayName"
+        serviceName="commonserviceodataurl" controllerRoute="/currencymasters" orderBy="displayName"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" isFilterAllowed="true" bind="statusString" orderBy="status"
+        [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="CurrencyMaster.ShortName" isFilterAllowed="true" bind="shortName" orderBy="shortName"
+        [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="CurrencyMaster.DecimalPlaces" isFilterAllowed="true" bind="decimalPlaces"
+        orderBy="decimalPlaces" [isDefaultColumn]=true [visible]=true></gc-text-column>
+</gc-mat-table>

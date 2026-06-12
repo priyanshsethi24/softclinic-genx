@@ -1,0 +1,27 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="d-flex justify-content-end mb-3">
+        <button id="import" class="btn btn-add professional-btn mr-2" type="submit">
+            <label translate> Common.Import</label>
+        </button>
+        <button id="new" class="btn btn-add professional-btn" type="submit" (click)="AddGroup()">
+            <label translate> Common.New</label>
+        </button>
+    </div>
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true"
+        (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+        <gc-text-column column-title="Insurance.GroupCode" bind="code" [visible]=true [isDefaultColumn]="true"
+            orderBy="code" serviceName="insuranceserviceodataurl" controllerRoute="/groupcompanies"
+            isFilterAllowed="true">
+        </gc-text-column>
+        <gc-text-column column-title="MISReports.GroupName" bind="displayName" [visible]=true [isDefaultColumn]="true"
+            orderBy="displayName" serviceName="insuranceserviceodataurl" controllerRoute="/groupcompanies"
+            isFilterAllowed="true">
+        </gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="statusString" [visible]=true [isDefaultColumn]="true"
+            orderBy="status" isFilterAllowed="true">
+        </gc-text-column>
+    </gc-mat-table>
+    <ng-template #ModelOpen let-close="close">
+        <ins-group-company-details [item]="item" (closeModal)="OnModalContentClose()"></ins-group-company-details>
+    </ng-template>
+</form>

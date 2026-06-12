@@ -1,0 +1,141 @@
+<div
+  class="qm-tv-page qm-tv-page--kiosk display-board-container qm-gov-waiting-display"
+  [class.qm-tv-page--flash]="tokenFlash"
+  role="status"
+  aria-live="polite"
+>
+
+  <!-- Voice announcement banner -->
+  <div class="qm-tv-announce-banner" *ngIf="lastAnnouncementText" role="alert" aria-live="assertive">
+    <span class="pe-7s-volume qm-tv-announce-icon" aria-hidden="true"></span>
+    <span class="qm-tv-announce-text">{{ lastAnnouncementText }}</span>
+  </div>
+
+  <!-- Error banner -->
+  <div class="qm-tv-error-banner" *ngIf="loadError">
+    <span class="pe-7s-close-circle" aria-hidden="true"></span>
+    QUEUE SERVICE UNREACHABLE — SHOWING LAST DATA
+  </div>
+
+  <main class="qm-tv-body">
+    <ng-container *ngIf="!isLoading">
+      <div class="qm-tv-main-row">
+
+        <!-- ── LEFT: Waiting Token List (Part 1) ── -->
+        <div class="qm-tv-left-panel">
+
+          <!-- Panel Header -->
+          <div class="qm-tv-panel-header">
+            <div class="qm-tv-panel-header-left">
+              <span class="pe-7s-timer qm-tv-panel-icon" aria-hidden="true"></span>
+              <span class="qm-tv-panel-title">WAITING QUEUE</span>
+            </div>
+            <span class="qm-tv-panel-count" *ngIf="waitingPanelTokens.length">
+              {{ waitingPanelTokens.length }}
+            </span>
+          </div>
+
+          <!-- Waiting Table -->
+          <div class="qm-tv-waiting-scroll" #waitingScroll>
+            <ng-container *ngIf="waitingPanelTokens.length; else noWaiting">
+              <table class="qm-tv-waiting-table">
+                <colgroup>
+                  <col style="width: 35%">
+                  <col style="width: 65%">
+                </colgroup>
+                <thead>
+                  <tr class="qm-tv-waiting-thead-row">
+                    <th class="qm-tv-waiting-th">TOKEN</th>
+                    <th class="qm-tv-waiting-th">COUNTER / ROOM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let t of waitingPanelTokens"
+                    class="qm-tv-waiting-row"
+                    [class.qm-tv-wt-row--serving]="t.isServing"
+                  >
+                    <td class="qm-tv-wt-token">{{ t.tokenNumber }}</td>
+                    <td class="qm-tv-wt-room">{{ t.counterNo || '—' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </ng-container>
+            <ng-template #noWaiting>
+              <div class="qm-tv-no-waiting">NO TOKENS IN QUEUE</div>
+            </ng-template>
+          </div>
+
+          <!-- Panel Footer -->
+          <div class="qm-tv-panel-footer">
+            <span class="qm-tv-live-badge">
+              <span class="qm-tv-live-dot"></span>
+              LIVE
+            </span>
+            <span class="qm-tv-panel-footer-text">PLEASE WAIT FOR YOUR TOKEN TO BE CALLED</span>
+          </div>
+
+        </div>
+
+        <!-- ── RIGHT: Hero Now Calling Display (Part 2) ── -->
+        <div class="qm-tv-right-panel">
+
+          <!-- Voice pulse indicator -->
+          <div class="qm-tv-voice-badge" [class.qm-tv-voice-badge--pulse]="voicePulse">
+            <span class="pe-7s-volume" aria-hidden="true"></span> VOICE
+          </div>
+
+          <!-- NOW CALLING section -->
+          <div class="qm-tv-hero-body">
+
+            <div class="qm-tv-hero-label">NOW CALLING</div>
+
+            <!-- Token Number — large hero display -->
+            <div
+              class="qm-tv-hero-token"
+              [class.qm-tv-hero-token--empty]="heroTokenDisplay() === '—'"
+              [class.qm-hms-token-pulse]="heroTokenDisplay() !== '—'"
+            >{{ heroTokenDisplay() }}</div>
+
+            <!-- Divider -->
+            <div class="qm-tv-hero-divider" *ngIf="heroTokenDisplay() !== '—'"></div>
+
+            <!-- Counter / Room -->
+            <div class="qm-tv-hero-room-label" *ngIf="heroTokenDisplay() !== '—'">COUNTER / ROOM</div>
+            <div class="qm-tv-hero-room" *ngIf="heroTokenDisplay() !== '—'">
+              {{ heroBoard?.currentToken?.counterNo || heroBoard?.counterNo || '—' }}
+            </div>
+
+            <!-- Idle state -->
+            <div class="qm-tv-hero-idle" *ngIf="heroTokenDisplay() === '—'">
+              <div class="qm-tv-hero-idle-icon">
+                <span class="pe-7s-display2" aria-hidden="true"></span>
+              </div>
+              <div class="qm-tv-hero-idle-text">SYSTEM READY</div>
+              <div class="qm-tv-hero-idle-sub">AWAITING NEXT TOKEN CALL</div>
+            </div>
+
+          </div>
+
+          <!-- Hero Footer -->
+          <div class="qm-tv-hero-footer">
+            <div class="qm-tv-hero-footer-left">
+              <span class="qm-tv-hero-footer-label">SMART QUEUE MANAGEMENT <span class="qm-tv-hero-footer-by">by</span> SoftClinic GenX</span>
+            </div>
+            <div class="qm-tv-hero-footer-right" *ngIf="heroBoard?.totalWaiting">
+              <span class="qm-tv-hero-footer-waiting">{{ heroBoard?.totalWaiting }} WAITING</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </ng-container>
+
+    <!-- Loading -->
+    <div class="qm-tv-loading" *ngIf="isLoading">
+      <div class="qm-tv-loading-text">LOADING QUEUE DATA…</div>
+    </div>
+  </main>
+
+</div>

@@ -1,0 +1,119 @@
+<div class="form-row drug-genericdestail">
+    <div class="col-md-12">
+        <gc-mat-inline-editable-table class="drug-section" (onRowEditClick)="Edititem($event)"
+            (onRowEditBind)="editDataBind($event)" (onRowDeleteClick)="Deleteitem($event)" #drugGenericList
+            [createButton]="true" (onCreateClick)="Additem()">
+            <!-- <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineMaxWidth" -->
+            <!-- column-title="DrugGeneric.Title" [fControl]="DrugGenericInlineForm.controls['DrugGenericId']" -->
+            <!-- bind="genericCode"> -->
+            <!-- <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl"> -->
+            <!-- <span *ngIf="!editMode">{{getGenericName(row.genericCode)}} </span> -->
+            <!-- <div *ngIf="editMode"> -->
+            <!-- <mat-form-field appearance="outline" *ngIf="editMode"> -->
+            <!-- <mat-select [(ngModel)]="row.genericCode" [formControl]="fControl" name="row_genericCode" -->
+            <!-- [formControl]="fControl"> -->
+            <!-- <mat-option *ngFor="let genericItem of DrugGenericData" [value]="genericItem.id"> -->
+            <!-- {{genericItem.displayName}} </mat-option> -->
+            <!-- </mat-select> -->
+            <!-- </mat-form-field> -->
+            <!-- <div *ngIf="DrugGenericInlineForm.controls['DrugGenericId'].errors?.required" -->
+            <!-- class="invalid-feedback showerror"> -->
+            <!-- <label translate> Common.Required </label> -->
+            <!-- </div> -->
+            <!-- </div> -->
+            <!-- </ng-template> -->
+            <!-- </gc-mat-inline-editable-table-custom-column> -->
+
+
+
+            <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineWidth"
+                column-title="DrugGeneric.Title" [fControl]="DrugGenericInlineForm.controls['DrugGenericId']"
+                disable="true" bind="genericCode">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.genericCodeDisplayName}} </span>
+                    <div *ngIf="editMode">
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <input #instance="ngbTypeahead" placeholder="{{
+           translationService.translate('DrugGeneric.Title')
+         }}" (focus)="focus$.next($event.target.value)" [formControl]="fControl"
+                            (click)="click$.next($event.target.value)" type="text" class="form-control"
+                            id="drugGenericId" [ngbTypeahead]="search" [(ngModel)]="row.genericCode"
+                            (selectItem)="onDrugGenericIdSelection($event,row)" [inputFormatter]="formatter"
+                            [resultTemplate]="rt" maxlength="500"/>
+                        <div *ngIf="DrugGenericInlineForm.controls['DrugGenericId'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+
+            <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineWidth"
+                column-title="DrugGeneric.Strength" [fControl]="DrugGenericInlineForm.controls['Strength']"
+                bind="strength">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.strength}} </span>
+                    <div *ngIf="editMode">
+                        <input *ngIf="editMode" class="form-control" type="number" min="1" value="1"
+                            [(ngModel)]="row.strength" [formControl]="fControl" name="row_strength"
+                            [formControl]="fControl">
+                        <div *ngIf="DrugGenericInlineForm.controls['Strength'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineWidth"
+                [fControl]="DrugGenericInlineForm.controls['UOM']" column-title="DrugGeneric.UOM" bind="strengthUom">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.strengthUomDisplayName}} </span>
+                    <div *ngIf="editMode">
+
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <input #instance="ngbTypeahead" placeholder="{{
+            translationService.translate('DrugGeneric.UOM')
+          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                            class="form-control" id="DrugGenericUOM" [ngbTypeahead]="searchUOM" [formControl]="fControl"
+                            [inputFormatter]="formatter" [(ngModel)]="row.strengthUom" [resultTemplate]="rt"
+                            [formControl]="fControl" maxlength="500"
+                            (selectItem)="onDrugGenericUOMSelection($event,row)" />
+                        <div *ngIf="DrugGenericInlineForm.controls['UOM'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <!-- <gc-mat-inline-editable-table-custom-column [columnWidth]="common.inlineMaxWidth" -->
+            <!-- [fControl]="DrugGenericInlineForm.controls['UOM']" column-title="DrugGeneric.UOM" bind="strengthUom"> -->
+            <!-- <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl"> -->
+            <!-- <span *ngIf="!editMode">{{getUOMTitle(row.strengthUom)}} </span> -->
+            <!-- <div *ngIf="editMode"> -->
+            <!-- <mat-form-field appearance="outline" *ngIf="editMode"> -->
+            <!-- <mat-select [(ngModel)]="row.strengthUom" [formControl]="fControl" name="row_strengthUom" -->
+            <!-- [formControl]="fControl"> -->
+            <!-- <mat-option *ngFor="let UOMType of UOMData" [value]="UOMType.id"> -->
+            <!-- {{UOMType.displayName}} </mat-option> -->
+            <!-- </mat-select> -->
+            <!-- </mat-form-field> -->
+            <!-- <div *ngIf="DrugGenericInlineForm.controls['UOM'].errors?.required" -->
+            <!-- class="invalid-feedback showerror"> -->
+            <!-- <label translate> Common.Required </label> -->
+            <!-- </div> -->
+            <!-- </div> -->
+            <!-- </ng-template> -->
+            <!-- </gc-mat-inline-editable-table-custom-column> -->
+
+
+        </gc-mat-inline-editable-table>
+    </div>
+</div>

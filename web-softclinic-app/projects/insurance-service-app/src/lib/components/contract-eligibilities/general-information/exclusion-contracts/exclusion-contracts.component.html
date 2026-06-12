@@ -1,0 +1,115 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="modal-title">
+                    <label class="title" translate>Insurance.DiagnosisExclusion</label>
+                </div>
+                <div class="form-row height50">
+                    <div class="col-md-12 col-sm-12 col-xl-6 form-block">
+                        <div class="form-serch">
+                            <input type="search" id="PolicyNumber" placeholder="Search" class="form-control"
+                                name="item_motherCrNo" />
+                            <i class="fa fa-search"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6 check-margin">
+                        <button id="btnSearchId" class="btn btn-add professional-btn mr-2" type="submit">
+                            <label translate> Common.Search</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'">
+                        </gc-general-cancel-button>
+                        <button id="btnAddId" class="btn btn-add professional-btn mr-2 form-margin" type="submit">
+                            <label translate> Insurance.AddToGrid</label>
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xl-11">
+                        <gc-mat-table #listTable [showActionFilter]="true" [actionColumnsList]="actionColumns"
+                            [showPagination]="false" [listName]="tableListName">
+                            <gc-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo" [isDefaultColumn]=true
+                                filterAutoStartAfter="1" [visible]=true isFilterAllowed="true" filterFieldName="srNo"
+                                [columnWidth]="'80px'">
+                            </gc-text-column>
+                            <gc-text-column column-title="DiagnosisDetail.Diagnosis" bind="diagnosis"
+                                orderBy="diagnosis" [isDefaultColumn]=true [visible]=true>
+                            </gc-text-column>
+                        </gc-mat-table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <div class="modal-title">
+                        <label class="title" translate>Insurance.OtherExclusionDetails</label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['OtherExclusion']"
+                                [fieldText]="'OtherExclusion'" [lableinputmask]="'Insurance.OtherExclusion'"
+                                name="agreementInformation" [maxLength]="1000" [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-6">
+            <div class="modal-title">
+                <label class="title" translate>Insurance.ContractInActivation</label>
+            </div>
+            <div class="form-row">
+                <div class="custom-checkbox check-margin">
+                    <input type="checkbox" id="ModifyRecordStatus" style="margin-right: 10px;" />
+                    <label class="form-details" translate>Insurance.ModifyRecordStatus</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #recordStatuts id="recordStatutsId" value="id" title="name"
+                            cssClass="form-control" [fControl]="formGroup.controls['recordStatuts']"
+                            name="Service_recordStatuts" [isRequired]="false" [showError]="false"
+                            [lableinputmask]="'Insurance.RecordStatus'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-9">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #InActivatedBy id="inactivatedId" value="id" title="name" cssClass="form-control"
+                            [fControl]="formGroup.controls['InactivatedBy']" name="Service_inactivatedBy"
+                            [isRequired]="false" [showError]="false" [lableinputmask]="'Insurance.InactivatedBy'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="InactivationDate" #InactivationDate [disabled]="false"
+                            [fControl]="formGroup.controls['InactivationDate']" [showError]="false"
+                            [lableinputmask]="'ServiceInformation.InactivationDate'" name="Insurance_InActivationDate"
+                            [isRequired]="false">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-9">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['InactivationRemarks']"
+                            [fieldText]="'InactivationRemarks'"
+                            [lableinputmask]="'ServiceAdditionalDocument.InactivationRemarks'"
+                            name="InactivationRemarks" [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

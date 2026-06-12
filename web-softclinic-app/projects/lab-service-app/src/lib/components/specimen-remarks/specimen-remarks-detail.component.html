@@ -1,0 +1,133 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("SpecimenRemarks.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<!--<general-page-title heading="SpecimenRemarks.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>-->
+
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="specimenRemarksSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="modal-body pb-0">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-12 detailTopMargin">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                [submitted]="submitted" serviceName="labserviceurl"
+                                (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                [lableinputmask]="'Common.Code'" name="Common_Code">
+                            </gc-maskinput>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [lableinputmask]="'SpecimenRemarks.SpecimenRemarks'"
+                                name="SpecimenRemarks_SpecimenRemarks" [maxLength]="1000" [isRequired]="true"
+                                [CustomErrorValidationMsg]="'SpecimenRemarks.CommentsLength'">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+
+                        <label for="specimenCollected" translate>SpecimenRemarks.SpecimenCollected</label>
+                        <br />
+                        <mat-radio-group [(ngModel)]="item.specimenAppointment" #radioGroup="matRadioGroup"
+                            name="item_specimenAppointment" [ngModelOptions]="{ standalone: true }">
+                            <mat-radio-button value="Yes" [checked]="true">
+                                <label translate> Common.Yes</label>
+                            </mat-radio-button>&nbsp;
+                            &nbsp;
+                            <mat-radio-button value="No">
+                                <label translate> Common.No</label>
+
+                            </mat-radio-button>
+                        </mat-radio-group>
+                        <br /><br />
+
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" formControlName="RecollectionReschedule"
+                                    id="recollectionReschedule" class="custom-control-input"
+                                    (change)="onRecollectionRescheduleChange(item)"
+                                    [checked]="item.recollectionReschedule" [ngClass]="{
+                                'is-invalid': submitted && f.RecollectionReschedule.errors
+                              }" /><label for="recollectionReschedule" class="custom-control-label form-check-label"
+                                    translate>SpecimenRemarks.RecollectionReschedule</label>
+                            </div>
+                            <div *ngIf="formGroup.get('RecollectionReschedule').errors?.serverError"
+                                class="invalid-feedback" translate>
+                                {{ this.formGroup.get("RecollectionReschedule").errors?.serverError }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" formControlName="InvestigationCancellation"
+                                    id="investigationCancellation" class="custom-control-input"
+                                    (change)="onInvestigationCancellationChange(item)"
+                                    [checked]="item.investigationCancellation" [ngClass]="{
+                                'is-invalid': submitted && f.InvestigationCancellation.errors
+                              }" /><label for="investigationCancellation" class="custom-control-label form-check-label"
+                                    translate>SpecimenRemarks.InvestigationCancellation</label>
+                            </div>
+                            <div *ngIf="formGroup.get('InvestigationCancellation').errors?.serverError"
+                                class="invalid-feedback" translate>
+                                {{ this.formGroup.get("InvestigationCancellation").errors?.serverError }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['Comments']" [fieldText]="'comments'"
+                                [fieldValue]="item.comments" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [lableinputmask]="'Common.Comments'" name="Common_Comments" [maxLength]="1000"
+                                [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class=" modal-footer modal-footer-fixed ">
+    <div class=" form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

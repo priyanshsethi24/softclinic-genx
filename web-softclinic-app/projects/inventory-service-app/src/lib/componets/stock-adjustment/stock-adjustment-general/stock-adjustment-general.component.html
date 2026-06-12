@@ -1,0 +1,139 @@
+<div class="row">
+    <div class="col-md-12" style="margin-top: 15px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-maskinput [module]="module" [code]="item?.code" [formGroup]="formGroup"
+                            [submitted]="submitted" serviceName="inventoryserviceurl"
+                            (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                            [lableinputmask]="'OpeningStock.DocumentNumber'" name="openingstock_DocumentNumber">
+                        </gc-maskinput>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="item.documentStatus" #documentstatus value="id" title="name"
+                            id="documentStatus" cssClass="form-control" [lableinputmask]="'OpeningStock.DocumentStatus'"
+                            [isRequired]="true" [fControl]="formGroup.controls['documentStatus']"
+                            (selectionChange)="onStatus($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="documentDate" [disabled]="true" [inputvalue]="item.documentDate"
+                            [fControl]="formGroup.controls['documentDate']"
+                            (onDateValueChange)="onDateChange($event,'documentDate')"
+                            [lableinputmask]="'OpeningStock.DocumentDate'" name="OpeningStock_DocumentDate"
+                            [isRequired]="false">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [dataSource]="facilityData" [selected]="item.facilityId" value="id" title="name"
+                            [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                            (selectionChange)="onFacilitySelection($event)" cssClass="form-control" [isRequired]="true"
+                            [fControl]="formGroup.controls['facilityId']">
+                        </gc-mat-select>
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #storelist [selected]="item.storeId" value="id" title="name" id="storeId"
+                            cssClass="form-control" [lableinputmask]="'OpeningStock.Store'" [isRequired]="true"
+                            [fControl]="formGroup.controls['storeId']" (selectionChange)="onStoreSelection($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="item.adjustmentType" value="id" title="name" id="adjustmentType"
+                            [dataSource]="adjustmentData" cssClass="form-control"
+                            [lableinputmask]="'StockAdjustment.adjustedType'" [isRequired]="true"
+                            [fControl]="formGroup.controls['adjustmentType']"
+                            (selectionChange)="onAdjustedTypeChange($event)" [canDisable]="adjustmentTypeDisable">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <!--<gc-mat-select [selected]="item.stockadjustedBy" #stockadjustedBy value="id" title="name"
+                            id="stockadjustedBy" cssClass="form-control"
+                            [lableinputmask]="'StockAdjustment.stockadjustedBy'" [isRequired]="true"
+                            [fControl]="formGroup.controls['stockadjustedBy']"
+                            (selectionChange)="onstockadjustedBy($event)">
+                        </gc-mat-select>-->
+                        <gc-mat-textbox [canDisable]="true" [fControl]="formGroup.controls['stockadjustedBy']"
+                            [fieldText]="'stockadjustedBy'" [fieldValue]="item.stockadjustedByName"
+                            (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.stockadjustedBy'" [isRequired]="false"
+                            name="stockadjustedBy">
+                        </gc-mat-textbox>
+
+
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [canDisable]="true" [fControl]="formGroup.controls['expenseAccount']"
+                            [fieldText]="'expenseAccount'" [fieldValue]="item.expenseAccount"
+                            (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.expenseAmount'" [isRequired]="false"
+                            name="expenseAccount">
+                        </gc-mat-textbox>
+                        <!--<gc-mat-select [selected]="item.expenseAccount" #expenseAmount value="id" title="name"
+                            id="expenseAccount" cssClass="form-control"
+                            [lableinputmask]="'StockAdjustment.expenseAmount'" [canDisable]='true' [isRequired]="false"
+                            [fControl]="formGroup.controls['expenseAccount']"
+                            (selectionChange)="onExpenseAmount($event)">
+                        </gc-mat-select>-->
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                            [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.remarks'" name="StockAdjustment_Remarks"
+                            [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4"></div>
+                <div class="col-md-12 col-sm-12 col-xl-2"><a href="javascript:void(0)">Reference Document Deatils</a>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <mat-radio-group [(ngModel)]="item.documentSource" [ngModelOptions]="{standalone: true}"
+                            name="item_documentSource" #radioGroup="matRadioGroup">
+                            <mat-radio-button value="DIRECTSTOCKADJUSTMENT" [checked]="true"
+                                (change)="radioChangeService('DIRECTSTOCKADJUSTMENT')">
+                                <label translate>StockAdjustment.Direct</label>
+                            </mat-radio-button>
+                            &nbsp; &nbsp;<mat-radio-button value="DURINGSTOCKTAKING"
+                                (change)="radioChangeService('DURINGSTOCKTAKING')">
+                                <label translate>StockAdjustment.InitiatedDuringTaking</label>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                        <!--<mat-radio-group #radioGroup="matRadioGroup" name="StockAdjustment_Type">
+                            <mat-radio-button value="StockAdjustmentInitiatedDuringTaking" [checked]="true">
+                                <label translate>StockAdjustment.InitiatedDuringTaking</label>
+                            </mat-radio-button>
+                            &nbsp; &nbsp;<mat-radio-button value="DirectStockAdjustment">
+                                <label translate>StockAdjustment.Direct</label>
+                            </mat-radio-button>
+                        </mat-radio-group>-->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

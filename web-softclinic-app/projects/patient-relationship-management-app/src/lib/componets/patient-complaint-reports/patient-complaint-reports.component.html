@@ -1,0 +1,43 @@
+<div class="prm-complaint-reports">
+  <h2>Complaint quality &amp; NABH dataset</h2>
+  <div class="row g-2 mb-3">
+    <div class="col-md-2">
+      <label class="form-label">From</label>
+      <input type="date" class="form-control form-control-sm" [(ngModel)]="fromDate" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">To</label>
+      <input type="date" class="form-control form-control-sm" [(ngModel)]="toDate" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="load()">Refresh</button>
+    </div>
+  </div>
+  <div *ngIf="loading" class="text-muted">Loading…</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="row" *ngIf="metrics && nabh">
+    <div class="col-md-6">
+      <h4>Director metrics</h4>
+      <ul class="small">
+        <li>Total: {{ metrics.totalComplaints }}</li>
+        <li>Open: {{ metrics.openComplaints }} / Closed: {{ metrics.closedComplaints }}</li>
+        <li>Avg resolution (h): {{ metrics.averageResolutionHours }}</li>
+        <li>SLA compliance %: {{ metrics.slaCompliancePercent }}</li>
+        <li>Escalation rate %: {{ metrics.escalationRatePercent }}</li>
+        <li>Reopen rate %: {{ metrics.reopenRatePercent }}</li>
+        <li>Closure rate %: {{ metrics.closureRatePercent }}</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h4>NABH-oriented summary</h4>
+      <ul class="small">
+        <li>Total: {{ nabh.totalComplaints }}</li>
+        <li>Open: {{ nabh.openComplaints }} / Closed: {{ nabh.closedComplaints }}</li>
+        <li>SLA breached: {{ nabh.slaBreachedCount }}</li>
+        <li>Escalated: {{ nabh.escalatedCount }}</li>
+        <li>Reopened: {{ nabh.reopenedCount }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

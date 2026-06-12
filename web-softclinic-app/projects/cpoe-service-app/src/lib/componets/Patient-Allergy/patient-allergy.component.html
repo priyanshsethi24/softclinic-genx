@@ -1,0 +1,39 @@
+<general-page-title class="mobile-title-head" heading="PatientAllergyMaster.Title" [formGroup]="formGroup">
+</general-page-title>
+<div class="main-card mb-3 card">
+    <div class="card-body">
+        <div class="row mb-20">
+            <div class="col-md-12">
+                <div class="form-row">
+                    <div class="col-md-9">
+                        <psa-patientinfo-search [item]="item" [text]="text"
+                            (CallBackPatientInfo)="CallBackPatientInfo($event)" (CallBackGetCrNo)="CallBackGetCrNo()"
+                            [canDisable]="patientInfoDisabled" [IsLoadAppointmentList]="true">
+                        </psa-patientinfo-search>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="wpaer-btn">
+                            <button class="btn btn-secondary" (click)="backToDashboard()">
+                                <label translate> Common.Cancel</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <gc-patient-info [item]="item">
+                        </gc-patient-info>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- patient allergy add -->
+<!-- <cpoe-patient-allergy-add #PatientAllergyAddComponent *ngIf="item" [patientFormGroup]="formGroup"
+    [patientIdTemp]="item.patientId" [patientVisitTypeIdTemp]="item.visitTypeId"
+    [patientVisitNumberIdTemp]="item.visitNumberId" [itemEditData]="item"
+    (onNewRowAllergyAdd)="onNewRowAllergyAddClick($event)">
+</cpoe-patient-allergy-add> -->
+<cpoe-add-allergies #AddAllergiesComponent [latestItem]="item" (onCancelClick)="onCancelClick()">
+</cpoe-add-allergies>

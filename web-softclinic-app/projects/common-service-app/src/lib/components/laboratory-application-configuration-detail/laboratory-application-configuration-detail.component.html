@@ -1,0 +1,180 @@
+<!-- <general-page-title heading="LaboratoryApplicationConfiguration.Title" [formGroup]="formGroup">
+</general-page-title> -->
+
+<div class="row">
+    <div class="col-md-12 indColor">
+        <form [formGroup]="formGroup" class="needs-validation  general-configurations-section" novalidate>
+            <span class="mtextbox">
+                {{translationService.translate("ApplicationConfiguration.LaboratoryApplicationConfiguration")}}
+            </span>
+            <div class="form-row">
+                <div class="col-md-4 ">
+                    <div style="padding: 10px;">
+                        <gc-mat-select [selected]="item.facilityId" value="id" title="name"
+                            [lableinputmask]="'ServiceTariff.FacilityName'" name="ServiceTariff_FacilityName"
+                            (selectionChange)="onFacilityIdSelection($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['FacilityId']" [showError]="submitted" [isRequired]="true"
+                            [dataSource]="facilityData">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+
+            <mat-accordion class="col-md-12 ">
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title translate>LaboratoryApplicationConfiguration.LaboratoryConfiguration
+                        </mat-panel-title>
+                        <button class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                            (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                    </mat-expansion-panel-header>
+
+                    <div class="col-md-12">
+                        <div class="position-relative form-group m-2">
+                            <!-- <label for="packingSleepGeneration" translate></label> -->
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="packingSleepGeneration" class="custom-control-input"
+                                    (change)="onpackingSleepChange($event)" [checked]="item.packingSleepGeneration" />
+                                <label for="packingSleepGeneration" class="custom-control-label form-check-label"
+                                    translate>LaboratoryApplicationConfiguration.PackingSleepGeneration</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="position-relative form-group m-2">
+                            <!-- <label for="externalPatientLabTest" translate></label> -->
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="externalPatientLabTest" class="custom-control-input"
+                                    (change)="onexternalPatientLabTestChange($event)"
+                                    [checked]="item.externalPatientLabTest" />
+                                <label for="externalPatientLabTest" class="custom-control-label form-check-label"
+                                    translate>LaboratoryApplicationConfiguration.ExternalPatientLabTest</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="position-relative form-group m-2">
+                            <!-- <label for="specimenNumberGeneration" translate></label> -->
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="specimenNumberGeneration" class="custom-control-input"
+                                    (change)="onspecimenNumberChange($event)"
+                                    [checked]="item.specimenNumberGeneration" />
+                                <label for="specimenNumberGeneration" class="custom-control-label form-check-label"
+                                    translate>LaboratoryApplicationConfiguration.SpecimenNumberGeneration</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <mat-accordion class="col-md-12">
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>LaboratoryApplicationConfiguration.SpecimenCollection
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group m-2">
+                                        <!-- <label for="sampleCollectionLabelPrint" translate></label> -->
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" id="sampleCollectionLabelPrint"
+                                                class="custom-control-input" (change)="onSampleCollectionChange($event)"
+                                                [checked]="item.sampleCollectionLabelPrint" />
+                                            <label for="sampleCollectionLabelPrint"
+                                                class="custom-control-label form-check-label"
+                                                translate>LaboratoryApplicationConfiguration.SampleCollectionLabelPrint</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group m-2">
+                                        <!-- <label for="sampleSending" translate></label> -->
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" id="sampleSending" class="custom-control-input"
+                                                (change)="onSampleSendingChange($event)"
+                                                [checked]="item.sampleSending" />
+                                            <label for="sampleSending" class="custom-control-label form-check-label"
+                                                translate>LaboratoryApplicationConfiguration.SampleSending</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group m-2">
+                                        <!-- <label for="sampleRecollectionProcess" translate></label> -->
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" id="sampleRecollectionProcess"
+                                                class="custom-control-input"
+                                                (change)="onSampleRecollectionProcessChange($event)"
+                                                [checked]="item.sampleRecollectionProcess" />
+                                            <label for="sampleRecollectionProcess"
+                                                class="custom-control-label form-check-label"
+                                                translate>LaboratoryApplicationConfiguration.SampleRecollectionProcess</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group m-2">
+                                        <!-- <label for="sampleProcess" translate></label> -->
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" id="sampleProcess" class="custom-control-input"
+                                                (change)="onSampleProcessChange($event)"
+                                                [checked]="item.sampleProcess" />
+                                            <label for="sampleProcess" class="custom-control-label form-check-label"
+                                                translate>LaboratoryApplicationConfiguration.SampleProcess</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+
+                    <!-- <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title translate>LaboratoryApplicationConfiguration.SampleCollection
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group m-2">
+                                    <mat-radio-group #radioSampleTypeGroup="matRadioGroup" name="sampleCollection"
+                                        [(ngModel)]="item.sampleCollectionType" [ngModelOptions]="{ standalone: true }">
+                                        <div>
+                                            <mat-radio-button value="SOURCEANDSECTION"
+                                                [checked]="item.sampleCollectionType == 'SOURCEANDSECTION'"
+                                                (change)="onSampleCollectionTypeChange('SOURCEANDSECTION')">
+                                                <label
+                                                    translate>LaboratoryApplicationConfiguration.SourceAndSection</label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div>
+                                            <mat-radio-button value="SOURCE"
+                                                [checked]="item.sampleCollectionType == 'SOURCE'"
+                                                (change)="onSampleCollectionTypeChange('SOURCE')">
+                                                <label translate>LaboratoryApplicationConfiguration.Source</label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div>
+                                            <mat-radio-button value="BASIC"
+                                                [checked]="item.sampleCollectionType == 'BASIC'"
+                                                (change)="onSampleCollectionTypeChange('BASIC')">
+                                                <label translate>LaboratoryApplicationConfiguration.Common</label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-expansion-panel> -->
+                </mat-expansion-panel>
+            </mat-accordion>
+        </form>
+    </div>
+</div>

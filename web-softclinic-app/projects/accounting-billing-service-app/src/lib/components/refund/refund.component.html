@@ -1,0 +1,208 @@
+<div class="row" id="patientOrder">
+    <div class="pb-0">
+        <perfect-scrollbar class="h-78">
+            <div id="generalcontent">
+                <general-page-title heading="Deposit.Title">
+                </general-page-title>
+                <div class="row" id="patientDeposit">
+                    <div class="col-md-12">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12">
+                                    <gc-patient-info *ngIf="itemRefund" [item]="itemRefund" [expand]="false">
+                                    </gc-patient-info>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 mt-2">
+                                    <div class="main-card mb-3 card">
+                                        <div class="card-body" style="padding-bottom:0">
+                                            <div>
+                                                <div class="form-row">
+                                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                                        <div class="position-relative form-group">
+                                                            <gc-maskinput [module]="module" [code]="itemRefund.code"
+                                                                [formGroup]="formGroup" [submitted]="submitted"
+                                                                serviceName="accountingserviceurl"
+                                                                [lableinputmask]="'Refund.RefundReceiptNumber'"
+                                                                name="Refund Receipt Number"
+                                                                (onCodeValueChange)="onCodeChange($event)"
+                                                                controllerRoute="/tenantcodeconfiguraton">
+                                                            </gc-maskinput>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                                        <div class="position-relative form-group">
+                                                            <gc-mask-date-input #dateControlDepositDate
+                                                                [inputvalue]="itemRefund.refundDateTime"
+                                                                [fControl]="formGroup.controls['RefundDate']"
+                                                                [showError]="submitted"
+                                                                (onDateValueChange)="onDateChange($event)"
+                                                                [lableinputmask]="'Refund.RefundDateAndTime'"
+                                                                name="RefundDateAndTime" [isRequired]="true">
+                                                            </gc-mask-date-input>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="col-md-12 font-weight-bold card subheadtitle">
+                                                <label translate for="payment" class="ml-2 mt-2">
+                                                    Refund.PatientDepositDetails</label>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <gc-mat-table #listTable [actionalign]="'right'" [showActionFilter]="false"
+                                                [showPagination]="false" [listName]="tableListName">
+                                                <gc-text-column column-title="Refund.ReceiptNo" bind="code"
+                                                    isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth"
+                                                    [isDefaultColumn]=true [visible]=true></gc-text-column>
+                                                <gc-text-column column-title="Refund.DateTime" bind="depositDateDisplay"
+                                                    isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth"
+                                                    [isDefaultColumn]=true [visible]=true></gc-text-column>
+                                                <gc-text-column column-title="Deposit.DepositType"
+                                                    bind="depositTypeDisplay" isFilterAllowed="falase"
+                                                    [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                                    [visible]=true></gc-text-column>
+                                                <gc-text-column column-title="Refund.DepositAmount" bind="depositAmount"
+                                                    isFilterAllowed="falase" [columnWidth]="commonmethod.largeWidth"
+                                                    [isDefaultColumn]=true [visible]=true></gc-text-column>
+                                                <gc-text-column column-title="Refund.AdjustedAmount"
+                                                    bind="utilizedAmount" isFilterAllowed="falase"
+                                                    [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                                    [visible]=true></gc-text-column>
+                                                <gc-text-column column-title="BillAdjustmentDeposit.RemainingAmount"
+                                                    bind="remainingAmount" isFilterAllowed="falase"
+                                                    [columnWidth]="commonmethod.largeWidth" [isDefaultColumn]=true
+                                                    [visible]=true></gc-text-column>
+                                            </gc-mat-table>
+                                        </div>
+                                        <div class="card-body" style="padding-bottom:0">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['DepositAmount']"
+                                                            [fieldText]="'depositAmount'"
+                                                            [fieldValue]="itemRefund.depositAmount"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Refund.DepositAmount'"
+                                                            [inputType]="'number'" name="DepositAmount'"
+                                                            [isRequired]="true">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox
+                                                            [fControl]="formGroup.controls['AdjustedAmount']"
+                                                            [fieldText]="'adjustedAmount'"
+                                                            [fieldValue]="itemRefund.adjustedAmount"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Refund.AdjustedAmount'"
+                                                            [inputType]="'number'" name="AdjustedAmount'"
+                                                            [isRequired]="true">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['RefundAmount']"
+                                                            [fieldText]="'refundAmount'"
+                                                            [fieldValue]="itemRefund.refundAmount"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Refund.RefundAmount'"
+                                                            [inputType]="'number'" name="RefundAmount'"
+                                                            [isRequired]="true">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select #RefundedBy [selected]="itemRefund.refundBy"
+                                                            value="id" title="displayName"
+                                                            (selectionChange)="selectChangepreparedby($event)"
+                                                            cssClass="form-control"
+                                                            [fControl]="formGroup.controls['RefundedBy']"
+                                                            [showError]="submitted"
+                                                            [lableinputmask]="'Refund.RefundedBy'" name="RefundedBy"
+                                                            [isRequired]="false" [canDisable]="true">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select #Location [selected]="itemRefund.location"
+                                                            value="id" title="displayName"
+                                                            (selectionChange)="selectChangeLocation($event)"
+                                                            cssClass="form-control"
+                                                            [fControl]="formGroup.controls['Location']"
+                                                            [showError]="submitted" [lableinputmask]="'Refund.Location'"
+                                                            name="Location" [isRequired]="false" [canDisable]="true">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="col-md-12 font-weight-bold card subheadtitle">
+                                    <label translate for="payment" class="mt-2">
+                                        Refund.RefundDetails</label>
+                                </div>
+                            </div>
+                            <div class="form-row card-body">
+                                <gc-payment-mode #paymentModeComponent class="col-md-12"
+                                    [item]="itemRefund.invoicePaymentDetails" (OnAddBank)="OnAddBankfun($event)"
+                                    [isShowPaymentDetails]="true" [isShowPaymentSummary]="false"
+                                    [itemPayment]="itemPayment">
+                                </gc-payment-mode>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <ng-template #bankcontent let-c="close" let-d="dismiss">
+                    <div class="modal-header">
+                        <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+                        <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <acc-bank-detail [bankName]="bankName" (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+                        </acc-bank-detail>
+                    </div>
+                </ng-template>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer modal-footer-fixed singlepage_footer">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="clearAll()">
+                    <label translate> Common.Clear</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="backToList()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hide">
+    <acc-refund-print #printRefund [jsonvalue]="jsonvalue"></acc-refund-print>
+</div>
+
+<gc-printpreview id="patientOrderPrint" *ngIf="contentdata" [base64String]="pdfFileName" [header]="htmlHeaderData"
+    [fileNameOfPdf]="fileNameOfPdf" [footerImage]='footerImage' [content]="contentdata" [isPopupOpen]="isPopupOpen">
+</gc-printpreview>

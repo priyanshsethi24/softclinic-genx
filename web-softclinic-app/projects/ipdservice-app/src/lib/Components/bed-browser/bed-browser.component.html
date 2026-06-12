@@ -1,0 +1,265 @@
+<div class="row" id="directadmission">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <!--<div class="form-row">
+                <div class="col-md-12">
+                    <div class="form-row billing-detail-section">
+                        <div class="col-md-12 col-sm-12 col-xl-7 order-1">
+                            <psa-patientinfo-search #patientInfoComponent [IsVisibilitySelectPatient]="false"
+                                [IsVisibilityCRVisit]="false" [IsDisabledVisitTypeId]="false"
+                                [IsDisabledvisitNumberId]="false" [canDisable]="false"
+                                (CallBackPatientInfo)="CallBackPatientInfo($event)" [IsVisibilityVisit]="false"
+                                [IsLoadAppointmentList]="true">
+                            </psa-patientinfo-search>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #hospital [selected]="itemSearch.facilityId" value="id" title="name"
+                            [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                            (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['facilityId']" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select cssClass="form-control" id="wardId" [fControl]="formGroup.controls['wardId']"
+                            [selected]="itemSearch.wardId" (selectionChange)="onWardSelection($event)"
+                            [dataSource]="wardData" value="id" title="name" name="wardId" [showSelectOption]=true
+                            [lableinputmask]="'AdmissionList.Ward'" name="AdmissionList_Ward" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select cssClass="form-control" id="roomId" [fControl]="formGroup.controls['roomId']"
+                            [selected]="itemSearch.roomId" (selectionChange)="onRoomSelection($event)" value="id"
+                            title="name" name="roomId" [showSelectOption]=true [lableinputmask]="'AdmissionList.Room'"
+                            [dataSource]="roomData" name="AdmissionList_Room" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-secondary" type="submit" (click)="search($event)">
+                            <label translate>Common.Search</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="main-section">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-2" style="margin-top: 10px;">
+                        <div class="position-relative form-group">
+                            <div class="browserfilter">
+                                <perfect-scrollbar class='h-60'>
+                                    <ul>
+                                        <li (click)="getBedData('All')">All - {{allcount}}</li>
+                                        <li (click)="getBedData('VACANT')">Vacant - {{vacantcount}}</li>
+                                        <li (click)="getBedData('OCCUPIED')">Occupied - {{occupiedcount}}</li>
+                                    </ul>
+                                </perfect-scrollbar>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-10" style="margin-top: 10px;">
+                        <div class="position-relative form-group">
+                            <mat-tab-group class="general-configurations-section1 directadmission"
+                                disablePagination="true" [selectedIndex]="1">
+                                <mat-tab label="{{bedchart}}">
+                                    <div class="row mx-auto">
+                                        <div class="col-md-12 col-sm-12 col-xl-12 mainbody">
+                                            <div class="imgbox" *ngFor="let bedinfo of AllbedData">
+                                                <div style="border-bottom: 1px solid #ccc; float:left; width:100%;">
+                                                    <span class="bedname"
+                                                        (click)="Modalpopup(bedinfo)">{{bedinfo.displayName}}</span>
+                                                    <span class="dropdownmenu">
+                                                        <button *ngIf="bedinfo.admissionId" mat-button
+                                                            [matMenuTriggerFor]="menu">
+                                                            <mat-icon>more_vert</mat-icon>
+                                                        </button>
+                                                        <mat-menu #menu="matMenu">
+                                                            <button mat-menu-item>
+                                                                <label (click)="dischargeClick(bedinfo.admissionId)"
+                                                                    class="disclick"
+                                                                    translate>IpdService.RequestForDischarge</label>
+                                                            </button>
+                                                        </mat-menu>
+                                                    </span>
+                                                </div>
+
+                                                <img [src]="bedinfo.imgPath" style="width:150px; height: 150px;" />
+                                            </div>
+                                            <!--<div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>
+                                            <div class="imgbox">
+                                                <img src="assets/images/avatars/man-shape.png" style="width:150px" />
+                                            </div>-->
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--<div class="form-row">
+                    <perfect-scrollbar>
+                        <div class="row multilinenew">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <mat-tab-group class="general-configurations-section1 directadmission"
+                                    disablePagination="true" [selectedIndex]="1">
+                                    <mat-tab [disabled]='true' label="{{package}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{accompanied}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <ipd-admission-accompanied #admissionAccompanied
+                                                    [item]='item.accompaninedDetail'>
+                                                </ipd-admission-accompanied>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{consultant}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("AdmissionList.OtherConsultant")}}</span>
+                                                <ipd-admission-consultant #admissionConsultant
+                                                    [item]="item.otherConsultant">
+                                                </ipd-admission-consultant>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab [disabled]='true' label="{{eligibility}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                Coming Soon
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{referral}}">
+                                        <div class="row mx-auto" *ngIf="item.referralDetail">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("AppointmentCalendar.ReferralDetail")}}</span>
+
+                                                <div class="position-relative form-group">
+                                                    <gc-general-ng-select [items]="ReferredBData"
+                                                        [isRequiredAddFuntion]="true"
+                                                        [selected]="item.referralDetail.referredBy"
+                                                        (addNewClick)="addCustomUser($event)" cssClass="form-control"
+                                                        (selectionChange)="selectReferredBData($event)"
+                                                        [fControl]="formGroup.controls['referredBy']"
+                                                        [lableinputmask]="'ReferralDetails.ReferredbyName'"
+                                                        name="ReferralDetails_ReferredbyName">
+                                                    </gc-general-ng-select>
+                                                    <button id="btnopen" class="btn btn-primary hide"
+                                                        (click)="openfunction(modalContent)"></button>
+                                                </div>
+                                                <ng-template #modalContent let-c="close" let-d="dismiss">
+                                                    <div class="modal-header">
+                                                        <label class="modal-title"
+                                                            translate>PatientReffereal.ReferralDetail</label>
+                                                        <button type="button" class="close" aria-label="Close"
+                                                            (click)="d('Cross click')">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <perfect-scrollbar class="centre_padding">
+                                                            <cmn-referralss-detail [isVisibleTitle]="false"
+                                                                [referredname]="referredByName"
+                                                                (onSaveClick)="onSave($event)"
+                                                                (onCancelClick)="onCancel()"
+                                                                (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                                                                (CallBackOnCancel)="CallBackOnCancel($event)">
+                                                            </cmn-referralss-detail>
+                                                        </perfect-scrollbar>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{document}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("AdmissionList.Documents")}}</span>
+                                                <psa-file-manager *ngIf="item.patientId" #fileManagerComponent
+                                                    [selectedPatientId]="item.patientId" [showFooter]='false'
+                                                    [showCard]="false" [showGrid]="true">
+                                                </psa-file-manager>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{notes}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("AdmissionList.AdmissionNotes")}}</span>
+                                                <ipd-admission-notes [formGroup]="formGroup.controls['notesDetail']"
+                                                    [item]='item.notesDetail'></ipd-admission-notes>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab [disabled]='true' label="{{patientConsent}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                Coming Soon
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{summary}}">
+                                        <div class="row mx-auto">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("AdmissionList.PatientHistory")}}</span>
+                                                <ipd-admission-patienthistory *ngIf="item && item.patientId"
+                                                    [patientid]='item.patientId'></ipd-admission-patienthistory>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </div>
+                        </div>
+                    </perfect-scrollbar>
+                </div>-->
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<ng-template #modalContent let-close="close">
+    <ipd-bed-browser-detail [bedInfo]="bedInfo" (closeModal)="OnModalContentClose()">
+    </ipd-bed-browser-detail>
+</ng-template>

@@ -1,0 +1,29 @@
+<form [formGroup]="pincodeconfigurationformGroup" class="needs-validation">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="isPincodeMandatory" name="isPincodeMandatory"
+                                [checked]="item.isPincodeMandatory" (change)="PincodeMandatoryChange($event)"
+                                class="custom-control-input">
+                            <label for="isPincodeMandatory" class="custom-control-label form-check-label"
+                                translate>Common.isPincodeMandatory</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="pincodeconfigurationformGroup.controls['PincodeLength']"
+                            [fieldText]="'PincodeLength'" [fieldValue]="item.pincodeLength || 6"
+                            (onTextValueChange)="pincodeLengthChange($event)" [inputType]="'text'"
+                            [lableinputmask]="'Common.pincodeLength'" (keypress)="allowOnlyDigits($event)"
+                            (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

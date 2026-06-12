@@ -1,0 +1,150 @@
+<general-page-title heading="CurrencyConversationRate.Title">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #facility [selected]="item.facilityCode" value="id" title="name"
+                                    (selectionChange)="facilityChange($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['FacilityName']" [showError]="submitted"
+                                    [lableinputmask]="'CurrencyConversationRate.FacilityName'"
+                                    name="CurrencyConversationRate_FacilityName">
+                                </gc-mat-select>
+                                <!-- <label for="facility" translate>CurrencyConversationRate.FacilityName</label>
+                                <select autofocus class="form-control" id="facility" formControlName="FacilityName"
+                                    [ngClass]="{
+                                    'is-invalid': submitted && f.FacilityName.errors
+                                  }" [(ngModel)]="item.facilityCode" (ngModelChange)="facilityChange($event)"name="item_facilityCode" (ngModelChange)="facilityChange($event)">
+                                    <option *ngFor="let data of facilityData" [ngValue]="data.id">
+                                        {{ data.displayName }}</option>
+                                </select>
+                                <div *ngIf="submitted && f.FacilityName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.FacilityName.errors.required">
+                                        <label translate> CurrencyConversationRate.FacilityNameReq</label>
+                                    </div>
+                                </div> -->
+                                <div *ngIf="formGroup.get('FacilityName').errors?.serverError" class="invalid-feedback">
+                                    <label>{{
+                                        translationService.translate(formGroup.get("FacilityName").errors?.serverError)
+                                        }}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['FromCurrency']"
+                                    [fieldText]="'fromCurrencyName'" [fieldValue]="item.fromCurrencyName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'CurrencyConversationRate.FacilityBaseCurrency'"
+                                    name="CurrencyConversationRate_FacilityBaseCurrency" [canDisable]="true"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="facilityBaseCurrency"
+                                    translate>CurrencyConversationRate.FacilityBaseCurrency</label>
+                                <input [ngModelOptions]="{standalone: true}" type="text" disabled class="form-control"
+                                    id="facilityBaseCurrency" [(ngModel)]="facilityCurrency"
+                                    placeholder="{{translationService.translate('CurrencyConversationRate.FacilityBaseCurrency')}}" /> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ApprovedAt']" [fieldText]="'approvedAt'"
+                                    [fieldValue]="item.approvedAt" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'CurrencyConversationRate.LastUpdatedOn'"
+                                    name="CurrencyConversationRate_LastUpdatedOn" [canDisable]="true"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="lastUpdatedOn" translate>CurrencyConversationRate.LastUpdatedOn</label>
+                                <input [ngModelOptions]="{standalone: true}" type="text" disabled class="form-control"
+                                    id="lastUpdatedOn" [(ngModel)]="item.approvedAt"name="item_approvedAt"
+                                    placeholder="{{translationService.translate('CurrencyConversationRate.LastUpdatedOnP')}}" /> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ApprovedBy']" [fieldText]="'approvedBy'"
+                                    [fieldValue]="item.approvedBy" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'CurrencyConversationRate.LastAuthorizedBy'"
+                                    name="CurrencyConversationRate_LastAuthorizedBy" [canDisable]="true"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- <label for="lastAuthorizedBy"
+                                    translate>CurrencyConversationRate.LastAuthorizedBy</label>
+                                <input [ngModelOptions]="{standalone: true}" type="text" disabled class="form-control"
+                                    id="lastAuthorizedBy" [(ngModel)]="item.approvedBy"name="item_approvedBy"
+                                    placeholder="{{translationService.translate('CurrencyConversationRate.LastAuthorizedByP')}}" /> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4 form-group">
+                            <div>
+                                <label for="indianRupees" translate>CurrencyConversationRate.IndianRupeesTBL</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button [attr.disabled]="disAuth ? '' : null" class="btn btn-add  professional-btn mr-2"
+                                (click)="approved()">
+
+                                <label translate>CurrencyConversationRate.Authorized</label>
+                            </button>
+                            <button class="btn btn-add  professional-btn mr-2" (click)="openContact(content,$event)">
+
+                                <label translate>Common.Add</label>
+                            </button>
+                            <button class="btn btn-add  professional-btn mr-2" (click)="openAudit(audit)">
+
+                                <label translate>CurrencyConversationRate.AuditInformation</label>
+                            </button>
+                        </div>
+                    </div>
+                    <acc-exchange-table #exchangeTableComponent (parentFun)="parentFun($event)" [facilityId]="fid"
+                        (onExchangeEdit)="onExchangeDetailEdit($event)" (disableButton)="ondisblebtn($event)"
+                        [item]="detailItem">
+                    </acc-exchange-table>
+                    <div class="card-body">
+                        <ng-template #content let-c="close" let-d="dismiss">
+                            <div class="modal-header">
+                                <label class="modal-title" translate>CurrencyConversationRate.ExchangDetail</label>
+                                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <perfect-scrollbar class='h-60'>
+                                    <acc-exchange-detail [facilityName]="getfName()" [exchangeId]="id"
+                                        (onNewRowAdd)="onNewRowAddinDetail($event)" [mainitem]="item">
+                                    </acc-exchange-detail>
+                                </perfect-scrollbar>
+                            </div>
+                        </ng-template>
+                    </div>
+                    <div class="card-body">
+                        <ng-template #audit let-c="close" let-d="dismiss">
+                            <div class="modal-header">
+                                <label class="modal-title" translate>CurrencyConversationRate.Audit</label>
+                                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <perfect-scrollbar class="h-60">
+                                    <acc-audit-table #auditTableComponent [item]="item">
+                                    </acc-audit-table>
+                                </perfect-scrollbar>
+                            </div>
+                        </ng-template>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

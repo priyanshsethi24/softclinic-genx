@@ -1,0 +1,263 @@
+<general-page-title heading="User.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()"></general-page-title>
+
+<div class="container-fluid">
+    <div class="main-card card">
+        <div class="card-body">
+            <form [formGroup]="formGroup" novalidate autocomplete="off">
+                <mat-tab-group>
+                    <!-- Tab 1: User Details -->
+                    <mat-tab label="User Details">
+                        <div class="tab-content-wrapper p-3">
+                            <div class="form-row mt-5">
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                        [submitted]="submitted" serviceName="UserServiceUrl"
+                                        (onCodeValueChange)="onCodeChange($event)"
+                                        controllerRoute="/tenantcodeconfiguraton"
+                                        [lableinputmask]="'Common.Code'"></gc-maskinput>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false"></gc-status>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['DisplayName']"
+                                        [fieldText]="'displayName'" [fieldValue]="item.displayName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'User.UserFullName'"
+                                        [canDisable]="IsDisableUserName"></gc-mat-textbox>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['UserLogin']"
+                                        [fieldText]="'userLogin'" [fieldValue]="item.userLogin"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'User.UserLogin'"
+                                        [autocomplete]="'new-password'"></gc-mat-textbox>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-select cssClass="form-control" id="userAccountStatus"
+                                        [fControl]="formGroup.controls['UserAccountStatus']" [showError]="submitted"
+                                        [selected]="item.userAccountStatus" value="id" title="name"
+                                        (selectionChange)="onUserStatusSelectedChange($event)" name="userAccountStatus"
+                                        [lableinputmask]="'User.UserAccountStatus'" [dataSource]="statusData"
+                                        [isRequired]="true"></gc-mat-select>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <ng-template #Staffrt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <label class="form-label" for="staffCode" translate>User.EmployeeName</label><span
+                                        class="text-danger">*</span>
+                                    <input #staffinstance="ngbTypeahead" formControlName="StaffCode"
+                                        placeholder="{{translationService.translate('User.EmployeeName')}}"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="staffCode" [ngbTypeahead]="searchstaffcode" (blur)="clearstaffcode()"
+                                        [(ngModel)]="item.staffCode" [inputFormatter]="formatter"
+                                        [resultTemplate]="Staffrt" maxlength="50"
+                                        (selectItem)="onStaffCodechange($event)"
+                                        [class.is-invalid]="submitted && formGroup.controls['StaffCode'].errors" />
+                                    <div *ngIf="submitted && formGroup.controls['StaffCode'].errors"
+                                        class="invalid-feedback d-block">
+                                        <div *ngIf="formGroup.controls['StaffCode'].errors.required" translate>
+                                            Common.Required</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-textbox [fControl]="formGroup.get('Phone')" [fieldText]="'phone'"
+                                        [fieldValue]="item.phone" (onTextValueChange)="onTextValueChange($event)"
+                                        [patternValidationMsg]="'Common.InvalidMobileNo '"
+                                        [MaxLengthValidationMsg]="'Common.Mobilenumberlength'"
+                                        [lableinputmask]="'User.PhoneNumber'" [maxLength]="10"
+                                        [canDisable]="IsDisableUserName"></gc-mat-textbox>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['Email']" [fieldText]="'email'"
+                                        (onTextValueChange)="onTextValueChange($event)" [fieldValue]="item.email"
+                                        [lableinputmask]="'User.Email'"
+                                        [canDisable]="IsDisableUserName"></gc-mat-textbox>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-select autofocus id="RegistrationtypeId" #RegistrationTypeDDL
+                                        [selected]="item.registrationtypeId" value="id" title="name"
+                                        (selectionChange)="onRegistrationTypeSelectedChange($event)"
+                                        cssClass="form-control mat-select-control"
+                                        [fControl]="formGroup.controls['RegistrationtypeId']" [showError]="submitted"
+                                        [lableinputmask]="'PatientRegistration.RegistrationType'"
+                                        name="PatientRegistration_RegistrationType"></gc-mat-select>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3" *ngIf="IsVisiblePassword">
+                                    <div class="position-relative">
+                                        <gc-mat-textbox [fControl]="formGroup.get('Password')" [fieldText]="'password'"
+                                            [fieldValue]="item.password"
+                                            [inputType]="showPassword ? 'text' : 'password'"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'User.Password'" [isRequired]="true"
+                                            [autocomplete]="'new-password'"></gc-mat-textbox>
+                                        <i class="fa fa-eye password-toggle" (click)="showPassword = !showPassword"
+                                            [class.hide]="!showPassword"></i>
+                                        <i class="fa fa-eye-slash password-toggle"
+                                            (click)="showPassword = !showPassword" [class.hide]="showPassword"></i>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3" *ngIf="IsVisiblePassword">
+                                    <div class="position-relative">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['ConfirmPassword']"
+                                            [fieldText]="'confirmPassword'" [fieldValue]="item.confirmPassword"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'User.ConfirmPassword'" [maxLength]="50"
+                                            [inputType]="showConfirmPassword ? 'text' : 'password'" [isRequired]="true"
+                                            [CustomErrorValidationMsg]="'User.passwordMatch'"
+                                            [autocomplete]="'new-password'"></gc-mat-textbox>
+                                        <i class="fa fa-eye password-toggle"
+                                            (click)="showConfirmPassword = !showConfirmPassword"
+                                            [class.hide]="!showConfirmPassword"></i>
+                                        <i class="fa fa-eye-slash password-toggle"
+                                            (click)="showConfirmPassword = !showConfirmPassword"
+                                            [class.hide]="showConfirmPassword"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+
+                    <!-- Tab 2: Facilities & Roles -->
+                    <mat-tab label="Facilities & Roles">
+                        <div class="tab-content-wrapper p-3">
+                            <mat-tab-group disablePagination="true" [selectedIndex]="tabindex"
+                                (selectedTabChange)="onTabClick($event)">
+                                <mat-tab [label]="FacilityHospital">
+                                    <div class="tab-content-wrapper">
+                                        <user-facilities #facilitiess [item]="item?.userRoleRelations" [isEdit]="isEdit"
+                                            (onEdit)="onEdit($event)"></user-facilities>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab [label]="Department">
+                                    <div class="tab-content-wrapper">
+                                        <user-department [item]="item.depart" #departmentss [isEdit]="isEdit"
+                                            [facilityId]="facilityId"></user-department>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab [label]="Location">
+                                    <div class="tab-content-wrapper">
+                                        <user-location [item]="item.locations" #locations
+                                            [isEdit]="isEdit"></user-location>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab [label]="Center" *ngIf="isSoftCath">
+                                    <div class="tab-content-wrapper">
+                                        <user-center-user-details #centerUserDetail
+                                            [item]="item.userCenterDetail"></user-center-user-details>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab [label]="Roles" [disabled]="!isTabEnabled">
+                                    <div class="tab-content-wrapper">
+                                        <ng-container *ngIf="isComponentLoaded">
+                                            <user-user-role-edit
+                                                [itemData]="item.userSubModuleRoleRights"></user-user-role-edit>
+                                        </ng-container>
+                                    </div>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+                    </mat-tab>
+
+                    <!-- Tab 3: Settings -->
+                    <mat-tab label="Settings">
+                        <div class="tab-content-wrapper p-3">
+                            <div class="form-row mt-5 align-items-end">
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['IdleSessionTimeout']"
+                                        [fieldText]="'idleSessionTimeout'" [fieldValue]="item.idleSessionTimeout"
+                                        (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                                        [MinValueValidationMsg]="'Common.MinNumber'"
+                                        [lableinputmask]="'User.IdleSessionTimeout'"></gc-mat-textbox>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <label class="form-label" translate>Common.SaveSinginSOAPNotes</label>
+                                    <mat-radio-group name="savesign" class="d-flex mt-2">
+                                        <mat-radio-button value="YES" [checked]="item.isSign === true"
+                                            (change)="radioChange('YES')" class="mr-4">
+                                            <span translate>Common.Yes</span>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="NO" [checked]="item.isSign === false"
+                                            (change)="radioChange('NO')">
+                                            <span translate>Common.No</span>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <label class="form-label" translate>Common.PageGrid</label>
+                                    <mat-radio-group name="page" class="d-flex mt-2">
+                                        <mat-radio-button value="grid" [checked]="item.pageSize == 20"
+                                            (change)="radioChange('grid')" class="mr-4">
+                                            <span>20</span>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="size" [checked]="item.pageSize == 50"
+                                            (change)="radioChange('size')">
+                                            <span>50</span>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                            <div class="form-row mt-4">
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <div class="custom-checkbox custom-control">
+                                        <input type="checkbox" id="isIPD" class="custom-control-input"
+                                            (change)="onIsValueChange($event,'IPD')"
+                                            [checked]="item.isSignHoursApplicableForIpd" />
+                                        <label for="isIPD" class="custom-control-label"
+                                            translate>User.IsHoursApplicableIPD</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3" *ngIf="item.isSignHoursApplicableForIpd">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['IpdEditDisableTime']"
+                                        [fieldText]="'ipdEditDisableTime'" [fieldValue]="item.ipdEditDisableTime"
+                                        (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                                        [MinValueValidationMsg]="'Common.RangeForIPD'"
+                                        [lableinputmask]="'User.EditableHoursIPD'"
+                                        [isRequired]="item.isSignHoursApplicableForIpd"></gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="form-row mt-3">
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <div class="custom-checkbox custom-control">
+                                        <input type="checkbox" id="isOPD" class="custom-control-input"
+                                            (change)="onIsValueChange($event,'OPD')"
+                                            [checked]="item.isSignHoursApplicableForOpd" />
+                                        <label for="isOPD" class="custom-control-label"
+                                            translate>User.IsHoursApplicableOPD</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-4 col-xl-3" *ngIf="item.isSignHoursApplicableForOpd">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['OpdEditDisableTime']"
+                                        [fieldText]="'opdEditDisableTime'" [fieldValue]="item.opdEditDisableTime"
+                                        (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                                        [MinValueValidationMsg]="'Common.RangeForOPD'"
+                                        [lableinputmask]="'User.EditableHoursOPD'"
+                                        [isRequired]="item.isSignHoursApplicableForOpd"></gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <button class="btn btn-add professional-btn mr-2" type="button" (click)="save()">
+                        <!--  <i class="fa fa-save mr-1"></i> -->
+                        <span translate>Common.Save</span>
+                    </button>
+
+                    <button class="btn btn-secondary professional-btn mr-2" type="button" (click)="onBackClick()">
+                        <!--  <i class="fa fa-save mr-1"></i> -->
+                        <span translate>Common.Cancel</span>
+                    </button>
+                    <!-- <gc-general-cancel-button [formGroup]="formGroup" class="professional-btn" [label]="'Cancel'"
+                        (onCancelSelect)="onBackClick()"></gc-general-cancel-button> -->
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

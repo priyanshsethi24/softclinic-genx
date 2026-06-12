@@ -1,0 +1,68 @@
+<div class="form-row mt-3">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <div class="position-relative" [formGroup]="formGroup">
+            <ng-template #Staffrt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <label class="staffcode-css" for="staffCode" translate>User.EmployeeName</label>
+            <input #staffinstance="ngbTypeahead" formControlName="employeeName"
+                placeholder="{{translationService.translate('User.EmployeeName')}}"
+                (focus)="focus$.next($event.target.value)" name="employeeName"
+                (click)="click$.next($event.target.value)" type="text" class="form-control" id="employeeName"
+                [ngbTypeahead]="searchemployeename" (blur)="clearEmployeeName()" [(ngModel)]="employeeName"
+                [inputFormatter]="formatter" [resultTemplate]="Staffrt" maxlength="50"
+                (selectItem)="onEmployeeChange($event)" />
+        </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+        <div class="position-relative form-group mt-1">
+            <!-- <label class="date-css">Date</label> -->
+            <!-- <div class="date-control custom-control-date"> -->
+            <gc-mask-date-input [inputvalue]="item.selectedDate" [fControl]="formGroup.controls['SelectedDate']"
+                (onDateValueChange)="onDateChange($event,'SelectedDate')" [lableinputmask]="'SalaryOverview.Date'"
+                name="SelectedDate" [isRequired]="false">
+            </gc-mask-date-input>
+            <!-- </div> -->
+        </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-4">
+        <div class="position-relative form-group mt-3">
+            <button type="submit" class="btn btn-add professional-btn" (click)="SearchData()">Search</button>
+            &nbsp;
+            <button type="button" class="btn btn-add professional-btn" (click)="clearSearchData()">Clear</button>
+        </div>
+    </div>
+</div>
+
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [listName]="tableListName">
+
+    <gc-text-column column-title="SalaryOverview.workingDays" bind="workingDays" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.presentDays" bind="presentDays" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.absentDays" bind="absentDays" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <!-- <gc-text-column column-title="SalaryOverview.paidLeave" bind="paidLeave" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.unpaidLeave" bind="unPaidLeave" [isDefaultColumn]=false
+        [visible]=true></gc-text-column> -->
+    <!-- <gc-text-column column-title="SalaryOverview.totalSalary" bind="totalSalary" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.otherDeduction" bind="otherDeduction" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.tdsAmount" bind="tdsAmount" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.pTax" bind="pTax" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="SalaryOverview.salary" bind="salary" [isDefaultColumn]=false
+        [visible]=true></gc-text-column> -->
+    <gc-text-column column-title="SalaryOverview.payScaleName" bind="payScaleName" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+    <hr-generate-salary [item]="item" (closeModal)="OnModalContentClose()"></hr-generate-salary>
+</ng-template>

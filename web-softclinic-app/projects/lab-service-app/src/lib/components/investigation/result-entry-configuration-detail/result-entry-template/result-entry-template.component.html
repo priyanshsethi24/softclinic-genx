@@ -1,0 +1,54 @@
+<div class="col-md-12 mt-15">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="templateInfo.templateId" [dataSource]="templateData" value="id"
+                        title="name" (selectionChange)="onTemplateChnage($event)" cssClass="form-control"
+                        [fControl]="formGroup.controls['templateId']" [showError]="submitted"
+                        [lableinputmask]="'Investigation.TemplateName'" name="Investigation_TemplateName"
+                        [isRequired]="false" [canDisable]="disableAllFields">
+                    </gc-mat-select>
+                    <!--<gc-mat-textbox [fControl]="formGroup.controls['templateName']" [fieldText]="'templateName'"
+                        [fieldValue]="templateInfo.templateName" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Investigation.TemplateName'" [isRequired]="false"
+                        name="Investigation_TemplateName" [maxLength]="50">
+                    </gc-mat-textbox>-->
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="isDefault" class="custom-control-input"
+                            (change)="onCheckboxCheck($event)" [checked]="templateInfo.isDefault"
+                            [attr.disabled]="disableAllFields ? true : null" /><label for="isDefault"
+                            class="custom-control-label form-check-label" translate>Investigation.IsDefault</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="" style="text-align: right;">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" [style.display]="disableAllFields ? 'none' : 'initial'"
+                (click)="save($event)">
+                <label translate> Common.Add</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" [style.display]="disableAllFields ? 'none' : 'initial'"
+                (click)="onClearClick()">
+                <label translate> Common.Clear</label>
+            </button>
+        </div>
+    </div>
+</div>
+<gc-mat-table #listTable [showPagination]="false" [showActionColumn]="!disableAllFields"
+    [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Investigation.TemplateName" bind="templateName" [columnWidth]="common.maxWidth"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="VitalMaster.IsDefault" bind="isDefault" [columnWidth]="common.mediumWidth"
+        [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

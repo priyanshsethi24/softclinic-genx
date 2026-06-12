@@ -1,0 +1,93 @@
+<general-page-title heading="SubMenu.RefundList">
+</general-page-title>
+<div class="row" id="billingmainclass">
+	<div class="col-md-12">
+		<div class="main-card mb-3 card">
+			<div class="card-body">
+				<form [formGroup]="formGroup" class="needs-validation " novalidate>
+					<acc-cmn-billing-field #cmnbill (onGetdata)="searchAppointment($event)" [isStatus]="'0'"
+						(CallBackPatientInfo)="CallBackPatientInfo($event)"
+						(selectedfacilityid)="selectedfacilityid($event)">
+					</acc-cmn-billing-field>
+				</form>
+			</div>
+			<div class="form-row">
+				<div class="col-md-12 col-sm-12 col-xl-8"> </div>
+				<div class="col-md-12 col-sm-12 col-xl-4 d-flex justify-content-end align-items-center">
+					<fa-icon [icon]="faFileExport" class="mr-2 fa-icon font-28" style="color: #2E5489; cursor: pointer;"
+						(click)="ExportCSV($event)" matTooltip="Export CSV File"></fa-icon>
+				</div>
+			</div>
+			<!-- </div> -->
+			<!-- <perfect-scrollbar class=""> -->
+			<div id="generalcontent" class="form-row class card-body" style="overflow-x: auto;">
+				<div class="col-md-12">
+					<gc-mat-table #listTable (onFilterSelected)=" onFilterSelect($event)" [showActionFilter]="true"
+						[showActionColumn]="true" [actionColumnsList]="actionColumns" [actionalign]="'right'"
+						[listName]="tableListName">
+						<gc-text-column column-title="BillingMain.CRNO" [columnWidth]="common.mediumWidth"
+							bind="crNumber" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Common.RefundDate" [columnWidth]="common.mediumWidth"
+							bind="refundDate" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Common.PatientName" [columnWidth]="common.maxWidth"
+							bind="patientName" [isDefaultColumn]=true [visible]=true isFilterAllowed="true"
+							serviceName="patientserviceurl" filterFieldName="patientName"
+							controllerRoute="/patientregistration/getencpatientlist">
+						</gc-text-column>
+						<gc-text-column column-title="BillingMain.Age" [columnWidth]="common.maxWidth"
+							bind="ageCalculation" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Common.Status" [columnWidth]="common.maxWidth" bind="status"
+							[isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="AppointmentList.Mo" [columnWidth]="common.maxWidth" bind="mobile"
+							[isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="patientserviceurl"
+							filterFieldName="mobile" controllerRoute="/patientregistration/getpatientcodename">
+						</gc-text-column>
+						<gc-text-column column-title="BillingMain.VisitDate" [columnWidth]="common.maxWidth"
+							bind="invoiceDate" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Common.VisitNumber" [columnWidth]="common.maxWidth"
+							bind="visitNumber" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="BillingMain.VisitType" [columnWidth]="common.maxWidth"
+							bind="visitType" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Invoice.totalamount" bind="totalInvoiceAmount"
+							[columnWidth]="common.maxWidth" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Settlement.RefundAmount" bind="totalPayableAmount"
+							[columnWidth]="common.maxWidth" [isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Payment.billId" bind="billNo" [columnWidth]="common.maxWidth"
+							[isDefaultColumn]=true [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="Common.OrderNumber" bind="orderNumber"
+							[columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="mainBilling.ConsultantName" bind="consultantName"
+							orderBy="consultantName" [columnWidth]="common.maxWidth" [isDefaultColumn]=true
+							[visible]=true>
+						</gc-text-column>
+						<gc-text-column column-title="mainBilling.Properblity" bind="preparedByName"
+							orderBy="preparedByName" [columnWidth]="common.maxWidth" [isDefaultColumn]=true
+							[visible]=true>
+						</gc-text-column>
+					</gc-mat-table>
+					<!-- </perfect-scrollbar>  -->
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="hide">
+		<acc-invoice-print [jsonvalue]="jsonvalue" #printinvoiceorder></acc-invoice-print>
+	</div>
+	<div *ngIf="pdfSrc">
+		<gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+			(onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+	</div>
+</div>
+<!-- </div>
+</div> -->

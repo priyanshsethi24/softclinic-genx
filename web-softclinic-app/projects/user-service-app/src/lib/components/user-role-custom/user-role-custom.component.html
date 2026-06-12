@@ -1,0 +1,20 @@
+<general-page-title heading="UserRoleCustom.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" class="user-role-section" [listName]="tableListName">
+
+    <gc-text-column column-title="UserRoleCustom.RoleCode" bind="code" orderBy="code" serviceName="UserServiceUrl"
+        controllerRoute="/roles/basicinfofiltercode" [isDefaultColumn]=true [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="UserRoleCustom.RoleName" bind="name" orderBy="name" serviceName="UserServiceUrl"
+        controllerRoute="/roles/basicinfofiltername" [isDefaultColumn]=true [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="Common.Active" bind="status" orderBy="status" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="UserRoleCustom.LastActivity" bind="lastModifiedAt" orderBy="lastModifiedAt"
+        [visible]=true>
+    </gc-text-column>
+
+</gc-mat-table>

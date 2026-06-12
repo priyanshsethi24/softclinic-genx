@@ -1,0 +1,135 @@
+<div class="vehicle-card">
+  <div class="row">
+    <div class="col-md-12">
+      <mat-accordion class="example-headers-align" #listTable style="width: 100%">
+        <mat-expansion-panel [expanded]="expand" hideToggle="false" (opened)="panelOpenState = true"
+          (closed)="panelOpenState = false">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="mt-2" *ngIf="panelOpenState === true">
+              <h6 class="accordian-lable">
+                {{ getTranslation("assetManagement.assetCard") }}
+              </h6>
+            </mat-panel-title>
+
+            <mat-panel-title style="line-height: 2" class="mt-2 vehicle-info-header" *ngIf="panelOpenState === false">
+              <!-- <div class="info-column">
+                <label style="font-size: 13px;">{{ getTranslation('assetManagement.registrationNo') }}</label>:
+                <span style="font-size: 12px;">{{ item?.registrationNo || '-' }}</span>
+              </div>
+              <div class="info-column">
+                <label style="font-size: 13px;">{{ getTranslation('assetManagement.chassisNo') }}</label>:
+                <span style="font-size: 12px;">{{ item?.chassisNumber || '-' }}</span>
+              </div>
+              <div class="info-column">
+                <label style="font-size: 13px;">{{ getTranslation('assetManagement.engineNo') }}</label>:
+                <span style="font-size: 12px;">{{ item?.engineNumber || '-' }}</span>
+              </div> -->
+              <div class="info-column">
+                <label style="font-size: 13px">{{
+                  getTranslation("assetManagement.assetCode")
+                  }}</label>:
+                <span style="font-size: 12px"> {{ item?.code }}</span>
+              </div>
+              <div class="info-column">
+                <label style="font-size: 13px">{{
+                  getTranslation("assetManagement.name")
+                  }}</label>:
+                <span style="font-size: 12px"> {{ item?.name }}</span>
+              </div>
+              <div class="info-column">
+                <label style="font-size: 13px">{{
+                  getTranslation("assetManagement.assetType")
+                  }}</label>:
+                <span style="font-size: 12px"> {{ item?.assetTypeId }}</span>
+              </div>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="patient-body display-flex edit-appointment">
+            <div class="col-md-12 col-md-12 col-lg-2">
+              <div class="dec-content-3">
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.assetCode") }} :</p>
+                  <h6>{{ item?.code }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.class") }}:</p>
+                  <h6>{{ item?.classId }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.serialNo") }}:</p>
+                  <h6>{{ item?.serialOrEngineNo }}</h6>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-md-12 col-lg-3">
+              <div class="dec-content-3">
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.name") }}:</p>
+                  <h6>{{ item?.name }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.currentStatus") }} :</p>
+                  <h6>{{ item?.status }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.ageInYrs") }} :</p>
+                  <h6>{{ item?.ageInYrs }}</h6>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-md-12 col-lg-2">
+              <div class="dec-content-3">
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.assetType") }}:</p>
+                  <h6>{{ item?.assetTypeId }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.fileNo") }}:</p>
+                  <h6>{{ item?.fileNo }}</h6>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-md-12 col-lg-3">
+              <div class="dec-content-3">
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.manufactur") }}:</p>
+                  <h6>{{ item?.manufactureId }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.commissionDate") }}:</p>
+                  <h6>{{ item?.commissionDate | date }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.department") }}:</p>
+                  <h6>{{ item?.departmentId }}</h6>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-md-12 col-lg-2">
+              <div class="dec-content-3">
+
+                <span class="d-flex">
+                  <p>{{ getTranslation("assetManagement.model") }}:</p>
+                  <h6>{{ item?.model }}</h6>
+                </span>
+                <span class="d-flex">
+                  <p>
+                    {{ getTranslation("assetManagement.depreciationType") }}:
+                  </p>
+                  <h6>
+                    {{ item?.assetDepreciationDetails?.depreciationTypeId }}
+                  </h6>
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>

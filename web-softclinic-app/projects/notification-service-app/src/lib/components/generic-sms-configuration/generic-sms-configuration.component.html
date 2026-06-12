@@ -1,0 +1,108 @@
+<div class="col-md-12">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <form [formGroup]="genericSmsFormGroup" class="needs-validation" novalidate>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="genericSmsFormGroup.controls['Name']"
+                                        [fieldText]="'name'" [fieldValue]="item.name"
+                                        (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Name'"
+                                        name="Common_Name" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textarea [fControl]="genericSmsFormGroup.controls['Description']"
+                                        [fieldText]="'description'" [fieldValue]="item.description"
+                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'Common.Description'" name="Common_Description"
+                                        [maxLength]="1000" [isRequired]="false">
+                                    </gc-mat-textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <mat-radio-group [(ngModel)]="item.httpMethod" #radioGroup="matRadioGroup"
+                                    name="item_httpMethod" [ngModelOptions]="{ standalone: true }">
+                                    <mat-radio-button value="Get" [checked]="true">
+                                        <label translate>Common.Get</label>
+                                    </mat-radio-button>&nbsp;
+                                    &nbsp;
+                                    <mat-radio-button value="Post">
+                                        <label translate>Common.Post</label>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="genericSmsFormGroup.controls['Url']" [fieldText]="'url'"
+                                        [fieldValue]="item.url" (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'Notification.Url'" name="Notification_Url"
+                                        [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <gc-mat-inline-editable-table #GenericSms [createButton]="true"
+                                    (onCreateClick)="additem()">
+                                    <gc-mat-inline-editable-table-custom-column column-title="Common.Name" bind="name"
+                                        [fControl]="processInfoformGroup.controls['Name']"
+                                        [columnWidth]="common.nameWidth">
+                                        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                            let-fControl="fControl">
+                                            <span *ngIf="!editMode">{{ row.name }} </span>
+                                            <div *ngIf="editMode">
+                                                <mat-form-field appearance="outline">
+                                                    <input matInput name="name" [(ngModel)]="row.name" type="text"
+                                                        name="row_name" [formControl]="fControl">
+                                                </mat-form-field>
+                                                <div *ngIf="processInfoformGroup.controls['Name'].errors?.required"
+                                                    class="invalid-feedback showerror">
+                                                    <label translate> Common.Required </label>
+                                                </div>
+                                            </div>
+                                            <span class="invalid-feedback showerror"
+                                                translate>{{geterror(rowNumber,'Name')}}</span>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                    <gc-mat-inline-editable-table-custom-column column-title="Common.Value" bind="value"
+                                        [fControl]="processInfoformGroup.controls['Value']"
+                                        [columnWidth]="common.nameWidth">
+                                        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                            let-fControl="fControl">
+                                            <span *ngIf="!editMode">{{ row.value }} </span>
+                                            <div *ngIf="editMode">
+                                                <mat-form-field appearance="outline">
+                                                    <input matInput name="value" [(ngModel)]="row.value" type="text"
+                                                        name="row_value" [formControl]="fControl">
+                                                </mat-form-field>
+                                                <div *ngIf="processInfoformGroup.controls['Value'].errors?.required"
+                                                    class="invalid-feedback showerror">
+                                                    <label translate> Common.Required </label>
+                                                </div>
+                                            </div>
+                                            <span class="invalid-feedback showerror"
+                                                translate>{{geterror(rowNumber,'Value')}}</span>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+
+                                </gc-mat-inline-editable-table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

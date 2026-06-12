@@ -1,0 +1,216 @@
+<div class="modal-body pb-0 mb-5">
+  <div class="form-row">
+    <div class="col-md-12">
+      <div class="position-relative form-group d-flex justify-content-between">
+        <div class="pl-2">
+          <asset-info-search [assetDTO]="assetDTO" [assetId]="assetId"
+            (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+          </asset-info-search>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 mt-0">
+      <form [formGroup]="assetFinancialTransactionForm" class="needs-validation">
+        <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start">
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-maskinput [code]="code" [formGroup]="assetFinancialTransactionForm" submitted="false"
+                serviceName="vehicleserviceurl" controllerRoute="/tenantcodeconfiguraton">
+              </gc-maskinput>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="financialTransactionDate" [fControl]="
+                  assetFinancialTransactionForm.controls[
+                    'financialTransactionDate'
+                  ]
+                " (onDateValueChange)="
+                  onDateSelect($event, 'financialTransactionDate')
+                " [lableinputmask]="
+                  'AssetFinancialTransaction.financialTransactionDate'
+                " name="financialTransactionDate" [isRequired]="true">
+              </gc-mask-date-input>
+              <div *ngIf="
+                  assetFinancialTransactionForm?.get('financialTransactionDate')
+                    ?.errors?.invalid
+                " class="invalid-date">
+                <label translate>Common.InvalidDate</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <asset-searchable-select [fControl]="
+                  assetFinancialTransactionForm.controls[
+                    'financialTransactionType'
+                  ]
+                " [dataSource]="financialTransactionTypeList" [label]="'displayName'" [value]="'id'" [placeholder]="
+                  'AssetFinancialTransaction.financialTransactionType'
+                " [lableinputmask]="
+                  'AssetFinancialTransaction.financialTransactionType'
+                " (selectionChange)="
+                  onSelectionChange($event, 'financialTransactionType')
+                ">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-status *ngIf="assetFinancialTransactionForm && assetFinancialTransactionForm.get('status')" name="status" [selected]="assetFinancialTransactionForm.get('status')?.value"
+                [formGroup]="assetFinancialTransactionForm" (statusChange)="setStatus($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="referenceDocumentDate" [fControl]="
+                  assetFinancialTransactionForm.controls[
+                    'referenceDocumentDate'
+                  ]
+                " (onDateValueChange)="
+                  onDateSelect($event, 'referenceDocumentDate')
+                " [lableinputmask]="
+                  'AssetFinancialTransaction.referenceDocumentDate'
+                " name="referenceDocumentDate" [isRequired]="true">
+              </gc-mask-date-input>
+              <div *ngIf="
+                  assetFinancialTransactionForm?.get('referenceDocumentDate')
+                    ?.errors?.invalid
+                " class="invalid-date">
+                <label translate>Common.InvalidDate</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="
+                  assetFinancialTransactionForm.controls['referenceDocumentNo']
+                " [fieldText]="'referenceDocumentNo'" [fieldValue]="item?.referenceDocumentNo"
+                (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="
+                  'AssetFinancialTransaction.referenceDocumentNo'
+                " name="referenceDocumentNo">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="assetFinancialTransactionForm.controls['authorityDetails']"
+                [fieldText]="'authorityDetails'" [lableinputmask]="'AssetFinancialTransaction.authorityDetails'"
+                name="authorityDetails" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="
+                  assetFinancialTransactionForm.get('sanctionAmountInr')
+                " [fieldText]="'sanctionAmountInr'" (onTextValueChange)="onTextValueChange($event)" inputType="number"
+                [lableinputmask]="'AssetFinancialTransaction.sanctionAmountInr'" name="sanctionAmountInr"
+                [maxLength]="15" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <asset-searchable-select [fControl]="
+                  assetFinancialTransactionForm.controls['serviceAgentId']
+                " [dataSource]="serviceAgentList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AssetFinancialTransaction.serviceAgentId'"
+                [lableinputmask]="'AssetFinancialTransaction.serviceAgentId'"
+                (selectionChange)="onSelectionChange($event, 'serviceAgentId')">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <asset-searchable-select [fControl]="
+                  assetFinancialTransactionForm.controls['transactionCountryId']
+                " [dataSource]="transactionCountrList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AssetFinancialTransaction.transactionCountryId'" [lableinputmask]="
+                  'AssetFinancialTransaction.transactionCountryId'
+                " (selectionChange)="
+                  onSelectionChange($event, 'transactionCountryId')
+                ">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <asset-searchable-select [fControl]="
+                  assetFinancialTransactionForm.controls[
+                    'transactionCurrencyId'
+                  ]
+                " [dataSource]="transactionCurrencyList" [label]="'displayName'" [value]="'id'" [placeholder]="
+                  'AssetFinancialTransaction.transactionCurrencyId'
+                " [lableinputmask]="
+                  'AssetFinancialTransaction.transactionCurrencyId'
+                " (selectionChange)="
+                  onSelectionChange($event, 'transactionCurrencyId')
+                ">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="
+                  assetFinancialTransactionForm.get(
+                    'amountInTransactionCurrency'
+                  )
+                " [fieldText]="'amountInTransactionCurrency'" (onTextValueChange)="onTextValueChange($event)"
+                inputType="number" [lableinputmask]="
+                  'AssetFinancialTransaction.amountInTransactionCurrency'
+                " name="amountInTransactionCurrency" [maxLength]="15" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+        </div>
+      </form>
+      <br>
+      <mat-accordion #accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title style="color:white !important;">
+              <span style="color: white !important;"> AMC History </span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div>
+            <asset-financial-transaction-history [assetId]="assetDTO.id"
+              [financialTransactionTypeList]="financialTransactionTypeList" [serviceAgentList]="serviceAgentList"
+              [transactionCountrList]="transactionCountrList" [transactionCurrencyList]="transactionCurrencyList">
+            </asset-financial-transaction-history>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer mr-13">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3" style="line-height:2">
+      <button class="btn btn-primary mr-2" type="button" (click)="clearForm()">
+        <label>Clear</label>
+      </button>
+      <button class="btn btn-primary mr-2" type="button" (click)="save()">
+        <label>Save</label>
+      </button>
+      <button class="btn btn-primary mr-2" type="button" (click)="onBackClick()">
+        <label>Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

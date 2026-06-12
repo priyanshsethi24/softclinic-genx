@@ -1,0 +1,242 @@
+<div class="border infoMargin">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mat-select [selected]="item.facilityId" value="id" title="name"
+                        (selectionChange)="facilityChange($event)" cssClass="form-control" [dataSource]="facilityList"
+                        [fControl]="formGroup.controls['facilityId']" [isRequired]="false" [showError]="submitted"
+                        [lableinputmask]="'PointOfSale.Facility'" name="PointOfSale_Facility">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mat-select [selected]="item.DepartmentId" value="id" title="name"
+                        (selectionChange)="departmentChange($event)" cssClass="form-control"
+                        [dataSource]="departmentList" [fControl]="formGroup.controls['departmentId']"
+                        [isRequired]="false" [showError]="submitted" [lableinputmask]="'PointOfSale.Department'"
+                        name="PointOfSale_Department">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mat-select [selected]="item.labLocationId" value="id" title="name"
+                        (selectionChange)="laboratorySectionChange($event)" cssClass="form-control"
+                        [dataSource]="laboratorySectionList" [fControl]="formGroup.controls['laboratorySectionId']"
+                        [isRequired]="false" [showError]="submitted" [lableinputmask]="'PointOfSale.LaboratorySetion'"
+                        name="PointOfSale_LaboratorySetion">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-8">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mask-date-input #RecorderBYDateControl [inputvalue]="item.fromDate"
+                        [fControl]="formGroup.controls['fromDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event,'fromDate')" [lableinputmask]="'PointOfSale.FormDate'"
+                        name="PointOfSale_FormDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mask-date-input #RecorderBYDateControl [inputvalue]="item.toDate"
+                        [fControl]="formGroup.controls['toDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event,'toDate')" [lableinputmask]="'PointOfSale.ToDate'"
+                        name="PointOfSale_ToDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row radioMargin">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <div class="row">
+                        <div class="col">
+                            <label translate class="asterisk_input">PointOfSale.ResultCertifyMode</label>
+                            <mat-radio-group aria-label="Select an option" [(ngModel)]="item.resultCertifyMode"
+                                name="item_resultCertifyMode">
+                                <mat-radio-button class="ml-2" value="daily">
+                                    <label translate>PointOfSale.CRNumberBased</label>
+                                </mat-radio-button>
+                                <mat-radio-button class="ml-2" value="weekly">
+                                    <label translate>PointOfSale.SampleNumberBased</label>
+                                </mat-radio-button>
+                                <mat-radio-button class="ml-2" value="monthly">
+                                    <label translate>PointOfSale.InvestigationBased</label>
+                                </mat-radio-button>
+                                <mat-radio-button class="ml-2" value="yearly">
+                                    <label translate>PointOfSale.AllEnteredResults</label>
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="row">
+                        <div class="col">
+                            <mat-radio-group aria-label="Select an option" [(ngModel)]="item">
+                                <mat-radio-button class="ml-2" value="daily">
+                                    <label translate>PointOfSale.NormalResults</label>
+                                </mat-radio-button>
+                                <mat-radio-button class="ml-2" value="weekly">
+                                    <label translate>PointOfSale.Abnormal</label>
+                                </mat-radio-button>
+                                <mat-radio-button class="ml-2" value="monthly">
+                                    <label translate>PointOfSale.All</label>
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row CRMargin">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <div class="row">
+                        <div class="col">
+                            <label translate class="asterisk_input">PointOfSale.CRNumber</label>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="row">
+                        <div class="col">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row CRMargin">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <label translate>PointOfSale.CRNumber</label>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <psa-patientinfo-search #patientInfoComponent [item]="item" [IsVisibilityCRVisit]="true"
+                                [HideVisibilityAddPatient]="true" [text]="text"
+                                (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                                (CallBackGetCrNo)="CallBackGetCrNo($event)"
+                                (CallBackGetVisitNumber)="onVisitNumberchange($event)" [IsLoadAppointmentList]="true"
+                                [IsVisibilityVisit]="false">
+                            </psa-patientinfo-search>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <gc-mat-textbox [fControl]="formGroup.controls['PatientName']"
+                                [fieldText]="'displaySequence'" [fieldValue]="item.patientName"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'PointOfSale.PatientName'" name="PointOfSale_PatientName"
+                                [isRequired]="false" [maxLength]="30" [inputType]="'text'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="row">
+                        <div class="col">Patient Location</div>
+                        <div class="col">Diagnosis Details</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row radioMargin">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="row">
+                        <div class="col">
+                            <gc-mat-select [selected]="item.InvestigationId" value="id" title="name"
+                                (selectionChange)="InvestigationChange($event)" cssClass="form-control"
+                                [dataSource]="facilityList" [fControl]="formGroup.controls['InvestigationId']"
+                                [isRequired]="false" [showError]="submitted"
+                                [lableinputmask]="'PointOfSale.Investigation'" name="PointOfSale_Investigation">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col">
+                            <gc-mat-select [selected]="item.InvestigationId" value="id" title="name"
+                                (selectionChange)="InvestigationChange($event)" cssClass="form-control"
+                                [dataSource]="facilityList" [fControl]="formGroup.controls['SampleNumber']"
+                                [isRequired]="false" [showError]="submitted"
+                                [lableinputmask]="'PointOfSale.SampleNumber'" name="PointOfSale_SampleNumber">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="border">
+    <div class="row gridMargin">
+        <gc-mat-inline-editable-table #InvestigationTable class="col-md-12">
+            <!-- <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.SNo" bind="srNo"
+                orderBy="srNo" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column> -->
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Profile" bind="Profile"
+                orderBy="Profile" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-2" column-title="InvestigationProfile.Investigation"
+                bind="investigationName" orderBy="investigationName" [isEditable]=false
+                [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.SampleNo"
+                bind="SampleNo" orderBy="SampleNo" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Result" bind="Result"
+                orderBy="Result" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Uom" bind="Uom"
+                orderBy="Uom" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Certified"
+                bind="Certified" orderBy="Certified" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Repeat" bind="Repeat"
+                orderBy="Repeat" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Specimen"
+                bind="Specimen" orderBy="Specimen" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Priority"
+                bind="Priority" orderBy="Priority" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.EnterRemark"
+                bind="EnterRemark" orderBy="EnterRemark" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.CertifiyTimeRemark"
+                bind="CertifiyTimeRemark" orderBy="CertifiyTimeRemark" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+        </gc-mat-inline-editable-table>
+    </div>
+    <div class="row">
+        <div class="col-md-12 textAreaMargin">
+            <gc-mat-textarea class="textareaCustom" [fControl]="formGroup.controls['EntryRemarks']" [fieldText]="'name'"
+                [fieldValue]="item.labLocationId" (onTextValueChange)="onTextValueChange($event)"
+                [lableinputmask]="'PointOfSale.CertificationRemark'" name="PointOfSale_CertificationRemark"
+                [maxLength]="300" [isRequired]="false">
+            </gc-mat-textarea>
+        </div>
+    </div>
+</div>
+<div class="modal-footer marginButtons">
+    <div class="col-md-12">
+        <div class="form-row mb-1 customeMarginSave">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Close'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

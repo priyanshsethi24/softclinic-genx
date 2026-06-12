@@ -1,0 +1,46 @@
+<!-- <button (click)="additem()">
+    add new
+</button> -->
+<gc-mat-inline-editable-table #departmentServiceGroupList class="col-md-12 " [createButton]="true"
+    (onCreateClick)="additem()">
+    <gc-mat-inline-editable-table-custom-column column-title="EmployeeServiceGroup.facilityId" bind="facilityId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getfacilityName(row.facilityId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.facilityId" name="row_facilityId">
+                    <mat-option *ngFor="let data of facilityData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="EmployeeServiceGroup.restrictionLevel"
+        bind="restrictionLevel" [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getrestrictionLevel(row.restrictionLevel)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.restrictionLevel" (selectionChange)="changelevel($event)"
+                    name="row_restrictionLevel">
+                    <mat-option *ngFor="let data of restrictionLevelData" [value]="restrictionLevel[data]">
+                        {{restrictionLevel[data]}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="EmployeeServiceGroup.serviceGroupId" bind="serviceGroupId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getserviceGroupName(row.serviceGroupId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.serviceGroupId" name="row_serviceGroupId">
+                    <mat-option *ngFor="let data of serviceData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+
+</gc-mat-inline-editable-table>

@@ -1,0 +1,26 @@
+<general-page-title class="mobile-title-head" heading="State.Title" [ImportHeading]="'StateMaster'"
+    [importButton]="true" [exportButton]="true" (onExportClick)="ExportCSV($event)" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=true
+        serviceName="commonserviceodataurl" controllerRoute="/states" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="State.StateName" bind="displayName" filterFieldName="displayName"
+        serviceName="commonserviceodataurl" controllerRoute="/states" orderBy="displayName" [isDefaultColumn]=true
+        [visible]=true> </gc-text-column>
+    <gc-text-column column-title="State.Type" bind="stateType" orderBy="stateType" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="State.StateShortName" bind="stateShortName" orderBy="stateShortName"
+        [columnWidth]="common.phonewidth" [isDefaultColumn]=true [visible]=true [isDetailColumn]=false
+        detailColumnClass="col-md-6"></gc-text-column>
+    <gc-text-column column-title="City.CountryName" bind="countryName" filterFieldName="displayName"
+        serviceName="commonserviceodataurl" controllerRoute="/countries" [isDefaultColumn]=false [visible]=true
+        [columnWidth]="common.phonewidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=false
+        [visible]=true [isDetailColumn]=false detailColumnClass="col-md-6" [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+</gc-mat-table>

@@ -1,0 +1,634 @@
+/* ============================================================
+   TV Waiting Display — Industry-standard queue display board
+   Dark bg, amber tokens, high-contrast — airport/hospital style
+   Matches LED display theme exactly
+   ============================================================ */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(100vh - 100px);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  background: #0a0a0a;
+}
+
+:host > .qm-tv-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* Override shared CSS light background */
+.qm-tv-page.qm-gov-waiting-display.display-board-container {
+  background: #0a0a0a !important;
+  border-top: none !important;
+  padding: 0 !important;
+}
+
+.qm-tv-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+  text-transform: uppercase;
+}
+
+/* ── Announcement Banner ──────────────────────────────────── */
+
+.qm-tv-announce-banner {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1a1200;
+  border-bottom: 2px solid #ffaa00;
+  padding: 10px 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 1rem;
+  color: #ffaa00;
+}
+
+.qm-tv-announce-icon {
+  font-size: 1.3rem;
+  color: #ffaa00;
+  flex-shrink: 0;
+}
+
+.qm-tv-announce-text {
+  flex: 1;
+}
+
+/* ── Error Banner ─────────────────────────────────────────── */
+
+.qm-tv-error-banner {
+  flex-shrink: 0;
+  background: #3a0000;
+  border-bottom: 2px solid #ff4444;
+  padding: 8px 20px;
+  color: #ff9999;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+
+.qm-tv-body {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Main two-panel row ───────────────────────────────────── */
+
+.qm-tv-main-row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* ── LEFT PANEL: Waiting Queue List ──────────────────────── */
+
+.qm-tv-left-panel {
+  width: 35%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #0d0d0d;
+  border-right: 3px solid #1e1e1e;
+}
+
+.qm-tv-panel-header {
+  flex-shrink: 0;
+  background: #111111;
+  border-bottom: 3px solid #ffaa00;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+}
+
+.qm-tv-panel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qm-tv-panel-icon {
+  font-size: 1.3rem;
+  color: #ffaa00;
+}
+
+.qm-tv-panel-title {
+  color: #ffaa00;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.qm-tv-panel-count {
+  background: #1a1200;
+  color: #ffaa00;
+  border: 1.5px solid #ffaa00;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  letter-spacing: 1px;
+  min-width: 32px;
+  text-align: center;
+}
+
+/* Waiting scroll area */
+.qm-tv-waiting-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.qm-tv-waiting-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Waiting table */
+.qm-tv-waiting-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.qm-tv-waiting-thead-row {
+  background: #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.qm-tv-waiting-th {
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffaa00;
+  text-align: center;
+  border-bottom: 2px solid #333333;
+  white-space: nowrap;
+}
+
+.qm-tv-waiting-row {
+  border-bottom: 1px solid #1a1a1a;
+  transition: background 0.1s ease;
+}
+
+.qm-tv-waiting-row:nth-child(even) {
+  background: #0f0f0f;
+}
+
+/* Currently-serving row — stays visible until doctor calls next patient */
+.qm-tv-wt-row--serving {
+  background: #1a1200 !important;
+  border-left: 4px solid #ffaa00;
+  border-bottom: 1px solid #2a1f00;
+}
+
+.qm-tv-wt-row--serving .qm-tv-wt-token {
+  color: #ffcc44;
+  text-shadow: 0 0 12px rgba(255, 170, 0, 0.5);
+}
+
+.qm-tv-wt-row--serving .qm-tv-wt-room {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.qm-tv-wt-token {
+  font-weight: 900;
+  color: #ffaa00;
+  font-size: 1.4rem;
+  padding: 14px 16px;
+  text-align: center;
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.qm-tv-wt-room {
+  color: #cccccc;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 14px 16px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* No waiting state */
+.qm-tv-no-waiting {
+  text-align: center;
+  color: #ffffff;
+  padding: 3rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Panel footer */
+.qm-tv-panel-footer {
+  flex-shrink: 0;
+  background: #111111;
+  border-top: 1px solid #1e1e1e;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qm-tv-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 255, 100, 0.08);
+  border: 1px solid rgba(0, 255, 100, 0.3);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #00ff64;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+
+.qm-tv-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #00ff64;
+  border-radius: 50%;
+  animation: qmTvDotBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes qmTvDotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.qm-tv-panel-footer-text {
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── RIGHT PANEL: Hero Now Calling ───────────────────────── */
+
+.qm-tv-right-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #080808;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Voice badge */
+.qm-tv-voice-badge {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.qm-tv-voice-badge--pulse {
+  color: #ffaa00;
+  border-color: #ffaa00;
+  animation: qmTvVoicePulse 0.8s ease-in-out 3;
+}
+
+@keyframes qmTvVoicePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+/* Hero body — centered content */
+.qm-tv-hero-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 2vh, 2rem) clamp(1rem, 2vw, 3rem);
+  text-align: center;
+  overflow: hidden;
+  /* Safe-area inset for TV edge clipping */
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* "NOW CALLING" label */
+.qm-tv-hero-label {
+  font-size: clamp(0.75rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.5rem, 1.5vh, 1.2rem);
+  flex-shrink: 0;
+}
+
+/* Large token number
+   KEY FIX: use vh-based scaling so the token fits the panel HEIGHT,
+   not the full viewport width. Right panel is ~65vw but the token
+   must also fit vertically. vh anchoring prevents the wrap seen in
+   the screenshot (OPD- / 001 split across two lines).
+   white-space: nowrap stops hyphen-break; font scales down via clamp
+   until it fits. */
+.qm-tv-hero-token {
+  font-size: clamp(3rem, 10vh, 9rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: #ffaa00;
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  text-transform: uppercase;
+  /* Never break mid-token — scale down instead */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-shadow: 0 0 60px rgba(255, 170, 0, 0.35), 0 0 120px rgba(255, 170, 0, 0.15);
+  flex-shrink: 1;
+}
+
+.qm-tv-hero-token--empty {
+  color: #222222;
+  text-shadow: none;
+  font-size: clamp(2.5rem, 7vh, 6rem);
+  white-space: nowrap;
+}
+
+/* Divider between token and room */
+.qm-tv-hero-divider {
+  width: clamp(40px, 6vw, 80px);
+  height: 3px;
+  background: #ffaa00;
+  border-radius: 2px;
+  margin: clamp(0.6rem, 1.5vh, 1.8rem) auto;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* Counter / Room label */
+.qm-tv-hero-room-label {
+  font-size: clamp(0.65rem, 1.2vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: clamp(0.3rem, 0.8vh, 0.6rem);
+  flex-shrink: 0;
+}
+
+/* Counter / Room value */
+.qm-tv-hero-room {
+  font-size: clamp(1.2rem, 3.5vh, 2.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+/* Idle / no token state */
+.qm-tv-hero-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.qm-tv-hero-idle-icon {
+  font-size: 4rem;
+  color: #222222;
+}
+
+.qm-tv-hero-idle-text {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.qm-tv-hero-idle-sub {
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-weight: 600;
+  color: #cccccc;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Hero footer bar */
+.qm-tv-hero-footer {
+  flex-shrink: 0;
+  background: #111111;
+  border-top: 3px solid #ffaa00;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+.qm-tv-hero-footer-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffaa00;
+  text-transform: uppercase;
+}
+
+.qm-tv-hero-footer-waiting {
+  background: #1a1200;
+  color: #ffaa00;
+  border: 1.5px solid #ffaa00;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 3px 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── Loading state ────────────────────────────────────────── */
+
+.qm-tv-loading {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+}
+
+.qm-tv-loading-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffaa00;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-family: 'Courier New', 'Lucida Console', monospace;
+}
+
+/* ── Flash animation (new token called) ───────────────────── */
+
+.qm-tv-page--flash .qm-tv-hero-token:not(.qm-tv-hero-token--empty) {
+  animation: qmTvTokenFlash 0.5s ease-out 2;
+}
+
+@keyframes qmTvTokenFlash {
+  0%, 100% { color: #ffaa00; text-shadow: 0 0 60px rgba(255, 170, 0, 0.35); }
+  50% { color: #ffffff; text-shadow: 0 0 80px rgba(255, 255, 255, 0.6); }
+}
+
+/* ── Override shared CSS that forces light colors ─────────── */
+
+.qm-gov-waiting-display .qm-tv-hero-token:not(.text-muted) {
+  color: #ffaa00 !important;
+}
+
+.qm-gov-waiting-display.qm-tv-page.qm-tv-page--flash .qm-tv-hero-token:not(.text-muted) {
+  color: #ffffff !important;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .qm-tv-page--flash .qm-tv-hero-token,
+  .qm-tv-voice-badge--pulse,
+  .qm-tv-live-dot {
+    animation: none;
+  }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+  .qm-tv-main-row {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .qm-tv-left-panel {
+    width: 100%;
+    max-height: 40%;
+    border-right: none;
+    border-bottom: 3px solid #1e1e1e;
+  }
+
+  .qm-tv-right-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* On tablet/mobile the panel is now full-width so vw is safe again */
+  .qm-tv-hero-token {
+    font-size: clamp(3rem, 12vw, 7rem);
+    white-space: nowrap;
+  }
+
+  .qm-tv-hero-room {
+    font-size: clamp(1.2rem, 4vw, 2.2rem);
+  }
+
+  .qm-tv-voice-badge {
+    position: static;
+    align-self: flex-end;
+    margin: 10px 14px 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .qm-tv-hero-body {
+    padding: clamp(0.5rem, 1.5vh, 1rem) clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .qm-tv-hero-token {
+    font-size: clamp(2.2rem, 14vw, 5rem);
+    white-space: nowrap;
+  }
+
+  .qm-tv-hero-room {
+    font-size: clamp(1rem, 5vw, 1.8rem);
+  }
+
+  .qm-tv-wt-token {
+    font-size: 1.1rem;
+  }
+
+  .qm-tv-wt-room {
+    font-size: 0.9rem;
+  }
+}
+
+/* Brand text in hero footer */
+.qm-tv-hero-footer-by {
+  color: #cccccc;
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-size: 0.7rem;
+}
+
+/* Remove unused brand footer classes */
+.qm-brand-footer,
+.qm-brand-footer-text,
+.qm-brand-footer-sep,
+.qm-brand-footer-name { display: none; }

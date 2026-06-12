@@ -1,0 +1,439 @@
+<general-page-title class="mobile-title-head" heading="AppointmentCategoryMaster.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar>
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <mat-tab-group>
+                        <mat-tab label="{{organisationDef}}">
+                            <div class="col-md-12 mt-15">
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <div class="position-relative form-group">
+                                            <gc-maskinput [module]="module" [code]="item?.code" [formGroup]="formGroup"
+                                                [submitted]="submitted" serviceName="accountingserviceurl"
+                                                (onCodeValueChange)="onCodeChange($event)"
+                                                controllerRoute="/tenantcodeconfiguraton"
+                                                [lableinputmask]="'Insurance.OrganisationCode'"
+                                                name="Insurance_OrganisationCode">
+                                            </gc-maskinput>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <gc-status name="status" *ngIf="item?.status" [selected]="item?.status"
+                                            [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                            [disbleForm]="false">
+                                        </gc-status>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                                [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                                [lableinputmask]="'Insurance.OrganisationName'" [isRequired]="true"
+                                                name="Insurance_OrganisationName" [maxLength]="50"
+                                                [CustomErrorValidationMsg]="'Common.NameExist'">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-select [dataSource]="organisationData" value="id" title="name"
+                                                (selectionChange)="onTypeChange($event)" cssClass="form-control"
+                                                [fControl]="formGroup.controls['organisationType']"
+                                                [selected]="item.organisationType"
+                                                [lableinputmask]="'Insurance.OrganisationType'"
+                                                name="Insurance_OrganisationType">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-select [dataSource]="DoctorshareParameterData" value="id"
+                                                title="displayName"
+                                                (selectionChange)="doctorShareParameterChange($event)"
+                                                cssClass="form-control" [isRequired]="false"
+                                                [fControl]="formGroup.controls['doctorShareParameter']"
+                                                [selected]="item.doctorShareParameter"
+                                                [lableinputmask]="'Insurance.DoctorShareParameter'"
+                                                name="Insurance_doctorShareParameter">
+                                            </gc-mat-select>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                                        <div class="position-relative form-group">
+                                            <gc-mat-textbox [fControl]="formGroup.controls['accountCode']"
+                                                [fieldText]="'accountCode'"
+                                                (onTextValueChange)="onTextValueChange($event)"
+                                                [lableinputmask]="'Insurance.AccountCode'" [isRequired]="false"
+                                                name="Insurance_BatchNumber" [canDisable]="true">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <div class="position-relative form-group">
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <label for="AccountCode" translate>Insurance.AccountCode</label>
+                                                    <ng-select formControlName="AccountCode" [items]="AccountCodeData"
+                                                        bindLabel="displayName" [(ngModel)]="item.accountCode"
+                                                        name="accountCode" bindValue="id"
+                                                        (change)="onaccountCodeSelection($event)" [required]="false"
+                                                        [ngClass]="{'is-invalid': submitted && formGroup.controls['accountCode'].errors}">
+                                                    </ng-select>
+                                                    <!-- <div *ngIf="submitted && formGroup.controls['accountCode'].errors"
+                                                        class="invalid-feedback showerror">
+                                                        <div *ngIf="formGroup.controls['accountCode'].errors.required">
+                                                            <label translate>Common.Required</label>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="formGroup.get('accountCode').errors?.serverError"
+                                                        class="invalid-feedback">
+                                                        <label>{{translationService.translate(formGroup.get("accountCode").errors?.serverError)}}</label>
+                                                    </div> -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-7">
+                                                <div class="custom-checkbox custom-control form-group form-check mt-3">
+                                                    <input type="checkbox" id="BaseRateOrg" class="custom-control-input"
+                                                        (change)="onBaseRateOrgChange(item)"
+                                                        [checked]="item.baseRateOrganization"
+                                                        [disabled]="isbaserate" /><label for="BaseRateOrg"
+                                                        class="custom-control-label form-check-label"
+                                                        translate>Insurance.BaseRateOrganization</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-5">
+                                                <div class="custom-checkbox custom-control form-group form-check mt-3">
+                                                    <input type="checkbox" id="TPIApplicable"
+                                                        class="custom-control-input"
+                                                        (change)="onTPIApplicableChange(item)"
+                                                        [checked]="item.isTpaApplicable" /><label for="TPIApplicable"
+                                                        class="custom-control-label form-check-label"
+                                                        translate>Insurance.TPIApplicable</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-3">
+                                        <label class="form-details" translate for="Insurance.TPI">
+                                            Insurance.TPI</label>
+                                        <ng-multiselect-dropdown name="Insurance.TPI"
+                                            [disabled]="!item?.isTpaApplicable" [ngModelOptions]="{standalone: true}"
+                                            id="id" [data]="tpiData" [settings]="dropdownSettings"
+                                            (onSelect)="onItemSelect($event,true)"
+                                            (onDeSelect)="onItemSelect($event,false)" [(ngModel)]="selectedTpiData">
+                                        </ng-multiselect-dropdown>
+                                    </div>
+                                </div>
+                                <mat-tab-group>
+                                    <mat-tab label="{{contactTab}}">
+                                        <div class="col-md-12 mt-15">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['postBoxNo']"
+                                                            [fieldText]="'postBoxNo'" [fieldValue]="item?.postBoxNo"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Insurance.PostBoxNo'"
+                                                            [isRequired]="false" name="Insurance_PostBoxNo">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['faxNumber']"
+                                                            [fieldText]="'faxNumber'" [fieldValue]="item?.faxNumber"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Common.FaxNumber'" [inputType]="'text'"
+                                                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                            name="faxNumber'" [maxLength]="25" [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textarea [fControl]="formGroup.controls['address']"
+                                                            [fieldText]="'address'" [lableinputmask]="'Common.Address'"
+                                                            name="address" [maxLength]="1000" [isRequired]="false"
+                                                            [fieldValue]="item?.address"
+                                                            (onTextValueChange)="onTextValueChange($event)">
+                                                        </gc-mat-textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select [selected]="item?.countryId"
+                                                            [dataSource]="CountryData" value="id" title="name"
+                                                            (selectionChange)="onCountrySelectedChange($event)"
+                                                            cssClass="form-control"
+                                                            [fControl]="formGroup.controls['countryId']"
+                                                            [lableinputmask]="'District.CountryName'"
+                                                            name="District_CountryName">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select cssClass="form-control"
+                                                            [fControl]="formGroup.controls['stateId']" #StateDDL
+                                                            [selected]="item?.stateId"
+                                                            (selectionChange)="onStateSelectedChange($event)" value="id"
+                                                            title="name" [showSelectOption]=true
+                                                            [lableinputmask]="'District.StateName'"
+                                                            name="District_StateName">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select cssClass="form-control"
+                                                            [fControl]="formGroup.controls['cityId']" #CityDDL
+                                                            [selected]="item?.cityId"
+                                                            (selectionChange)="oncitySelectedChange($event)" value="id"
+                                                            title="name" [showSelectOption]=true
+                                                            [lableinputmask]="'SubMenu.City'" name="SubMenu_City">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['zipCode']"
+                                                            [fieldText]="'zipCode'" [fieldValue]="item?.zipCode"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Common.Zip'" [inputType]="'text'"
+                                                            name="zipCode'"
+                                                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                            [isRequired]="false" [maxLength]="6"
+                                                            [MaxLengthValidationMsg]="'Common.MaxLengthPinCode'">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['phone1']"
+                                                            [fieldText]="'phone1'" [fieldValue]="item?.phone1"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Common.PhoneNumber1'"
+                                                            [inputType]="'text'"
+                                                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                            [minLength]="10"
+                                                            [MinLengthValidationMsg]="'Common.InvalidMobileNoMin'"
+                                                            name="phone1'" [isRequired]="false" [maxLength]="10">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['phone2']"
+                                                            [fieldText]="'phone2'" [fieldValue]="item?.phone2"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Common.PhoneNumber2'"
+                                                            [inputType]="'text'" name="phone2'"
+                                                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                            [minLength]="10"
+                                                            [MinLengthValidationMsg]="'Common.InvalidMobileNoMin'"
+                                                            [maxLength]="10" [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['emailId']"
+                                                            [fieldText]="'emailId'" [fieldValue]="item?.emailId"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Common.EmailId'" [inputType]="'text'"
+                                                            name="emailId'" [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['website']"
+                                                            [fieldText]="'website'" [fieldValue]="item?.website"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Common.Website'" [inputType]="'text'"
+                                                            name="website'"
+                                                            [patternValidationMsg]="'Common.CorrectWebsite'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-header">
+                                            <div class="modal-title">
+                                                <label class="title" translate>OrganisationsMaster.ContactPerson</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-6 col-xl-1">
+                                                    <gc-mat-select id="PatientprefixId" #PatientprefixIdDDL value="id"
+                                                        title="name" cssClass="form-control"
+                                                        [fControl]="formGroup.controls['prefixId']" [showError]="false"
+                                                        (selectionChange)="onPrefixChange($event)"
+                                                        name="PatientRegistration_PatientprefixId" [isRequired]="false"
+                                                        [dataSource]="prefixData" [selected]="contactDetails.salutation"
+                                                        [lableinputmask]="'Employee.prefix'">
+                                                    </gc-mat-select>
+                                                </div>
+                                                <div class="col-md-12 col-sm-6 col-xl-5">
+                                                    <gc-mat-textbox [fControl]=" formGroup.controls['contactName']"
+                                                        [fieldText]="'contactPersonName'"
+                                                        [lableinputmask]="'Common.Name'" [inputType]="'text'"
+                                                        name="name'" [isRequired]="false"
+                                                        [fieldValue]="contactDetails.contactPersonName"
+                                                        (onTextValueChange)="onContactDetailsChange($event)">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-6 col-xl-4">
+                                                    <gc-mat-select id="destination" #DesignationIdDDL value="id"
+                                                        title="name" cssClass="form-control"
+                                                        [fControl]="formGroup.controls['destination']"
+                                                        [showError]="false"
+                                                        (selectionChange)="onDesignationChange($event)"
+                                                        [lableinputmask]="'Employee.Designation'"
+                                                        name="PatientRegistration_Designation" [isRequired]="false"
+                                                        [dataSource]="designation"
+                                                        [selected]="contactDetails.designation">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-6 col-xl-3">
+                                                    <gc-mat-textbox [fControl]=" formGroup.controls['officephn']"
+                                                        [fieldText]="'phone1'" [fieldValue]="contactDetails.phone1"
+                                                        [lableinputmask]="'Common.LandOfficePhoneno'"
+                                                        (onTextValueChange)="onContactDetailsChange($event)"
+                                                        [inputType]="'text'" name="officephn'" [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-6 col-xl-1">
+                                                    <gc-mat-textbox [fControl]=" formGroup.controls['ext']"
+                                                        [fieldText]="'extension'" [lableinputmask]="'Insurance.ext'"
+                                                        (onTextValueChange)="onContactDetailsChange($event)"
+                                                        [inputType]="'text'" name="ext'" [isRequired]="false"
+                                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                                        [fieldValue]="contactDetails.extension">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                                    <gc-mat-textbox [fControl]=" formGroup.controls['mobilephn']"
+                                                        [fieldText]="'phone2'" [fieldValue]="contactDetails.phone2"
+                                                        [lableinputmask]="'Referrals.MobilePhone'"
+                                                        (onTextValueChange)="onContactDetailsChange($event)"
+                                                        [inputType]="'text'" name="mobilephn'" [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-6 col-xl-4">
+                                                    <gc-mat-textbox [fControl]=" formGroup.controls['email']"
+                                                        [fieldText]="'emailId'" [lableinputmask]="'Common.EmailId'"
+                                                        [inputType]="'text'" name="officephn'" [isRequired]="false"
+                                                        [fieldValue]="contactDetails.emailId"
+                                                        (onTextValueChange)="onContactDetailsChange($event)">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <general-page-title heading="Common.Add" [createButton]="true"
+                                            (onCreateClick)="AddContactPersonDetails()">
+                                        </general-page-title>
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-table #contactpersonTable [showActionColumn]="true"
+                                                        [actionColumnsList]="actionColumns" [showPagination]="false"
+                                                        [actionalign]="'right'" [listName]="tableListName">
+                                                        <gc-text-column column-title="Insurance.name"
+                                                            bind="contactPersonName" orderBy="" [isDefaultColumn]="true"
+                                                            [columnWidth]="'110px'" [visible]="true"
+                                                            [columnWidth]="'150px'">
+                                                        </gc-text-column>
+                                                        <gc-text-column column-title="Employee.Designation"
+                                                            bind="designationDisplayName" orderBy=""
+                                                            isFilterAllowed="true" [isDefaultColumn]="true"
+                                                            [columnWidth]="'110px'" [filterFieldName]="">
+                                                        </gc-text-column>
+                                                        <gc-text-column column-title="AppointmentList.Mo" bind="phone2"
+                                                            orderBy="" isFilterAllowed="true" [isDefaultColumn]="true"
+                                                            [columnWidth]="'110px'" [filterFieldName]="">
+                                                        </gc-text-column>
+                                                        <gc-text-column column-title="Insurance.office" bind="phone1"
+                                                            orderBy="" isFilterAllowed="true" [isDefaultColumn]="true"
+                                                            [columnWidth]="'110px'" [filterFieldName]="">
+                                                        </gc-text-column>
+                                                        <gc-text-column column-title="Common.EmailId" bind="emailId"
+                                                            orderBy="" isFilterAllowed="true" [isDefaultColumn]="true"
+                                                            [columnWidth]="'110px'" [filterFieldName]="">
+                                                        </gc-text-column>
+                                                    </gc-mat-table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab label="{{agreementTab}}">
+                                        <acc-agreement-details *ngIf="item && item.organisationAgreements"
+                                            [item]="item.organisationAgreements"></acc-agreement-details>
+                                    </mat-tab>
+                                    <mat-tab label="{{agreementTariffsTab}}">
+                                        <acc-agreement-tariffs
+                                            *ngIf="item && item.organisationAgreementTariffsClaimPatternsDtls"
+                                            [item]="item.organisationAgreementTariffsClaimPatternsDtls"
+                                            [contractMap]="contractMappingStatus"></acc-agreement-tariffs>
+                                    </mat-tab>
+                                    <mat-tab label="{{grpCompanyInactivationDetails}}">
+                                        <acc-contract-organisation *ngIf="item && item.organisationWiseOpdVisit"
+                                            [item]="item.organisationWiseOpdVisit" (dataItem)="addFacility($event)"
+                                            (selectGroupCompanyData)="selectGroupCompanyData($event)"
+                                            [groupCompanyData]="groupCompanyData" [employeeData]="item"
+                                            (employee)="onEmployeeChange($event)"></acc-contract-organisation>
+                                    </mat-tab>
+                                    <!-- <mat-tab label="{{contractOrganisationAuditDetailsTab}}">
+                                    <acc-contract-organisation-audit></acc-contract-organisation-audit>
+                                </mat-tab> -->
+                                </mat-tab-group>
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-12 mb-3 text-right">
+                                        <button id="btnSaveId" [disabled]="submitted"
+                                            class="btn btn btn-add professional-btn mr-2" type="submit"
+                                            (click)="save($event)">
+                                            <span translate> Common.Save</span>
+                                        </button>
+                                        <button id="btnCancelId" class="btn btn-secondary professional-btn"
+                                            type="button" (click)="onBackClick()">
+                                            <span translate> Common.Cancel</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-tab>
+                    </mat-tab-group>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>

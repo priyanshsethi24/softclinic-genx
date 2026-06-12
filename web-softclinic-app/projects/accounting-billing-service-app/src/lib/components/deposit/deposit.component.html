@@ -1,0 +1,152 @@
+<div class="row" id="patientOrder">
+    <div class="pb-0">
+        <perfect-scrollbar class="h-78">
+            <div id="generalcontent">
+                <general-page-title heading="Deposit.Title">
+                </general-page-title>
+                <div class="row" id="patientDeposit">
+                    <div class="col-md-12">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12">
+                                    <gc-patient-info *ngIf="itemDeposit" [item]="itemDeposit" [expand]="false">
+                                    </gc-patient-info>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 mt-2">
+                                    <div class="main-card mb-3 card">
+                                        <div>
+                                            <div class="col-md-12 font-weight-bold card subheadtitle">
+                                                <label translate for="payment" class="ml-2 mt-2">
+                                                    Deposit.PatientDepositDetails</label>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-maskinput [module]="module" [code]="itemDeposit.code"
+                                                            [formGroup]="formGroup" [submitted]="submitted"
+                                                            serviceName="accountingserviceurl"
+                                                            [lableinputmask]="'Deposit.DepositReceiptNumber'"
+                                                            name="Deposit Receipt Numbero"
+                                                            (onCodeValueChange)="onCodeChange($event)"
+                                                            controllerRoute="/tenantcodeconfiguraton">
+                                                        </gc-maskinput>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select #depositTypeDDL cssClass="form-control"
+                                                            id="itemDeposit.depositType"
+                                                            [fControl]="formGroup.controls['DepositType']"
+                                                            [showError]="submitted" [selected]="itemDeposit.depositType"
+                                                            (selectionChange)="onDepositTypeSelectedChange($event)"
+                                                            value="id" title="displayName" name="depositType"
+                                                            [showSelectOption]=true
+                                                            [lableinputmask]="'Deposit.DepositType'" name="depositType">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mask-date-input #dateControlDepositDate
+                                                            [inputvalue]="itemDeposit.depositDate"
+                                                            [fControl]="formGroup.controls['DepositDate']"
+                                                            [showError]="submitted"
+                                                            (onDateValueChange)="onDateChange($event)"
+                                                            [lableinputmask]="'Deposit.DepositDateAndTime'"
+                                                            name="DepositDateAndTime" [isRequired]="true">
+                                                        </gc-mask-date-input>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['DepositAmount']"
+                                                            [fieldText]="'depositAmount'"
+                                                            [fieldValue]="itemDeposit.depositAmount"
+                                                            (input)="onDepositAmountLiveChange($event)"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'Deposit.DepositAmount'"
+                                                            [inputType]="'number'" name="DepositAmount'"
+                                                            [isRequired]="true">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-9">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textarea [fControl]="formGroup.controls['Comments']"
+                                                            [fieldText]="'comments'" [fieldValue]="itemDeposit.comments"
+                                                            (onTextValueChange)="onTextAreaValueChange($event)"
+                                                            [lableinputmask]="'Deposit.Comments'" name="Comments"
+                                                            [maxLength]="300"
+                                                            [MaxLengthValidationMsg]="'Common.MaxLengthValidation300'"
+                                                            [patternValidationMsg]="'Common.OnlyAlphaNumeric'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="col-md-12 font-weight-bold card subheadtitle">
+                                    <label translate for="payment" class="mt-2">
+                                        Deposit.Payment</label>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <gc-payment-mode #paymentModeComponent class="col-md-12"
+                                    [item]="itemDeposit.depositPaymentDetails"
+                                    [invoicePayment]="itemDeposit.depositPayment" [itemPayment]="itemPayment"
+                                    (OnAddBank)="OnAddBankfun($event)">
+                                </gc-payment-mode>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <ng-template #bankcontent let-c="close" let-d="dismiss">
+                    <div class="modal-header">
+                        <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+                        <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <acc-bank-detail [bankName]="bankName" (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+                        </acc-bank-detail>
+                    </div>
+                </ng-template>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer modal-footer-fixed singlepage_footer">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="clearAll()">
+                    <label translate> Common.Clear</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="backToList()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hide">
+    <acc-deposit-print #printDepositOrder [jsonvalue]="jsonvalue"></acc-deposit-print>
+</div>
+
+<gc-printpreview id="patientOrderPrint" *ngIf="contentdata" [base64String]="pdfFileName"
+    [header]="htmlHeaderData" [fileNameOfPdf]="fileNameOfPdf" [content]="contentdata" [isPopupOpen]="isPopupOpen">
+</gc-printpreview>

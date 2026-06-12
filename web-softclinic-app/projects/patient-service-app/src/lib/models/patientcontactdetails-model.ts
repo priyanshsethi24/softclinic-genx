@@ -1,0 +1,35 @@
+export class PatientcontactdetailsModel {
+  telephoneCode: any;
+  id: string;
+  patientId: string;
+  contactType: string;
+  residentType: string = "Urban";
+  houseNumber: string;
+  street: string;
+  location: string;
+  cityId: string;
+  city: string;
+  district: string;
+  districtId: string;
+  stateId: string;
+  state: string;
+  countryId: string;
+  country: string;
+  postOffice: string;
+  village: string;
+  pincode: string;
+  landHomePhoneNo: string;
+  landOfficePhoneNo: string;
+  mobileNo: string;
+  emailId: string;
+  address: string;
+  prefixId: string;
+  prefix: string;
+  contactPersonFirstName: string;
+  contactPersonMiddleName: string;
+  contactPersonLastName: string;
+  relationshipId: string;
+  relationship: string;
+  isPincodeMandatory: boolean = false;
+  pincodeLength: any = 6;
+}

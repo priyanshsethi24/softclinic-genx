@@ -1,0 +1,594 @@
+<general-page-title heading="ApplicationConfiguration.Title" [formGroup]="formGroup">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12 indColor">
+        <form [formGroup]="formGroup" class="needs-validation general-configurations-section" novalidate>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <mat-accordion class="example-headers-align" [multi]="true">
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panelH (click)="panelH._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.OutPatientAppointmentPattern
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select [selected]="item.facilityId" value="id" title="name"
+                                                        [lableinputmask]="'ApplicationConfiguration.FacilityName'"
+                                                        name="ApplicationConfiguration_FacilityName"
+                                                        (selectionChange)="onFacilityIdSelection($event)"
+                                                        cssClass="form-control"
+                                                        [fControl]="formGroup.controls['FacilityId']"
+                                                        [showError]="submitted" [isRequired]="true"
+                                                        [dataSource]="facilityData">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <mat-expansion-panel [expanded]="true">
+                                            <mat-expansion-panel-header #pane2H (click)="pane2H._toggle()" header
+                                                style="background: whitesmoke;">
+                                                <mat-panel-title translate>
+                                                    ApplicationConfiguration.OutPatientAppointmentlaboratory
+                                                </mat-panel-title>
+                                                <button *ngIf="saveHideButtonZero"
+                                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                                    (click)="save($event)">
+                                                    <label translate> Common.Save</label>
+                                                </button>
+                                                <button *ngIf="cancelButtonZero"
+                                                    class="edit-button btn btn-secondary mr-2" type="submit"
+                                                    (click)="cancelbuttonZero($event)">
+                                                    <label translate> ApplicationConfigurations.cancel</label>
+                                                </button>
+                                                <button *ngIf="!editHideButtonZero"
+                                                    class=" edit-button btn btn-add professional-btn mr-2 "
+                                                    type="submit" (click)="EditButtonZero($event)">
+                                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                                    <label translate> Common.Edit</label>
+                                                </button>
+                                            </mat-expansion-panel-header>
+                                            <div [ngClass]="ApplicationAppointment?'disableDiv':null">
+                                                <div class="card-body">
+                                                    <cmn-out-patient-appointment-laboratory [item]="item"
+                                                        [formGroup]="formGroup">
+                                                    </cmn-out-patient-appointment-laboratory>
+                                                </div>
+                                            </div>
+                                        </mat-expansion-panel>
+                                        <div [ngClass]="ApplicationAppointment?'disableDiv':null">
+
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select #defaultAppointmentSlot value="id" title="name"
+                                                            [dataSource]="defaultAppointmentSlotData"
+                                                            [selected]="item.defaultAppointmentSlot"
+                                                            (selectionChange)="selectChangeHandler($event)"
+                                                            cssClass="form-control"
+                                                            [fControl]="formGroup.controls['DefaultAppointmentSlot']"
+                                                            [lableinputmask]="'ApplicationConfiguration.DefaultAppointmentSlot'"
+                                                            name="ApplicationConfiguration_DefaultAppointmentSlot"
+                                                            [isRequired]="false">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div class="col-md-12 ">
+                                                            <gc-mat-textbox
+                                                                [fControl]="formGroup.controls['followupDays']"
+                                                                [fieldText]="'followupDays'"
+                                                                [fieldValue]="item.followupDays"
+                                                                (onTextValueChange)="onTextValueChange($event)"
+                                                                [inputType]="'number'"
+                                                                [lableinputmask]="'ApplicationConfiguration.FollowUpConsultation'"
+                                                                name="ApplicationConfiguration_FollowUpConsultation"
+                                                                [isRequired]="false">
+                                                            </gc-mat-textbox>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div class="col-md-12 ">
+                                                            <gc-mat-textbox
+                                                                [fControl]="formGroup.controls['routineDays']"
+                                                                [fieldText]="'routineDays'"
+                                                                [fieldValue]="item.routineDays"
+                                                                (onTextValueChange)="onTextValueChange($event)"
+                                                                [inputType]="'number'"
+                                                                [lableinputmask]="'ApplicationConfiguration.RoutineConsultation'"
+                                                                name="ApplicationConfiguration_RoutineConsultation"
+                                                                [isRequired]="false">
+                                                            </gc-mat-textbox>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div class="col-md-12 ">
+                                                            <gc-mat-textbox
+                                                                [fControl]="formGroup.controls['durationDays']"
+                                                                [fieldText]="'durationDays'"
+                                                                [fieldValue]="item.durationDays"
+                                                                (onTextValueChange)="onTextValueChange($event)"
+                                                                [inputType]="'number'"
+                                                                [lableinputmask]="'ApplicationConfiguration.OPVisitConsultation'"
+                                                                name="ApplicationConfiguration_OPVisitConsultation"
+                                                                [isRequired]="false">
+                                                            </gc-mat-textbox>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div class="position-relative form-group">
+                                                            <div
+                                                                class="custom-checkbox custom-control form-group form-check">
+                                                                <input type="checkbox" id="isConfirmationAppointment"
+                                                                    class="custom-control-input"
+                                                                    (change)="isroutinevisitChanged(item,'genrateAppointment')"
+                                                                    [checked]="item.isConfirmationAppointment" /><label
+                                                                    for="isConfirmationAppointment"
+                                                                    class="custom-control-label form-check-label"
+                                                                    translate>ApplicationConfiguration.genrateAppointment</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="isApplicable"
+                                                                class="custom-control-input"
+                                                                [checked]="item.isApplicable"
+                                                                (change)="isroutinevisitChanged(item, 'isApplicable')" /><label
+                                                                for="isApplicable"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>ApplicationConfiguration.RoutineVisit</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                id="autoFetchReferredBy"
+                                                                [checked]="item.autoFetchReferredBy"
+                                                                (change)="autoFetchReferredByChanged(item)" /><label
+                                                                for="autoFetchReferredBy"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>ApplicationConfiguration.autoFetchReferredBy</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                id="amountAppearInOtherOrder"
+                                                                [checked]="item.amountAppearInOtherOrder"
+                                                                (change)="amountAppearInOtherOrderChanged(item)" /><label
+                                                                for="amountAppearInOtherOrder"
+                                                                class="custom-control-label form-check-label">Amount
+                                                                Appear In Other Order</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                id="isSequentialForm"
+                                                                [checked]="item.isSequentialForm"
+                                                                (change)="isSequentialFormChanged(item)" /><label
+                                                                for="isSequentialForm"
+                                                                class="custom-control-label form-check-label">Sequential
+                                                                Form</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textarea [fControl]="formGroup.controls['remarks']"
+                                                            [fieldText]="'remarks'" [fieldValue]="item.remarks"
+                                                            (onTextValueChange)="onTextAreaValueChange($event)"
+                                                            [lableinputmask]="'ApplicationConfiguration.AppointmentSlipRemark'"
+                                                            name="ApplicationConfiguration_AppointmentSlipRemark"
+                                                            [maxLength]="1000" [isRequired]="false">
+                                                        </gc-mat-textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                                    <label translate>ApplicationConfiguration.ConsultationTiming</label>
+                                                </div>
+                                                <div class="col-md-12  col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-time [fControl]="formGroup.controls['FromTime']"
+                                                            [fieldText]="'fromTime'" [fieldValue]="item.fromTime"
+                                                            (onTimeValueChange)="changeSlotTime($event)"
+                                                            [lableinputmask]="'AppointmentSlotType.FromTime'"
+                                                            name="AppointmentSlotType_FromTime" [isRequired]="true">
+                                                        </gc-mat-time>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12  col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-time [fControl]="formGroup.controls['ToTime']"
+                                                            [fieldText]="'toTime'" [fieldValue]="item.toTime"
+                                                            (onTimeValueChange)="changeSlotTime($event)"
+                                                            [lableinputmask]="'AppointmentSlotType.ToTime'"
+                                                            name="AppointmentSlotType_ToTime" [isRequired]="true">
+                                                        </gc-mat-time>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                                    <label
+                                                        translate>ApplicationConfiguration.PatientAppointmentPattern</label>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <mat-radio-group [(ngModel)]="item.isPostConsultation"
+                                                        name="item_isPostConsultation" #radioGroup="matRadioGroup">
+                                                        <mat-radio-button value="isPre" [checked]="true"
+                                                            (change)="radioChange('isPre')">
+                                                            <label
+                                                                translate>ApplicationConfiguration.PreConsultation</label>
+                                                        </mat-radio-button>
+                                                        &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+                                                        <mat-radio-button value="isPost"
+                                                            (change)="radioChange('isPost')">
+                                                            <label
+                                                                translate>ApplicationConfiguration.PostConsultation</label>
+                                                        </mat-radio-button>
+                                                    </mat-radio-group>
+                                                    <br /><br />
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                                    <label
+                                                        translate>ApplicationConfiguration.ServiceChargingPattern</label>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <mat-radio-group [(ngModel)]="item.isPreService"
+                                                        name="item_isPreService" #radioGroup="matRadioGroup">
+                                                        <mat-radio-button value="isPreService" [checked]="true"
+                                                            (change)="radioChangeService('isPreService')">
+                                                            <label translate>ApplicationConfiguration.PreService</label>
+                                                        </mat-radio-button>
+                                                        &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;<mat-radio-button
+                                                            value="isPostService"
+                                                            (change)="radioChangeService('isPreService')">
+                                                            <label
+                                                                translate>ApplicationConfiguration.PostService</label>
+                                                        </mat-radio-button>
+                                                    </mat-radio-group>
+                                                    <br /><br />
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-textbox [fControl]="formGroup.controls['count']"
+                                                            [fieldText]="'count'" [fieldValue]="item.count"
+                                                            [inputType]="'number'"
+                                                            [lableinputmask]="'ApplicationConfiguration.MaximumAllowedCount'"
+                                                            name="ApplicationConfiguration_MaximumAllowedCount"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane3H (click)="pane3H._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.Appointmentlaboratory
+                                </mat-panel-title>
+
+                                <button *ngIf="saveHideButton" class=" edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <button *ngIf="cancelButton" class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancel($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+
+                                <button *ngIf="!editHideButton" class="edit-button btn btn-add professional-btn mr-2 "
+                                    type="submit" (click)="Edit($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"></i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="ApplicationColorcodeAppointment?'disableDiv':null">
+                                <div class="card-body ">
+                                    <cmn-colorcode-configuration-appointment [formGroup]="formGroup"
+                                        [submitted]="submitted" [item]="item" [isEdit]="editMode">
+                                    </cmn-colorcode-configuration-appointment>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane4H (click)="pane4H._toggle()">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.SchedularSlots
+                                </mat-panel-title>
+                                <button *ngIf="saveHideButtonOne" class="edit-button btn btn-add professional-btn mr-2"
+                                    type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelButtonTwo" class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancelbutton($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+
+                                <button *ngIf="!editHideButtonOne"
+                                    class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                    (click)="EditButton($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="ApplicationSchedularslot?'disableDiv':null">
+                                <div class="card-body ">
+                                    <cmn-colorcode-configuration-schedularslot [formGroup]="formGroup"
+                                        [submitted]="submitted" [item]="item">
+                                    </cmn-colorcode-configuration-schedularslot>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane5H (click)="pane5H._toggle()">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.PrescriptionandVisitSummary
+                                </mat-panel-title>
+                                <button *ngIf="saveforPrescriptionand"
+                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelforPrescriptionandButton"
+                                    class="edit-button btn btn-secondary mr-2" type="submit"
+                                    (click)="cancelforPrescriptionand($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+
+                                <button *ngIf="!editforPrescriptionand"
+                                    class="edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                    (click)="EditforPrescriptionand($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="ApplicationPrescriptionandConfiguration?'disableDiv':null">
+                                <div class="card-body">
+                                    <cmn-prescriptionand-visit-summary-configuration [submitted]="submitted"
+                                        [formGroup]="formGroup" [item]="item">
+                                    </cmn-prescriptionand-visit-summary-configuration>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane6H (click)="pane6H._toggle()">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.AppoinmentReminders
+                                </mat-panel-title>
+
+                                <button *ngIf="saveforAppoinmentReminder"
+                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelforAppoinmentReminder" class="edit-button btn btn-secondary mr-2"
+                                    type="submit" (click)="cancelforReminders($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+
+                                <button *ngIf="!editforAppoinmentReminder"
+                                    class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                    (click)="EditforReminders($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+
+                            </mat-expansion-panel-header>
+
+                            <div [ngClass]="ApplicationAppoinmentReminders?'disableDiv':null">
+                                <div class="card-body">
+
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <div class="position-relative form-group">
+                                                <div class="col-md-12 ">
+                                                    <gc-mat-textbox
+                                                        [fControl]="formGroup.controls['appointmentReminderdays']"
+                                                        [fieldText]="'appointmentReminderdays'"
+                                                        [fieldValue]="item.appointmentReminderdays"
+                                                        (onTextValueChange)="onnumberValueChange($event)"
+                                                        [inputType]="'text'"
+                                                        [lableinputmask]="'ApplicationConfiguration.AppointmentReminders'"
+                                                        name="ApplicationConfiguration_AppointmentReminders"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="formGroup.controls['appointmentReminderdays'].hasError('invalidDays') && formGroup.controls['appointmentReminderdays'].touched"
+                                        class="error-message">
+                                        Please enter values between 1 and 10, separated by commas (e.g., 1,2,3), with no
+                                        duplicates.
+                                    </div>
+                                    <!--   <cmn-appoinment-reminder [submitted]="submitted" [formGroup]="formGroup"
+                                        [item]="item">
+                                    </cmn-appoinment-reminder> -->
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #pane7H (click)="pane7H._toggle()">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.BirthdayReminders
+                                </mat-panel-title>
+
+                                <button *ngIf="saveforBirthdayReminder"
+                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+
+                                <button *ngIf="cancelforBirthdayReminder" class="edit-button btn btn-secondary mr-2"
+                                    type="submit" (click)="cancelforBirthdayReminders($event)">
+                                    <label translate> ApplicationConfigurations.cancel</label>
+                                </button>
+
+                                <button *ngIf="!editforBirthdayReminder"
+                                    class=" edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                    (click)="EditforBirthdayReminders($event)">
+                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                    <label translate> Common.Edit</label>
+                                </button>
+
+                            </mat-expansion-panel-header>
+                            <div [ngClass]="birthdayReminders?'disableDiv':null">
+                                <form class="needs-validation ">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12 indColor">
+                                            <div class="form-row general-configurations-section">
+                                                <!--  <mat-radio-group [(ngModel)]="item.isBirthdayReminder"
+                                                    #radioGroup="matRadioGroup" name="item_isBirthday"> -->
+                                                <div class="row m-3">
+                                                    <div class="col-md-12 col-sm-12 col-xl-8">
+
+
+                                                        <mat-radio-group #radioGroup="matRadioGroup"
+                                                            formControlName="IpCreditIssue"
+                                                            (change)="radioBirthdayReminder($event)">
+                                                            <mat-radio-button value=false [checked]="true">
+                                                                <label for="ipCreditIssue" translate>Common.No</label>
+                                                            </mat-radio-button>
+                                                            <mat-radio-button value=true
+                                                                [checked]="item.isBirthdayReminder != undefined && item.isBirthdayReminder == true">
+                                                                <label for="isBirthdayReminder"
+                                                                    translate>Common.Yes</label>
+                                                            </mat-radio-button>
+                                                            &nbsp;
+                                                        </mat-radio-group>
+                                                    </div>
+
+
+                                                    <!--   <mat-radio-button value=true
+                                                                (change)="radioBirthdayReminder(true)">
+                                                                <label translate>Common.Yes</label>
+                                                            </mat-radio-button>
+                                                        </div>
+                                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                                            <mat-radio-button value=false
+                                                                (change)="radioBirthdayReminder(false)">
+                                                                <label translate>Common.No</label>
+                                                            </mat-radio-button>
+                                                        </div> 
+                                                    </div>
+                                                </mat-radio-group>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row m-3" [ngClass]="yesRadioButtonClick?'disableDiv':null">
+                                        <div class="col-md-12 col-md-12 col-xl-4">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="smsClick" class="custom-control-input"
+                                                        (change)="onSMSChange($event)" [checked]="item.sms" /><label
+                                                        for="smsClick" class="custom-control-label form-check-label"
+                                                        translate>Notification.SMS</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12 col-md-12 col-xl-4">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="whatsappClick"
+                                                        class="custom-control-input" (change)="onWhatsappChange($event)"
+                                                        [checked]="item.whatsapp" /><label for="whatsappClick"
+                                                        class="custom-control-label form-check-label"
+                                                        translate>Notification.WhatsApp</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-md-12 col-md-12 col-xl-4">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check">
+                                                    <input type="checkbox" id="emailClick" class="custom-control-input"
+                                                        (change)="onEmailChange($event)" [checked]="item.email" /><label
+                                                        for="emailClick" class="custom-control-label form-check-label"
+                                                        translate>Notification.Email</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </mat-expansion-panel>
+
+
+                    </mat-accordion>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

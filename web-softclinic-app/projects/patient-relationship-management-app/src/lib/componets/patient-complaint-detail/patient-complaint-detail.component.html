@@ -1,0 +1,113 @@
+<div class="prm-complaint-detail">
+  <button type="button" class="btn btn-link btn-sm px-0 mb-2" (click)="back()">← Back to list</button>
+
+  <div *ngIf="loading" class="text-muted">Loading…</div>
+  <div *ngIf="message" class="alert alert-success py-1">{{ message }}</div>
+  <div *ngIf="error" class="alert alert-danger py-1">{{ error }}</div>
+
+  <ng-container *ngIf="isNew">
+    <h3>New complaint</h3>
+    <div class="mb-2">
+      <label class="form-label">Description *</label>
+      <textarea class="form-control" rows="3" [(ngModel)]="model.description"></textarea>
+    </div>
+    <div class="row g-2 mb-2">
+      <div class="col-md-4">
+        <label class="form-label">Source</label>
+        <input class="form-control" [(ngModel)]="model.complaintSource" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Priority</label>
+        <input class="form-control" [(ngModel)]="model.priority" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Patient id (GUID)</label>
+        <input class="form-control" [(ngModel)]="model.patientId" />
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="saveNew()" [disabled]="loading">Register</button>
+  </ng-container>
+
+  <ng-container *ngIf="!isNew && model">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h3>{{ model.code }}</h3>
+        <div class="text-muted small">Status: {{ model.complaintStatus }}</div>
+      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="load()">Refresh</button>
+    </div>
+
+    <div class="row g-2 mt-2">
+      <div class="col-md-6">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="4" [(ngModel)]="model.description"></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Resolution summary</label>
+        <textarea class="form-control" rows="2" [(ngModel)]="model.resolutionSummary"></textarea>
+        <label class="form-label mt-2">Root cause</label>
+        <textarea class="form-control" rows="2" [(ngModel)]="model.rootCause"></textarea>
+      </div>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-primary mt-2" (click)="saveEdit()" [disabled]="loading">Save changes</button>
+
+    <hr />
+    <h5>Workflow actions</h5>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <label class="form-label">Categorize</label>
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="catCategory" placeholder="Category id" />
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="catSub" placeholder="Subcategory id" />
+        <button type="button" class="btn btn-sm btn-secondary" (click)="run('cat')" [disabled]="loading">Apply</button>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Assign</label>
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="assignDept" placeholder="Department GUID" />
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="assignUser" placeholder="User GUID" />
+        <button type="button" class="btn btn-sm btn-secondary" (click)="run('assign')" [disabled]="loading">Assign</button>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Investigation note</label>
+        <textarea class="form-control form-control-sm mb-1" rows="2" [(ngModel)]="noteText"></textarea>
+        <button type="button" class="btn btn-sm btn-secondary" (click)="run('note')" [disabled]="loading">Add note</button>
+      </div>
+    </div>
+    <div class="row g-2 mt-2">
+      <div class="col-md-4">
+        <label class="form-label">Resolution action</label>
+        <textarea class="form-control form-control-sm mb-1" rows="2" [(ngModel)]="actionText"></textarea>
+        <button type="button" class="btn btn-sm btn-secondary" (click)="run('action')" [disabled]="loading">Add action</button>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="run('propose')" [disabled]="loading">
+          Propose resolution
+        </button>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Mark resolved</label>
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="resolveSummary" placeholder="Summary" />
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="resolveRoot" placeholder="Root cause" />
+        <button type="button" class="btn btn-sm btn-success" (click)="run('resolve')" [disabled]="loading">Resolve</button>
+      </div>
+    </div>
+    <div class="row g-2 mt-2">
+      <div class="col-md-4 d-flex align-items-end gap-2">
+        <button type="button" class="btn btn-sm btn-primary" (click)="run('close')" [disabled]="loading">Close</button>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Reopen</label>
+        <input class="form-control form-control-sm mb-1" [(ngModel)]="reopenReason" />
+        <button type="button" class="btn btn-sm btn-warning" (click)="run('reopen')" [disabled]="loading">Reopen</button>
+      </div>
+    </div>
+
+    <hr />
+    <h5>Timeline</h5>
+    <ul class="small timeline">
+      <li *ngFor="let h of model.history || []">
+        <strong>{{ h.eventType }}</strong> — {{ h.createdAt | date : 'short' }}
+        <span *ngIf="h.detail"> — {{ h.detail }}</span>
+      </li>
+    </ul>
+  </ng-container>
+</div>

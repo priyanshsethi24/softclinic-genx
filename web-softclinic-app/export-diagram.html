@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SoftClinic GenX Architecture Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body { 
+            margin: 20px; 
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+        #diagram { 
+            background: white; 
+            padding: 20px;
+        }
+        .instructions {
+            background: #f0f0f0;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h3>Instructions to Export:</h3>
+        <ol>
+            <li>Wait for the diagram to render below</li>
+            <li>Right-click on the diagram</li>
+            <li>Select "Save image as..." or "Copy image"</li>
+            <li>Save as PNG or paste directly into Word</li>
+        </ol>
+        <p><strong>Alternative:</strong> Take a screenshot of the diagram area</p>
+    </div>
+    
+    <div id="diagram">
+        <pre class="mermaid">
+graph TB
+    subgraph "Client Layer"
+        WEB[Web Browser]
+        MOBILE[Mobile Devices]
+    end
+
+    subgraph "Application Server Layer"
+        LB[Load Balancer/Nginx]
+        
+        subgraph "Frontend Applications"
+            ANGULAR[Angular Web App<br/>Port: 4200]
+        end
+        
+        subgraph "Backend Services"
+            API[API Gateway<br/>Port: 5000]
+            AUTH[Authentication Service<br/>Port: 5001]
+            PATIENT[Patient Service<br/>Port: 5002]
+            OPD[OPD Service<br/>Port: 5003]
+            IPD[IPD Service<br/>Port: 5004]
+            LAB[Lab Service<br/>Port: 5005]
+            PHARMACY[Pharmacy Service<br/>Port: 5006]
+            BILLING[Accounting/Billing Service<br/>Port: 5007]
+            CPOE[CPOE Service<br/>Port: 5008]
+            INVENTORY[Inventory Service<br/>Port: 5009]
+            HR[HR Service<br/>Port: 5010]
+            NOTIFY[Notification Service<br/>Port: 5011]
+        end
+    end
+
+    subgraph "Integration Layer"
+        MSG[Message Queue<br/>RabbitMQ/Redis]
+        CACHE[Cache Layer<br/>Redis]
+        FILE[File Storage<br/>Local/NAS]
+        
+        subgraph "External Integrations"
+            LAB_INT[Lab Equipment Integration]
+            PRINT[Print Service]
+            REPORT[Report Generator]
+        end
+    end
+
+    subgraph "Database Server Layer"
+        subgraph "Primary Database"
+            MAIN_DB[(PostgreSQL/SQL Server<br/>Primary DB<br/>Port: 5432/1433)]
+        end
+        
+        subgraph "Database Replicas"
+            READ_DB[(Read Replica<br/>Optional)]
+        end
+    end
+
+    subgraph "Backup Server Layer"
+        BACKUP_SVC[Backup Service<br/>Automated Scheduler]
+        
+        subgraph "Backup Storage"
+            DB_BACKUP[(Database Backups<br/>Daily/Weekly/Monthly)]
+            FILE_BACKUP[(File Backups<br/>Documents/Images)]
+            CONFIG_BACKUP[(Configuration Backups)]
+        end
+        
+        BACKUP_MONITOR[Backup Monitoring<br/>& Alerts]
+    end
+
+    subgraph "Infrastructure Services"
+        MONITOR[Monitoring Service<br/>Prometheus/Grafana]
+        LOG[Log Aggregation<br/>ELK Stack]
+        SECURITY[Security Scanner<br/>Firewall]
+    end
+
+    WEB --> LB
+    MOBILE --> LB
+    LB --> ANGULAR
+    ANGULAR --> API
+
+    API --> AUTH
+    API --> PATIENT
+    API --> OPD
+    API --> IPD
+    API --> LAB
+    API --> PHARMACY
+    API --> BILLING
+    API --> CPOE
+    API --> INVENTORY
+    API --> HR
+    API --> NOTIFY
+
+    AUTH -.-> CACHE
+    PATIENT --> MSG
+    OPD --> MSG
+    IPD --> MSG
+    LAB --> MSG
+    PHARMACY --> MSG
+    BILLING --> MSG
+    CPOE --> MSG
+    INVENTORY --> MSG
+    HR --> MSG
+    NOTIFY --> MSG
+
+    MSG --> LAB_INT
+    MSG --> PRINT
+    MSG --> REPORT
+    PATIENT --> FILE
+    LAB --> FILE
+    PHARMACY --> FILE
+    BILLING --> FILE
+
+    AUTH --> MAIN_DB
+    PATIENT --> MAIN_DB
+    OPD --> MAIN_DB
+    IPD --> MAIN_DB
+    LAB --> MAIN_DB
+    PHARMACY --> MAIN_DB
+    BILLING --> MAIN_DB
+    CPOE --> MAIN_DB
+    INVENTORY --> MAIN_DB
+    HR --> MAIN_DB
+    NOTIFY --> MAIN_DB
+
+    MAIN_DB -.->|Replication| READ_DB
+    READ_DB -.->|Read Operations| API
+
+    MAIN_DB -->|Automated Backup| BACKUP_SVC
+    FILE -->|File Backup| BACKUP_SVC
+    BACKUP_SVC --> DB_BACKUP
+    BACKUP_SVC --> FILE_BACKUP
+    BACKUP_SVC --> CONFIG_BACKUP
+    BACKUP_SVC --> BACKUP_MONITOR
+
+    LB -.->|Metrics| MONITOR
+    API -.->|Metrics| MONITOR
+    MAIN_DB -.->|Metrics| MONITOR
+    BACKUP_SVC -.->|Status| MONITOR
+    
+    API -.->|Logs| LOG
+    AUTH -.->|Logs| LOG
+    PATIENT -.->|Logs| LOG
+    BILLING -.->|Logs| LOG
+
+    SECURITY -.->|Protection| LB
+    SECURITY -.->|Scan| API
+
+    style WEB fill:#e1f5ff
+    style MOBILE fill:#e1f5ff
+    style LB fill:#fff4e6
+    style ANGULAR fill:#b3e5fc
+    style API fill:#c8e6c9
+    style MAIN_DB fill:#ffccbc
+    style BACKUP_SVC fill:#f8bbd0
+    style MSG fill:#d1c4e9
+    style CACHE fill:#d1c4e9
+    style MONITOR fill:#ffe0b2
+        </pre>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: { 
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

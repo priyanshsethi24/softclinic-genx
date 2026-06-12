@@ -1,0 +1,18 @@
+<general-page-title heading="DurationMaster.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/durationmasters" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/durationmasters" orderBy="name" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="DurationMaster.Days" bind="days" serviceName="cpoeserviceodataurl" orderBy="days"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="DurationMaster.Qty" bind="qty" serviceName="cpoeserviceodataurl" orderBy="qty"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>

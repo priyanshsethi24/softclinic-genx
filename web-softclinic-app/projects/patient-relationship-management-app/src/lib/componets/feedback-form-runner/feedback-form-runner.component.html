@@ -1,0 +1,263 @@
+<div class="ffr-page">
+<div class="ffr-shell" *ngIf="!submitted">
+<div class="ffr-hero" *ngIf="!isPreviewRoute">
+  <button type="button" class="ffr-back-link" (click)="backToFormList()">
+    {{ ui.back }}
+  </button>
+  <div class="ffr-branding">
+    <img *ngIf="logoUrl" [src]="logoUrl" class="ffr-logo" alt="Hospital logo" />
+    <div class="ffr-brand-text">
+      <div class="ffr-hospital">{{ displayHospitalName }}</div>
+      <div class="ffr-form-subtitle">{{ displayFormTitle }}</div>
+    </div>
+  </div>
+</div>
+
+<header class="ffr-header" *ngIf="!isPreviewRoute">
+  <!-- In preview mode, the form title is shown in the intro card below -->
+  <div class="ffr-title">{{ displayFormTitle }}</div>
+  <div class="ffr-lang" *ngIf="!isPreviewRoute">
+    <label for="ffr-lang">{{ ui.language }}</label>
+    <select id="ffr-lang" class="form-control" [(ngModel)]="lang">
+      <option *ngFor="let l of availableLanguages" [value]="l.englishName || l.code">
+        {{ l.englishName || l.code }}
+      </option>
+      <option *ngIf="availableLanguages.length === 0" value="English">English</option>
+    </select>
+  </div>
+</header>
+
+<!-- Patient/visit context (hospital, date, department) when provided via link -->
+<div class="ffr-context" *ngIf="!submitted && !isPreviewRoute && (hospitalName || visitDate || department)">
+  <div class="ffr-context-row" *ngIf="hospitalName"><span class="ffr-context-label">Hospital</span> {{ hospitalName }}</div>
+  <div class="ffr-context-row" *ngIf="visitDate"><span class="ffr-context-label">Date</span> {{ visitDate }}</div>
+  <div class="ffr-context-row" *ngIf="department"><span class="ffr-context-label">Department</span> {{ department }}</div>
+</div>
+
+<div class="ffr-card">
+  <div class="ffr-loading" *ngIf="isLoading">{{ ui.loading }}</div>
+  <ng-container *ngIf="!isLoading && currentField">
+    <div class="ffr-progress">
+      <div class="ffr-progress-bar" [style.width.%]="progressPercent"></div>
+    </div>
+    <div class="ffr-progress-text">
+      <span class="ffr-progress-questions">{{ ui.question }} {{ currentIndex + 1 }} {{ ui.of }} {{ fields.length }}</span>
+      <span class="ffr-progress-percent">{{ progressPercent }}% {{ ui.complete }}</span>
+    </div>
+
+      <div class="ffr-intro" *ngIf="showIntro">
+        <div class="ffr-intro-header">
+          <div class="ffr-intro-logo-wrap">
+            <img *ngIf="logoUrl && !logoLoadFailed; else noLogo"
+                 [src]="logoUrl"
+                 class="ffr-intro-logo"
+                 alt="Hospital logo"
+                 (error)="onLogoError()" />
+            <ng-template #noLogo>
+              <div class="ffr-intro-logo-placeholder">
+                {{ (displayHospitalName || 'Hospital').trim().charAt(0).toUpperCase() }}
+              </div>
+            </ng-template>
+          </div>
+          <div class="ffr-intro-brand">{{ displayHospitalName }}</div>
+        </div>
+      <div class="ffr-intro-form" *ngIf="currentIndex === 0">{{ displayFormTitle }}</div>
+      <div class="ffr-intro-message" *ngIf="currentIndex === 0">{{ ui.introMessage }}</div>
+    </div>
+
+    <div class="ffr-question">
+      <div class="ffr-label">{{ simplifiedCurrentLabel }}</div>
+
+      <div class="ffr-instruction" *ngIf="getFieldInstruction(currentField)">
+        {{ getFieldInstruction(currentField) }}
+      </div>
+
+      <!-- Rating (1–5): single stored value; stars 1..N highlighted -->
+      <div class="ffr-rating" *ngIf="currentFieldTypeNormalized === 'rating'" role="radiogroup"
+           [attr.aria-label]="simplifiedCurrentLabel || 'Rating'"
+           [attr.aria-valuemin]="1"
+           [attr.aria-valuemax]="5"
+           [attr.aria-valuenow]="ratingValue > 0 ? ratingValue : null"
+           [attr.aria-valuetext]="ratingValue ? (ratingValue + ' of 5') : 'Not rated'">
+        <button type="button"
+                *ngFor="let n of [1,2,3,4,5]"
+                class="ffr-star"
+                [class.ffr-star--active]="isStarLit(n)"
+                (click)="setRatingAnswer(n)"
+                (mouseenter)="hoverRating = n"
+                (mouseleave)="hoverRating = 0"
+                (keydown.enter)="setRatingAnswer(n); $event.preventDefault()"
+                (keydown.space)="setRatingAnswer(n); $event.preventDefault()"
+                (keydown)="onRatingKeydown($event, n)"
+                [attr.tabindex]="0"
+                [attr.aria-checked]="ratingValue === n"
+                role="radio"
+                [attr.aria-label]="'Rate ' + n + ' out of 5'"
+                [attr.title]="getRatingTooltip(n)">★</button>
+      </div>
+
+      <!-- Yes/No — button tiles (native radios conflict with global styles / controlled bindings in some hosts) -->
+      <div class="ffr-yesno"
+           *ngIf="['yes/no','yesno'].includes(currentFieldTypeNormalized)"
+           role="radiogroup"
+           [attr.aria-label]="simplifiedCurrentLabel || 'Yes or No'">
+        <button type="button"
+                class="ffr-choice-tile"
+                role="radio"
+                [attr.aria-checked]="isSingleChoiceSelected('Yes')"
+                [class.ffr-choice-tile--selected]="isSingleChoiceSelected('Yes')"
+                (click)="onSingleChoiceChange('Yes')"
+                [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer">
+          <span class="ffr-pseudo-radio" aria-hidden="true"></span>
+          <span class="ffr-option__text">Yes</span>
+        </button>
+        <button type="button"
+                class="ffr-choice-tile"
+                role="radio"
+                [attr.aria-checked]="isSingleChoiceSelected('No')"
+                [class.ffr-choice-tile--selected]="isSingleChoiceSelected('No')"
+                (click)="onSingleChoiceChange('No')"
+                [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer">
+          <span class="ffr-pseudo-radio" aria-hidden="true"></span>
+          <span class="ffr-option__text">No</span>
+        </button>
+      </div>
+
+      <!-- Multiple Choice / Radio -->
+      <div class="ffr-options"
+           *ngIf="['radio','multiple choice'].includes(currentFieldTypeNormalized)"
+           role="radiogroup"
+           [attr.aria-label]="simplifiedCurrentLabel || 'Options'">
+        <button type="button"
+                *ngFor="let o of optionsForCurrent; let oi = index; trackBy: trackByOptionId"
+                class="ffr-choice-tile"
+                role="radio"
+                [attr.aria-checked]="isSingleChoiceSelected(o.id)"
+                [class.ffr-choice-tile--selected]="isSingleChoiceSelected(o.id)"
+                (click)="onSingleChoiceChange(o.id)"
+                [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer">
+          <span class="ffr-pseudo-radio" aria-hidden="true"></span>
+          <span class="ffr-option__text">{{ o.text }}</span>
+        </button>
+      </div>
+
+      <!-- Native select: (change) + [selected] — NgModel on selects was not syncing selection reliably -->
+      <div class="ffr-dropdown"
+           *ngIf="['dropdown','select'].includes(currentFieldTypeNormalized)">
+        <select class="form-control"
+                (change)="onDropdownNativeChange($event)"
+                [attr.name]="'ffr-dd-' + currentFieldId"
+                [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer"
+                [attr.aria-label]="simplifiedCurrentLabel || getDropdownPlaceholder()">
+          <option value=""
+                  [attr.selected]="isDropdownPlaceholderSelected() ? true : null">{{ getDropdownPlaceholder() }}</option>
+          <option *ngFor="let o of optionsForCurrent"
+                  [value]="o.id"
+                  [attr.selected]="isDropdownOptionSelected(o.id) ? true : null">{{ o.text }}</option>
+        </select>
+      </div>
+
+      <!-- Checkbox (multiple selection): full row clickable via label[for]; values kept in answers[] -->
+      <div class="ffr-checkbox"
+           *ngIf="currentFieldTypeNormalized === 'checkbox'"
+           role="group"
+           [attr.aria-label]="simplifiedCurrentLabel || 'Options'">
+        <label class="ffr-option"
+               *ngFor="let o of optionsForCurrent; let oi = index; trackBy: trackByOptionId"
+               [class.ffr-option--checked]="isCheckboxChecked(o.id)">
+          <input type="checkbox" [id]="'cb-' + currentIndex + '-' + oi"
+                 [ngModel]="isCheckboxChecked(o.id)"
+                 (ngModelChange)="onCheckboxNgModelChange(o.id, $event)"
+                 [ngModelOptions]="{standalone: true}"
+                 [attr.name]="'cb-' + currentFieldId + '-' + oi"
+                 [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer" />
+          <span class="ffr-option__text">{{ o.text }}</span>
+        </label>
+      </div>
+
+      <!-- Date -->
+      <div class="ffr-date" *ngIf="currentFieldTypeNormalized === 'date'">
+        <input type="date" class="form-control"
+               [value]="answers[currentFieldId] || ''"
+               (change)="onDateNativeChange($event)"
+               [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer" />
+      </div>
+
+      <!-- NPS (0–10 horizontal scale) -->
+      <div class="ffr-nps" *ngIf="currentFieldTypeNormalized === 'nps'"
+           role="radiogroup"
+           [attr.aria-label]="simplifiedCurrentLabel || 'Likelihood to recommend (0–10)'"
+           [attr.aria-valuenow]="answers[currentFieldId] != null ? answers[currentFieldId] : null">
+        <div class="ffr-nps-scale">
+          <button type="button"
+                  *ngFor="let n of [0,1,2,3,4,5,6,7,8,9,10]"
+                  class="ffr-nps-btn"
+                  [class.ffr-nps-btn--detractor]="n <= 6"
+                  [class.ffr-nps-btn--passive]="n === 7 || n === 8"
+                  [class.ffr-nps-btn--promoter]="n === 9 || n === 10"
+                  [class.ffr-nps-btn--selected]="answers[currentFieldId] === n"
+                  role="radio"
+                  [attr.aria-checked]="answers[currentFieldId] === n"
+                  [attr.aria-label]="n + ' out of 10'"
+                  (click)="setAnswer(currentFieldId, n)">{{ n }}</button>
+        </div>
+        <div class="ffr-nps-labels">
+          <span class="ffr-nps-label-low">Not at all likely</span>
+          <span class="ffr-nps-label-high">Extremely likely</span>
+        </div>
+      </div>
+
+      <!-- Textarea / Text -->
+      <div class="ffr-text"
+           *ngIf="['rating','yes/no','yesno','radio','multiple choice','dropdown','select','date','checkbox','nps'].indexOf(currentFieldTypeNormalized) === -1">
+        <textarea class="form-control ffr-textarea" rows="4"
+                  [ngModel]="answers[currentFieldId]"
+                  (ngModelChange)="setAnswer(currentFieldId, $event)"
+                  [ngModelOptions]="{standalone: true}"
+                  [placeholder]="ui.yourAnswer"
+                  [attr.title]="getFieldInstruction(currentField) || ui.yourAnswer"></textarea>
+      </div>
+    </div>
+
+    <div class="ffr-actions">
+      <button type="button" class="btn btn-secondary professional-btn ffr-actions__btn"
+              (click)="onBackClick()" [disabled]="!isPreviewRoute && currentIndex===0">
+        {{ ui.back }}
+      </button>
+      <button type="button" class="btn btn-add professional-btn ffr-actions__btn"
+              *ngIf="currentIndex < fields.length - 1"
+              (click)="goNext()" [disabled]="!canGoNext()">{{ ui.next }}</button>
+      <button type="button" class="btn btn-add professional-btn ffr-actions__btn"
+              *ngIf="currentIndex === fields.length - 1"
+              (click)="submitForm()" [disabled]="isSubmitting || !canGoNext()">
+        {{ isSubmitting ? ui.submitting : ui.submit }}
+      </button>
+    </div>
+
+    <div class="ffr-error" *ngIf="errorText">{{ errorText }}</div>
+  </ng-container>
+</div>
+
+<!-- Footer (keeps same wording as global app footer) -->
+<div class="ffr-form-footer" *ngIf="!submitted">
+  <div class="ffr-form-footer__inner">
+    <div class="ffr-form-footer__left">{{ tp('Common.FooterLeftTag', 'Copyright © 2026') }}</div>
+    <div class="ffr-form-footer__right">{{ tp('Common.FooterRightTag', 'SoftClinic GenX') }}</div>
+  </div>
+</div>
+</div>
+
+<!-- Thank you -->
+<div class="ffr-thanks" *ngIf="submitted">
+  <div class="ffr-thanks-card">
+    <div class="ffr-thanks-title">{{ ui.thankYou }}</div>
+    <p>{{ ui.thankYouMessage }}</p>
+    <p class="ffr-thanks-extra" *ngIf="isPreviewRoute">{{ ui.thankYouExtra }}</p>
+    <p class="ffr-thanks-detail">{{ displayFormTitle }} - {{ displayHospitalName }}</p>
+    <button type="button" class="btn btn-secondary professional-btn ffr-actions__btn" *ngIf="isPreviewRoute" (click)="backToFormList()">
+      {{ ui.back }}
+    </button>
+  </div>
+</div>
+</div>
+

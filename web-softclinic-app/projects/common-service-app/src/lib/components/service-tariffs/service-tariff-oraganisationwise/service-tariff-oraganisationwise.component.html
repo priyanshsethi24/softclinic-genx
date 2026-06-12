@@ -1,0 +1,27 @@
+<gc-mat-inline-editable-table #OrganizationWiseTarrifDetail HeaderText="ServiceTariff.OrganisationWiseTarrif"
+    [createButton]="showOrganizationwiseCreateButton" (onCreateClick)="addOrganizationwiseitem()">
+    <gc-mat-inline-editable-table-custom-column column-title="Common.OrgaName" bind="organisationId">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getOrgName(row.organisationId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.organisationId" [ngModelOptions]="{standalone: true}"
+                    name="row_organisationId">
+                    <mat-option *ngFor="let data of OrganizationData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="Common.TariffAmount" bind="tariffAmount"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.tariffAmount}} </span>
+            <div appearance="outline" *ngIf="editMode">
+                <input class="form-control" *ngIf="editMode" name="tariffAmount" [ngModelOptions]="{standalone: true}"
+                    [(ngModel)]="row.tariffAmount" type="number" name="row_tariffAmount">
+            </div>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

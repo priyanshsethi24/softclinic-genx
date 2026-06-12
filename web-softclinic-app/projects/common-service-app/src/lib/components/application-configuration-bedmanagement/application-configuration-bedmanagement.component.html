@@ -1,0 +1,471 @@
+<general-page-title heading="ApplicationConfiguration.Title" [formGroup]="formGroup">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12 indColor">
+        <form [formGroup]="formGroup" class="needs-validation general-configurations-section" novalidate>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <mat-accordion class="example-headers-align" [multi]="true">
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header #panelH (click)="panelH._toggle()" header
+                                style="background: whitesmoke;">
+                                <mat-panel-title translate>
+                                    ApplicationConfiguration.InpatientTitle
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select [selected]="item.facilityId" value="id" title="name"
+                                                        [lableinputmask]="'ApplicationConfiguration.FacilityName'"
+                                                        name="ApplicationConfiguration_FacilityName"
+                                                        (selectionChange)="onFacilityIdSelection($event)"
+                                                        cssClass="form-control"
+                                                        [fControl]="formGroup.controls['FacilityId']"
+                                                        [showError]="submitted" [isRequired]="true"
+                                                        [dataSource]="facilityData">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <mat-expansion-panel [expanded]="true">
+                                            <mat-expansion-panel-header #pane2H (click)="pane2H._toggle()" header
+                                                style="background: whitesmoke;">
+                                                <mat-panel-title translate>
+                                                    ApplicationConfiguration.BedConfiguration
+                                                </mat-panel-title>
+                                                <button *ngIf="saveHideButtonZero"
+                                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                                    (click)="save($event)">
+                                                    <label translate> Common.Save</label>
+                                                </button>
+                                                <button *ngIf="cancelButtonZero"
+                                                    class="edit-button btn btn-secondary mr-2" type="submit"
+                                                    (click)="cancelbuttonZero($event)">
+                                                    <label translate> ApplicationConfigurations.cancel</label>
+                                                </button>
+                                                <button *ngIf="!editHideButtonZero"
+                                                    class=" edit-button btn btn-add professional-btn mr-2 "
+                                                    type="submit" (click)="EditButtonZero($event)">
+                                                    <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                                                    <label translate> Common.Edit</label>
+                                                </button>
+                                            </mat-expansion-panel-header>
+                                            <div [ngClass]="ApplicationAppointment?'disableDiv':null">
+                                                <div class="card-body">
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['bedTimeStart']"
+                                                                    [fieldText]="'bedTimeStart'"
+                                                                    [fieldValue]="item.bedTimeStart"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'bedTimeStart')"
+                                                                    [lableinputmask]="'ApplicationConfiguration.BedChargePostStart'"
+                                                                    name="ApplicationConfiguration_bedTimeStart"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['bedTimeEnd']"
+                                                                    [fieldText]="'bedTimeEnd'"
+                                                                    [fieldValue]="item.bedTimeEnd"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'bedTimeEnd')"
+                                                                    name="AppointmentSlotType_bedTimeEnd"
+                                                                    [lableinputmask]="'ApplicationConfiguration.BedChargePostEnd'"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-textbox
+                                                                    [fControl]="formGroup.controls['gracePeriod']"
+                                                                    [fieldText]="'gracePeriod'"
+                                                                    [fieldValue]="item.gracePeriod"
+                                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                                    [inputType]="'text'"
+                                                                    [lableinputmask]="'ApplicationConfiguration.GracePeriod'"
+                                                                    name="AppointmentSlotType_gracePeriod"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-textbox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-7">
+                                                            <div class="position-relative form-group">
+                                                                <label
+                                                                    translate>ApplicationConfiguration.BlockingPeriod</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-textbox
+                                                                    [fControl]="formGroup.controls['blockingHour']"
+                                                                    [fieldText]="'blockingHour'"
+                                                                    [fieldValue]="item.blockingHour"
+                                                                    (onTextValueChange)="onTextValueChange($event)"
+                                                                    [inputType]="'number'"
+                                                                    [lableinputmask]="'ApplicationConfiguration.BlockingHours'"
+                                                                    name="AppointmentSlotType_blockingHour"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-textbox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <div
+                                                                    class="custom-checkbox custom-control form-group form-check">
+                                                                    <input type="checkbox" id="retainBed"
+                                                                        class="custom-control-input"
+                                                                        (change)="checkboxTick($event,'retainBed')"
+                                                                        [checked]="item.retainBed" />
+                                                                    <label for="retainBed"
+                                                                        class="custom-control-label form-check-label"
+                                                                        translate>ApplicationConfiguration.PatientRetain</label>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <div
+                                                                    class="custom-checkbox custom-control form-group form-check">
+                                                                    <input type="checkbox" id="postHalfCharge"
+                                                                        class="custom-control-input"
+                                                                        (change)="checkboxTick($event,'postHalfCharge')"
+                                                                        [checked]="item.postHalfCharge" />
+                                                                    <label for="postHalfCharge"
+                                                                        class="custom-control-label form-check-label"
+                                                                        translate>ApplicationConfiguration.PatientBedCharge</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-5">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-select value="id" title="name"
+                                                                    [dataSource]="chargeData"
+                                                                    [selected]="item.chargePattern"
+                                                                    (selectionChange)="selectChangeHandler($event)"
+                                                                    cssClass="form-control"
+                                                                    [fControl]="formGroup.controls['chargePattern']"
+                                                                    [lableinputmask]="'ApplicationConfiguration.BedChargePattern'"
+                                                                    name="ApplicationConfiguration_chargePattern"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-5">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['bedChargeTime']"
+                                                                    [fieldText]="'bedChargeTime'"
+                                                                    [fieldValue]="item.bedChargeTime"
+                                                                    [lableinputmask]="'ApplicationConfiguration.DailyBedChargePosting'"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'bedChargeTime')"
+                                                                    name="AppointmentSlotType_bedChargeTime"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-6">
+                                                            <div class="position-relative form-group">
+                                                                <div
+                                                                    class="custom-checkbox custom-control form-group form-check">
+                                                                    <input type="checkbox" id="admissionFee"
+                                                                        class="custom-control-input"
+                                                                        (change)="checkboxTick($event,'admissionFee')"
+                                                                        [checked]="item.admissionFee" />
+                                                                    <label for="admissionFee"
+                                                                        class="custom-control-label form-check-label"
+                                                                        translate>ApplicationConfiguration.CollectAdmissionFee</label>
+                                                                </div>
+                                                                <div
+                                                                    class="custom-checkbox custom-control form-group form-check">
+                                                                    <input type="checkbox" id="attendPass"
+                                                                        class="custom-control-input"
+                                                                        (change)="checkboxTick($event,'attendPass')"
+                                                                        [checked]="item.attendPass" />
+                                                                    <label for="attendPass"
+                                                                        class="custom-control-label form-check-label"
+                                                                        translate>ApplicationConfiguration.AttendPassGen</label>
+                                                                </div>
+                                                                <div
+                                                                    class="custom-checkbox custom-control form-group form-check">
+                                                                    <input type="checkbox" id="visitorPass"
+                                                                        class="custom-control-input"
+                                                                        (change)="checkboxTick($event,'visitorPass')"
+                                                                        [checked]="item.visitorPass" />
+                                                                    <label for="visitorPass"
+                                                                        class="custom-control-label form-check-label"
+                                                                        translate>ApplicationConfiguration.VisitorPassGen</label>
+                                                                </div>
+                                                                <div
+                                                                    class="custom-checkbox custom-control form-group form-check">
+                                                                    <input type="checkbox" id="vehiclePass"
+                                                                        class="custom-control-input"
+                                                                        (change)="checkboxTick($event,'vehiclePass')"
+                                                                        [checked]="item.vehiclePass" />
+                                                                    <label for="vehiclePass"
+                                                                        class="custom-control-label form-check-label"
+                                                                        translate>ApplicationConfiguration.VehiclePassGen</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-12  col-xl-6">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-select-multiple
+                                                                    [selected]="item.admissionFeeService"
+                                                                    [dataSource]="serviceData" value="id"
+                                                                    title="displayName"
+                                                                    [lableinputmask]="'ApplicationConfiguration.AdmissionFeeService'"
+                                                                    name="item_admissionFeeService"
+                                                                    [fControl]="formGroup.controls['admissionFeeService']"
+                                                                    (selectionChange)="selectedServices($event)"
+                                                                    [canDisable]="serviceDisabled"
+                                                                    [isRequired]="isFeeRequired">
+                                                                </gc-mat-select-multiple>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </mat-expansion-panel>
+                                        <mat-expansion-panel [expanded]="true">
+                                            <mat-expansion-panel-header #pane3H (click)="pane3H._toggle()" header
+                                                style="background: whitesmoke;">
+                                                <mat-panel-title translate>
+                                                    ApplicationConfiguration.AdmittedPatientVisiting
+                                                </mat-panel-title>
+
+                                                <button *ngIf="saveHideButton"
+                                                    class=" edit-button btn btn-add professional-btn mr-2" type="submit"
+                                                    (click)="save($event)">
+                                                    <label translate> Common.Save</label>
+                                                </button>
+                                                <button *ngIf="cancelButton" class="edit-button btn btn-secondary mr-2"
+                                                    type="submit" (click)="cancel($event)">
+                                                    <label translate> ApplicationConfigurations.cancel</label>
+                                                </button>
+
+                                                <button *ngIf="!editHideButton"
+                                                    class="edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                                    (click)="Edit($event)">
+                                                    <i class="fa fa-pencil mr-2" aria-hidden="true"></i>
+                                                    <label translate> Common.Edit</label>
+                                                </button>
+                                            </mat-expansion-panel-header>
+                                            <div [ngClass]="ApplicationColorcodeAppointment?'disableDiv':null">
+                                                <div class="card-body ">
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['morningFrom']"
+                                                                    [fieldText]="'morningFrom'"
+                                                                    [fieldValue]="item.morningFrom"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'morningFrom')"
+                                                                    name="AppointmentSlotType_morningFrom"
+                                                                    [lableinputmask]="'ApplicationConfiguration.Morning'"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['morningTo']"
+                                                                    [fieldText]="'morningTo'"
+                                                                    [fieldValue]="item.morningTo"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'morningTo')"
+                                                                    name="AppointmentSlotType_morningTo"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['afternoonFrom']"
+                                                                    [fieldText]="'afternoonFrom'"
+                                                                    [fieldValue]="item.afternoonFrom"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'afternoonFrom')"
+                                                                    name="AppointmentSlotType_afternoonFrom"
+                                                                    [lableinputmask]="'ApplicationConfiguration.Afternoon'"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['afternoonTo']"
+                                                                    [fieldText]="'afternoonTo'"
+                                                                    [fieldValue]="item.afternoonTo"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'afternoonTo')"
+                                                                    name="AppointmentSlotType_afternoonTo"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-row">
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['eveningFrom']"
+                                                                    [fieldText]="'eveningFrom'"
+                                                                    [fieldValue]="item.eveningFrom"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'eveningFrom')"
+                                                                    name="AppointmentSlotType_eveningFrom"
+                                                                    [lableinputmask]="'ApplicationConfiguration.Evening'"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1 col-sm-1 col-xl-1"
+                                                            style="margin-top:15px; margin-left: 20px;">
+
+                                                        </div>
+                                                        <div class="col-md-12  col-xl-3">
+                                                            <div class="position-relative form-group">
+                                                                <gc-mat-time
+                                                                    [fControl]="formGroup.controls['eveningTo']"
+                                                                    [fieldText]="'eveningTo'"
+                                                                    [fieldValue]="item.eveningTo"
+                                                                    (onTimeValueChange)="changeSlotTime($event,'eveningTo')"
+                                                                    name="AppointmentSlotType_eveningTo"
+                                                                    [isRequired]="false">
+                                                                </gc-mat-time>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </mat-expansion-panel>
+
+                                        <mat-expansion-panel [expanded]="true">
+                                            <mat-expansion-panel-header #pane4H (click)="pane4H._toggle()" header
+                                                style="background: whitesmoke;">
+                                                <mat-panel-title translate>
+                                                    ApplicationConfigurations.DischargeSummary
+                                                </mat-panel-title>
+
+                                                <button *ngIf="saveHideButtonDisharge"
+                                                    class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                                                    (click)="save($event)">
+                                                    <label translate> Common.Save</label>
+                                                </button>
+                                                <button *ngIf="cancelButtonDischarge"
+                                                    class="edit-button btn btn-secondary mr-2" type="submit"
+                                                    (click)="cancelDischarge($event)">
+                                                    <label translate> ApplicationConfigurations.cancel</label>
+                                                </button>
+
+                                                <button *ngIf="!editHideButtonDischarge"
+                                                    class="edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                                    (click)="EditDisharge($event)">
+                                                    <i class="fa fa-pencil mr-2" aria-hidden="true"></i>
+                                                    <label translate> Common.Edit</label>
+                                                </button>
+                                            </mat-expansion-panel-header>
+                                            <div [ngClass]="dischargeDetail?'disableDiv':null">
+                                                <div class="card-body">
+                                                    <cmn-discharge-summary-setting #dischargeSetting
+                                                        [formGroup]="formGroup" [submitted]="submitted"
+                                                        [item]="dischargeSummaryItem"
+                                                        [DischargeSettingformGroup]="DischargeSettingformGroup"></cmn-discharge-summary-setting>
+                                                </div>
+                                            </div>
+                                        </mat-expansion-panel>
+
+                                        <mat-expansion-panel [expanded]="true">
+                                            <mat-expansion-panel-header #pane5H (click)="pane5H._toggle()" header
+                                                style="background: whitesmoke;">
+                                                <mat-panel-title translate>
+                                                    ApplicationConfigurations.BillingPrintSequence
+                                                </mat-panel-title>
+
+                                                <button *ngIf="saveHideButtonDisharge"
+                                                    class="edit-button btn btn-add professional-btn mr-2" type="submit">
+                                                    <label translate> Common.Save</label>
+                                                </button>
+                                                <button *ngIf="cancelButtonBilling"
+                                                    class="edit-button btn btn-secondary mr-2" type="submit"
+                                                    (click)="CancelBillingButton($event)">
+                                                    <label translate> ApplicationConfigurations.cancel</label>
+                                                </button>
+
+                                                <button *ngIf="!editHideButtonBilling"
+                                                    class="edit-button btn btn-add professional-btn mr-2 " type="submit"
+                                                    (click)="EditBillingDisharge($event)">
+                                                    <i class="fa fa-pencil mr-2" aria-hidden="true"></i>
+                                                    <label translate> Common.Edit</label>
+                                                </button>
+
+
+
+                                            </mat-expansion-panel-header>
+                                            <div [ngClass]="billingDetail?'disableDiv':null">
+                                                <div class="card-body">
+                                                    <cmn-billingprintsequence #BillingPrintSequence
+                                                        [formGroup]="formGroup" [item]="billingprintsequence"
+                                                        [BillingPrintSequenceformGroup]="BillingPrintSequenceformGroup"></cmn-billingprintsequence>
+                                                </div>
+                                            </div>
+                                        </mat-expansion-panel>
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+
+                    </mat-accordion>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

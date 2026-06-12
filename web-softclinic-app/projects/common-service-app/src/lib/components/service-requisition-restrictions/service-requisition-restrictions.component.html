@@ -1,0 +1,25 @@
+<general-page-title heading="ServiceRequisitionRestriction.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="ServiceRequisitionRestriction.RestrictionOnEmployeeType"
+        bind="restrictionOnEmployeeType" orderBy="restrictionOnEmployeeType" [isDefaultColumn]=true [visible]=true
+        serviceName="commonserviceodataurl" controllerRoute="/servicerequisitionrestrictions"></gc-text-column>
+    <gc-text-column column-title="ServiceRequisitionRestriction.EmployeeType" bind="employeeType"
+        serviceName="commonserviceodataurl" controllerRoute="/servicerequisitionrestrictions" orderBy="employeeType"
+        [isDefaultColumn]=true [visible]=true> </gc-text-column>
+    <gc-text-column column-title="ServiceRequisitionRestriction.RestrictionOnEmployeeLocation"
+        bind="restrictionOnEmployeeLocation" orderBy="restrictionOnEmployeeLocation" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ServiceRequisitionRestriction.facilityType" bind="facilityType" orderBy="facilityType"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+    <gc-text-column column-title="ServiceRequisitionRestriction.locationName" bind="locationName" orderBy="locationName"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+    <gc-text-column column-title="ServiceRequisitionRestriction.restrictionOnEmployeeStatus"
+        bind="restrictionOnEmployeeStatus" orderBy="restrictionOnEmployeeStatus" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ServiceRequisitionRestriction.statusIds" bind="statusIds" orderBy="statusIds"
+        [isDefaultColumn]=true [visible]=true></gc-text-column>
+</gc-mat-table>

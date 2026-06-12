@@ -1,0 +1,78 @@
+<div class="modal-header">
+  <!-- <general-page-title heading="Relationship.Title" [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title> -->
+
+  <div class="modal-title">
+    <label>{{translationService.translate("Relationship.Title")}}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="h-78">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="main-card mb-3 card">
+          <div class="card-body">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                      serviceName="commonserviceurl" [lableinputmask]="'Relationship.RelationCode'"
+                      name="Relationship_RelationCode" (onCodeValueChange)="onCodeChange($event)"
+                      controllerRoute="/tenantcodeconfiguraton">
+                    </gc-maskinput>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                      (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                    </gc-status>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+
+
+                  <gc-mat-textbox [fControl]="formGroup.controls['Relation']" [fieldText]="'relation'"
+                    [fieldValue]="item.relation" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Relationship.Relationship'" [maxLength]="50" [inputType]="'text'"
+                    name="Relationship_Relationship'">
+                  </gc-mat-textbox>
+                  <!--<gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'" [fieldValue]="item.relation"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Name'" name="Common_Name" [maxLength]="50"
+                    [inputType]="'text'">
+                  </gc-mat-textbox>-->
+
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+        <label translate> Common.Save</label>
+      </button>
+      <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

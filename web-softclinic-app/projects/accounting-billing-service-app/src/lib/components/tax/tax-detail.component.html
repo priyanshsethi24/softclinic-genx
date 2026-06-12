@@ -1,0 +1,94 @@
+<general-page-title class="mobile-title-head" heading="Tax.Title" [backButton]="true" [formGroup]="formGroup"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div>
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="code" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="accountingserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <gc-mat-textbox autofocus [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Common.Name'" [maxLength]="50" [isRequired]="'true'"
+                                name="Common_Name'">
+                            </gc-mat-textbox>
+                            <!-- <div class="position-relative form-group">
+                                <label class="asterisk_input" for="name" translate>Common.Name</label>
+                                <input autofocus formControlName="Name" type="text" class="form-control" id="name"
+                                    [ngClass]="{
+      'is-invalid': submitted && f.Name.errors
+    }" [(ngModel)]="item.name" placeholder="Name"name="item_name" placeholder="Name" />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate>Common.NameNotEmpty</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div>
+                            </div> -->
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="ParentTax" translate>Tax.ParentTax</label>
+                                <select id="parentId" formControlName="ParentTax" [(ngModel)]="item.parentId"name="item_parentId"
+                                    name="parentId" class="form-control">
+                                    <option value="00000000-0000-0000-0000-000000000000">--Select--</option>
+                                    <option *ngFor="let data of parentTaxlist" [ngValue]="data.id">
+                                        {{ data.displayName }}
+                                    </option>
+                                </select> -->
+                                <gc-mat-select #ParentTaxDDL [selected]="item.parentId" value="id" title="name"
+                                    (selectionChange)="parentIdChange($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ParentTax']" [isRequired]="false"
+                                    [showError]="submitted" [lableinputmask]="'Tax.ParentTax'" name="Tax_ParentTax"
+                                    [canDisable]="true">
+                                </gc-mat-select>
+                                <gc-mat-textbox autofocus [fControl]="formGroup.controls['Percentage']"
+                                    [fieldText]="'taxPercentage'" [fieldValue]="item.taxPercentage"
+                                    (onTextValueChange)="onTextValueChange($event)" (keypress)="allowOnlyDigits($event)"
+                                    (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)"
+                                    [lableinputmask]="'BillAdjustment.Percentage'" [maxLength]="5" [isRequired]="'true'"
+                                    name="Common_Name'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-md-12 col-xl-12 align-right mb-3">
+                                <button class="btn btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+<form [formGroup]="ServiceAdditionalDocumentformGroup" class="needs-validation" novalidate *ngIf="item">
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="ServiceAdditionalDocumentformGroup.get('InstructionSheetNo')" [isRequired]="false"
+          [fieldText]="'instructionSheetNo'" [fieldValue]="item.instructionSheetNo"
+          (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'ServiceAdditionalDocument.InstructionSheetNo'" [inputType]="'text'"
+          name="ServiceAdditionalDocument_InstructionSheetNo'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+      <div class="position-relative form-group">
+        <label for="documentation" translate>ServiceAdditionalDocument.Documentation</label>
+        <angular-editor [ngModelOptions]="{standalone: true}" name="documentation" [(ngModel)]="item.documentation"
+          name="item_documentation" [config]="config">
+        </angular-editor>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="ServiceAdditionalDocumentformGroup.get('WebLink')" [isRequired]="false"
+          [fieldText]="'webLink'" [fieldValue]="item.webLink" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'ServiceAdditionalDocument.WebLink'" [inputType]="'text'"
+          name="ServiceAdditionalDocument_WebLink'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlinactivationDate [inputvalue]="item.inactivationDate"
+          [fControl]="ServiceAdditionalDocumentformGroup.controls['InactivationDate']" [showError]="submitted"
+          (onDateValueChange)="onDateChange($event,'InactivationDate')"
+          [lableinputmask]="'ServiceAdditionalDocument.InactivationDate'"
+          name="ServiceAdditionalDocument_InactivationDate" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlinactivationFromDateTime [inputvalue]="item.inactivationFromDateTime"
+          [fControl]="ServiceAdditionalDocumentformGroup.controls['inactivationFromDateTime']" [showError]="submitted"
+          (onDateValueChange)="onDateChange($event,'inactivationFromDateTime')"
+          [lableinputmask]="'ServiceAdditionalDocument.InactivationFromDate'"
+          name="ServiceAdditionalDocument_InactivationFromDate" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-time [fControl]="ServiceAdditionalDocumentformGroup.controls['InactivationFromTime']"
+          [fieldText]="'inactivationFromTime'" [fieldValue]="item.inactivationFromTime"
+          (onTimeValueChange)="onTimeValueChange($event)"
+          [lableinputmask]="'ServiceAdditionalDocument.InactivationFromTime'"
+          name="ServiceAdditionalDocument_InactivationFromTime" [isRequired]="false">
+        </gc-mat-time>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="ServiceAdditionalDocumentformGroup.get('InactivationById')" [isRequired]="false"
+          [fieldText]="'inactivationById'" [fieldValue]="item.inactivationById"
+          (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'ServiceAdditionalDocument.InactivationById'" [inputType]="'text'"
+          name="ServiceAdditionalDocument_InactivationById'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-6">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="ServiceAdditionalDocumentformGroup.get('InactivationRemarks')" [isRequired]="false"
+          [fieldText]="'inactivationRemarks'" [fieldValue]="item.inactivationRemarks"
+          (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'ServiceAdditionalDocument.InactivationRemarks'" [inputType]="'text'"
+          name="ServiceAdditionalDocument_InactivationRemarks'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+</form>

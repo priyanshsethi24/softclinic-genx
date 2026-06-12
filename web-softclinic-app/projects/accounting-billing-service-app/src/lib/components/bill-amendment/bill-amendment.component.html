@@ -1,0 +1,47 @@
+<gc-patient-info [item]="itemInvoice"></gc-patient-info>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <perfect-scrollbar>
+            <gc-mat-inline-editable-table #invoiceServiceItem [showActionColumn]=false [editButton]=false
+                [deleteButton]="false">
+                <gc-mat-inline-editable-table-custom-column column-title="" bind="select" [enableCheckBox]="true"
+                    [columnWidth]="'5px'">
+                    <ng-template let-row="row">
+                        <mat-checkbox [checked]="row.select" [disabled]="row.isAmendment"
+                            (change)="onSelectFilterCheckbox($event,row)">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.RequisitionNumber" bind="code">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Date" bind="serviceDate">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.ServiceITemName"
+                    bind="serviceName">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="Package.PackageName" bind="packageName">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Qty" bind="quantity">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Price" bind="price">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Amount" bind="amount">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Discount" bind="discount">
+                </gc-mat-inline-editable-table-text-column>
+            </gc-mat-inline-editable-table>
+        </perfect-scrollbar>
+    </div>
+</div>
+<div class=" card-footer footerAlign mb-4">
+    <div class="form-row mr-2" style="float: right;">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="button" (click)="onSaveClick()">
+                <label translate>Common.Save</label>
+            </button>
+            <button class="btn btn-add  professional-btn mr-2" type="button" (click)="onClose()">
+                <label translate>Common.Close</label>
+            </button>
+        </div>
+    </div>
+</div>

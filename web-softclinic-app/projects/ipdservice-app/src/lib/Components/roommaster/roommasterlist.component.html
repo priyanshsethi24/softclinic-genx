@@ -1,0 +1,15 @@
+<general-page-title heading="RoomMaster.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="RoomMaster.Code" bind="code" orderBy="code" serviceName="ipdServiceODataUrl"
+        controllerRoute="/roommasters" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="RoomMaster.RoomMasterName" bind="name" filterFieldName="displayName"
+        serviceName="ipdServiceODataUrl" controllerRoute="/roommasters" orderBy="displayName" [isDefaultColumn]=true
+        [visible]=true> </gc-text-column>
+    <gc-text-column column-title="WardMaster.WardMasterName" bind="wardName" filterFieldName="displayName"
+        serviceName="ipdServiceODataUrl" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>

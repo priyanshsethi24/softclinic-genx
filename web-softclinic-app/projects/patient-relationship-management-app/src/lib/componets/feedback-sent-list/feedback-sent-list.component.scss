@@ -1,0 +1,509 @@
+@import '../pfm-shared';
+
+// ── KPI row ──────────────────────────────────────────────────
+.fsl-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fsl-kpi-card {
+  @extend %pfm-kpi-card;
+}
+
+.fsl-kpi-icon {
+  @extend %pfm-kpi-icon;
+}
+
+.fsl-kpi-icon--total    { background: linear-gradient(135deg, $pfm-primary, $pfm-accent); }
+.fsl-kpi-icon--rating   { background: linear-gradient(135deg, #f0ad4e, #f5c271); }
+.fsl-kpi-icon--rate     { background: linear-gradient(135deg, #5bc0de, #7ed4ed); }
+.fsl-kpi-icon--positive { background: linear-gradient(135deg, #5cb85c, #7dd67d); }
+
+.fsl-kpi-content { display: flex; flex-direction: column; min-width: 0; }
+.fsl-kpi-value   { font-size: 1.4rem; font-weight: 700; color: $pfm-text-main; line-height: 1.2; }
+.fsl-kpi-label   { font-size: 12px; color: $pfm-text-muted; font-weight: 500; margin-top: 2px; }
+
+// ── Filter bar ───────────────────────────────────────────────
+.fsl-filters {
+  @extend %pfm-filter-wrap;
+
+  .form-group {
+    margin-bottom: 0;
+
+    label {
+      @extend %pfm-label;
+    }
+  }
+
+  // Ensure gc-mat-select / gc-mask-date-input / gc-mat-textbox
+  // rendered inputs match the global form-control height
+  ::ng-deep {
+    // Keep enough space so `mat-label` is visible (doesn't get clipped).
+    .mat-form-field-wrapper { padding-bottom: 1.25em !important; }
+
+    input.form-control,
+    select.form-control,
+    .form-control {
+      @extend %pfm-form-control;
+    }
+
+    // gc-mat-select label
+    label.lable-input-mask {
+      @extend %pfm-label;
+    }
+
+    // Fallback: ensure any mat-label text is visible in this filter row.
+    .mat-form-field-label,
+    mat-label {
+      opacity: 1 !important;
+      color: inherit !important;
+    }
+  }
+}
+
+// ── Button row ───────────────────────────────────────────────
+.fsl-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+  justify-content: flex-end;
+
+  // Reuse global .btn-add.professional-btn — just ensure height
+  .professional-btn {
+    height: $pfm-btn-height;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    padding: 0 12px;
+
+    mat-icon, i {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      line-height: 1;
+    }
+  }
+}
+
+// ── Table card ───────────────────────────────────────────────
+.fsl-card {
+  position: relative;
+  background: $pfm-bg-card;
+  border: 1px solid $pfm-border;
+  border-radius: $pfm-radius-card;
+  box-shadow: $pfm-shadow;
+  overflow: hidden;
+
+  &.fsl-card--loading { min-height: 160px; }
+}
+
+// ── Grid/Table (match Nursing Dashboard & other pages using gc-mat-table) ──
+.fsl-card ::ng-deep {
+  .tablecontainer {
+    border: 1px solid $pfm-border;
+    border-radius: 0 0 $pfm-radius-card $pfm-radius-card;
+    background: $pfm-bg-card;
+    overflow: auto;
+  }
+
+  .mat-header-row,
+  thead tr {
+    background: linear-gradient(180deg, $pfm-primary 0%, $pfm-primary-dark 100%) !important;
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .mat-header-cell,
+  th {
+    @extend %pfm-table-header;
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    border: none !important;
+  }
+
+  th.mat-column-indexColumn,
+  td.mat-column-indexColumn {
+    min-width: 56px;
+    width: 56px;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  th.mat-column-patientName,
+  td.mat-column-patientName {
+    min-width: 140px;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .mat-row {
+    min-height: 40px;
+    height: 40px;
+    transition: background 0.15s ease;
+  }
+
+  .mat-row:hover .mat-cell,
+  tbody tr:hover td {
+    background: rgba(42, 82, 152, 0.05) !important;
+  }
+
+  .mat-row:nth-child(even) .mat-cell,
+  tbody tr:nth-child(even) td {
+    background: $pfm-bg-row-alt;
+  }
+
+  .mat-row:nth-child(odd) .mat-cell,
+  tbody tr:nth-child(odd) td {
+    background: $pfm-bg-card;
+  }
+
+  .mat-cell,
+  td {
+    @extend %pfm-table-cell;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid #eef1f7 !important;
+  }
+
+  .no-record-found {
+    text-align: center;
+    padding: 40px 20px;
+    color: $pfm-text-muted;
+    font-size: 15px;
+    font-weight: 500;
+    background: #fafbfc;
+    border-radius: 8px;
+    margin: 20px;
+  }
+
+  .mat-paginator {
+    font-size: 13px;
+    color: $pfm-text-muted;
+    border-top: 1px solid $pfm-border;
+    background: linear-gradient(135deg, #f8fafc 0%, #f0f4f8 100%);
+    border-radius: 0 0 8px 8px;
+    min-height: 48px;
+  }
+
+  .mat-paginator-page-size-label,
+  .mat-paginator-range-label {
+    font-size: 13px;
+    color: $pfm-text-muted;
+  }
+
+  .mat-paginator-container {
+    padding: 0 16px;
+  }
+}
+
+// ── Loading overlay ──────────────────────────────────────────
+.fsl-loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 10;
+}
+
+.fsl-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $pfm-border;
+  border-top-color: $pfm-primary;
+  border-radius: 50%;
+  animation: fsl-spin 0.8s linear infinite;
+}
+
+@keyframes fsl-spin { to { transform: rotate(360deg); } }
+
+.fsl-loading-text { font-size: 12px; color: $pfm-text-muted; }
+
+// ── Log error badge on button ─────────────────────────────
+.fsl-log-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #c62828;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 4px;
+  line-height: 1;
+}
+
+// ── Misc cell helpers ────────────────────────────────────────
+.fsl-patient-cell { font-weight: 500; color: $pfm-primary; }
+.fsl-date-cell    { font-size: 12px; color: $pfm-text-muted; font-variant-numeric: tabular-nums; }
+
+// ── Log Detail Panel ─────────────────────────────────────────
+.fsl-log-detail {
+  margin-bottom: 14px;
+  border: 1px solid $pfm-border;
+  border-radius: $pfm-radius-card;
+  background: #f8fafd;
+  box-shadow: $pfm-shadow;
+  overflow: hidden;
+}
+
+.fsl-log-detail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, $pfm-primary 0%, $pfm-primary-dark 100%);
+  color: #fff;
+}
+
+.fsl-log-detail__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+}
+
+.fsl-log-detail__close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  opacity: 0.85;
+  &:hover { opacity: 1; }
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+}
+
+.fsl-log-detail__body {
+  padding: 14px 16px;
+}
+
+.fsl-log-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.fsl-log-section {
+  background: #fff;
+  border: 1px solid $pfm-border;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.fsl-log-section__title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: $pfm-primary;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid $pfm-border;
+}
+
+.fsl-log-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  &:last-child { margin-bottom: 0; }
+}
+
+.fsl-log-label {
+  flex: 0 0 120px;
+  color: $pfm-text-muted;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.fsl-log-value {
+  flex: 1;
+  color: $pfm-text-main;
+  font-weight: 500;
+  word-break: break-all;
+  &--error { color: #c0392b; }
+}
+
+.fsl-link {
+  color: $pfm-primary;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+  &:hover { text-decoration: underline; }
+}
+
+// ── Channel badges ───────────────────────────────────────────
+.fsl-channel-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e8edf7;
+  color: $pfm-primary;
+  &--sms      { background: #e3f2fd; color: #1565c0; }
+  &--email    { background: #e8f5e9; color: #2e7d32; }
+  &--whatsapp { background: #e8f5e9; color: #1b5e20; }
+}
+
+// ── Status badges ────────────────────────────────────────────
+.fsl-status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f0f4fa;
+  color: $pfm-text-muted;
+  &--sent      { background: #e8f5e9; color: #2e7d32; }
+  &--submitted { background: #e3f2fd; color: #1565c0; }
+  &--pending   { background: #fff8e1; color: #f57f17; }
+  &--failed    { background: #ffebee; color: #c62828; }
+}
+
+@media (max-width: 768px) {
+  .fsl-btn-row {
+    justify-content: center !important;
+  }
+  .fsl-log-grid {
+    grid-template-columns: 1fr;
+  }
+  .fsl-log-label { flex: 0 0 100px; }
+}
+
+// ── In-page Log Viewer ─────────────────────────────────────────
+.fsl-log-viewer {
+  margin-bottom: 14px;
+  border: 1px solid $pfm-border;
+  border-radius: $pfm-radius-card;
+  background: #fff;
+  box-shadow: $pfm-shadow;
+  overflow: hidden;
+}
+
+.fsl-log-viewer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #1a3a6b 0%, $pfm-primary 100%);
+  color: #fff;
+}
+
+.fsl-log-viewer__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+}
+
+.fsl-log-viewer__count {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.2);
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: 4px;
+}
+
+.fsl-log-viewer__actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  .professional-btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    font-size: 12px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    mat-icon { font-size: 14px; width: 14px; height: 14px; }
+  }
+}
+
+.fsl-log-viewer__body {
+  overflow-x: auto;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.fsl-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  thead tr {
+    background: #f0f4fa;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  th {
+    padding: 7px 10px;
+    font-weight: 700;
+    color: $pfm-primary;
+    text-align: left;
+    border-bottom: 2px solid $pfm-border;
+    white-space: nowrap;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #eef1f7;
+    vertical-align: top;
+    color: $pfm-text-main;
+  }
+
+  tbody tr:hover td { background: rgba(42,82,152,0.04); }
+}
+
+.fsl-log-row--error td  { background: #fff5f5 !important; }
+.fsl-log-row--success td { background: #f5fff8 !important; }
+.fsl-log-row--warn td   { background: #fffdf0 !important; }
+
+.fsl-log-td--time   { white-space: nowrap; font-variant-numeric: tabular-nums; color: $pfm-text-muted; }
+.fsl-log-td--event  { font-weight: 600; white-space: nowrap; }
+.fsl-log-td--detail { max-width: 260px; word-break: break-word; color: #c0392b; }
+
+.fsl-level-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  &--info    { background: #e3f2fd; color: #1565c0; }
+  &--success { background: #e8f5e9; color: #2e7d32; }
+  &--warn    { background: #fff8e1; color: #f57f17; }
+  &--error   { background: #ffebee; color: #c62828; }
+}

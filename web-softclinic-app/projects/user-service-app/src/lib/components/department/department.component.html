@@ -1,0 +1,18 @@
+<gc-mat-inline-editable-table #stateTable [deleteButton]="false" [editButton]="false" [showActionColumn]="false"
+    (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+    <gc-mat-inline-editable-table-text-column column-title="Department.DepartmentName" bind="name" [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column>
+    <gc-mat-inline-editable-table-text-column column-title="Feature.FacilityName" bind="facilityName"
+        [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column>
+    <gc-mat-inline-editable-table-text-column column-title="Location.LocationType" bind="locationTypeId"
+        [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column>
+    <gc-mat-inline-editable-table-custom-column column-title="Feature.SelectAll" bind="selectAll"
+        [enableCheckBox]="true">
+        <ng-template let-row="row">
+            <mat-checkbox [checked]="row.selectAll" (change)="selectClick(row)">
+            </mat-checkbox>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

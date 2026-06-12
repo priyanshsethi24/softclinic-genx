@@ -1,0 +1,32 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <!--  <div class="form-row">
+        <div class="col-md-11"></div>
+        <button type="button" class=" btn btn-primary ml-5 addbtn" (click)="AddBedType()">
+            <label class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</label>
+        </button>
+    </div> -->
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-add professional-btn" (click)="AddBedType()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+    </div>
+
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true"
+        (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+        <gc-text-column column-title="BedType.Code" bind="code" [visible]=true [isDefaultColumn]="true" orderBy="code"
+            serviceName="ipdserviceodataurl" controllerRoute="/bedtypemasters" isFilterAllowed="true">
+        </gc-text-column>
+        <gc-text-column column-title="BedType.BedType" bind="displayName" [visible]=true [isDefaultColumn]="true"
+            orderBy="displayName" serviceName="ipdserviceodataurl" controllerRoute="/bedtypemasters"
+            isFilterAllowed="true">
+        </gc-text-column>
+        <gc-text-column column-title="BedType.Status" bind="status" [visible]=true [isDefaultColumn]="true"
+            orderBy="status" isFilterAllowed="true">
+        </gc-text-column>
+    </gc-mat-table>
+    <ng-template #ModelOpen let-close="close">
+        <ipd-bedtypemasterdetail [item]="item" (closeModal)="OnModalContentClose()"></ipd-bedtypemasterdetail>
+    </ng-template>
+</form>

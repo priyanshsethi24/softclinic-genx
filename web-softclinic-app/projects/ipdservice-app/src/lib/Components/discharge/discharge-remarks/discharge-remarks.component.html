@@ -1,0 +1,95 @@
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <form *ngIf="item" [formGroup]="formGroup" class="needs-validation general-configurations-section" novalidate>
+            <!-- <label for="remarks" class="greybox" translate>Cancellation.Remarks</label> -->
+            <div class="main-card mb-3 card">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+
+                            <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                                [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [lableinputmask]="'Cancellation.Remarks'" name="Cancellation_Remarks"
+                                [isRequired]="false">
+                            </gc-mat-textarea>
+                            <!--<textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="10"
+                                [ngModelOptions]="{standalone: true}" [formGroup]="formGroup" maxlength="500"
+                                type="text" class="form-control border-top-1 referral-border-top-1" id="remarks"
+                                [(ngModel)]="item.remarks"></textarea>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6" *ngIf='lamadama'>
+                    <label for="lamaDama" translate>PatientDischarge.LamaDama</label>
+                    <div class="main-card mb-3 card"><br>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <div style="padding: 10px;">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" id="authorizationpatient"
+                                                class="custom-control-input"
+                                                (change)="onauthorizationpatientChange(item)"
+                                                [checked]="item.isAuthorizationFromPatient" /><label
+                                                for="authorizationpatient" class="custom-control-label form-check-label"
+                                                translate>PatientDischarge.Authorizationpatient</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="position-relative form-group">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div style="padding: 10px;">
+                                        <gc-mat-select cssClass="form-control" [selected]="item.approvedConsultant"
+                                            [fControl]="formGroup.controls['approvedConsultant']"
+                                            (selectionChange)="onconsultantselection($event)" [dataSource]="doctorData"
+                                            value="id" title="name" [isRequired]="true" [showSelectOption]=true
+                                            [lableinputmask]="'PatientDischarge.ApprovedConsultant'">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-6" *ngIf='abscond'>
+                    <label for="lamaDama" translate>PatientDischarge.Abscond</label>
+                    <div class="main-card mb-3 card">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <div style="padding: 10px;">
+                                        <gc-mask-date-input id="ReportedDate" [inputvalue]="item.reportedDate"
+                                            [fControl]="formGroup.controls['reportedDate']" [isRequired]="true"
+                                            (onDateValueChange)="onReportedDateChange($event,'reportedDate')"
+                                            [lableinputmask]="'PatientDischarge.ReportedDate'">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group">
+                                    <div style="padding: 10px;">
+                                        <gc-mat-time [fControl]="formGroup.controls['reportedTime']"
+                                            [fieldValue]="item.reportedTime" [isRequired]="true"
+                                            (onTimeValueChange)="onReportedTimeChange($event)"
+                                            [lableinputmask]="'PatientDischarge.ReportedTime'">
+                                        </gc-mat-time>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

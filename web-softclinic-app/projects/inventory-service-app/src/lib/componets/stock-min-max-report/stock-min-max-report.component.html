@@ -1,0 +1,67 @@
+<form [formGroup]="formGroup">
+  <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="StockMinMaxReportSpinner"
+    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+  <div class="form-row align-items-end">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mat-select value="id" title="displayName" [selected]="facilityId" cssClass="form-control"
+          [fControl]="formGroup.controls['FacilityName']" [showSelectOption]="false"
+          (selectionChange)="selectFacilityChangeHandler($event)" [dataSource]="facilityData"
+          [lableinputmask]="'Facility.FacilityName'" name="Facility_Name" [isRequired]="true">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mat-select value="id" title="displayName" [selected]="storeId" cssClass="form-control"
+          [fControl]="formGroup.controls['StoreName']" (selectionChange)="selectStoreChangeHandler($event)"
+          [dataSource]="storeData" [lableinputmask]="'StoreMaster.Name'" name="StoreMaster_Name" [isRequired]="true">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 d-flex justify-content-end gap-2 flex-wrap">
+      <button class="btn btn-add professional-btn mr-1" type="button" (click)="search()">
+        <mat-icon class="btn-icon">search</mat-icon>
+        <span translate>Common.Search</span>
+      </button>
+      <button class="btn btn-add professional-btn" type="button" (click)="clearData()">
+        <mat-icon class="btn-icon">clear</mat-icon>
+        <span translate>Common.Clear</span>
+      </button>
+      <general-page-title class="mobile-title-head" heading="SubMenu.StockMinMaxReport" [exportButton]="true"
+        (onExportClick)="ExportCSV()" [createButton]="false">
+      </general-page-title>
+    </div>
+  </div>
+
+  <br /><br />
+
+  <gc-mat-table #listTable [showActionFilter]="false" [showActionColumn]="false" [actionColumnsList]="false"
+    (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+
+
+    <gc-text-column column-title="currentStockSummary.ItemName" bind="itemName" [columnWidth]="commonmethod.maxWidth"
+      isFilterAllowed="true" [isDefaultColumn]="true" [visible]="true" serviceName="inventoryserviceodataurl"
+      controllerRoute="/items" filterFieldName="displayName" filterExtraCondition="status eq 'ACTIVE'">
+    </gc-text-column>
+
+    <gc-text-column column-title="AdditiveFixative.Type" bind="type" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="StockingParameter.MinimumStock" bind="minQty" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="StockingParameter.MaximumStock" bind="maxQty" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.CurrentStockQty" bind="qty" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+  </gc-mat-table>
+</form>

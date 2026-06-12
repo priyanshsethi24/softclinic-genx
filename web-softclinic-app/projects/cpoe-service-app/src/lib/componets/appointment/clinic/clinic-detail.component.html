@@ -1,0 +1,284 @@
+<general-page-title class="mobile-title-head" heading="Clinic.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <mat-input [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                                    [lableinputmask]="'Clinic.ClinicCode'" name="Clinic_ClinicCode">
+                                </gc-maskinput> -->
+                                <gc-mat-textbox [fControl]="formGroup.controls['Code']" [fieldText]="'code'"
+                                    [fieldValue]="item.code" [canDisable]="true" [lableinputmask]="'Clinic.ClinicCode'"
+                                    name="Clinic_ClinicCode" [maxLength]="50" [inputType]="'text'">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChange($event)">
+                                </gc-status>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template> -->
+                            <div class="position-relative form-group">
+                                <!-- <label for="name" translate>Clinic.clinicName</label>
+                                <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                                    formControlName="ClinicId" placeholder="{{
+                                  translationService.translate('Clinic.clinicName')
+                                }}" [ngClass]="{'is-invalid': submitted && f.ClinicId.errors }"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                    id="clinicId" [ngbTypeahead]="search" [ngModel]="selectedClinicName"
+                                    [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                                    (selectItem)="onClinicNamechange($event)" (blur)="onClinicNameBlur($event)" />
+                                <div *ngIf="submitted && f.ClinicId.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ClinicId.errors.required">
+                                        <label translate> Clinic.clinicNameReq </label>
+                                    </div>
+                                    <div *ngIf="f.ClinicId.errors.mustMatch">
+                                        <label translate> Clinic.ValidClinicName </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.controls['ClinicId'].errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.controls['ClinicId'].errors?.serverError)}}</label>
+                                </div> -->
+
+                                <gc-mat-select #FacilityList [selected]="item.facilityId" value="id" title="name"
+                                    (selectionChange)="selectfacilityId($event)" cssClass="form-control"
+                                    [canSelectFirstOne]="false" [fControl]="formGroup.controls['Facility']"
+                                    [showError]="submitted" [canDisable]="disabledFacility"
+                                    [lableinputmask]="'Clinic.facilityId'" name="Clinic_facilityId">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #Departmentlist [selected]="item.departmentId" value="id" title="name"
+                                    (selectionChange)="selectdepartmentId($event)" cssClass="form-control"
+                                    [canSelectFirstOne]="false" [fControl]="formGroup.controls['DepartmentId']"
+                                    [showError]="submitted" [canDisable]="disabledFacility"
+                                    [lableinputmask]="'Clinic.departmentId'" name="Clinic_departmentId">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <div class="position-relative form-group">
+
+                                <!-- <gc-mat-select #FacilityList [selected]="item.facilityId" value="id" title="name"
+                                    (selectionChange)="selectfacilityId($event)" cssClass="form-control"
+                                    [canSelectFirstOne]="false" [fControl]="formGroup.controls['Facility']"
+                                    [showError]="submitted" [canDisable]="disabledFacility"
+                                    [lableinputmask]="'Clinic.facilityId'" name="Clinic_facilityId">
+                                </gc-mat-select> -->
+
+                                <label for="name" translate>Clinic.clinicName</label>
+                                <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                                    formControlName="ClinicId" placeholder="{{
+                                  translationService.translate('Clinic.clinicName')
+                                }}" [ngClass]="{'is-invalid': submitted && f.ClinicId.errors }"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                    id="clinicId" [ngbTypeahead]="search" [ngModel]="selectedClinicName"
+                                    [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                                    (selectItem)="onClinicNamechange($event)" (blur)="onClinicNameBlur($event)" />
+                                <div *ngIf="submitted && f.ClinicId.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ClinicId.errors.required">
+                                        <label translate> Clinic.clinicNameReq </label>
+                                    </div>
+                                    <div *ngIf="f.ClinicId.errors.mustMatch">
+                                        <label translate> Clinic.ValidClinicName </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.controls['ClinicId'].errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.controls['ClinicId'].errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="card-hover-shadow-2x mb-3 card pt-1" *ngIf="slotTypesData">
+                                <table class="mb-0 table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2">
+                                                {{translationService.translate("Clinic.WeekDay")}}
+                                            </th>
+                                            <th>{{translationService.translate("Clinic.SlotType")}}
+                                            </th>
+                                            <th>{{translationService.translate("Clinic.AvailableDoctor")}}
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container
+                                            *ngFor="let doctorAvailability of item.weekDayAvailableDoctorData">
+                                            <tr>
+                                                <td colspan="2" [attr.rowspan]="doctorAvailability.slotType.length+1"
+                                                    scope="row">
+                                                    {{doctorAvailability.day}}</td>
+                                            </tr>
+                                            <tr *ngFor="let slots of doctorAvailability.slotType;let i = index">
+                                                <td>{{slots.slot}}</td>
+                                                <td>
+                                                    <div class="row">
+                                                        <ng-container
+                                                            *ngFor="let doctor of doctorAvailability.slotType[i].doctors;let j = index">
+                                                            <div class="col-lg-3 border-top-black">
+                                                                <div class="overlay">
+                                                                    {{doctor.name}}
+                                                                    <a class="float-right cursor"
+                                                                        (click)="deletedoctorAvailability(doctorAvailability,slots,j)">
+                                                                        <i class="fa fa-close light-red"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="card-hover-shadow-2x mb-3 card pt-1">
+                                <div class="form-group" [formGroup]="doctorAvailablity">
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-select cssClass="form-control" #weekDay
+                                                    [fControl]="doctorAvailablity.controls['WeekDay']"
+                                                    [showError]="{'is-invalid': doctorAvailablitysubmitted && fgdoctor.WeekDay.errors}"
+                                                    [selected]="itemdoctorClinicInfo.weekDay"
+                                                    (selectionChange)="selectweekDay($event)"
+                                                    [dataSource]="modalWeekDays" value="name" title="name"
+                                                    name="WeekDay" [showSelectOption]=true
+                                                    [lableinputmask]="'Clinic.weekDay'" name="Clinic_weekDay"
+                                                    [isRequired]="false">
+                                                </gc-mat-select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <div class="position-relative form-group">
+                                                <gc-mat-select cssClass="form-control"
+                                                    [fControl]="doctorAvailablity.controls['SlotType']" #SlotType
+                                                    [showError]="{'is-invalid': doctorAvailablitysubmitted && fgdoctor.SlotType.errors}"
+                                                    [selected]="itemdoctorClinicInfo.slotType"
+                                                    (selectionChange)="selectslotType($event)"
+                                                    [dataSource]="slotTypesData" value="id" title="name" name="SlotType"
+                                                    [showSelectOption]=true [lableinputmask]="'Clinic.slotType'"
+                                                    name="Clinic_slotType" [isRequired]="false">
+                                                </gc-mat-select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12">
+                                            <div class="position-relative form-group">
+                                                <!-- <gc-mat-select cssClass="form-control"
+                                                    [fControl]="doctorAvailablity.controls['Doctor']" #Doctor
+                                                    [showError]="{'is-invalid': doctorAvailablitysubmitted && fgdoctor.Doctor.errors}"
+                                                    [selected]="itemdoctorClinicInfo.doctor"
+                                                    (selectionChange)="selectDoctor($event)"
+                                                    [dataSource]="ConsultantData" value="id" title="name" name="Doctor"
+                                                    [showSelectOption]=true [lableinputmask]="'Clinic.doctor'"
+                                                    name="Clinic_doctor" [isRequired]="false">
+                                                </gc-mat-select> -->
+
+                                                <label class="form-details" translate
+                                                    for="User.EmployeeList">Clinic.doctor
+                                                </label>
+
+                                                <ng-select formControlName="Doctor" #admittingConsultantData
+                                                    [items]="ConsultantData" [(ngModel)]="itemdoctorClinicInfo.doctor"
+                                                    bindLabel="displayName" placeholder="Select Doctor" name="primary"
+                                                    bindValue="id" cssClass="form-control"
+                                                    (change)="selectDoctor($event)" [required]="true">
+                                                </ng-select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <label for="firstVisit"></label>
+                                        <div class="custom-checkbox custom-control form-check">
+                                            <input type="checkbox" id="firstVisit" class="custom-control-input"
+                                                [checked]="itemdoctorClinicInfo.firstVisit" /><label for="firstVisit"
+                                                class="custom-control-label form-check-label"
+                                                translate>Clinic.firstVisit</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <label for="followUpVisit"></label>
+                                        <div class="custom-checkbox custom-control form-check">
+                                            <input type="checkbox" id="followUpVisit" class="custom-control-input"
+                                                [checked]="itemdoctorClinicInfo.followUpVisit" /><label
+                                                for="followUpVisit" class="custom-control-label form-check-label"
+                                                translate>Clinic.followUpVisit</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <label for="repeatVisit"></label>
+                                        <div class="custom-checkbox custom-control form-check">
+                                            <input type="checkbox" id="repeatVisit" class="custom-control-input"
+                                                [checked]="itemdoctorClinicInfo.repeatVisit" /><label for="repeatVisit"
+                                                class="custom-control-label form-check-label"
+                                                translate>Clinic.repeatVisit</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="col-md-12 align-right mt-20">
+                                            <button class="btn btn-add  professional-btn mr-2" type="button"
+                                                (click)="adddoctorAvailablity()">
+                                                <label translate>Common.AddNew</label>
+
+                                            </button>
+                                            <button class="btn btn-secondary professional-btn" type="button"
+                                                (click)="canceldoctorAvailablity()">
+                                                <label translate>Common.Cancel</label>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="form-row mb-3">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="table-wrapper">
+    <div class="table-scroll-container">
+        <div *ngIf="rowHeaders.length > 0 && columnHeaders.length > 0">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Sr.No</th>
+                        <th *ngFor="let header of columnHeaders ;  trackBy: trackByIndex">{{ header }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of tableData; let rowIndex = index;  trackBy: trackByIndex">
+                        <td>{{ rowIndex + 1 }}</td>
+                        <td *ngFor="let answer of row; let colIndex = index;  trackBy: trackByIndex">
+                            <input type="text" [ngModel]="colIndex === 0 && rowHeaders[rowIndex] ? rowHeaders[rowIndex] : tableData[rowIndex][colIndex]"
+                                (input)="updateTableData(rowIndex, colIndex, $event)" style="width: 100%;" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

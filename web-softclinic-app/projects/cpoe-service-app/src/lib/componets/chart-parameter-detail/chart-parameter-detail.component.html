@@ -1,0 +1,442 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="chart-parameter-detail">
+                <perfect-scrollbar class="h-60">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="dependent" class="asterisk_input"
+                                    translate>VitalSignChartConfiguration.VitalSignParameterName</label> -->
+                                        <gc-mat-select #vitalSignParameterNameList
+                                            [selected]="itemVital.vitalSignParameterId"
+                                            [dataSource]="vitalSignParameterNameData" value="id" title="name"
+                                            (selectionChange)="vitalSignParameterNameSelection($event)"
+                                            [fControl]="formGroup.controls['VitalSignParameterName']"
+                                            [showError]="submitted" cssClass="form-control"
+                                            [lableinputmask]="'VitalSignChartConfiguration.VitalSignParameterName'"
+                                            name="VitalSignChartConfiguration_VitalSignParameterName"
+                                            [isRequired]="true">
+                                        </gc-mat-select>
+
+                                        <!-- <div *ngIf="submitted && formGroup.controls['VitalSignParameterName'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['VitalSignParameterName'].errors.required">
+                                        <label translate> VitalSignChartConfiguration.VitalSignParameterNameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['VitalSignParameterName'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{translationService.translate(formGroup.controls["VitalSignParameterName"].errors?.serverError)
+                                    }}
+                                </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="Relationship"
+                                    translate>VitalSignChartConfiguration.VitalSignChartSection</label> -->
+                                        <gc-mat-select [selected]="itemVital.vitalSignChartSectionId"
+                                            [dataSource]="vitalSignChartSectionData" value="id" title="name"
+                                            (selectionChange)="vitalSignChartSection($event)"
+                                            [fControl]="formGroup.controls['VitalSignChartSection']"
+                                            cssClass="form-control"
+                                            [lableinputmask]="'VitalSignChartConfiguration.VitalSignChartSection'"
+                                            name="VitalSignChartConfiguration_VitalSignChartSection"
+                                            [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox autofocus [fControl]="formGroup.controls['SequenceNumber']"
+                                            [fieldText]="'sequenceNumber'" [fieldValue]="itemVital.sequenceNumber"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [CustomErrorValidationMsg]="'VitalSignChartConfiguration.SequenceNumbervalidatio'"
+                                            [lableinputmask]="'VitalSignChartConfiguration.id'"
+                                            name="VitalSignChartConfiguration_id" [maxLength]="50" [isRequired]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input [attr.disabled]="isFormulaFlage" type="checkbox" id="AttachScore"
+                                                class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'formulaItem')"
+                                                [checked]="itemVital.formulaItem" formControlName="FormulaItem" /><label
+                                                for="AttachScore"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.FormulaItem</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox autofocus [fControl]="formGroup.controls['VitalFormula']"
+                                            [fieldText]="'formula'" [fieldValue]="itemVital.formula"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'VitalSignChartConfiguration.Formula'"
+                                            name="VitalSignChartConfiguration_Formula" [maxLength]="50"
+                                            [isRequired]="false" [canDisable]="true">
+                                        </gc-mat-textbox>
+
+                                        <!-- <label for="vitalFirstName" [ngClass]="{'asterisk_input': itemVital.formulaItem}"
+                                    translate>VitalSignChartConfiguration.Formula</label>
+                                <input type="text" class="form-control" id="vitalformula"
+                                    [(ngModel)]="itemVital.formula" formControlName="VitalFormula"name="itemVital_formula" formControlName="VitalFormula"
+                                    [attr.disabled]="!itemVital.formulaItem?'':null" [ngClass]="{
+                                        'is-invalid': submitted && f.VitalFormula.errors
+                                      }" />
+                                <div *ngIf="submitted && f.VitalFormula.errors" class="invalid-feedback">
+                                    <div *ngIf="f.VitalFormula.errors.required">
+                                        <label translate> VitalSignChartConfiguration.VitalFormulaReq</label>
+                                    </div>
+                                </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showPosition" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showPosition')"
+                                                [checked]="itemVital.showPosition"
+                                                formControlName="ShowPosition" /><label for="showPosition"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowPosition</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="dob" [ngClass]="{'asterisk_input': itemVital.showPosition}"
+                                            translate>VitalSignChartConfiguration.Position</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showPosition ? 'none' : 'inherit'}"
+                                            formControlName="Positions" name="positions" id="id"
+                                            [data]="vitalSignPositionsnData" [settings]="dropdownSettings"
+                                            [(ngModel)]="itemVital.positions" [ngClass]="setClass('Positions')"
+                                            name="itemVital_positions" [ngClass]="setClass('Positions')"
+                                            [disabled]="!itemVital.showPosition">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.Positions.errors" class="invalid-feedback showerror">
+                                            <div *ngIf="f.Positions.errors.required">
+                                                <label translate>VitalSignChartConfiguration.PositionsReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showMeasurementFrom" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showMeasurementFrom')"
+                                                [checked]="itemVital.showMeasurementFrom"
+                                                formControlName="ShowMeasurementFrom" /><label for="showMeasurementFrom"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowMeasurementFromSite</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="dob" [ngClass]="{'asterisk_input': itemVital.showMeasurementFrom}"
+                                            translate>VitalSignChartConfiguration.MeasurementSite</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showMeasurementFrom ? 'none' : 'inherit'}"
+                                            formControlName="MeasurementSite" name="measurementSite" id="id"
+                                            [data]="vitalMeasurementSiteData" [settings]="dropdownSettings"
+                                            [(ngModel)]="itemVital.measurementSite"
+                                            [ngClass]="setClass('MeasurementSite')" name="itemVital_measurementSite"
+                                            [ngClass]="setClass('MeasurementSite')"
+                                            [disabled]="!itemVital.showMeasurementFrom">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.MeasurementSite.errors"
+                                            class="invalid-feedback showerror">
+                                            <div *ngIf="f.MeasurementSite.errors.required">
+                                                <label translate>VitalSignChartConfiguration.MeasurementSiteReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showSource" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showSource')"
+                                                [checked]="itemVital.showSource" formControlName="ShowSource" /><label
+                                                for="showSource"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowSource</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="Source" [ngClass]="{'asterisk_input': itemVital.showSource}"
+                                            translate>VitalSignChartConfiguration.Source</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showSource ? 'none' : 'inherit'}"
+                                            formControlName="Source" name="source" id="id" [data]="vitalSourceData"
+                                            [settings]="dropdownSettings" [(ngModel)]="itemVital.source"
+                                            name="itemVital_source" [ngClass]="setClass('Source')"
+                                            [disabled]="!itemVital.showSource">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.Source.errors" class="invalid-feedback showerror">
+                                            <div *ngIf="f.Source.errors.required">
+                                                <label translate>VitalSignChartConfiguration.SourceReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showRhythm" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showRhythm')"
+                                                [checked]="itemVital.showRhythm" formControlName="ShowRhythm" /><label
+                                                for="showRhythm"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowRhythm</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <label for="Rhythm" [ngClass]="{'asterisk_input': itemVital.showRhythm}"
+                                            translate>VitalSignChartConfiguration.Rhythm</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showRhythm ? 'none' : 'inherit'}"
+                                            formControlName="Rhythm" name="source" id="id" [data]="vitalRhythmData"
+                                            [settings]="dropdownSettings" [(ngModel)]="itemVital.rhythm"
+                                            name="itemVital_rhythm" [ngClass]="setClass('Rhythm')"
+                                            [disabled]="!itemVital.showRhythm">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.Rhythm.errors" class="invalid-feedback showerror">
+                                            <div *ngIf="f.Rhythm.errors.required">
+                                                <label translate>VitalSignChartConfiguration.RhythmReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showVolume" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showVolume')"
+                                                [checked]="itemVital.showVolume" formControlName="ShowVolume" /><label
+                                                for="showVolume"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowVolume</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <label for="ShowVolume" [ngClass]="{'asterisk_input': itemVital.showVolume}"
+                                            translate>VitalSignChartConfiguration.Volume</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showVolume ? 'none' : 'inherit'}"
+                                            formControlName="Volume" name="source" id="id" [data]="vitalVolumeData"
+                                            [settings]="dropdownSettings" [(ngModel)]="itemVital.volume"
+                                            name="itemVital_volume" [ngClass]="setClass('Volume')"
+                                            [disabled]="!itemVital.showVolume">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.Volume.errors" class="invalid-feedback showerror">
+                                            <div *ngIf="f.Volume.errors.required">
+                                                <label translate>VitalSignChartConfiguration.VolumeReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" id="showCharacter" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showCharacter')"
+                                                [checked]="itemVital.showCharacter"
+                                                formControlName="ShowCharacter" /><label for="showCharacter"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowCharacter</label>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <label for="ShowVolume" [ngClass]="{'asterisk_input': itemVital.showCharacter}"
+                                            translate>VitalSignChartConfiguration.Character</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showCharacter ? 'none' : 'inherit'}"
+                                            formControlName="Character" name="source" id="id"
+                                            [data]="vitalCharacterData" [settings]="dropdownSettings"
+                                            [(ngModel)]="itemVital.character" name="itemVital_character"
+                                            [ngClass]="setClass('Character')" [disabled]="!itemVital.showCharacter">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.Character.errors" class="invalid-feedback showerror">
+                                            <div *ngIf="f.Character.errors.required">
+                                                <label translate>VitalSignChartConfiguration.CharacterReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showOxygenSource" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showOxygenSource')"
+                                                [checked]="itemVital.showOxygenSource"
+                                                formControlName="ShowOxygenSource" /><label for="showOxygenSource"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowOxygenSource</label>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <label for="ShowVolume"
+                                            [ngClass]="{'asterisk_input': itemVital.showOxygenSource}"
+                                            translate>VitalSignChartConfiguration.OxygenSource</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showOxygenSource ? 'none' : 'inherit'}"
+                                            formControlName="OxygenSource" name="source" id="id"
+                                            [data]="vitalOxygenSourceData" [settings]="dropdownSettings"
+                                            [(ngModel)]="itemVital.oxygenSource" name="itemVital_oxygenSource"
+                                            [ngClass]="setClass('OxygenSource')"
+                                            [disabled]="!itemVital.showOxygenSource">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.OxygenSource.errors"
+                                            class="invalid-feedback showerror">
+                                            <div *ngIf="f.OxygenSource.errors.required">
+                                                <label translate>VitalSignChartConfiguration.OxygenSourceReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+
+                                            <input type="checkbox" id="showFlowRate" class="custom-control-input"
+                                                (change)="OnCheckSelect(itemVital, 'showFlowRate')"
+                                                [checked]="itemVital.showFlowRate"
+                                                formControlName="ShowFlowRate" /><label for="showFlowRate"
+                                                class="custom-control-label form-check-label marginTopVitalMasterCheckbox"
+                                                translate>
+                                                VitalSignChartConfiguration.ShowFlowRate</label>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+
+                                    <div class="position-relative form-group">
+                                        <label for="ShowVolume" [ngClass]="{'asterisk_input': itemVital.showFlowRate}"
+                                            translate>VitalSignChartConfiguration.OxygenFlowRate</label>
+                                        <ng-multiselect-dropdown
+                                            [ngStyle]="{'pointer-events': !itemVital.showFlowRate ? 'none' : 'inherit'}"
+                                            formControlName="OxygenFlowRate" name="source" id="id"
+                                            [data]="vitalOxygenFlowRateData" [settings]="dropdownSettings"
+                                            [(ngModel)]="itemVital.oxygenFlowRate"
+                                            [ngClass]="setClass('OxygenFlowRate')" name="itemVital_oxygenFlowRate"
+                                            [ngClass]="setClass('OxygenFlowRate')" [disabled]="!itemVital.showFlowRate">
+                                        </ng-multiselect-dropdown>
+                                        <div *ngIf="submitted && f.OxygenFlowRate.errors"
+                                            class="invalid-feedback showerror">
+                                            <div *ngIf="f.OxygenFlowRate.errors.required">
+                                                <label translate>VitalSignChartConfiguration.OxygenFlowRateReq</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                        </form>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add  professional-btn mr-2" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <button class="btn btn-secondary professional-btn" (click)="onBackClick()">
+                            <label translate> Common.Cancel</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,140 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="main-card mb-3 card">
+        <div class="card-body">
+            <div class="row mb-20">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-8">
+                            <psa-patientinfo-search [item]="item" [text]="text"
+                                (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                                (CallBackGetCrNo)="CallBackGetCrNo($event)"
+                                (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                                [canDisable]="patientInfoDisabled" [IsLoadAppointmentList]="true">
+                            </psa-patientinfo-search>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="wpaer-btn">
+                                <!-- <button class="btn btn-secondary" type="submit" (click)="onSaveClick()">
+                                    <label translate>Common.Save</label>
+                                </button> -->
+                                <button class="btn btn-secondary professional-btn" (click)="backToDashboard()">
+                                    <label translate> Common.Cancel</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <gc-patient-info [item]="item">
+                    </gc-patient-info>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class=" form-row">
+            <div class="col-md-12 col-sm-12 col-xl-8">
+                <button type="button" class="btn-shadow d-inline-flex align-items-center btn btn-primary fl-left"
+                    (click)="openDiagnosisDetail(diagnosisdetailcontent, undefined, undefined)">
+                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                    <label translate> Common.AddNew</label>
+                </button>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <!-- <label for="display" translate>DiagnosisRecording.Display</label> -->
+                    <gc-mat-select [selected]="item.display" [dataSource]="displayData" value="id" title="name"
+                        (selectionChange)="ondisplaySelection1($event)" cssClass="form-control"
+                        [fControl]="formGroup.controls['Display']" [showError]="submitted" [isRequired]="false"
+                        [lableinputmask]="'DiagnosisRecording.Display'" name="DiagnosisRecording_Display"
+                        [canDisable]="disableDisplay">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <perfect-scrollbar class="h-40">
+                <cpoe-diagnosis-detail-recording-table #diagnosisDetailTableComponent
+                    (onDiagnosisEdit)="onDiagnosisDetailEdit($event)" *ngIf="diagnosisdata" [item]="itemDiaDetail">
+                </cpoe-diagnosis-detail-recording-table>
+            </perfect-scrollbar>
+        </div>
+        <div class="card-body">
+            <ng-template #diagnosisdetailcontent let-c="close" let-d="dismiss">
+                <div class="modal-header">
+                    <label class="modal-title" translate>DiagnosisRecording.Title</label>
+                    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <perfect-scrollbar class="h-60">
+                        <cpoe-diagnosis-detail-recording #itemDiagnosisDetailData [pid]="item.patientId"
+                            [vnid]="item.visitNumberId" [vtid]="item.visitTypeId" [provider]="item.doctorId"
+                            [itemDiaDetail]="itemDiaDetails" [item]="itemDiaDetail"
+                            (onNewRowDiagnosisDetailAdd)="onNewRowDiagnosisDetailAddClick($event)">
+                        </cpoe-diagnosis-detail-recording>
+                    </perfect-scrollbar>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+
+    <!-- problem grid -->
+    <div class=" form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <button [disabled]="!showAdd" type="button"
+                class="btn-shadow d-inline-flex align-items-center btn btn-primary fl-left"
+                (click)="openProblemDetail(problemdetailcontent, $event, $event)">
+                <!-- <fa class="mr-2" name="plus"></fa> -->
+                <label translate> Common.AddNew</label>
+            </button>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group m-2">
+                <label for="chronicProblem" translate></label>
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="chronicProblem" class="custom-control-input"
+                        (change)="onChronicProblemChange(item)" [checked]="item.chronicProblem" />
+                    <label for="chronicProblem" class="custom-control-label form-check-label"
+                        translate>DiagnosisRecording.ChronicProblem</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="display" translate>DiagnosisRecording.Display</label> -->
+                <gc-mat-select [selected]="item.display2" [dataSource]="displayData" value="id" title="name"
+                    (selectionChange)="ondisplaySelection2($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['Display2']" [showError]="submitted" [isRequired]="false"
+                    [lableinputmask]="'DiagnosisRecording.Display'" name="DiagnosisRecording_Display"
+                    [canDisable]="disableDisplay">
+                </gc-mat-select>
+            </div>
+        </div>
+        <perfect-scrollbar class="h-40" *ngIf="noproblemselected">
+            <cpoe-problem-detail-recording-table #problemDetailRecordingTableComponent
+                (onProblemEdit)="onProblemDetailEdit($event)" *ngIf="item.visitNumberId"
+                (resolveProblemrow)="onProblemDetailResolve($event)" [visitNumberId]="item.visitNumberId"
+                [patientId]="item.patientId">
+            </cpoe-problem-detail-recording-table>
+        </perfect-scrollbar>
+
+        <div class="card-body">
+            <ng-template #problemdetailcontent let-c="close" let-d="dismiss">
+                <div class="modal-header">
+                    <label class="modal-title" translate>ProblemDetail.Title</label>
+                    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <perfect-scrollbar class="h-60">
+                        <cpoe-problem-detail-recording #itemProblemDetail [pid]="item.patientId"
+                            [vnid]="item.visitNumberId" [vtid]="item.visitTypeId"
+                            [itemProblemDetail]="itemProblemdetailModels" [item]="itemProblemdetailModel"
+                            (onNewRowProblemDetailAdd)="onNewRowProblemDetailAddClick($event)">
+                        </cpoe-problem-detail-recording>
+                    </perfect-scrollbar>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,42 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-8">
+                <psa-patientinfo-search [item]="item" [text]="text" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                    (CallBackGetCrNo)="changeCrNo($event)" (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                    [canDisable]="patientInfoDisabled" [IsLoadAppointmentList]="true">
+                </psa-patientinfo-search>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="wpaer-btn">
+                    <button class="btn btn-secondary" type="submit" (click)="openVitalSignRecording(content,true)">
+                        <label translate>VitalSignRecording.AddNew</label>
+                    </button>
+                    <button class="btn btn-secondary professional-btn" (click)="onCancelSelect()">
+                        <label translate> Common.Cancel</label>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <gc-patient-info *ngIf="item" [item]="item">
+        </gc-patient-info>
+        <cpoe-add-vital #AddVitalComponent (onEditRecord)="onEditRecord($event)"
+            (onCloseModel)="onCloseModelPopup($event)"></cpoe-add-vital>
+    </div>
+</div>
+
+<div class="card-body">
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>VitalSignRecording.Title</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <cpoe-patient-vital-sign-recordings [item]="Edititem" (onCloseModel)="onCloseModelPopup($event)"
+                #PatientVitalSignRecordingsComponent>
+            </cpoe-patient-vital-sign-recordings>
+        </div>
+    </ng-template>
+</div>

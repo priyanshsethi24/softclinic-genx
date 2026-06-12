@@ -1,0 +1,27 @@
+<div *ngIf="isLoading" class="loading-overlay">
+  <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+</div>
+<gc-mat-table #listTable [showLinkColumn]="true" [showActionColumn]="false" (onItemSelected)="onItemSelect($event)"
+  (onFilterSelected)="onFilterSelect($event)" tableMaxHeight="calc(100vh - 250px)" [listName]="tableListName">
+  <gc-text-column isFilterAllowed="false" column-title="Common.Code" bind="code" [visible]="true"
+    [isDefaultColumn]="false" orderBy="code" columnWidth="120px">
+  </gc-text-column>
+  <gc-text-column column-title="Common.Status" bind="status" [visible]="true" [isDefaultColumn]="true"
+    isFilterAllowed="false" columnWidth="100px">
+  </gc-text-column>
+  <gc-text-column column-title="AssetRegistration.assetName" bind="assetName" orderBy="assetName"
+    isFilterAllowed="false" [isDefaultColumn]="true" columnWidth="150px">
+  </gc-text-column>
+  <gc-text-column column-title="AssetRegistration.assetTypeId" bind="assetTypeId" [visible]="true"
+    [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="120px">
+  </gc-text-column>
+  <gc-text-column column-title="AssetRegistration.locationId" bind="locationId" [visible]="true"
+    [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="180px">
+  </gc-text-column>
+  <!-- <gc-text-column column-title="AssetRegistration.classId" bind="classId" [visible]="true" [isDefaultColumn]="true"
+    isFilterAllowed="false" columnWidth="180px"> 
+  </gc-text-column>-->
+  <gc-text-column column-title="AssetRegistration.commissionDate" bind="commissionDate" [visible]="true"
+    [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="150px">
+  </gc-text-column>
+</gc-mat-table>

@@ -1,0 +1,203 @@
+<general-page-title class="mobile-title-head" heading="UOMMaster.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="commonserviceurl"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code"
+                                    (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" [inputType]="'text'" name="Common_Name'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #UOMTypedataList [selected]="item.uomTypeId" value="id" title="name"
+                                    (selectionChange)="onUOMTypeChange($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['UOMType']" [showError]="submitted"
+                                    [lableinputmask]="'UOMMaster.UOMType'" name="UOMMaster_UOMType">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['UomCodePlural']"
+                                    [fieldText]="'uomCodePlural'" [fieldValue]="item.uomCodePlural"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'UOMMaster.UomCodePlural'" [inputType]="'text'"
+                                    name="UOMMaster_UomCodePlural'" [isRequired]="false" [maxLength]="50"
+                                    [MaxLengthValidationMsg]="'Common.MaxLengthValidation50'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['NoOfDecimal']"
+                                    [fieldText]="'noofdecimal'" [fieldValue]="item.noofdecimal"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    onKeyPress="if(this.value.length==6) return false;"
+                                    [lableinputmask]="'UOMMaster.NoOfDecimal'" [inputType]="'number'"
+                                    name="UOMMaster_NoOfDecimal'" [isRequired]="false"
+                                    [patternValidationMsg]="'Common.OnlyNumeric'"
+                                    [MaxLengthValidationMsg]="'Common.MaxLengthValidation2'" [minLength]="0"
+                                    [maxLength]="10" [CustomErrorValidationMsg]="'Common.Value0To100'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+
+                        </div>
+                    </div>
+                    <div class="form-row unit-measurement">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="Isuomconversion" class="custom-control-input"
+                                        [ngModelOptions]="{standalone: true}" (change)="onUOMStatusChange()"
+                                        [(ngModel)]="item.isuomconversionchecked" name="item_isuomconversionchecked"
+                                        [attr.disabled]="isConversationUom" /><label for="Isuomconversion"
+                                        class="custom-control-label form-check-label"
+                                        translate>UOMMaster.Isuomconversion</label>
+                                </div>
+                                <label for="Isuomconversion" translate>UOMMaster.IsUomConversion</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="Isdefault" class="custom-control-input"
+                                        [disabled]="isDefaultDisable" [ngModelOptions]="{standalone: true}"
+                                        [(ngModel)]="item.isdefaultchecked" /><label for="Isdefault"
+                                        name="item_isdefaultchecked"></label><label for="Isdefault"
+                                        class="custom-control-label form-check-label"
+                                        translate>UOMMaster.Isdefault</label>
+                                </div>
+                                <label for="Isdefault" translate>UOMMaster.IsDefault</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row" *ngIf="showUOMConversion">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #fromUomIdList [canDisable]="!isFromUomEnable"
+                                            [fControl]="formGroup.controls['FromUnit']"
+                                            [selected]="item.uomMasterConversion.fromUomId" value="id" title="name"
+                                            (selectionChange)="onFormUOMSelection($event)" cssClass="form-control"
+                                            [lableinputmask]="'UOMMaster.FromUnit'" name="UOMMaster_FromUnit"
+                                            [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mat-select #toUomIdList [selected]="item.uomMasterConversion.toUomId"
+                                            [fControl]="formGroup.controls['ToUnit']" [showError]="submitted" value="id"
+                                            title="name" (selectionChange)="ontoUOMSelection($event)"
+                                            cssClass="form-control" [lableinputmask]="'UOMMaster.ToUnit'"
+                                            name="UOMMaster_ToUnit" [isRequired]="true">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mat-textbox [fControl]="formGroup.controls['ConverstionFormula']"
+                                            [fieldText]="'uomMasterConversion.conversionformula'"
+                                            [fieldValue]="item.uomMasterConversion.conversionformula"
+                                            (onTextValueChange)="onTextValueChange($event)" [isRequired]="true"
+                                            [MaxLengthValidationMsg]="'UOMMaster.ConverstionFormulaReqlength'"
+                                            [lableinputmask]="'UOMMaster.ConverstionFormula'" [inputType]="'text'"
+                                            name="'UOMMaster_ConverstionFormula'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mat-textbox [fControl]="formGroup.controls['FromUnitValue']"
+                                            [isRequired]="false" [fieldText]="'uomMasterConversion.fromuomvalue'"
+                                            step="0.25" [fieldValue]="item.uomMasterConversion.fromuomvalue"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'UOMMaster.FromUnitValue'" [inputType]="'number'"
+                                            name="'UOMMaster_FromUnitValue'">
+                                        </gc-mat-textbox>
+
+                                    </div>
+
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['ToUnitValue']"
+                                            [isRequired]="false" [fieldText]="'uomMasterConversion.touomvalue'"
+                                            step="0.25" [fieldValue]="item.uomMasterConversion.touomvalue"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'UOMMaster.ToUnitValue'" [inputType]="'number'"
+                                            name="UOMMaster_ToUnitValue'">
+                                        </gc-mat-textbox>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

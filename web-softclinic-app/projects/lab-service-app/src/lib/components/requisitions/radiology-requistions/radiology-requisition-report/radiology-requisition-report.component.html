@@ -1,0 +1,133 @@
+<form class="needs-validation" [formGroup]="formGroup">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" #doctorDDL [selected]="item?.doctorId"
+                    (selectionChange)="selecprimaryConsultant($event)" [fControl]="formGroup.controls['Doctor']"
+                    value="id" title="name" [showSelectOption]=true
+                    [lableinputmask]="'AppointmentOutPatient.Dcotor'" name="AppointmentOutPatient_Dcotor">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" #templateDDL [selected]="item.templateId"
+                    [dataSource]="templateData" (selectionChange)="selectTemplateData($event)"
+                    [fControl]="formGroup.controls['templateId']" [isRequired]="false" value="id" title="displayName"
+                    [showSelectOption]=true [lableinputmask]="'Common.RADIOLOGYTEMPLATENAME'"
+                    name="AppointmentOutPatient_Template">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <label for="htmlBody" translate>Common.RadiologyData</label>
+                <angular-editor [ngModelOptions]="{standalone: true}" [(ngModel)]="item.resultData" name="htmlBody"
+                    [config]="config">
+                </angular-editor>
+            </div>
+        </div>
+
+        <div class="col-md-6 mt-4">
+            <div class="d-flex align-items-center">
+                <!-- File Upload -->
+                <div class="custom-file">
+                    <input type="file" accept="image/*" multiple (change)="picked($event)" id="uploadchequefield"
+                        class="custom-file-input">
+                    <label class="custom-file-label" id="fileLabel" for="uploadchequefield"></label>
+                </div>
+
+                <!-- Settings Button -->
+                <button type="button" class="btn btn-primary ml-3" (click)="openSettingsModal()"
+                    [disabled]="!fileSelected"> <label translate>
+                        Menu.ApplicationSecurity</label></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card gallery-card" *ngIf="fileDataArray && fileDataArray.length > 0">
+        <div class="gallery-container">
+            <div class="thumbnail-grid">
+                <div class="thumbnail" *ngFor="let file of fileDataArray; let i = index">
+                    <img [src]="getImageSrc(file.fileData, file.fileType)" [alt]="file.filename"
+                        (click)="openModal(i)" />
+                    <!--                     <img [src]="file.fileData" [alt]="file.filename" (click)="openModal(i)" /> -->
+                    <!-- Delete button -->
+                    <button class="delete-btn" (click)="deleteImage(i, $event)">×</button>
+                    <div class="filename">{{ file.filename }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card-footer bottom-30">
+        <div class="form-row">
+            <div class="col-md-12 mb-3">
+                <button *ngIf="enable === true" class="btn btn-add  professional-btn mr-2" type="submit"
+                    (click)="save()">
+                    <label translate> Common.Certify</label>
+                </button>
+                <button *ngIf="enable === false" class="btn btn-add  professional-btn mr-2" type="submit"
+                    (click)="save()">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<div class="modal" role="dialog" id="settingsModal" style="display: block;" *ngIf="isModalOpen"
+    (click)="closeSettingsModal($event)">
+    <div class="modal-dialog" role="document" (click)="stopPropagation($event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Image Settings</h5>
+                <button type="button" class="close" (click)="closeSettingsModal($event)" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="numRows">Number of Rows</label>
+                        <input type="number" class="form-control" id="numRows" [(ngModel)]="numRows"
+                            [ngModelOptions]="{standalone: true}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageHeight">Image Height (px)</label>
+                        <input type="number" class="form-control" id="imageHeight" [(ngModel)]="imageHeight"
+                            [ngModelOptions]="{standalone: true}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageWidth">Image Width (px)</label>
+                        <input type="number" class="form-control" id="imageWidth" [(ngModel)]="imageWidth"
+                            [ngModelOptions]="{standalone: true}">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeSettingsModal($event)">Close</button>
+                <button type="button" class="btn btn-primary" (click)="saveSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" tabindex="-1" [class.show]="isImageModalOpen" [style.display]="isImageModalOpen ? 'block' : 'none'"
+    (click)="closeImageModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <button class="close-modal" (click)="closeImageModal()">×</button>
+        <img *ngIf="fileDataArray[selectedImageIndex]?.fileData"
+            [src]="getImageSrc(fileDataArray[selectedImageIndex].fileData, fileDataArray[selectedImageIndex].fileType)"
+            alt="Preview" />
+    </div>
+</div>

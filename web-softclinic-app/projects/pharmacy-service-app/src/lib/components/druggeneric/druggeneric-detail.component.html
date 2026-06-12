@@ -1,0 +1,81 @@
+<general-page-title class="mobile-title-head" heading="DrugGeneric.Title"
+    [formGroup]="druggenericclassclassificationformGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation drug-destail">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <pharmacy-druggeneric-class-classification *ngIf="item" [item]="item"
+                                [druggenericclassclassificationformGroup]="druggenericclassclassificationformGroup"
+                                [submitted]="submitted">
+                            </pharmacy-druggeneric-class-classification>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align" [multi]="true">
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    DrugGeneric.AccDrugFormStrength
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <pharmacy-druggeneric-forms-and-strengths #formStrengthDetails
+                                    *ngIf="item && item.drugGenericsFormStrengths "
+                                    [data]="item.drugGenericsFormStrengths" [submitted]="submitted">
+                                </pharmacy-druggeneric-forms-and-strengths>
+                            </div>
+                            <br>
+                            <!-- <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+
+                                </button>
+                            </mat-action-row> -->
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="true">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    RouteofAdministration.Title
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <pharmacy-druggeneric-route-of-administration *ngIf="item" [item]="item"
+                                    [submitted]="submitted">
+                                </pharmacy-druggeneric-route-of-administration>
+                            </div>
+                            <!-- <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                            </mat-action-row> -->
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right mb-3">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="druggenericclassclassificationformGroup"
+                            [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

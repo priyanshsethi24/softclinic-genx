@@ -1,0 +1,27 @@
+<!-- <perfect-scrollbar class="h-150"> -->
+
+<form [formGroup]="BillingPrintSequenceformGroup" class="needs-validation">
+    <div class="row">
+        <gc-mat-inline-editable-table #listTable class="col-md-12" [deleteButton]="false" [showActionColumn]="true"
+            [editButton]="true" [downloadButton]="false" rowHeight="24px" headerFontColor="#6666a7"
+            headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6" HeaderText=""
+            [showFooterRow]="true" headerFontSize="15px" (onRowEditClick)="onRowEdit($event)">
+            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                column-title="ApplicationConfigurations.ServiceGroupName" bind="serviceGroupName"
+                orderBy="serviceGroupName" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column column-title="ApplicationConfigurations.Sequence"
+                bind="ServiceGroupId">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <span *ngIf="!editMode">{{row.data}}</span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <input type="text" matInput [ngModelOptions]="{standalone: true}" name="row_percentage"
+                            (change)="onChangeData($event,row)" [(ngModel)]="row.data">
+                    </mat-form-field>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+</form>
+<!-- </perfect-scrollbar> -->

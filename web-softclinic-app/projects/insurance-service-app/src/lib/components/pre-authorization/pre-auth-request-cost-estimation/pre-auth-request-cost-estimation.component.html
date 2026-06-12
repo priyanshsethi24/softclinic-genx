@@ -1,0 +1,176 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <button id="import" class="btn btn-add professional-btn mr-2 btn-margin" type="submit">
+            <label translate> Common.Print</label>
+        </button>
+        <button id="new" class="btn btn-add professional-btn mr-2" type="submit">
+            <label translate> Insurance.SaveAsBaseEstimationData</label>
+        </button>
+    </div>
+    <br />
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <gc-patient-info [item]="'0000f642-cbfe-48f6-a595-a2aba30d4b67'">
+        </gc-patient-info>
+    </div>
+    <br />
+    <div class="col-md-12 col-md-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-md-12 col-xl-4">
+                <gc-maskinput [module]="module" [code]="'System Generated'" [formGroup]="formGroup"
+                    [submitted]="submitted" serviceName="insuranceserviceurl"
+                    [lableinputmask]="'Insurance.EstimationNumber'" name="Insurance_EstimationNumber"
+                    controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-4">
+                <gc-mat-select #preparedBy id="preparedBy" value="id" title="name" cssClass="form-control"
+                    [fControl]="formGroup.controls['preparedBy']" name="Insurance_PreparedBy" [isRequired]="false"
+                    [showError]="false" [lableinputmask]="'Insurance.PreparedBy'">
+                </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <div class="custom-checkbox check">
+                        <gc-status name="status" [selected]="'Active'" [formGroup]="formGroup" [disbleForm]="false">
+                        </gc-status>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mat-select #baseEstimationData id="baseEstimationData" value="id" title="name"
+                    cssClass="form-control" [fControl]="formGroup.controls['baseEstimationData']"
+                    name="Insurance_EstimationData" [isRequired]="false" [showError]="false"
+                    [lableinputmask]="'Insurance.EstimationData'">
+                </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <input type="checkbox" id="PreAuthRequestAndApproval" checked="false" style="margin-right: 5px;"
+                    class="mt-4" />
+                <label class="form-details" translate>Insurance.PreAuthRequestAndApproval</label>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <input type="checkbox" id="CostEstimationAndApproval" checked="false" style="margin-right: 5px;"
+                    class="mt-4" />
+                <label class="form-details" translate>Insurance.CostEstimationAndApproval</label>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mask-date-input id="prepareDate" #dateControlprepareDate [disabled]="false"
+                    [fControl]="formGroup.controls['prepareDate']" [showError]="false"
+                    [lableinputmask]="'Insurance.EstimationRequestPrepareDate'"
+                    name="Insurance_EstimationRequestPrepareDate" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input id="submittedDate" #dateControlsubmittedDate [disabled]="false"
+                        [fControl]="formGroup.controls['submittedDate']" [showError]="false"
+                        [lableinputmask]="'Insurance.EstimationRequestSubmittedDate'"
+                        name="Insurance_EstimationRequestSubmittedDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mat-textbox [fControl]="formGroup.controls['requestTo']" [fieldText]="'requestTo'"
+                    [lableinputmask]="'Insurance.RequestTo'" [inputType]="'number'" name="'Insurance_RequestTo'"
+                    [isRequired]="false" [patternValidationMsg]="'Insurance.OnlyNumeric'">
+                </gc-mat-textbox>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mat-select #SubmittedBy id="SubmittedBy" value="id" title="name" cssClass="form-control"
+                    [fControl]="formGroup.controls['SubmittedBy']" name="Insurance_SubmittedBy" [isRequired]="false"
+                    [showError]="false" [lableinputmask]="'Insurance.SubmittedBy'">
+                </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mat-textbox [fControl]="formGroup.controls['RequestFrom']" [fieldText]="'totalAdvanceAmount'"
+                    [lableinputmask]="'Insurance.RequestFrom'" [inputType]="'number'" name="'Insurance_RequestFrom'"
+                    [isRequired]="false" [patternValidationMsg]="'Insurance.OnlyNumeric'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mat-select #ContractOrg id="ContractOrg" value="id" title="name" cssClass="form-control"
+                    [fControl]="formGroup.controls['ContractOrg']" name="Insurance_ContractOrg" [isRequired]="false"
+                    [showError]="false" [lableinputmask]="'Insurance.ContractOrg'">
+                </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-mat-select #FacilityOrHospital id="FacilityOrHospital" value="id" title="name"
+                    cssClass="form-control" [fControl]="formGroup.controls['FacilityOrHospital']"
+                    name="Insurance_FacilityOrHospital" [isRequired]="false" [showError]="false"
+                    [lableinputmask]="'Insurance.FacilityOrHospital'">
+                </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <input type="checkbox" id="claimSubmitted" checked="false" class="mt-4" style="margin-right: 5px;" />
+                <label class="form-details" translate>Insurance.ClaimSubmitted</label>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3" style="margin-top:20px">
+                <a href="#" style="text-decoration: none;" translate>Insurance.MandatoryDocAttached</a>
+            </div>
+        </div>
+        <div class="form-row mat-card p-2">
+            <div class="col-md-12 col-md-12 col-xl-12">
+                <div class="form-row " style="margin-left:1px;">
+                    <span translate>Insurance.ApprovalDetails</span>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-md-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['ApprovalCode']" [fieldText]="'approvalCode'"
+                                [lableinputmask]="'Insurance.ApprovalCode'" [inputType]="'number'"
+                                name="'Insurance_ApprovalCode'" [isRequired]="false"
+                                [patternValidationMsg]="'Insurance.OnlyNumeric'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-md-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mask-date-input id="approvalDate" #dateControlapprovalDate [disabled]="false"
+                                [fControl]="formGroup.controls['ApprovalDate']" [showError]="false"
+                                [lableinputmask]="'Insurance.ApprovalDate'" name="Insurance_ApprovalDate"
+                                [isRequired]="false">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <mat-tab-group>
+        <mat-tab label="{{diagnosisDetailsTab}}">
+            <ins-diagnosis-details></ins-diagnosis-details>
+        </mat-tab>
+        <mat-tab label="{{costEstimationDetailsTab}}">
+            <ins-cost-estimation-details></ins-cost-estimation-details>
+        </mat-tab>
+        <mat-tab label="{{previousAuthorizationDetailsTab}}">
+            <ins-previous-authorization-details></ins-previous-authorization-details>
+        </mat-tab>
+    </mat-tab-group>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <button id="btnSaveId" style="margin-left: 84%;" class="btn btn-add professional-btn mr-2"
+                    type="submit">
+                    <label translate> Common.Save</label>
+                </button>
+                <button id="btnCancelId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Cancel</label>
+                </button>
+                <button id="btnCancelId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Close</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</form>

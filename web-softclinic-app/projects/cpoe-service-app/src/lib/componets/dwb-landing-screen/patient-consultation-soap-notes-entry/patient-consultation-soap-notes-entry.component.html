@@ -1,0 +1,2187 @@
+<div id="maincontnet">
+	<div class="row patient-soap-section">
+		<div class="col-md-12">
+			<form [formGroup]="formGroup" class="needs-validation patient-soap-box" novalidate>
+				<div class="form-row">
+					<div class="col-md-2">
+						<div class="position-relative form-group">
+							<gc-mat-select autofocus #notesTemplatelist cssClass="form-control" [dataSource]="templateList"
+								[canDisable]="showTemplate" id="notesTemplate" [fControl]="formGroup.controls['NotesTemplate']"
+								[showError]="submitted" [selected]="item.templateId" (selectionChange)="selectNotesTemplate($event)"
+								[lableinputmask]="'DWB.NotesTemplate'" value="id" title="name" name="NotesTemplate"
+								[showSelectOption]=true [lableinputmask]="'DWB.NotesTemplate'" [isRequired]="false"
+								[ngClass]="isDisabled?'disableDiv':null">
+							</gc-mat-select>
+						</div>
+					</div>
+					<div [ngClass]="isSigned?'disableDiv':null">
+						<div class="col-md-12 align-items-end" style="width:0px; height: 20px;float: right">
+							<button aria-haspopup="true" style="z-index: auto;" class="btn btn-link p-0 float-right"
+								ngbdropdowntoggle="" type="button" (click)="showColumnSelection()" aria-expanded="false"
+								[disabled]="soapNotesCommon.templateButtonDisable"><span>
+									<div class="icon-wrapper-alt rounded-circle">
+										<i class="pe-7s-settings" style="font-size: 1.0rem !important;"></i>
+									</div>
+								</span></button>
+							<div style="width: 0px; visibility: hidden; float: right;">
+								<mat-form-field style="width: 25px !important;">
+									<mat-select #ddlSelectColumns multiple [ngModelOptions]="{standalone: true}"
+										[(ngModel)]="selectedColumnItems">
+										<div
+											style="padding: 8px; position: sticky; top: 0; background: #fff; z-index: 1; border-bottom: 1px solid #e0e0e0;">
+											<input type="text" placeholder="Search..." [(ngModel)]="columnSearch"
+												[ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()"
+												(keydown)="$event.stopPropagation()"
+												style="width: 100%; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; outline: none;">
+										</div>
+										<mat-option *ngFor="let item of filteredColumns" [value]="item" [disabled]="item.isDefaultColumn"
+											[ngClass]="{'d-none': !isColumnVisible(item)}">
+											{{item.columnTitle}}
+										</mat-option>
+										<div style="margin-bottom: 5px;">
+											<button style="margin-left: 10px;" type="button" (click)="onApplyBtn()"
+												class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+												<label translate> Common.Apply</label>
+											</button>
+											<button style="margin-left: 10px;" type="button" (click)="onClearColumn()"
+												class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+												<label translate> Common.Reset</label>
+											</button>
+										</div>
+									</mat-select>
+								</mat-form-field>
+							</div>
+						</div>
+					</div>
+					<div [ngClass]="visitType === 'INPATIENT' && serialized ? 'col-md-3' : 'col-md-4'">
+						<psa-patientinfo-search [autoselectedvisitnumber]="false" #patientInfoComponent [item]="item" [text]="text"
+							(CallBackPatientInfo)="CallBackPatientInfo($event)" [patientInfoHide]="patientInfoHide"
+							(CallBackGetCrNo)="changeCrNo($event)" (CallBackGetVisitNumber)="onVisitNumberchangeData()"
+							[canDisable]="patientInfoDisabled" [IsLoadAppointmentList]="true"
+							(ClearData)="clearSelection('clearCard')" [EmployeeId]="isDoctorId" [visitType]="visitType"
+							[ngClass]="isDisabled?'disableDiv':null" [hideOrderNumber]="true" [isShowPreperBy]="true"
+							(CallBackPrepareById)="CallBackPrepareById($event)">
+						</psa-patientinfo-search>
+					</div>
+
+					<div class="col-md-1" [style.display]="visitType === 'INPATIENT' && serialized ? 'initial' : 'none'">
+						<div class="position-relative form-group">
+							<gc-mat-select autofocus #roundNoteNolist cssClass="form-control" [dataSource]="RoundNoteNoData"
+								[canDisable]="isSeqDisable" id="notesTemplate" [fControl]="formGroup.controls['RoundNote']"
+								[showError]="submitted" (selectionChange)="onRoundNoteNumberchangeData($event)" [selected]="roundNoteNo"
+								[lableinputmask]="'Common.RoundNoteNo'" value="code" title="displayValue" name="RoundNoteNo"
+								[showSelectOption]=true [hidden]="!isNewHid" [isRequired]="false"
+								[ngClass]="isDisabled?'disableDiv':null">
+							</gc-mat-select>
+						</div>
+					</div>
+
+					<div class="col-md-2" [ngClass]="{'disabled-div': isRoundNoteNo}">
+						<div class="position-relative form-group" [style.display]="visitType === 'INPATIENT' ? 'initial' : 'none'">
+							<gc-mat-select #ParameterTypeDDL [selected]="item.soapNoteType" [dataSource]="SoapNoteTypeData" value="id"
+								title="name" [canDisable]="isSeqDisable" (selectionChange)="onSoapNoteTypeSelection($event)"
+								cssClass="form-control" [fControl]="formGroup.controls['SoapNoteType']"
+								[lableinputmask]="'SoapNoteTamplate.SoapNoteType'" [showError]="submitted"
+								name="SoapNoteTamplate_SoapNoteType" [isRequired]="true"
+								[attr.disabled]="soapNotesCommon.closeDisabled ? '' : null" [ngClass]="isDisabled?'disableDiv':null"
+								[hidden]="visitType != 'INPATIENT'">
+							</gc-mat-select>
+						</div>
+					</div>
+					<div class="col-md-2 ptempale" [ngClass]="{'disabled-div': isVitalFullScreen}">
+						<div class="position-relative form-group" style="
+    margin-top: -2% !important;">
+							<label for=" template" translate>Common.Template</label>
+							<ng-select [ngModelOptions]="{standalone: true}" [items]="folderGroup" class="mb-0"
+								[addTag]="addNgSelectFn" (ngModelChange)=onChange($event) bindLabel="name" [(ngModel)]="item.name"
+								name="item_template" bindValue="name">
+							</ng-select>
+						</div>
+					</div>
+					<div class="col-md-2 wpaer-btn" style="margin-left: -15px;">
+						<cpoe-load-previousv-vsit-data *ngIf="!ward"></cpoe-load-previousv-vsit-data>
+					</div>
+					<div class="wpaer-btn button-grup-box" style="margin-left: 2px;">
+						<button type="button" class=" btn btn-primary ml-1 addbtn" (click)="OpenModalPopup()"
+							*ngIf="IsInPatient && isValue === false">
+							<label class="font-weight-bold" class="mt-0 margin-bottom">Select Types</label>
+						</button>
+						<gc-button-dropdown *ngIf="isViewEnable == false" [ngClass]="isDisabled?'disableDiv':null"
+							mainBtnText="Common.Save" [optionBtn]="optionArray" className="btn-add"
+							(OutClickChange)="onOpenSingForward(modalContent,$event,$event)">
+						</gc-button-dropdown>
+						<gc-button-dropdown *ngIf="isSignBtn && isViewEnable === false" [ngClass]="isDisabled?'disableDiv':null"
+							mainBtnText="Common.SaveSign" [isToggleVisible]="isSigned"
+							[disabled]="isSaveSignDisabled ? true : (isDisable ? 'isDisable' : isSignDisable)"
+							[isDefaultBtn]="isSigned" [optionBtn]="optionArrayBtn" className="btn-primary"
+							(OutClickChange)="onOpenSingForward(modalContent,$event)">
+						</gc-button-dropdown>
+						<button class="btn btn-add professional-btn ml-1 mr-1"
+							[ngClass]="(isDisabled || previewDisabled)?'disableDiv':null" type="button"
+							[attr.disabled]="previewDisabled ? '' : null" (click)="onPreviewSelectClick($event, printModalContent)">
+							<label translate>PatientOrder.Preview</label>
+						</button>
+						<button class="btn btn-add professional-btn" [ngClass]="soapNotesCommon.closeDisabled?'disableDiv':null"
+							[attr.disabled]="soapNotesCommon.closeDisabled ? '' : null" (click)="onCancelSelect()" type="button">
+							<label translate>Common.Close</label>
+						</button>
+						<!-- <button [matMenuTriggerFor]="menu" id="dropbtns" [matTooltip]="'Drop-Down'" ngbDropdown>
+                            <lable class="mb-1" translate>DWB.SelectPortlet</lable>
+                            <mat-icon>arrow_drop_down</mat-icon>
+                        </button>
+
+                        <mat-menu #menu="matMenu">
+                            <div mat-menu-item>
+                                <button id="dropbtn"
+                                    style="width: inline-block;border:none">{{item.displayName}}</button>
+                            </div>
+                        </mat-menu> -->
+					</div>
+					<ng-template #printModalContent let-close="close">
+						<cpoe-ipd-print-setting *ngIf="item" [item]="item" [soapNoteTypeData]="SoapNoteTypeData"
+							[roundNoteData]="RoundNoteNoData" [portletList]="portletList" (onPrintClick)="onIPDPrintClick($event)">
+						</cpoe-ipd-print-setting>
+					</ng-template>
+					<div class="col-md-4">
+						<button class="btn btn-secondary" *ngIf="visitType === 'INPATIENT' && serialized " type="button"
+							value="true" (click)="isSeq()" [hidden]="!isNewHid" [ngClass]="{
+                                'btnBackground': item.isGenerateNewRoundNote,
+                                'disableDiv': isDisabled
+                            }">
+							<label translate>Common.NewSeq</label>
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="col-md-12">
+			<gc-patient-info *ngIf="item" [visitType]="visitType" [item]="item" [preferedLanguage]="true"
+				(languageChanged)="onPatientLanguageChanged($event)">
+			</gc-patient-info>
+		</div>
+	</div>
+</div>
+
+
+<ng-template #ModelOpen let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+	<div class="modal-body">
+		<perfect-scrollbar class="h-60">
+			<cpoe-load-template [templateBindName]="templateBindName" (onClose)="onClosePopUp($event)"
+				[medicationData]="medicationData"></cpoe-load-template>
+		</perfect-scrollbar>
+	</div>
+</ng-template>
+
+<div id="maincontnet" class="row promo-single-items">
+	<div class="col-md-12">
+		<div class="mb-3 card matlable-box">
+			<mat-card>
+
+				<mat-card-content class="mate-lable-header">
+					<mat-tab-group class="demo-tab-group" [(selectedIndex)]=selectedIndex
+						(selectedTabChange)="onTabClick($event)">
+						<mat-tab label={{clinicalNotesHeader}}>
+							<div class="demo-tab-content">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="form-row patien-section">
+
+											<ng-container *ngIf="value !== 'medications' && value !== 'otherOrders'">
+												<div [ngClass]="hide ? 'col-sm-12 col-md-12 col-xl-6' : 'col-sm-12 col-md-12 col-xl-12'"
+													[style.display]="isFullScaleWidth ? 'none' : 'block'">
+													<perfect-scrollbar #perfectScroll class="h-calc-66 pt-table">
+														<div id="vitalSigns" class="form-row pc-content">
+															<div #displayInSeq class="form-row pc-content" style="width: 100%;">
+															</div>
+															<div [style.display]="'none'">
+																<div #vitalsignsreviewandrecording
+																	[style.display]="hideVitalRecording ? 'none' : 'block'"
+																	id="vitalsignsreviewandrecording"
+																	(click)="OnSelectClick($event,'vitalsignsreviewandrecording')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideVitalRecordingLeft ? 'portletactive' : '',setCloseFocus=='vitalsignsreviewandrecording'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.vital}}
+																	</h2>
+																	<button (click)="print('vital signs review and recording',undefined)" id="printbtn"
+																		[matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="vitalReportData && vitalReportData.length > 0" class="nav-stacked">
+																					<strong>{{vitalReportDate}}</strong>
+																					<li *ngFor="let vitalReport of vitalReportData">
+																						<p *ngIf="vitalReport.vitalValue">
+																							<b>{{vitalReport.vitalName}}
+																								{{vitalReport.vitalUnit}}
+																								:</b>
+																							<sub> <span
+																									[ngClass]="[vitalReport.vitalStatus=='low' ? 'text-danger' : '',vitalReport.vitalStatus=='high' ? 'text-danger' : '']">
+																									<b> {{vitalReport.vitalValue}}
+																									</b></span>
+																							</sub>
+																						</p>
+																						<!-- <span
+                                                                                    class="pull-right">{{vitalReport.vitalDate}}</span> -->
+																					</li>
+																				</ul>
+																				<b *ngIf="!vitalReportData || vitalReportData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #chiefcomplaints [style.display]="hideChiefComplaint ? 'none' : 'block'"
+																	id="chiefcomplaints" (click)="OnSelectClick($event,'chiefcomplaints')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideChiefComplaintLeft ? 'portletactive' : '',setCloseFocus=='chiefcomplaints'?'portletactive':'',isVitalFullScreen ? 'disabled-div' : '']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.chiefComplaint}}
+																	</h2>
+																	<button (click)="print('chief complaints',undefined)" id="printbtn"
+																		[matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint"></fa-icon></button>
+																	<cpoe-chiefcomplaint [appointmentId]="item.appointmentId" #chiefComplanDataComponent
+																		[patientId]="item.patientId" (onCancelClick)="onCancelClick($event)">
+																	</cpoe-chiefcomplaint>
+																</div>
+																<div #allergy [style.display]="hideAllergy ? 'none' : 'block'" id="allergy"
+																	(click)="OnSelectClick($event,'allergy')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideAllergyLeft ? 'portletactive' : '',setCloseFocus=='allergy'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.allergy}}
+																	</h2>
+																	<button (click)="print('allergy',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="allerigiesReportDataToShow && allerigiesReportDataToShow.length > 0"
+																					class="nav-stacked">
+																					<li
+																						*ngFor="let allerigiesReportDataTemp of allerigiesReportDataToShow; let i=index">
+																						<strong>
+																							{{allerigiesReportDataTemp[0].recordedDate}}:</strong>
+																						<ul>
+																							<li *ngFor="let temp of allerigiesReportDataTemp">
+																								<span *ngIf="temp.allergy">
+																									{{temp.allergy}}</span>
+																								<span *ngIf="temp.allergyPortlet">
+																									{{temp.allergyPortlet}}</span>
+																								<span *ngIf="temp.reaction">
+																									-
+																									{{temp.reaction}}</span>
+																								<span *ngIf="temp.severity">
+																									,
+																									{{temp.severity}}</span>
+																								<span *ngIf="temp.onsetdate">
+																									Since
+																									{{temp.onsetdate}}</span>
+																								<span *ngIf="temp.status">
+																									,
+																									{{temp.status}}</span>
+																							</li>
+																						</ul>
+																					</li>
+																				</ul>
+																				<b *ngIf="!allerigiesReportData || allerigiesReportData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #histories [style.display]="hideHistory ? 'none' : 'block'" id="histories"
+																	(click)="OnSelectClick($event,'histories')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideHistoryLeft ? 'portletactive' : '',setCloseFocus=='histories'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.histories}}
+																	</h2>
+																	<button (click)="print('histories',undefined)" id="printbtn" [matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div id="style-3">
+																				<ng-container *ngFor="let data of soapNotesHistroyData">
+																					<div *ngIf="data.medicalDetail && soapNotesHistroyData.length > 0">
+																						<!-- <span *ngIf="history.medicalDetail"> -->
+																						<b>Medical Detail:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.medicalDetail}}
+																							</li>
+																						</ul>
+																						<!-- </span> -->
+																					</div>
+																					<div *ngIf="data.familyDetail && soapNotesHistroyData.length > 0">
+																						<!-- <span *ngIf="history.familyDetail"> -->
+																						<b>Family Detail:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.familyDetail}}
+																							</li>
+																						</ul>
+																						<!-- </span> -->
+																					</div>
+																					<div *ngIf="data.socialDetail && soapNotesHistroyData.length > 0">
+																						<!-- <span *ngIf="history.socialDetail"> -->
+																						<b>Social Detail:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.socialDetail}}
+																							</li>
+																						</ul>
+																						<!-- </span> -->
+																					</div>
+																					<div *ngIf="data.surgicalHistory && soapNotesHistroyData.length > 0"
+																						class="force-overflow">
+																						<b>Surgical History:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.surgicalHistory}}
+																							</li>
+																						</ul>
+																					</div>
+																				</ng-container>
+																				<b *ngIf="!soapNotesHistroyData || soapNotesHistroyData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #problems [style.display]="hideProblem ? 'none' : 'block'" id="problems"
+																	(click)="OnSelectClick($event,'problems')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideProblemLeft ? 'portletactive' : '',setCloseFocus=='problems'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.problems}}
+																	</h2>
+																	<button (click)="print('problems',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="problemData && problemData.length > 0" class="nav-stacked">
+																					<li *ngFor='let problem of problemData;let i = index'>
+																						<strong>{{problem.problemName}},</strong>
+																						<span style="position: relative;">&nbsp;{{problem.onsetDate}}
+																							{{problem.problemStatus}}</span>
+																						<span *ngIf="problem.resolvedDate">&nbsp;({{problem.resolvedDate}})</span>
+																						<span *ngIf="problem.resolvedNumber">
+																							,&nbsp;{{problem.resolvedNumber}}</span>
+																					</li>
+																				</ul>
+																				<b *ngIf="!problemData || problemData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #diagnosisandproblemlistreviewandrecording
+																	[style.display]="hideDiagnosis ? 'none' : 'block'"
+																	id="diagnosisandproblemlistreviewandrecording"
+																	(click)="OnSelectClick($event,'diagnosisandproblemlistreviewandrecording')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideDiagnosisLeft ? 'portletactive' : '',setCloseFocus=='diagnosisandproblemlistreviewandrecording'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.diagnosis}}
+																	</h2>
+																	<button (click)="print('diagnosis and problem list review and recording',undefined)"
+																		id="printbtn" [matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="diagnosisReportData && diagnosisReportData.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor='let diagnosis of diagnosisReportData;let i = index'>
+																						<strong>{{diagnosis.displayAs}}</strong>
+																					</li>
+																				</ul>
+																				<b *ngIf="!diagnosisReportData || diagnosisReportData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #labreport [style.display]="hideLabReport ? 'none' : 'block'" id="labreport"
+																	(click)="OnSelectClick($event,'labreport')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideLabReportLeft ? 'portletactive' : '',setCloseFocus=='labreport'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.labReport}}
+																	</h2>
+																	<button (click)="print('lab report',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="LabReportData && LabReportData.length > 0" class="nav-stacked">
+																					<li *ngFor="let lab of LabReportData">
+																						<strong>
+																							{{lab.date}}:</strong>
+																						<ul style="padding-left: 0px;" *ngFor="let temp of lab.groupItem">
+																							<li>
+																								{{temp.result}}
+																							</li>
+																						</ul>
+																					</li>
+																				</ul>
+																				<b *ngIf="!LabReportData || LabReportData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #medications [style.display]="hideMedication ? 'none' : 'block'" id="medications"
+																	(click)="OnSelectClick($event,'medications')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideMedicationLeft ? 'portletactive' : '',setCloseFocus=='medications'?'portletactive':'',isVitalFullScreen ? 'disabled-div' : '']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.medications}}</h2>
+																	<button (click)="print('medications',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="medicationdetails && medicationdetails.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let medicine of medicationdetails">
+																						<strong>{{medicine.orderItemName}}-({{medicine.status}})
+																						</strong><br />
+																						<em> {{(medicine.drugGenDipsplay)}}
+																						</em><br />
+																						<em *ngIf="medicine.freeText">({{medicine.freeTextSig}})
+																							<!--{{medicine.freeTextSigDisplay}}-->
+																							<!--{{medicine.startDateAndTime}}-->
+																						</em>
+																					</li>
+																				</ul>
+																				<b *ngIf="!medicationdetails || medicationdetails.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #otherOrders [style.display]="hideOtherOrders ? 'none' : 'block'" id="otherOrders"
+																	(click)="OnSelectClick($event,'otherOrders')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideOtherOrdersLeft ? 'portletactive' : '',setCloseFocus=='otherOrders'?'portletactive':'',isVitalFullScreen ? 'disabled-div' : '']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.otherOrder}}</h2>
+																	<button (click)="print('other orders',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<button id="printbtn" #otherOrdersReportsMenuTrigger1="matMenuTrigger"
+																		[matMenuTriggerFor]="otherOrderMenu1" [matTooltip]="'Reports'"
+																		(click)="$event.stopPropagation()" style="margin-right: 25px;">
+																		<fa-icon [icon]="faFlask"></fa-icon>
+																	</button>
+																	<mat-menu #otherOrderMenu1="matMenu">
+																		<button mat-menu-item
+																			(click)="otherOrdersReportsMenuTrigger1.closeMenu(); openLabRequisitionPrintFromDwb($event)">
+																			Lab Report
+																		</button>
+																		<button mat-menu-item
+																			(click)="otherOrdersReportsMenuTrigger1.closeMenu(); openRadiologyRequisitionPrintFromDwb($event)">
+																			Radiology Report
+																		</button>
+
+																	</mat-menu>
+
+
+
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul
+																					*ngIf="soapNotesCommon.consumableData && soapNotesCommon.consumableData.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let consumable of soapNotesCommon.consumableData">
+																						<strong>{{consumable.orderItemName}}</strong>
+																						({{consumable.status}})
+																					</li>
+																				</ul>
+																				<ul *ngIf="otherOrderItemDetails && otherOrderItemDetails.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let otherOrder of otherOrderItemDetails">
+																						<strong>{{otherOrder.orderItemName}}</strong>
+																						({{otherOrder.status}})
+																						{{otherOrder.startDateAndTime}}
+																					</li>
+																				</ul>
+																				<b *ngIf="!otherOrderItemDetails || otherOrderItemDetails.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #objectivephysicalexamination
+																	[style.display]="hidePhysicalExamination ? 'none' : 'block'"
+																	id="objective/physicalexamination"
+																	(click)="OnSelectClick($event,'objective/physicalexamination')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hidePhysicalExaminationLeft ? 'portletactive' : '',setCloseFocus=='objective/physicalexamination'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.subjectiveObjective}}
+																	</h2>
+																	<!-- <button
+                                                                    (click)="print('objective / physical examination',undefined)"
+                                                                    id="printbtn" [matTooltip]="'Print'"><fa-icon
+                                                                        [icon]="faPrint"></fa-icon></button> -->
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div *ngIf="subjectiveObjectiveData && subjectiveObjectiveData.length > 0">
+																				<b>Subjective Detail:</b>
+																				<ul class="nav-stacked" *ngFor="let subjective of subjectiveObjectiveData">
+																					<li>{{subjective.subjectiveDetail}}
+																					</li>
+																				</ul>
+																			</div>
+																			<div *ngIf="subjectiveObjectiveData && subjectiveObjectiveData.length > 0"
+																				class="force-overflow">
+																				<b>Objective Detail:</b>
+																				<ul class="nav-stacked" *ngFor="let subjective of subjectiveObjectiveData">
+																					<li>{{subjective.objectiveDetail}}
+																					</li>
+																				</ul>
+																			</div>
+																			<b *ngIf="!subjectiveObjectiveData || subjectiveObjectiveData.length === 0"
+																				class="norecord" translate>Common.NoRecord</b>
+																		</div>
+																	</div>
+																</div>
+																<div #reviewofsystems [style.display]="hideReviewOfSystem ? 'none' : 'block'"
+																	id="reviewofsystems" (click)="OnSelectClick($event,'reviewofsystems')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideReviewOfSystemLeft ? 'portletactive' : '',setCloseFocus=='reviewofsystems'?'portletactive':'']">
+																	<h2 id="#review-systems" class="cat-entry-title">
+																		{{customePortletName.riviewOfSystem}}</h2>
+																	<button (click)="print('review of systems',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="reviewSystemData && reviewSystemData.length > 0" class="nav-stacked">
+																					<li *ngFor="let review of reviewSystemData">
+																						{{review.reviewSystemDetail}}
+																					</li>
+																				</ul>
+																				<b *ngIf="!reviewSystemData || reviewSystemData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #assessmentandplan [style.display]="hideAssesmentPlan ? 'none' : 'block'"
+																	id="assessmentandplan" (click)="OnSelectClick($event,'assessmentandplan')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideAssesmentPlanLeft ? 'portletactive' : '',setCloseFocus=='assessmentandplan'?'portletactive':'']">
+																	<h2 class="cat-entry-title" translate>
+																		DWB.AnalysisPlan
+																	</h2>
+																	<button (click)="print('assessment and plan',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="analysisPlanData && analysisPlanData.length > 0" class="nav-stacked">
+																					<li *ngFor="let analysisPlan of analysisPlanData">
+																						<!-- {{analysisPlan.analysisPlanDetail}} -->
+																						<p [innerHTML]="analysisPlan.analysisPlanDetail">
+																						</p>
+																					</li>
+																				</ul>
+																				<b *ngIf="!analysisPlanData || analysisPlanData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #uploadeddocuments [style.display]="hideDocument ? 'none' : 'block'"
+																	id="documents(soapnotes/uploadeddocuments)"
+																	(click)="OnSelectClick($event,'documents(soapnotes/uploadeddocuments)')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideDocumentLeft ? 'portletactive' : '',setCloseFocus=='documents(soapnotes/uploadeddocuments)'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.documents}}</h2>
+																	<!-- <button
+                                                                    (click)="print('documents (soap notes / uploaded documents)',undefined)"
+                                                                    id="printbtn" [matTooltip]="'Print'"><fa-icon
+                                                                        [icon]="faPrint"></fa-icon></button> -->
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow document">
+																				<ul *ngIf="documentReportData && documentReportData.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let fileName of documentReportData">
+																						<img src="./assets/images/icons/{{fileName.imageicon}}" width="32px"
+																							title="{{fileName.name}}" />
+																					</li>
+																				</ul>
+																				<b *ngIf="!documentReportData || documentReportData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #refractioncorrection [style.display]="hideRefractionCorrection ? 'none' : 'block'"
+																	id="refractioncorrection" (click)="OnSelectClick($event,'refractioncorrection')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideRefractionCorrectionLeft ? 'portletactive' : '',setCloseFocus=='refractioncorrection'?'portletactive':'']">
+
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.refractionCorrection}}
+																	</h2>
+																	<button (click)="print('refraction correction',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+
+																	<cpoe-refractioncorrection [appointmentId]="item.appointmentId"
+																		#refractioncorrectionComponent [patientId]="item.patientId"
+																		(onCancelClick)="onCancelClick($event)">
+																	</cpoe-refractioncorrection>
+																</div>
+
+																<div #webcameraportlet [style.display]="hideWebCamera ? 'none' : 'block'" id="webcamera"
+																	(click)="OnSelectClick($event,'Capture')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideWebCameraLeft ? 'portletactive' : '',setCloseFocus=='hideWebCamera'?'portletactive':'']">
+
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.doctorWebCamera}}
+																	</h2>
+																	<button (click)="print('Capture',undefined)" id="printbtn" [matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint">
+																		</fa-icon>
+																	</button>
+																	<div class="card product-card-alt portlet">
+																		<div class="product-thumb scrollbar">
+																			<div class="col-md-3 mt-4 ml-2"
+																				*ngFor="let image of captureData.imageurl; let i = index"
+																				style="display: inline-block;">
+																				<label class="mylable">
+																					<img height=" 150" width="200" [src]="image.imagePath" />
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+
+																</div>
+
+																<div #followup [style.display]="hideFollowUp ? 'none' : 'block'" id="followup"
+																	(click)="OnSelectClick($event,'followup')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideFollowUpLeft ? 'portletactive' : '',setCloseFocus=='followup'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.followUp}}</h2>
+																	<button (click)="print('follow up',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="followUpData && followUpData.length > 0" class="nav-stacked">
+																					<li *ngFor="let followUp of followUpData">
+																						Follow up :
+																						{{followUp.followUpDateDisplay}}
+																					<li *ngFor="let followUp of followUpData">
+																						<span *ngIf="followUp.followUpDetail">
+																							Advice :
+																							{{followUp.followUpDetail}}
+																						</span>
+																					</li>
+																				</ul>
+																				<b *ngIf="!followUpData || followUpData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+
+																<!-- <div #drawingpad
+                                                                [style.display]="hideCanvas ? 'none' : 'block'"
+                                                                id="followup"
+                                                                (click)="OnSelectClick($event,'drawingPad')"
+                                                                [ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideCanvasLeft ? 'portletactive' : '',setCloseFocus=='drawingpad'?'portletactive':'']">
+                                                                <h2 class="cat-entry-title">
+                                                                    {{customePortletName.drawingPad}}</h2>
+                                                                <div class="card product-card-alt portlet">
+                                                                    <div id="style-3" class="product-thumb scrollbar">
+                                                                        <div class="force-overflow">
+                                                                            <img *ngIf="canvasData"
+                                                                                src="{{canvasData}}" />
+                                                                            <ul *ngIf="followUpData && followUpData.length > 0"
+                                                                                class="nav-stacked">
+                                                                                <li
+                                                                                    *ngFor="let followUp of followUpData">
+                                                                                    Follow up :
+                                                                                    {{followUp.followUpDateDisplay}}
+                                                                                <li
+                                                                                    *ngFor="let followUp of followUpData">
+                                                                                    Advice :
+                                                                                    {{followUp.followUpDetail}}
+                                                                                </li>
+                                                                            </ul>
+                                                                            <b *ngIf="!followUpData || followUpData.length === 0"
+                                                                                class="norecord"
+                                                                                translate>Common.NoRecord</b>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div> -->
+
+																<div #billing [style.display]="hideBilling ? 'none' : 'block'" id="billing"
+																	(click)="OnSelectClick($event,'billing')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideBillingLeft ? 'portletactive' : '',setCloseFocus=='billing'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.billing}}
+																	</h2>
+																	<!-- <button (click)="print('billing',undefined)"
+                                                                    id="printbtn" [matTooltip]="'Print'"><fa-icon
+                                                                        [icon]="faPrint"></fa-icon></button> -->
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<div class="card-body" *ngIf="billingDataEdit">
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate
+																									for="tobecollectedfield">ModeOfPayment.TotalBillAmount</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group form-blue">
+																								{{billingDataEdit.totalAmount}}
+																							</div>
+																						</div>
+																					</div>
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate for="tobecollectedfield">mainBilling.Discount</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<div class="form-red">
+																									{{billingDataEdit.discountAmount}}
+																								</div>
+																							</div>
+																						</div>
+																					</div>
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate
+																									for="tobecollectedfield">ModeOfPayment.ReceivedAmount</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group ">
+																								<div class="align-right form-light-green">
+																									{{billingDataEdit.collectedAmount}}
+																								</div>
+																							</div>
+																						</div>
+																					</div>
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate
+																									for="tobecollectedfield">ModeOfPayment.TobeCollected</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<div class="form-red">
+																									{{billingDataEdit.dueAmount}}
+																								</div>
+																							</div>
+																						</div>
+																					</div>
+																				</div>
+																				<b *ngIf="!billingDataEdit" class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+
+																<ng-container *ngIf="visitType !== 'INPATIENT' || serialized === false">
+																	<ng-container *ngFor="let no of questionAnsCnt;let i = index">
+																		<div #dynemic [style.display]="hideDymeicPortlet ? 'block' : 'none'" id=dy-{{no.id}}
+																			(click)="OnSelectClick(no.name,dynemic.id,no.portletDetails ? no.portletDetails.dynemicPortletValue : [])"
+																			[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3',setCloseFocus==no.id?'portletactive':'']">
+																			<h2 class="cat-entry-title">
+																				{{no.name}}
+																			</h2>
+																			<button (click)="print('dynemic',no.id)" id="printbtn"
+																				[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																			<div class="card product-card-alt portlet">
+																				<div id="style-3" class="product-thumb scrollbar">
+																					<div class="force-overflow">
+																						<ul class="nav-stacked" *ngIf="no.portletDetails">
+																							<li
+																								*ngFor="let val of no.portletDetails.dynemicPortletValue;let i = index">
+																								<span
+																									*ngIf="val.question &&
+                                                                                        (val.answer ||
+                                                                                        val.sentenceToAppears || (val.answerList && val.answerList.length > 0 && (isValidOne(i, no.portletDetails.dynemicPortletValue, no.portletDetails, val)) && !isAnswerListEmpty(no.portletDetails.dynemicPortletValue)))"
+																									style='font-weight:bold'>
+																									{{val.question}}</span>
+																								<br
+																									*ngIf="val.question &&
+                                                                                    (val.answer ||
+                                                                                    val.sentenceToAppears)|| (val.answerList && val.answerList.length > 0 && (isValidTwo(i, no.portletDetails.dynemicPortletValue, no.portletDetails, val)) && !isAnswerListEmpty(no.portletDetails.dynemicPortletValue))">
+																								<span
+																									*ngIf="(val.answerList && val.answerList.length > 0 && (isValidThree(i, no.portletDetails.dynemicPortletValue, no.portletDetails, val)) && !isAnswerListEmpty(no.portletDetails.dynemicPortletValue))"
+																									style="padding-left:15px;">
+																									<img src="./assets/images/icons/cells.png" width="32px" /></span>
+																								<span *ngIf="val.answer && val.answer.includes('base64'); else img">
+																									<img width="200" height="100" src="{{val.answer}}" /></span>
+																								<ng-template #img>
+																									<span *ngIf="!isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer}}</span>
+																									<span *ngIf="isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer
+																										| date:
+																										'dd/MM/yyyy hh:mm a'
+																										}}</span>
+																								</ng-template>
+																								<span *ngIf="val.sentenceToAppears">
+																									{{val.sentenceToAppears}}</span>
+																								<!-- {{val.question}}:-{{val.answer}} -->
+																							</li>
+																						</ul>
+																						<!-- <b *ngIf="!portletValues.dynemicPortletValue || portletValues.dynemicPortletValue.length === 0"
+                                                                                class="norecord"
+                                                                                translate>Common.NoRecord</b> -->
+																					</div>
+																				</div>
+																			</div>
+																		</div>
+																	</ng-container>
+																</ng-container>
+
+																<ng-container *ngIf="visitType === 'INPATIENT' && serialized === true">
+																	<ng-container *ngFor="let no of questionAnsCnt;let i = index">
+																		<div #dynemic [style.display]="hideDymeicPortlet ? 'block' : 'none'" id=dy-{{no.id}}
+																			(click)="OnSelectClick(no.name,dynemic.id,no.portletDetailsIp ? no.portletDetailsIp.dynemicPortletValue : [] )"
+																			[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3',setCloseFocus==no.id?'portletactive':'', isVitalFullScreen ? 'disabled-div' : '']">
+																			<h2 class="cat-entry-title">
+																				{{no.name}}
+																			</h2>
+																			<button (click)="print('dynemic',no.id)" id="printbtn"
+																				[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																			<div class="card product-card-alt portlet">
+																				<div id="style-3" class="product-thumb scrollbar">
+																					<div class="force-overflow">
+																						<ul class="nav-stacked" *ngIf="no.portletDetailsIp">
+																							<li
+																								*ngFor="let val of no.portletDetailsIp.dynemicPortletValue;let i = index">
+																								<span
+																									*ngIf="val.question &&
+                                                                                                                                                   (val.answer ||
+                                                                                                                                                   val.sentenceToAppears)"
+																									style='font-weight:bold'>
+																									{{val.question}}</span>
+																								<br
+																									*ngIf="val.question &&
+                                                                                                                                               (val.answer ||
+                                                                                                                                               val.sentenceToAppears)">
+																								<span *ngIf="val.answer && val.answer.includes('base64'); else img">
+																									<img width="200" height="100" src="{{val.answer}}" /></span>
+																								<ng-template #img>
+																									<span *ngIf="!isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer}}</span>
+																									<span *ngIf="isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer
+																										| date:
+																										'MM/dd/yyyy hh:mm a'
+																										}}</span>
+																								</ng-template>
+																								<span *ngIf="val.sentenceToAppears">
+																									{{val.sentenceToAppears}}</span>
+
+
+																								<!-- {{val.question}}:-{{val.answer}} -->
+																							</li>
+																						</ul>
+																						<!-- <b *ngIf="!portletValues.dynemicPortletValue || portletValues.dynemicPortletValue.length === 0"
+                                                                                                                                           class="norecord"
+                                                                                                                                           translate>Common.NoRecord</b> -->
+																					</div>
+																				</div>
+																			</div>
+																		</div>
+																	</ng-container>
+																</ng-container>
+
+															</div>
+														</div>
+													</perfect-scrollbar>
+												</div>
+												<div [style.display]="hide ? 'block' : 'none'" class="div-left"
+													[ngClass]="isFullScaleWidth ? 'col-sm-12 col-md-12 col-xl-12' : 'col-sm-12 col-md-12 col-xl-6' ">
+													<div *ngIf="header" class="page-title-wrapper cat-entry-header-title">
+														<div class="page-title-heading">
+															<div>
+																<!-- <button class="btn btn-primary" id="hisbtns" type="submit">
+                                                                <label translate> Common.Save</label>
+                                                            </button> -->
+																<button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns"
+																	[matTooltip]="'Drop-Down'" ngbDropdown>
+																	<mat-icon>arrow_drop_down</mat-icon></button>
+																<mat-menu #menu="matMenu">
+																	<div mat-menu-item *ngFor="let itemData of templates">
+																		<button id="dropbtn" (click)="OnSelectTemplate(itemData)"
+																			style="width: inline-block;border:none">{{itemData.displayName}}</button>
+																	</div>
+																</mat-menu>
+																<h6> <label translate>{{header}}</label></h6>
+															</div>
+														</div>
+													</div>
+													<div>
+														<div class="card-body col-md-12 title" *ngIf="hideVitalRecordingLeft">
+															<cpoe-vital-signs #vitalSignsComponent (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)" [vitalsData]="item"
+																[isFullScreen]="isVitalFullScreen">
+															</cpoe-vital-signs>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideReviewOfSystemLeft"
+															[style.display]="hideReviewOfSystemLeft ? 'block' : 'none'">
+															<cpoe-review-of-system-search #reviewOfSystemSearchComponent
+																(onCancelClick)="onCancelClick($event)" [item]="reviewSystemDataEdit">
+															</cpoe-review-of-system-search>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hidePhysicalExaminationLeft"
+															[style.display]="hidePhysicalExaminationLeft ? 'block' : 'none'">
+															<cpoe-objective-search #objectiveSearchComponent (onCancelClick)="onCancelClick($event)"
+																[item]="subjectiveObjectiveDataEdit">
+															</cpoe-objective-search>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideAssesmentPlanLeft"
+															[style.display]="hideAssesmentPlanLeft ? 'block' : 'none'">
+															<cpoe-assesment-plan #assesmentPlanComponent (onCloseClick)="onCancelClick($event)"
+																[item]="analysisPlanDataEdit" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-assesment-plan>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideDocumentLeft"
+															[style.display]="hideDocumentLeft ? 'block' : 'none'">
+
+															<psa-file-manager #fileManagerComponent [selectedPatientId]="item.patientId"
+																[isViewEnable]="isViewEnable" [showCard]="false" [showGrid]="true"
+																(onCloseClick)="onCancelClick($event)" [soapNotesDocs]="true">
+															</psa-file-manager>
+
+															<!-- <div class="col-md-12">
+                                                            <gc-footer-button [saveCloseButton]=false
+                                                                [saveAddButton]=false
+                                                                (cancelClick)="onCancelClick('document')">
+                                                            </gc-footer-button>
+                                                        </div> -->
+														</div>
+														<div class="card-body col-md-12 title" [style.display]="hideAllergyLeft ? 'block' : 'none'">
+															<cpoe-add-allergies #addAllergiesComponent *ngIf="hideAllergyLeft" [latestItem]="item"
+																(onCancelClick)="onCancelClick($event)" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-add-allergies>
+														</div>
+														<div class="card-body col-md-12" *ngIf="hideProblemLeft"
+															[style.display]="hideProblemLeft ? 'block' : 'none'">
+															<cpoe-add-problem #addProblemComponent
+																*ngIf="item && item.patientId && item.visitNumberId"
+																(onCancelClick)="onCancelClick($event)" [Latestitem]="item"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-add-problem>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideChiefComplaintLeft"
+															[style.display]="hideChiefComplaintLeft ? 'block' : 'none'">
+
+															<cpoe-patient-chief-complaints #patientChiefComplaintsComponent
+																(onCancelClick)="onCancelClick($event)" [chiefComplaints]="item"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-patient-chief-complaints>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideRefractionCorrectionLeft"
+															[style.display]="hideRefractionCorrectionLeft ? 'block' : 'none'">
+
+															<cpoe-add-refraction-correction #addRefractionCorrectionComponent
+																(onCancelClick)="onCancelClick($event)" [refractData]="item">
+															</cpoe-add-refraction-correction>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideHistoryLeft"
+															[style.display]="hideHistoryLeft ? 'block' : 'none'">
+															<cpoe-dwb-histories #dWBHistoriesComponent (onCancelClick)="onCancelClick($event)"
+																[item]="soapNotesHistroyDataEdit" (sendTemplateData)="OnSelectTemplate($event)"
+																[itemHistory]="item">
+															</cpoe-dwb-histories>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideDiagnosisLeft"
+															[style.display]="hideDiagnosisLeft ? 'block' : 'none'">
+															<cpoe-diagnosis-detail-recording #diagnosisDetailRecordingComponent [isVisible]="true"
+																[latestItem]="item" [pid]="item.patientId" [vnid]="item.visitNumberId"
+																[vtid]="item.visitTypeId" (onNewRowDiagnosisDetailAdd)="onCancelDiagnosis($event)"
+																(onCancelClick)="onCancelClick($event)" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-diagnosis-detail-recording>
+														</div>
+
+														<div class="card-body" *ngIf="hideMedicationLeft"
+															[style.display]="hideMedicationLeft ? 'block' : 'none'">
+															<cpoe-order-item-detail #orderItemDetailComponent class="col-md-12"
+																[item]="medicationItem" [formGroup]="medicationFormGroup" [submitted]="submitted"
+																[visitNumberId]="visitNumberId" [soapNoteData]="item"
+																[appointmentListDataByPatient]="appointmentListDataByPatient"
+																[inputModuleName]="'medication order'" (onCancelClick)="onCancelClick($event)">
+															</cpoe-order-item-detail>
+														</div>
+														<div class="card-body" *ngIf="hideOtherOrdersLeft"
+															[style.display]="hideOtherOrdersLeft ? 'block' : 'none'">
+															<cpoe-order-item-detail #orderItemDetailComponent class="col-md-12"
+																[item]="medicationItem" [formGroup]="medicationFormGroup" [submitted]="submitted"
+																[visitNumberId]="visitNumberId" [soapNoteData]="item"
+																[appointmentListDataByPatient]="appointmentListDataByPatient"
+																[inputModuleName]="'other order'" (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-order-item-detail>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideLabReportLeft"
+															[style.display]="hideLabReportLeft ? 'block' : 'none'">
+															<cpoe-lab-report-details #labReportDetailsComponent [patientId]="item.patientId"
+																[appointmentId]="item.appointmentId" [visitNumberId]="item.visitNumberId"
+																[visitType]="item.visitTypeId" (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-lab-report-details>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideFollowUpLeft"
+															[style.display]="hideFollowUpLeft ? 'block' : 'none'">
+															<cpoe-follow-up #followUpComponent (onCancelClick)="onCancelClick($event)"
+																[item]="followUpDataEdit" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-follow-up>
+														</div>
+														<!-- <div class="card-body col-md-12 title" *ngIf="hideCanvasLeft"
+                                                        [style.display]="hideCanvasLeft ? 'block' : 'none'">
+                                                        <cpoe-drawing-pad #drawingPadComponent class="col-md-12"
+                                                            (onCancelClick)="onCancelClick($event)" [item]="canvasData">
+                                                        </cpoe-drawing-pad>
+                                                     </div> -->
+														<div class="card-body col-md-12 title" *ngIf="hideBillingLeft"
+															[style.display]="hideBillingLeft ? 'block' : 'none'">
+															<acc-billing-detail #billingComponent class="col-md-12" [isFromBilling]="false"
+																[isViewEnable]="isViewEnable"
+																[invoiceId]="billResponse.value.length>0?billResponse.value[0].id:null"
+																(onSavePrintBilling)="onSavePrintBilling($event)"
+																[isViewMode]="soapNotesCommon.isViewMode" (onCancelBilling)="onCancelClick($event)"
+																[visitTypeId]="item.visitTypeId" [employeeId]="isDoctorId">
+															</acc-billing-detail>
+														</div>
+
+														<div class="card-body col-md-12 title" [style.display]="hideDynemicLeft ? 'block' : 'none'">
+															<cpoe-dynemic-portlet #dynemicPortletComponent [datafacilityId]="datafacilityId"
+																[dynemicDataValue]="dynemicData" [item]="item" (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-dynemic-portlet>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideWebCameraLeft"
+															[style.display]="hideWebCameraLeft ? 'block' : 'none'">
+															<cpoe-web-camera #webCameraComponent class="col-md-12"
+																[appointmentId]="item.appointmentId" [patientId]="item.patientId"
+																(onCancelClick)="onCancelClick($event)" [getImages]="captureData"
+																[item]="patientPhotosDetails">
+															</cpoe-web-camera>
+														</div>
+													</div>
+
+												</div>
+											</ng-container>
+
+
+											<ng-container *ngIf="value === 'medications' || value ==='otherOrders'">
+												<div [ngClass]="hide ? 'col-sm-12 col-md-12 col-xl-6' : 'col-sm-12 col-md-12 col-xl-12'"
+													[style.display]="!isFullScaleWidth ? 'none' : 'block'">
+													<perfect-scrollbar #perfectScroll class="h-calc-66 pt-table">
+														<div id="vitalSigns" class="form-row pc-content">
+															<div #displayInSeq class="form-row pc-content" style="width: 100%;">
+															</div>
+															<div [style.display]="'none'">
+																<div #vitalsignsreviewandrecording
+																	[style.display]="hideVitalRecording ? 'none' : 'block'"
+																	id="vitalsignsreviewandrecording"
+																	(click)="OnSelectClick($event,'vitalsignsreviewandrecording')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideVitalRecordingLeft ? 'portletactive' : '',setCloseFocus=='vitalsignsreviewandrecording'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.vital}}
+																	</h2>
+																	<button (click)="print('vital signs review and recording',undefined)" id="printbtn"
+																		[matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="vitalReportData && vitalReportData.length > 0" class="nav-stacked">
+																					<strong>{{vitalReportDate}}</strong>
+																					<li *ngFor="let vitalReport of vitalReportData">
+																						<p *ngIf="vitalReport.vitalValue">
+																							<b>{{vitalReport.vitalName}}
+																								{{vitalReport.vitalUnit}}
+																								:</b>
+																							<sub> <span
+																									[ngClass]="[vitalReport.vitalStatus=='low' ? 'text-danger' : '',vitalReport.vitalStatus=='high' ? 'text-danger' : '']">
+																									<b> {{vitalReport.vitalValue}}
+																									</b></span>
+																							</sub>
+																						</p>
+																						<!-- <span
+                                                                                    class="pull-right">{{vitalReport.vitalDate}}</span> -->
+																					</li>
+																				</ul>
+																				<b *ngIf="!vitalReportData || vitalReportData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #chiefcomplaints [style.display]="hideChiefComplaint ? 'none' : 'block'"
+																	id="chiefcomplaints" (click)="OnSelectClick($event,'chiefcomplaints')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideChiefComplaintLeft ? 'portletactive' : '',setCloseFocus=='chiefcomplaints'?'portletactive':'',isVitalFullScreen ? 'disabled-div' : '']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.chiefComplaint}}
+																	</h2>
+																	<button (click)="print('chief complaints',undefined)" id="printbtn"
+																		[matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint"></fa-icon></button>
+																	<cpoe-chiefcomplaint [appointmentId]="item.appointmentId" #chiefComplanDataComponent
+																		[patientId]="item.patientId" (onCancelClick)="onCancelClick($event)">
+																	</cpoe-chiefcomplaint>
+																</div>
+																<div #allergy [style.display]="hideAllergy ? 'none' : 'block'" id="allergy"
+																	(click)="OnSelectClick($event,'allergy')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideAllergyLeft ? 'portletactive' : '',setCloseFocus=='allergy'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.allergy}}
+																	</h2>
+																	<button (click)="print('allergy',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="allerigiesReportDataToShow && allerigiesReportDataToShow.length > 0"
+																					class="nav-stacked">
+																					<li
+																						*ngFor="let allerigiesReportDataTemp of allerigiesReportDataToShow; let i=index">
+																						<strong>
+																							{{allerigiesReportDataTemp[0].recordedDate}}:</strong>
+																						<ul>
+																							<li *ngFor="let temp of allerigiesReportDataTemp">
+																								<span *ngIf="temp.allergy">
+																									{{temp.allergy}}</span>
+																								<span *ngIf="temp.allergyPortlet">
+																									{{temp.allergyPortlet}}</span>
+																								<span *ngIf="temp.reaction">
+																									-
+																									{{temp.reaction}}</span>
+																								<span *ngIf="temp.severity">
+																									,
+																									{{temp.severity}}</span>
+																								<span *ngIf="temp.onsetdate">
+																									Since
+																									{{temp.onsetdate}}</span>
+																								<span *ngIf="temp.status">
+																									,
+																									{{temp.status}}</span>
+																							</li>
+																						</ul>
+																					</li>
+																				</ul>
+																				<b *ngIf="!allerigiesReportData || allerigiesReportData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #histories [style.display]="hideHistory ? 'none' : 'block'" id="histories"
+																	(click)="OnSelectClick($event,'histories')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideHistoryLeft ? 'portletactive' : '',setCloseFocus=='histories'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.histories}}
+																	</h2>
+																	<button (click)="print('histories',undefined)" id="printbtn" [matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div id="style-3">
+																				<ng-container *ngFor="let data of soapNotesHistroyData">
+																					<div *ngIf="data.medicalDetail && soapNotesHistroyData.length > 0">
+																						<!-- <span *ngIf="history.medicalDetail"> -->
+																						<b>Medical Detail:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.medicalDetail}}
+																							</li>
+																						</ul>
+																						<!-- </span> -->
+																					</div>
+																					<div *ngIf="data.familyDetail && soapNotesHistroyData.length > 0">
+																						<!-- <span *ngIf="history.familyDetail"> -->
+																						<b>Family Detail:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.familyDetail}}
+																							</li>
+																						</ul>
+																						<!-- </span> -->
+																					</div>
+																					<div *ngIf="data.socialDetail && soapNotesHistroyData.length > 0">
+																						<!-- <span *ngIf="history.socialDetail"> -->
+																						<b>Social Detail:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.socialDetail}}
+																							</li>
+																						</ul>
+																						<!-- </span> -->
+																					</div>
+																					<div *ngIf="data.surgicalHistory && soapNotesHistroyData.length > 0"
+																						class="force-overflow">
+																						<b>Surgical History:</b>
+																						<ul class="nav-stacked" *ngFor="let history of soapNotesHistroyData">
+																							<li>{{history.surgicalHistory}}
+																							</li>
+																						</ul>
+																					</div>
+																				</ng-container>
+																				<b *ngIf="!soapNotesHistroyData || soapNotesHistroyData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #problems [style.display]="hideProblem ? 'none' : 'block'" id="problems"
+																	(click)="OnSelectClick($event,'problems')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideProblemLeft ? 'portletactive' : '',setCloseFocus=='problems'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.problems}}
+																	</h2>
+																	<button (click)="print('problems',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="problemData && problemData.length > 0" class="nav-stacked">
+																					<li *ngFor='let problem of problemData;let i = index'>
+																						<strong>{{problem.problemName}},</strong>
+																						<span style="position: relative;">&nbsp;{{problem.onsetDate}}
+																							{{problem.problemStatus}}</span>
+																						<span *ngIf="problem.resolvedDate">&nbsp;({{problem.resolvedDate}})</span>
+																						<span *ngIf="problem.resolvedNumber">
+																							,&nbsp;{{problem.resolvedNumber}}</span>
+																					</li>
+																				</ul>
+																				<b *ngIf="!problemData || problemData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #diagnosisandproblemlistreviewandrecording
+																	[style.display]="hideDiagnosis ? 'none' : 'block'"
+																	id="diagnosisandproblemlistreviewandrecording"
+																	(click)="OnSelectClick($event,'diagnosisandproblemlistreviewandrecording')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideDiagnosisLeft ? 'portletactive' : '',setCloseFocus=='diagnosisandproblemlistreviewandrecording'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.diagnosis}}
+																	</h2>
+																	<button (click)="print('diagnosis and problem list review and recording',undefined)"
+																		id="printbtn" [matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="diagnosisReportData && diagnosisReportData.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor='let diagnosis of diagnosisReportData;let i = index'>
+																						<strong>{{diagnosis.displayAs}}</strong>
+																					</li>
+																				</ul>
+																				<b *ngIf="!diagnosisReportData || diagnosisReportData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #labreport [style.display]="hideLabReport ? 'none' : 'block'" id="labreport"
+																	(click)="OnSelectClick($event,'labreport')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideLabReportLeft ? 'portletactive' : '',setCloseFocus=='labreport'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.labReport}}
+																	</h2>
+																	<button (click)="print('lab report',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="LabReportData && LabReportData.length > 0" class="nav-stacked">
+																					<li *ngFor="let lab of LabReportData">
+																						<strong>
+																							{{lab.date}}:</strong>
+																						<ul style="padding-left: 0px;" *ngFor="let temp of lab.groupItem">
+																							<li>
+																								{{temp.result}}
+																							</li>
+																						</ul>
+																					</li>
+																				</ul>
+																				<b *ngIf="!LabReportData || LabReportData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #medications [style.display]="hideMedication ? 'none' : 'block'" id="medications"
+																	(click)="OnSelectClick($event,'medications')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideMedicationLeft ? 'portletactive' : '',setCloseFocus=='medications'?'portletactive':'',isVitalFullScreen ? 'disabled-div' : '']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.medications}}</h2>
+																	<button (click)="print('medications',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="medicationdetails && medicationdetails.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let medicine of medicationdetails">
+																						<strong>{{medicine.orderItemName}}-({{medicine.status}})
+																						</strong><br />
+																						<em> {{(medicine.drugGenDipsplay)}}
+																						</em><br />
+																						<em *ngIf="medicine.freeText">({{medicine.freeTextSig}})
+																							<!--{{medicine.freeTextSigDisplay}}-->
+																							<!--{{medicine.startDateAndTime}}-->
+																						</em>
+																					</li>
+																				</ul>
+																				<b *ngIf="!medicationdetails || medicationdetails.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #otherOrders [style.display]="hideOtherOrders ? 'none' : 'block'" id="otherOrders"
+																	(click)="OnSelectClick($event,'otherOrders')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideOtherOrdersLeft ? 'portletactive' : '',setCloseFocus=='otherOrders'?'portletactive':'',isVitalFullScreen ? 'disabled-div' : '']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.otherOrder}}</h2>
+																	<button (click)="print('other orders',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+
+																	<button id="printbtn" #otherOrdersReportsMenuTrigger2="matMenuTrigger"
+																		[matMenuTriggerFor]="otherOrderMenu2" [matTooltip]="'Reports'"
+																		(click)="$event.stopPropagation()" style="margin-right: 25px;">
+																		<fa-icon [icon]="faFlask"></fa-icon>
+																	</button>
+																	<mat-menu #otherOrderMenu2="matMenu">
+																		<button mat-menu-item
+																			(click)="otherOrdersReportsMenuTrigger2.closeMenu(); openLabRequisitionPrintFromDwb($event)">
+																			Lab Report
+																		</button>
+																		<button mat-menu-item
+																			(click)="otherOrdersReportsMenuTrigger2.closeMenu(); openRadiologyRequisitionPrintFromDwb($event)">
+																			Radiology Report
+																		</button>
+																	</mat-menu>
+
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul
+																					*ngIf="soapNotesCommon.consumableData && soapNotesCommon.consumableData.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let consumable of soapNotesCommon.consumableData">
+																						<strong>{{consumable.orderItemName}}</strong>
+																						({{consumable.status}})
+																					</li>
+																				</ul>
+																				<ul *ngIf="otherOrderItemDetails && otherOrderItemDetails.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let otherOrder of otherOrderItemDetails">
+																						<strong>{{otherOrder.orderItemName}}</strong>
+																						({{otherOrder.status}})
+																						{{otherOrder.startDateAndTime}}
+																					</li>
+																				</ul>
+																				<b *ngIf="!otherOrderItemDetails || otherOrderItemDetails.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #objectivephysicalexamination
+																	[style.display]="hidePhysicalExamination ? 'none' : 'block'"
+																	id="objective/physicalexamination"
+																	(click)="OnSelectClick($event,'objective/physicalexamination')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hidePhysicalExaminationLeft ? 'portletactive' : '',setCloseFocus=='objective/physicalexamination'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.subjectiveObjective}}</h2>
+																	<!-- <button
+                                                                    (click)="print('objective / physical examination',undefined)"
+                                                                    id="printbtn" [matTooltip]="'Print'"><fa-icon
+                                                                        [icon]="faPrint"></fa-icon></button> -->
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div *ngIf="subjectiveObjectiveData && subjectiveObjectiveData.length > 0">
+																				<b>Subjective Detail:</b>
+																				<ul class="nav-stacked" *ngFor="let subjective of subjectiveObjectiveData">
+																					<li>{{subjective.subjectiveDetail}}
+																					</li>
+																				</ul>
+																			</div>
+																			<div *ngIf="subjectiveObjectiveData && subjectiveObjectiveData.length > 0"
+																				class="force-overflow">
+																				<b>Objective Detail:</b>
+																				<ul class="nav-stacked" *ngFor="let subjective of subjectiveObjectiveData">
+																					<li>{{subjective.objectiveDetail}}
+																					</li>
+																				</ul>
+																			</div>
+																			<b *ngIf="!subjectiveObjectiveData || subjectiveObjectiveData.length === 0"
+																				class="norecord" translate>Common.NoRecord</b>
+																		</div>
+																	</div>
+																</div>
+																<div #reviewofsystems [style.display]="hideReviewOfSystem ? 'none' : 'block'"
+																	id="reviewofsystems" (click)="OnSelectClick($event,'reviewofsystems')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideReviewOfSystemLeft ? 'portletactive' : '',setCloseFocus=='reviewofsystems'?'portletactive':'']">
+																	<h2 id="#review-systems" class="cat-entry-title">
+																		{{customePortletName.riviewOfSystem}}</h2>
+																	<button (click)="print('review of systems',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="reviewSystemData && reviewSystemData.length > 0" class="nav-stacked">
+																					<li *ngFor="let review of reviewSystemData">
+																						{{review.reviewSystemDetail}}
+																					</li>
+																				</ul>
+																				<b *ngIf="!reviewSystemData || reviewSystemData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #assessmentandplan [style.display]="hideAssesmentPlan ? 'none' : 'block'"
+																	id="assessmentandplan" (click)="OnSelectClick($event,'assessmentandplan')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideAssesmentPlanLeft ? 'portletactive' : '',setCloseFocus=='assessmentandplan'?'portletactive':'']">
+																	<h2 class="cat-entry-title" translate>
+																		DWB.AnalysisPlan
+																	</h2>
+																	<button (click)="print('assessment and plan',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="analysisPlanData && analysisPlanData.length > 0" class="nav-stacked">
+																					<li *ngFor="let analysisPlan of analysisPlanData">
+																						<!-- {{analysisPlan.analysisPlanDetail}} -->
+																						<p [innerHTML]="analysisPlan.analysisPlanDetail">
+																						</p>
+																					</li>
+																				</ul>
+																				<b *ngIf="!analysisPlanData || analysisPlanData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div #uploadeddocuments [style.display]="hideDocument ? 'none' : 'block'"
+																	id="documents(soapnotes/uploadeddocuments)"
+																	(click)="OnSelectClick($event,'documents(soapnotes/uploadeddocuments)')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideDocumentLeft ? 'portletactive' : '',setCloseFocus=='documents(soapnotes/uploadeddocuments)'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.documents}}</h2>
+																	<!-- <button
+                                                                    (click)="print('documents (soap notes / uploaded documents)',undefined)"
+                                                                    id="printbtn" [matTooltip]="'Print'"><fa-icon
+                                                                        [icon]="faPrint"></fa-icon></button> -->
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow document">
+																				<ul *ngIf="documentReportData && documentReportData.length > 0"
+																					class="nav-stacked">
+																					<li *ngFor="let fileName of documentReportData">
+																						<img src="./assets/images/icons/{{fileName.imageicon}}" width="32px"
+																							title="{{fileName.name}}" />
+																					</li>
+																				</ul>
+																				<b *ngIf="!documentReportData || documentReportData.length === 0"
+																					class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+
+
+
+																<div #refractioncorrection [style.display]="hideRefractionCorrection ? 'none' : 'block'"
+																	id="refractioncorrection" (click)="OnSelectClick($event,'refractioncorrection')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideRefractionCorrectionLeft ? 'portletactive' : '',setCloseFocus=='refractioncorrection'?'portletactive':'']">
+
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.refractionCorrection}}</h2>
+																	<button (click)="print('refraction correction',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+
+																	<cpoe-refractioncorrection [appointmentId]="item.appointmentId"
+																		#refractioncorrectionComponent [patientId]="item.patientId"
+																		(onCancelClick)="onCancelClick($event)">
+																	</cpoe-refractioncorrection>
+																</div>
+
+																<div #webcameraportlet [style.display]="hideWebCamera ? 'none' : 'block'" id="webcamera"
+																	(click)="OnSelectClick($event,'Capture')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideWebCameraLeft ? 'portletactive' : '',setCloseFocus=='hideWebCamera'?'portletactive':'']">
+
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.doctorWebCamera}}
+																	</h2>
+																	<button (click)="print('Capture',undefined)" id="printbtn" [matTooltip]="'Print'">
+																		<fa-icon [icon]="faPrint">
+																		</fa-icon>
+																	</button>
+																	<div class="card product-card-alt portlet">
+																		<div class="product-thumb scrollbar">
+																			<div class="col-md-3 mt-4 ml-2"
+																				*ngFor="let image of captureData.imageurl; let i = index"
+																				style="display: inline-block;">
+																				<label class="mylable">
+																					<img height=" 150" width="200" [src]="image.imagePath" />
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+
+																</div>
+
+																<div #followup [style.display]="hideFollowUp ? 'none' : 'block'" id="followup"
+																	(click)="OnSelectClick($event,'followup')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideFollowUpLeft ? 'portletactive' : '',setCloseFocus=='followup'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.followUp}}</h2>
+																	<button (click)="print('follow up',undefined)" id="printbtn"
+																		[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<ul *ngIf="followUpData && followUpData.length > 0" class="nav-stacked">
+																					<li *ngFor="let followUp of followUpData">
+																						Follow up :
+																						{{followUp.followUpDateDisplay}}
+																					<li *ngFor="let followUp of followUpData">
+																						<span *ngIf="followUp.followUpDetail">Advice
+																							:
+																							{{followUp.followUpDetail}}
+																						</span>
+																					</li>
+																				</ul>
+																				<b *ngIf="!followUpData || followUpData.length === 0" class="norecord"
+																					translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+
+																<!-- <div #drawingpad
+                                                                [style.display]="hideCanvas ? 'none' : 'block'"
+                                                                id="followup"
+                                                                (click)="OnSelectClick($event,'drawingPad')"
+                                                                [ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideCanvasLeft ? 'portletactive' : '',setCloseFocus=='drawingpad'?'portletactive':'']">
+                                                                <h2 class="cat-entry-title">
+                                                                    {{customePortletName.drawingPad}}</h2>
+                                                                <div class="card product-card-alt portlet">
+                                                                    <div id="style-3" class="product-thumb scrollbar">
+                                                                        <div class="force-overflow">
+                                                                            <img *ngIf="canvasData"
+                                                                                src="{{canvasData}}" />
+                                                                            <ul *ngIf="followUpData && followUpData.length > 0"
+                                                                                class="nav-stacked">
+                                                                                <li
+                                                                                    *ngFor="let followUp of followUpData">
+                                                                                    Follow up :
+                                                                                    {{followUp.followUpDateDisplay}}
+                                                                                <li
+                                                                                    *ngFor="let followUp of followUpData">
+                                                                                    Advice :
+                                                                                    {{followUp.followUpDetail}}
+                                                                                </li>
+                                                                            </ul>
+                                                                            <b *ngIf="!followUpData || followUpData.length === 0"
+                                                                                class="norecord"
+                                                                                translate>Common.NoRecord</b>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div> -->
+
+																<div #billing [style.display]="hideBilling ? 'none' : 'block'" id="billing"
+																	(click)="OnSelectClick($event,'billing')"
+																	[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3', hideBillingLeft ? 'portletactive' : '',setCloseFocus=='billing'?'portletactive':'']">
+																	<h2 class="cat-entry-title">
+																		{{customePortletName.billing}}
+																	</h2>
+																	<!-- <button (click)="print('billing',undefined)"
+                                                                    id="printbtn" [matTooltip]="'Print'"><fa-icon
+                                                                        [icon]="faPrint"></fa-icon></button> -->
+																	<div class="card product-card-alt portlet">
+																		<div id="style-3" class="product-thumb scrollbar">
+																			<div class="force-overflow">
+																				<div class="card-body" *ngIf="billingDataEdit">
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate
+																									for="tobecollectedfield">ModeOfPayment.TotalBillAmount</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group form-blue">
+																								{{billingDataEdit.totalAmount}}
+																							</div>
+																						</div>
+																					</div>
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate for="tobecollectedfield">mainBilling.Discount</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<div class="form-red">
+																									{{billingDataEdit.discountAmount}}
+																								</div>
+																							</div>
+																						</div>
+																					</div>
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate
+																									for="tobecollectedfield">ModeOfPayment.ReceivedAmount</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group ">
+																								<div class="align-right form-light-green">
+																									{{billingDataEdit.collectedAmount}}
+																								</div>
+																							</div>
+																						</div>
+																					</div>
+																					<div class="form-row mt-2">
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<label translate
+																									for="tobecollectedfield">ModeOfPayment.TobeCollected</label>
+																							</div>
+																						</div>
+																						<div class="col-md-6">
+																							<div class="position-relative form-group">
+																								<div class="form-red">
+																									{{billingDataEdit.dueAmount}}
+																								</div>
+																							</div>
+																						</div>
+																					</div>
+																				</div>
+																				<b *ngIf="!billingDataEdit" class="norecord" translate>Common.NoRecord</b>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<ng-container *ngIf="visitType !== 'INPATIENT' || serialized === false">
+																	<ng-container *ngFor="let no of questionAnsCnt;let i = index">
+																		<div #dynemic [style.display]="hideDymeicPortlet ? 'block' : 'none'" id=dy-{{no.id}}
+																			(click)="OnSelectClick(no.name,dynemic.id,no.portletDetails ? no.portletDetails.dynemicPortletValue : [])"
+																			[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3',setCloseFocus==no.id?'portletactive':'']">
+																			<h2 class="cat-entry-title">
+																				{{no.name}}
+																			</h2>
+																			<button (click)="print('dynemic',no.id)" id="printbtn"
+																				[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																			<div class="card product-card-alt portlet">
+																				<div id="style-3" class="product-thumb scrollbar">
+																					<div class="force-overflow">
+																						<ul class="nav-stacked" *ngIf="no.portletDetails">
+																							<li
+																								*ngFor="let val of no.portletDetails.dynemicPortletValue;let i = index">
+																								<span
+																									*ngIf="val.question &&
+                                                                                        (val.answer ||
+                                                                                        val.sentenceToAppears || (val.answerList && val.answerList.length > 0 && (isValidOne(i, no.portletDetails.dynemicPortletValue, no.portletDetails, val)) && !isAnswerListEmpty(no.portletDetails.dynemicPortletValue)))"
+																									style='font-weight:bold'>
+																									{{val.question}}</span>
+																								<br
+																									*ngIf="val.question &&
+                                                                                    (val.answer ||
+                                                                                    val.sentenceToAppears)|| (val.answerList && val.answerList.length > 0 && (isValidTwo(i, no.portletDetails.dynemicPortletValue, no.portletDetails, val)) && !isAnswerListEmpty(no.portletDetails.dynemicPortletValue))">
+																								<span
+																									*ngIf="(val.answerList && val.answerList.length > 0 && (isValidThree(i, no.portletDetails.dynemicPortletValue, no.portletDetails, val)) && !isAnswerListEmpty(no.portletDetails.dynemicPortletValue))"
+																									style="padding-left:15px;">
+																									<img src="./assets/images/icons/cells.png" width="32px" /></span>
+																								<span *ngIf="val.answer && val.answer.includes('base64'); else img">
+																									<img width="200" height="100" src="{{val.answer}}" /></span>
+																								<ng-template #img>
+																									<span *ngIf="!isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer}}</span>
+																									<span *ngIf="isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer
+																										| date:
+																										'dd/MM/yyyy
+																										hh:mm a'
+																										}}</span>
+																								</ng-template>
+																								<span *ngIf="val.sentenceToAppears">
+																									{{val.sentenceToAppears}}</span>
+																								<!-- {{val.question}}:-{{val.answer}} -->
+																							</li>
+																						</ul>
+																						<!-- <b *ngIf="!portletValues.dynemicPortletValue || portletValues.dynemicPortletValue.length === 0"
+                                                                                class="norecord"
+                                                                                translate>Common.NoRecord</b> -->
+																					</div>
+																				</div>
+																			</div>
+																		</div>
+																	</ng-container>
+																</ng-container>
+
+																<ng-container *ngIf="visitType === 'INPATIENT' && serialized === true">
+																	<ng-container *ngFor="let no of questionAnsCnt;let i = index">
+																		<div #dynemic [style.display]="hideDymeicPortlet ? 'block' : 'none'" id=dy-{{no.id}}
+																			(click)="OnSelectClick(no.name,dynemic.id,no.portletDetailsIp ? no.portletDetailsIp.dynemicPortletValue : [] )"
+																			[ngClass]="[hide ? 'col-sm-6' : 'col-sm-3',setCloseFocus==no.id?'portletactive':'', isVitalFullScreen ? 'disabled-div' : '']">
+																			<h2 class="cat-entry-title">
+																				{{no.name}}
+																			</h2>
+																			<button (click)="print('dynemic',no.id)" id="printbtn"
+																				[matTooltip]="'Print'"><fa-icon [icon]="faPrint"></fa-icon></button>
+																			<div class="card product-card-alt portlet">
+																				<div id="style-3" class="product-thumb scrollbar">
+																					<div class="force-overflow">
+																						<ul class="nav-stacked" *ngIf="no.portletDetailsIp">
+																							<li
+																								*ngFor="let val of no.portletDetailsIp.dynemicPortletValue;let i = index">
+																								<span
+																									*ngIf="val.question &&
+                                                                                                                                                   (val.answer ||
+                                                                                                                                                   val.sentenceToAppears)"
+																									style='font-weight:bold'>
+																									{{val.question}}</span>
+																								<br
+																									*ngIf="val.question &&
+                                                                                                                                               (val.answer ||
+                                                                                                                                               val.sentenceToAppears)">
+																								<span *ngIf="val.answer && val.answer.includes('base64'); else img">
+																									<img width="200" height="100" src="{{val.answer}}" /></span>
+																								<ng-template #img>
+																									<span *ngIf="!isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer}}</span>
+																									<span *ngIf="isDate(val.answer)"
+																										style="white-space: pre-line; word-wrap: break-word; padding-left: 15px;">{{val.answer
+																										| date:
+																										'MM/dd/yyyy
+																										hh:mm a'
+																										}}</span>
+																								</ng-template>
+																								<span *ngIf="val.sentenceToAppears">
+																									{{val.sentenceToAppears}}</span>
+
+
+																								<!-- {{val.question}}:-{{val.answer}} -->
+																							</li>
+																						</ul>
+																						<!-- <b *ngIf="!portletValues.dynemicPortletValue || portletValues.dynemicPortletValue.length === 0"
+                                                                                                                                           class="norecord"
+                                                                                                                                           translate>Common.NoRecord</b> -->
+																					</div>
+																				</div>
+																			</div>
+																		</div>
+																	</ng-container>
+																</ng-container>
+
+															</div>
+														</div>
+													</perfect-scrollbar>
+												</div>
+												<div [style.display]="hide ? 'block' : 'none'" class="div-left"
+													[ngClass]="!isFullScaleWidth ? 'col-sm-12 col-md-12 col-xl-12' : 'col-sm-12 col-md-12 col-xl-6' ">
+													<div *ngIf="header" class="page-title-wrapper cat-entry-header-title">
+														<div class="page-title-heading">
+															<div>
+																<!-- <button class="btn btn-primary" id="hisbtns" type="submit">
+                                                                <label translate> Common.Save</label>
+                                                            </button> -->
+																<button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns"
+																	[matTooltip]="'Drop-Down'" ngbDropdown>
+																	<mat-icon>arrow_drop_down</mat-icon></button>
+																<mat-menu #menu="matMenu">
+																	<div mat-menu-item *ngFor="let itemData of templates">
+																		<button id="dropbtn" (click)="OnSelectTemplate(itemData)"
+																			style="width: inline-block;border:none">{{itemData.displayName}}</button>
+																	</div>
+																</mat-menu>
+																<h6> <label translate>{{header}}</label></h6>
+															</div>
+														</div>
+													</div>
+													<div>
+														<div class="card-body col-md-12 title" *ngIf="hideVitalRecordingLeft">
+															<cpoe-vital-signs #vitalSignsComponent (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)" [vitalsData]="item"
+																[isFullScreen]="isVitalFullScreen">
+															</cpoe-vital-signs>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideReviewOfSystemLeft"
+															[style.display]="hideReviewOfSystemLeft ? 'block' : 'none'">
+															<cpoe-review-of-system-search #reviewOfSystemSearchComponent
+																(onCancelClick)="onCancelClick($event)" [item]="reviewSystemDataEdit">
+															</cpoe-review-of-system-search>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hidePhysicalExaminationLeft"
+															[style.display]="hidePhysicalExaminationLeft ? 'block' : 'none'">
+															<cpoe-objective-search #objectiveSearchComponent (onCancelClick)="onCancelClick($event)"
+																[item]="subjectiveObjectiveDataEdit">
+															</cpoe-objective-search>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideAssesmentPlanLeft"
+															[style.display]="hideAssesmentPlanLeft ? 'block' : 'none'">
+															<cpoe-assesment-plan #assesmentPlanComponent (onCloseClick)="onCancelClick($event)"
+																[item]="analysisPlanDataEdit" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-assesment-plan>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideDocumentLeft"
+															[style.display]="hideDocumentLeft ? 'block' : 'none'">
+
+															<psa-file-manager #fileManagerComponent [selectedPatientId]="item.patientId"
+																[isViewEnable]="isViewEnable" [showCard]="false" [showGrid]="true"
+																(onCloseClick)="onCancelClick($event)" [soapNotesDocs]="true">
+															</psa-file-manager>
+
+															<!-- <div class="col-md-12">
+                                                            <gc-footer-button [saveCloseButton]=false
+                                                                [saveAddButton]=false
+                                                                (cancelClick)="onCancelClick('document')">
+                                                            </gc-footer-button>
+                                                        </div> -->
+														</div>
+														<div class="card-body col-md-12 title" [style.display]="hideAllergyLeft ? 'block' : 'none'">
+															<cpoe-add-allergies #addAllergiesComponent *ngIf="hideAllergyLeft" [latestItem]="item"
+																(onCancelClick)="onCancelClick($event)" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-add-allergies>
+														</div>
+														<div class="card-body col-md-12" *ngIf="hideProblemLeft"
+															[style.display]="hideProblemLeft ? 'block' : 'none'">
+															<cpoe-add-problem #addProblemComponent
+																*ngIf="item && item.patientId && item.visitNumberId"
+																(onCancelClick)="onCancelClick($event)" [Latestitem]="item"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-add-problem>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideChiefComplaintLeft"
+															[style.display]="hideChiefComplaintLeft ? 'block' : 'none'">
+
+															<cpoe-patient-chief-complaints #patientChiefComplaintsComponent
+																(onCancelClick)="onCancelClick($event)" [chiefComplaints]="item"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-patient-chief-complaints>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideRefractionCorrectionLeft"
+															[style.display]="hideRefractionCorrectionLeft ? 'block' : 'none'">
+
+															<cpoe-add-refraction-correction #addRefractionCorrectionComponent
+																(onCancelClick)="onCancelClick($event)" [refractData]="item">
+															</cpoe-add-refraction-correction>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideHistoryLeft"
+															[style.display]="hideHistoryLeft ? 'block' : 'none'">
+															<cpoe-dwb-histories #dWBHistoriesComponent (onCancelClick)="onCancelClick($event)"
+																[item]="soapNotesHistroyDataEdit" (sendTemplateData)="OnSelectTemplate($event)"
+																[itemHistory]="item">
+															</cpoe-dwb-histories>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideDiagnosisLeft"
+															[style.display]="hideDiagnosisLeft ? 'block' : 'none'">
+															<cpoe-diagnosis-detail-recording #diagnosisDetailRecordingComponent [isVisible]="true"
+																[latestItem]="item" [pid]="item.patientId" [vnid]="item.visitNumberId"
+																[vtid]="item.visitTypeId" (onNewRowDiagnosisDetailAdd)="onCancelDiagnosis($event)"
+																(onCancelClick)="onCancelClick($event)" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-diagnosis-detail-recording>
+														</div>
+
+														<div class="card-body" *ngIf="hideMedicationLeft"
+															[style.display]="hideMedicationLeft ? 'block' : 'none'">
+															<cpoe-order-item-detail #orderItemDetailComponent class="col-md-12"
+																[item]="medicationItem" [formGroup]="medicationFormGroup" [submitted]="submitted"
+																[visitNumberId]="visitNumberId" [soapNoteData]="item"
+																[appointmentListDataByPatient]="appointmentListDataByPatient"
+																[inputModuleName]="'medication order'" (onCancelClick)="onCancelClick($event)">
+															</cpoe-order-item-detail>
+														</div>
+														<div class="card-body" *ngIf="hideOtherOrdersLeft"
+															[style.display]="hideOtherOrdersLeft ? 'block' : 'none'">
+															<cpoe-order-item-detail #orderItemDetailComponent class="col-md-12"
+																[item]="medicationItem" [formGroup]="medicationFormGroup" [submitted]="submitted"
+																[visitNumberId]="visitNumberId" [soapNoteData]="item"
+																[appointmentListDataByPatient]="appointmentListDataByPatient"
+																[inputModuleName]="'other order'" (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-order-item-detail>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideLabReportLeft"
+															[style.display]="hideLabReportLeft ? 'block' : 'none'">
+															<cpoe-lab-report-details #labReportDetailsComponent [patientId]="item.patientId"
+																[appointmentId]="item.appointmentId" [visitNumberId]="item.visitNumberId"
+																[visitType]="item.visitTypeId" (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-lab-report-details>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideFollowUpLeft"
+															[style.display]="hideFollowUpLeft ? 'block' : 'none'">
+															<cpoe-follow-up #followUpComponent (onCancelClick)="onCancelClick($event)"
+																[item]="followUpDataEdit" (sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-follow-up>
+														</div>
+														<!-- <div class="card-body col-md-12 title" *ngIf="hideCanvasLeft"
+                                                        [style.display]="hideCanvasLeft ? 'block' : 'none'">
+                                                        <cpoe-drawing-pad #drawingPadComponent class="col-md-12"
+                                                            (onCancelClick)="onCancelClick($event)" [item]="canvasData">
+                                                        </cpoe-drawing-pad>
+                                                    </div> -->
+														<div class="card-body col-md-12 title" *ngIf="hideBillingLeft"
+															[style.display]="hideBillingLeft ? 'block' : 'none'">
+															<acc-billing-detail #billingComponent class="col-md-12" [isFromBilling]="false"
+																[isViewEnable]="isViewEnable"
+																[invoiceId]="billResponse.value.length>0?billResponse.value[0].id:null"
+																(onSavePrintBilling)="onSavePrintBilling($event)"
+																[isViewMode]="soapNotesCommon.isViewMode" (onCancelBilling)="onCancelClick($event)"
+																[visitTypeId]="item.visitTypeId" [employeeId]="isDoctorId">
+															</acc-billing-detail>
+														</div>
+
+														<div class="card-body col-md-12 title" [style.display]="hideDynemicLeft ? 'block' : 'none'">
+															<cpoe-dynemic-portlet #dynemicPortletComponent [datafacilityId]="datafacilityId"
+																[dynemicDataValue]="dynemicData" [item]="item" (onCancelClick)="onCancelClick($event)"
+																(sendTemplateData)="OnSelectTemplate($event)">
+															</cpoe-dynemic-portlet>
+														</div>
+														<div class="card-body col-md-12 title" *ngIf="hideWebCameraLeft"
+															[style.display]="hideWebCameraLeft ? 'block' : 'none'">
+															<cpoe-web-camera #webCameraComponent class="col-md-12"
+																[appointmentId]="item.appointmentId" [patientId]="item.patientId"
+																(onCancelClick)="onCancelClick($event)" [getImages]="captureData"
+																[item]="patientPhotosDetails">
+															</cpoe-web-camera>
+														</div>
+													</div>
+
+												</div>
+											</ng-container>
+										</div>
+									</div>
+								</div>
+							</div>
+						</mat-tab>
+						<mat-tab label={{summaryHeader}} *ngIf="ward == false">
+							<div class="col-md-6 align-items-end" style="width:0px; height: 20px;float: right">
+								<button aria-haspopup="true" style="z-index: auto; margin-right:208px"
+									class="btn btn-link p-0 float-right prient-butoon" ngbdropdowntoggle="" type="button"
+									(click)="showColumnSummarySelection()" aria-expanded="false">
+									<span>
+										<div class="icon-wrapper-alt rounded-circle">
+											<label translate> DWB.PrintTemplate</label>
+											<i class="pe-7s-settings" style="font-size: 1.0rem !important;padding-left: 5px;"></i>
+										</div>
+									</span></button>
+								<div style="width: 0px; visibility: hidden; float: right;">
+									<mat-form-field style="width: 25px !important;">
+										<mat-select #ddlSelectSummaryColumns multiple [(ngModel)]="SelectSummaryColumns"
+											(selectionChange)="onsummaryselectapply()">
+											<div
+												style="padding: 8px; position: sticky; top: 0; background: #fff; z-index: 1; border-bottom: 1px solid #e0e0e0;">
+												<input type="text" placeholder="Search..." [(ngModel)]="summaryColumnSearch"
+													[ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()"
+													(keydown)="$event.stopPropagation()"
+													style="width: 100%; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; outline: none;">
+											</div>
+											<mat-option *ngFor="let itemSummary of filteredSummaryColumns" [value]="itemSummary"
+												[disabled]="itemSummary.isDefaultColumn"
+												[ngClass]="{'d-none': !isColumnInSelectedItems(itemSummary)}">
+												{{itemSummary.columnTitle}}
+											</mat-option>
+											<div style="margin-bottom: 5px;">
+												<button style="margin-left: 10px;" type="button" (click)="defaultSaveTemplateSummaryBtn()"
+													class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+													<label translate> DWB.SetAsDefault </label>
+												</button>
+												<button style="margin-left: 10px;visibility: hidden;" type="button"
+													(click)="onApplySummaryBtn()"
+													class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+													<label translate>Common.Apply</label>
+												</button>
+												<button style="margin-left: 10px;visibility: hidden;" type="button" (click)="onClearColumn()"
+													class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+													<label translate> Common.Reset</label>
+												</button>
+											</div>
+										</mat-select>
+									</mat-form-field>
+								</div>
+								<mat-checkbox (change)="Oncheck($event)" class="checkspouse"
+									[checked]="summaryTemplate?.IsSpouse || false">
+									<label for="restrictionOnEmployeeType" translate>Common.SpouseDetails</label>
+								</mat-checkbox>
+							</div>
+							<div class="demo-tab-content">
+								<!-- <cpoe-soap-notes-reports #SoapNotesReportsComponent [alleriges]="allerigiesReportData"
+                                    [diagnosis]="diagnosisReportData" [documents]="documentReportData"
+                                    [vitalDetail]="vitalReportData" [Latestitem]="item">
+                                </cpoe-soap-notes-reports> -->
+
+
+								<cpoe-summary-report #SummaryReportComponent [summaryReportData]="summaryReportData"
+									[validDataCount]="validDataCount" (headerData)="headerData" (appointmentData)="appointmentData"
+									(dataSet)="dataSet" (getNextAppointmentData)="getNextAppointmentData" [visitTypeId]="visitTypeId">
+								</cpoe-summary-report>
+							</div>
+						</mat-tab>
+						<mat-tab label={{visitHistory}} *ngIf="ward == false">
+							<cpoe-visit-history *ngIf="isSnapShot == true" #visitHistoryComponent
+								[visitHistoriesData]="visitHistoriesData"
+								(bindDynamicPortletData)="bindDynamicPortletData"></cpoe-visit-history>
+						</mat-tab>
+						<mat-tab label={{previousPrescription}} *ngIf="ward == false">
+							<div style="padding:8px;background:#fffae6;border:1px solid #e6c200;font-family:monospace;font-size:12px">
+								[PrevPresc DEBUG] ward={{ward}} |
+								item?.patientId=[{{item?.patientId}}] |
+								type={{item?.patientId === null ? 'null' : (item?.patientId === undefined ? 'undefined'
+								: 'string(len=' + item?.patientId?.length + ')')}} |
+								truthy={{!!item?.patientId}}
+							</div>
+							<cpoe-patient-previous-prescription [patientId]="item?.patientId">
+							</cpoe-patient-previous-prescription>
+							<ng-template matTabContent>
+								<cpoe-patient-previous-prescription [patientId]="pid" [currentAppointmentId]="item.appointmentId">
+								</cpoe-patient-previous-prescription>
+							</ng-template>
+						</mat-tab>
+					</mat-tab-group>
+				</mat-card-content>
+			</mat-card>
+		</div>
+	</div>
+
+	<ng-template #modalContent let-close="close">
+		<cpoe-sign-and-forward-details [patientId]="patientId" [doctorId]="doctorId" [visitTypeId]="visitTypeId"
+			[visitNumberId]="visitNumberId" [appointmentId]="appointmentId" [facilityId]="facilityId"
+			[patientConsultationSoapId]="consultationSoapNotesId" [isVisible]="isVisible" (clearSeactionData)="save($event)"
+			[isMode]="isMode">
+		</cpoe-sign-and-forward-details>
+	</ng-template>
+
+	<ng-template #labFileManagerViewModal let-modal>
+		<div class="modal-header">
+			<label class="modal-title" translate>Common.View</label>
+			<button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		<div class="modal-body p-0">
+			<perfect-scrollbar class="lab-file-view-scroll">
+				<psa-file-viewer *ngIf="labFileViewKey" [base64String]="labFileViewBase64"
+					[fileType]="labFileViewType"></psa-file-viewer>
+			</perfect-scrollbar>
+		</div>
+	</ng-template>
+
+	<ng-template #radiologyReportViewModal let-modal>
+		<div class="modal-header d-flex align-items-center flex-wrap">
+			<label class="modal-title mb-0">Radiology Report</label>
+			<div class="ml-auto d-flex align-items-center">
+				<button type="button" class="btn btn-primary btn-sm mr-2" (click)="printRadiologyModalContent()">
+					Print
+				</button>
+				<button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+		</div>
+		<div class="modal-body p-0">
+			<iframe *ngIf="radiologyReportModalKey" class="radiology-report-iframe"
+				[srcdoc]="radiologyReportModalHtml"></iframe>
+		</div>
+	</ng-template>
+</div>
+<!-- <gc-printpreview id="printviewdatacontent" [disabledownloadradio]="disabledownaloadradio"
+        [disableemailradio]="disableemaildradio" *ngIf="contentdata && pdffilename && isSignButton && IsPreview"
+        [base64String]="pdffilename" [ToUserMail]="ToUserMail" [content]="contentdata" [fileNameOfPdf]="fileNameOfPdf"
+        [header]="htmlHeaderData" [footer]="htmlFooterdata">
+    </gc-printpreview> -->
+
+<!-- <gc-printpreview id="printviewdatacontent" [disabledownloadradio]="disabledownaloadradio"
+        [disableemailradio]="disableemaildradio" *ngIf="contentdata && !isSignButton && IsPreview"
+        [ToUserMail]="ToUserMail" [content]="contentdata" [fileNameOfPdf]="fileNameOfPdf" [header]="htmlHeaderData"
+        [footer]="htmlFooterdata">
+    </gc-printpreview> -->
+
+
+<!-- <gc-printpreview id="printviewdatacontent" [disabledownloadradio]="soapNotesCommon.disabledownaloadradio"
+        [disableemailradio]="soapNotesCommon.disableemaildradio" *ngIf="contentdata && soapNotesCommon.IsPreview"
+        [ToUserMail]="ToUserMail" [content]="contentdata" [fileNameOfPdf]="fileNameOfPdf" [header]="htmlHeaderData"
+        [footerImage]='footerImage' [isPopupOpen]="isPopupOpen" (onCloseClick)="onClosePrintClick($event)"
+        [pageFrom]="'DWB'">
+    </gc-printpreview> -->
+<div *ngIf="pdfSrc">
+	<gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+		(onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+
+<ng-template #roundNoteContent let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<label class="modal-title" translate>Common.SelectTypes</label>
+		<button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+
+	<div class="modal-body pb-0">
+		<perfect-scrollbar class="h-60">
+			<button type="button" class=" btn btn-primary ml-3 addbtn" (click)="selectTypes('RoundNotes')">
+				<label class="font-weight-bold" class="mt-0 margin-bottom" translate>calendarview.RoundNotes</label>
+			</button>
+			<button type="button" class=" btn btn-primary ml-3 addbtn" (click)="selectTypes('OTNotes')">
+				<label class="font-weight-bold" class="mt-0 margin-bottom" translate>calendarview.OTNotes</label>
+			</button>
+			<button type="button" class=" btn btn-primary ml-3 addbtn" (click)="selectTypes('General')">
+				<label class="font-weight-bold" class="mt-0 margin-bottom" translate>calendarview.General</label>
+			</button>
+
+			<button type="button" class=" btn btn-primary ml-3 addbtn" (click)="selectTypes('dischargeSummary')">
+				<label class="font-weight-bold" class="mt-0 margin-bottom"
+					translate>FilterSearchDetails.DischargeSummary</label>
+			</button>
+		</perfect-scrollbar>
+	</div>
+	<div class="modal-footer modal-footer-fixed-90percent">
+		<div class="form-row">
+			<div class="col-md-6 align-right">
+				<button type="button" class=" btn btn-primary ml-4 addbtn" (click)="selectTypes('New')">
+					<label class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.New</label>
+				</button>
+			</div>
+		</div>
+	</div>
+</ng-template>
+
+<ng-template #noteNoContent let-c="close" let-d="dismiss">
+	<div class="modal-header">
+		<label class="modal-title" translate>Common.SelectNoteNo</label>
+		<button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+
+	<div class="modal-body">
+		<perfect-scrollbar class="h-60">
+			<table class="mb-0 table table-bordered">
+				<thead>
+					<tr *ngFor="let configType of notesNo" (click)="onSelectNo(configType)" class="clickable-row">
+						<td>
+							{{configType}}
+						</td>
+					</tr>
+				</thead>
+			</table>
+		</perfect-scrollbar>
+	</div>
+</ng-template>

@@ -1,0 +1,172 @@
+<div id="generalcontent" *ngIf="!isLoading">
+  <div class="row mb-3">
+    <div class="col-12">
+      <div class="card mb-0">
+        <div class="card-body py-3 d-flex flex-wrap align-items-center gap-2">
+          <span class="text-muted small font-weight-bold mr-2" translate>QueueDashboard.QueueOperations</span>
+          <a routerLink="/queuemanagement/queue-list" class="btn btn-sm btn-outline-primary">
+            <i class="pe-7s-note2 btn-icon-wrapper"></i> <span translate>QueueDashboard.OpenTokenList</span>
+          </a>
+          <a routerLink="/queuemanagement/department-queue" class="btn btn-sm btn-outline-primary">
+            <i class="pe-7s-users btn-icon-wrapper"></i> <span translate>QueueDashboard.OpenDepartmentQueue</span>
+          </a>
+          <a routerLink="/queuemanagement/doctor-screen" class="btn btn-sm btn-outline-primary">
+            <i class="pe-7s-stethoscope btn-icon-wrapper"></i> <span translate>QueueDashboard.OpenDoctorScreen</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-12">
+      <div class="card mb-0">
+        <div class="card-body py-3 d-flex flex-wrap align-items-center gap-2">
+          <span class="text-muted small font-weight-bold mr-2" translate>QueueDashboard.PublicDisplays</span>
+          <a routerLink="/queuemanagement/display-board" class="btn btn-sm btn-outline-primary">
+            <i class="pe-7s-monitor btn-icon-wrapper"></i> <span translate>SubMenu.DisplayBoard</span>
+          </a>
+          <a routerLink="/queuemanagement/led-display" class="btn btn-sm btn-outline-primary">
+            <i class="pe-7s-tv btn-icon-wrapper"></i> <span translate>SubMenu.LedDisplay</span>
+          </a>
+          <a routerLink="/queuemanagement/tv-display" class="btn btn-sm btn-outline-primary">
+            <i class="pe-7s-monitor btn-icon-wrapper"></i> <span translate>SubMenu.TvWaitingDisplay</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-content">
+          <div class="widget-subheading" translate>QueueDashboard.SummaryTotalWaiting</div>
+          <div class="widget-numbers text-warning">{{getTotalWaiting()}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-content">
+          <div class="widget-subheading" translate>QueueDashboard.SummaryActiveDoctors</div>
+          <div class="widget-numbers text-info">{{getTotalDoctors()}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-content">
+          <div class="widget-subheading" translate>QueueDashboard.SummaryNowServing</div>
+          <div class="widget-numbers text-success">{{getCurrentlyServing()}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <a routerLink="/queuemanagement/display-board" class="text-decoration-none text-dark d-block">
+        <div class="card mb-3 widget-chart widget-chart2 text-left w-100 qm-dash-card-link">
+          <div class="widget-chart-content">
+            <div class="widget-subheading">
+              <span translate>QueueDashboard.DisplayBoardsStat</span>
+              <i class="pe-7s-angle-right float-right text-muted small"></i>
+            </div>
+            <div class="widget-numbers">{{displayBoards.length}}</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="row mb-3" *ngIf="doctorOptions.length > 0">
+    <div class="col-md-6 col-lg-4">
+      <label class="d-block text-muted small mb-1" translate>QueueDashboard.DoctorStatistics</label>
+      <select
+        *ngIf="doctorOptions.length > 1"
+        class="form-control"
+        [(ngModel)]="selectedDoctorId"
+        (ngModelChange)="onDoctorStatsChange($event)"
+      >
+        <option *ngFor="let d of doctorOptions" [value]="d.id">{{ d.name }}</option>
+      </select>
+      <div *ngIf="doctorOptions.length === 1" class="py-2 font-weight-semibold">{{ doctorOptions[0].name }}</div>
+    </div>
+  </div>
+
+  <div class="row mb-3" *ngIf="statistics">
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card mb-2 p-2 text-center">
+        <div class="text-muted small" translate>QueueDashboard.StatWaiting</div>
+        <h5 class="mb-0 text-warning">{{ statistics.waitingTokens }}</h5>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card mb-2 p-2 text-center">
+        <div class="text-muted small" translate>QueueDashboard.StatCalled</div>
+        <h5 class="mb-0 text-info">{{ statistics.calledTokens }}</h5>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card mb-2 p-2 text-center">
+        <div class="text-muted small" translate>QueueDashboard.StatCompleted</div>
+        <h5 class="mb-0 text-success">{{ statistics.completedTokens }}</h5>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card mb-2 p-2 text-center">
+        <div class="text-muted small" translate>QueueDashboard.StatSkipped</div>
+        <h5 class="mb-0">{{ statistics.skippedTokens }}</h5>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card mb-2 p-2 text-center">
+        <div class="text-muted small" translate>QueueDashboard.StatNoShow</div>
+        <h5 class="mb-0 text-danger">{{ statistics.noShowTokens }}</h5>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card mb-2 p-2 text-center">
+        <div class="text-muted small" translate>QueueDashboard.StatAvgWait</div>
+        <h5 class="mb-0">{{ statistics.averageWaitTime | number:'1.0-0' }}</h5>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 col-lg-4" *ngFor="let board of displayBoards">
+      <div class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon pe-7s-user icon-gradient bg-happy-itmeo"></i>
+            {{board.doctorName || 'Doctor'}}
+          </div>
+          <div class="btn-actions-pane-right">
+            <span class="badge badge-pill badge-info">{{board.totalWaiting}} waiting</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="text-center" *ngIf="board.currentToken">
+            <h3 class="text-primary mb-1 qm-hms-token-pulse">{{board.currentToken.tokenNumber}}</h3>
+            <p class="mb-1">{{board.currentToken.patientName}}</p>
+            <span class="badge badge-success">Now Serving</span>
+            <p class="text-muted mt-1" *ngIf="board.counterNo">Counter: {{board.counterNo}}</p>
+          </div>
+          <div class="text-center text-muted" *ngIf="!board.currentToken">
+            <p>No patient being served</p>
+          </div>
+          <hr *ngIf="board.nextTokens && board.nextTokens.length > 0">
+          <div *ngIf="board.nextTokens && board.nextTokens.length > 0">
+            <small class="text-muted">Next in queue:</small>
+            <div *ngFor="let token of board.nextTokens" class="d-flex justify-content-between py-1">
+              <span>{{token.tokenNumber}}</span>
+              <span class="text-muted">{{token.patientName}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-muted" *ngIf="displayBoards.length === 0">
+    <div class="card p-4">
+      <p>No active queues at the moment.</p>
+    </div>
+  </div>
+</div>

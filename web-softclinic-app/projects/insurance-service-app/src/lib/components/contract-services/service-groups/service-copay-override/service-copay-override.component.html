@@ -1,0 +1,129 @@
+<form class="form-row" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <gc-mat-textbox [fControl]="formGroup.controls['ServiceGroup']"
+                    [lableinputmask]="'Insurance.ServiceGroup'" name="insurance_ServiceGroup" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <label class="form-details" translate>Insurance.DefinitionForVisit</label>
+    </div>
+    <div class="col-md-12">
+        <div class="form-row form-groups">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="custom-checkbox form-group">
+                    <input type="checkbox" id="checkitem" checked="true" />
+                    <label translate>Insurance.CoPaymentApplicable</label>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <gc-mat-select class="dropdown" value="visitType" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['visitType']"
+                            [lableinputmask]="'Package.ApplicableVisitType'" name="insurance_visitType"
+                            [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <gc-mat-select class="dropdown" value="chargePattern" title="displayName"
+                            cssClass="form-control" [fControl]="formGroup.controls['chargePattern']"
+                            [lableinputmask]="'Insurance.CoChargePattern'" name="insurance_chargePattern"
+                            [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <gc-mat-select class="dropdown" value="chargeType" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['chargeType']" [lableinputmask]="'Insurance.CoChargeType'"
+                            name="insurance_chargeType" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <mat-radio-group #radioGroup="matRadioGroup" name="item_billing">
+                            <mat-radio-button value="ISSURGICAL" [checked]="true">
+                                <label translate> Insurance.VisitType </label>
+                            </mat-radio-button>
+                            <mat-radio-button style="margin-left: 30px;" value="ISACTUAL">
+                                <label translate> Insurance.Standards </label>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-9 form-values">
+                        <gc-mat-textbox class="form-value" [fControl]="formGroup.controls['chargeTypeValue']"
+                            [lableinputmask]="'Insurance.ChargeTypeValue'" name="Insurance_chargeTypeValue"
+                            [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <label class="form-details" translate>Insurance.CoPaymentInformation</label>
+    </div>
+    <div class="col-md-12">
+        <div class="form-row form-groups">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="custom-checkbox form-group">
+                    <input type="checkbox" id="checkitem" checked="true" />
+                    <label translate>Insurance.CoPaymentApplicable</label>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <gc-mat-select class="dropdown" value="visitTypeApp" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['visitTypeApp']"
+                            [lableinputmask]="'Package.ApplicableVisitType'" name="insurance_visitTypeApp"
+                            [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <gc-mat-select class="dropdown" value="coChargePattern" title="displayName"
+                            cssClass="form-control" [fControl]="formGroup.controls['coChargePattern']"
+                            [lableinputmask]="'Insurance.CoChargePattern'" name="insurance_coChargePattern"
+                            [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <gc-mat-select class="dropdown" value="coChargeType" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['coChargeType']" [lableinputmask]="'Insurance.CoChargeType'"
+                            name="insurance_coChargeType" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <mat-radio-group #radioGroup="matRadioGroup" name="item_payment">
+                            <mat-radio-button value="ISVISIT" [checked]="true">
+                                <label translate> Insurance.VisitType </label>
+                            </mat-radio-button>
+                            <mat-radio-button style="margin-left: 30px;" value="ISSTANDARD">
+                                <label translate> Insurance.Standards </label>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-9 form-values">
+                        <gc-mat-textbox class="form-value" [fControl]="formGroup.controls['coChargeTypeValue']"
+                            [lableinputmask]="'Insurance.ChargeTypeValue'" name="Insurance_coChargeTypeValue"
+                            [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

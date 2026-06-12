@@ -1,0 +1,134 @@
+<div class="overall-dashboard-container">
+  <!-- Section Tabs -->
+  <div class="section-tabs">
+    <button *ngFor="let section of sections"
+            class="section-tab"
+            [class.active]="activeSection === section.key"
+            (click)="setActiveSection(section.key)">
+      <mat-icon>{{ section.icon }}</mat-icon>
+      <span>{{ section.title }}</span>
+    </button>
+  </div>
+
+  <!-- ==================== 360 Analysis Section ==================== -->
+  <div *ngIf="activeSection === '360-analysis'" class="section-content">
+    <div class="section-header">
+      <h2>360° Analysis</h2>
+      <p>Comprehensive overview across all modules</p>
+    </div>
+
+    <!-- Multi-Select Facility Chips -->
+    <div class="facility-chips" *ngIf="facilities.length > 0">
+      <button class="facility-chip"
+              [class.active]="allSelected"
+              (click)="toggleAllFacilities()">
+        <mat-icon>{{ allSelected ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+        <span>All Facilities</span>
+      </button>
+      <button *ngFor="let facility of facilities"
+              class="facility-chip"
+              [class.active]="isFacilitySelected(facility.id)"
+              (click)="toggleFacility(facility.id)">
+        <mat-icon>{{ isFacilitySelected(facility.id) ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+        <span>{{ facility.name }}</span>
+      </button>
+    </div>
+
+    <!-- No facility selected message -->
+    <div *ngIf="selectedFacilityIds.size === 0" class="no-selection">
+      <mat-icon>info_outline</mat-icon>
+      <span>Select at least one facility to view the dashboard</span>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="embed-wrapper" *ngIf="selectedFacilityIds.size > 0">
+      <div *ngIf="loading" class="loading-spinner">
+        <mat-icon>hourglass_empty</mat-icon>
+        <span>Loading dashboard...</span>
+      </div>
+      <iframe *ngIf="overallEmbedUrl && !loading"
+              [src]="overallEmbedUrl"
+              frameborder="0"
+              allowtransparency="true"
+              allowfullscreen
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+              class="metabase-iframe">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- ==================== Module Dashboards Section ==================== -->
+  <div *ngIf="activeSection === 'modules'" class="section-content">
+
+    <!-- Module Cards (no module selected) -->
+    <ng-container *ngIf="!selectedModule">
+      <div class="section-header">
+        <h2>Module Dashboards</h2>
+        <p>Select a module to view its dashboard</p>
+      </div>
+      <div class="module-grid">
+        <div *ngFor="let mod of modules"
+             class="module-card"
+             (click)="selectModule(mod)"
+             [style.border-left-color]="mod.color">
+          <mat-icon [style.color]="mod.color">{{ mod.icon }}</mat-icon>
+          <div class="module-info">
+            <h4>{{ mod.title }}</h4>
+            <p>{{ mod.description }}</p>
+          </div>
+          <mat-icon class="arrow-icon">chevron_right</mat-icon>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Module selected → facility chips + dashboard -->
+    <ng-container *ngIf="selectedModule">
+      <div class="section-header">
+        <button class="back-btn" (click)="backToModules()">
+          <mat-icon>arrow_back</mat-icon>
+          <span>Back to Modules</span>
+        </button>
+        <h2>{{ selectedModule.title }}</h2>
+      </div>
+
+      <!-- Multi-Select Facility Chips -->
+      <div class="facility-chips" *ngIf="facilities.length > 0">
+        <button class="facility-chip"
+                [class.active]="allSelected"
+                (click)="toggleAllFacilities()">
+          <mat-icon>{{ allSelected ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+          <span>All Facilities</span>
+        </button>
+        <button *ngFor="let facility of facilities"
+                class="facility-chip"
+                [class.active]="isFacilitySelected(facility.id)"
+                (click)="toggleFacility(facility.id)">
+          <mat-icon>{{ isFacilitySelected(facility.id) ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+          <span>{{ facility.name }}</span>
+        </button>
+      </div>
+
+      <!-- No facility selected message -->
+      <div *ngIf="selectedFacilityIds.size === 0" class="no-selection">
+        <mat-icon>info_outline</mat-icon>
+        <span>Select at least one facility to view the dashboard</span>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="embed-wrapper" *ngIf="selectedFacilityIds.size > 0">
+        <div *ngIf="loading" class="loading-spinner">
+          <mat-icon>hourglass_empty</mat-icon>
+          <span>Loading {{ selectedModule.title }}...</span>
+        </div>
+        <iframe *ngIf="moduleEmbedUrl && !loading"
+                [src]="moduleEmbedUrl"
+                frameborder="0"
+                allowtransparency="true"
+                allowfullscreen
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                class="metabase-iframe">
+        </iframe>
+      </div>
+    </ng-container>
+  </div>
+</div>

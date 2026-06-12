@@ -1,0 +1,36 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <mat-tab-group (selectedTabChange)="onTabClick($event)" disablePagination="true" class="multiline">
+                <mat-tab label="{{generatlTab}}">
+                    <invt-goods-general [item]='item' [submitted]="submitted" [formGroup]="formGroup">
+                    </invt-goods-general>
+                </mat-tab>
+                <mat-tab label="{{itemTab}}">
+                    <invt-goods-item-list #itemDetail [formGroup]="formGroup" [itemcheck]="item"
+                        [item]='item.itemDetail'>
+                    </invt-goods-item-list>
+                </mat-tab>
+            </mat-tab-group>
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button *ngIf="showSubmitButton" id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <!-- <gc-button-dropdown mainBtnText="Common.Save" [optionBtn]="optionArray" className="btn-primary"
+                (OutClickChange)="save($event)">
+            </gc-button-dropdown> -->
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

@@ -1,0 +1,50 @@
+<general-page-title class="mobile-title-head" heading="BedMaster.ListTitle" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [actionalign]="'center'" [listName]="tableListName">
+    <gc-text-column column-title="BedMaster.BedCode" isFilterAllowed="true" bind="code" orderBy="code"
+        [isDefaultColumn]=true serviceName="ipdServiceODataUrl" controllerRoute="/bedslist" filterAutoStartAfter="1"
+        [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="BedMaster.BedMasterName" isFilterAllowed="true" bind="displayName"
+        orderBy="displayName" [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+
+    <gc-text-column column-title="BedMaster.BedType" bind="bedTypeName" isFilterAllowed="true" orderBy="bedType"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="BedMaster.BedStatus" isFilterAllowed="true" bind="bedStatus" orderBy="bedStatus"
+        [isDefaultColumn]=true serviceName="ipdServiceODataUrl" controllerRoute="/bedslist" [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="BedMaster.BedLocation" bind="bedLocationHierarcy" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="BedMaster.BedGender" isFilterAllowed="true" bind="bedGender" orderBy="bedGender"
+        [isDefaultColumn]=true serviceName="ipdServiceODataUrl" controllerRoute="/bedslist" [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="BedMaster.BedClass" isFilterAllowed="true" bind="bedClassName" orderBy="bedClassName"
+        [isDefaultColumn]=true serviceName="ipdServiceODataUrl" controllerRoute="/bedclass" [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <ipd-bedmasterdetail [bedmasterId]="bedmasterId" (closeModal)="modalDismiss()">
+    </ipd-bedmasterdetail>
+</ng-template>

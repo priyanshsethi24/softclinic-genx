@@ -1,0 +1,84 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="position-relative form-group">
+      <form [formGroup]="formGroup">
+        <div class="row pl-2">
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>ResourceCalendar.FromDate</label>
+              <input type="date" class="form-control" formControlName="fromDate" [(ngModel)]="fromDate" />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>Common.ToDate</label>
+              <input type="date" class="form-control" formControlName="toDate" [(ngModel)]="toDate" />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>SubMenu.AssetType</label>
+              <select class="form-control" formControlName="assetType" [(ngModel)]="selectedAssetTypeId">
+                <option value="">Select Asset Type</option>
+                <option *ngFor="let item of assetTypeData" [value]="item.id">{{item.value}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>assetManagement.AssetName</label>
+              <asset-info-search [assetDTO]="assetDTO" (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+              </asset-info-search>
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onExportToCSV()">
+          <mat-icon class="btn-icon">file_download</mat-icon>
+          <span translate>Common.ExportToCSV</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onSearchClick()">
+          <mat-icon class="btn-icon">search</mat-icon>
+          <span translate>Common.Search</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onClearClick()">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span translate>Common.Clear</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn" (click)="onAddNewClick()">
+          <mat-icon class="btn-icon">add</mat-icon>
+          <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-md-12 col-sm-12 col-xl-12">
+  <gc-mat-table #listTable [showActionFilter]="false" [actionColumnsList]="actionColumns"
+    (onFilterSelected)="onFilterSelect($event)" tableMaxHeight="calc(100vh - 218px)" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" [visible]=true [isDefaultColumn]="true" orderBy="code"
+      isFilterAllowed="true" columnWidth="100px" serviceName="maintenanceManagementServiceODataUrl"
+      controllerRoute="/preventivemaintenanceschedules">
+    </gc-text-column>
+    <gc-text-column column-title="Refund.DateTime" bind="complaintDate" [visible]=true [isDefaultColumn]="true"
+      isFilterAllowed="false" columnWidth="150px">
+    </gc-text-column>
+    <gc-text-column column-title="AssetTransfer.assetId" bind="assetCode" [visible]=true [isDefaultColumn]="false"
+      isFilterAllowed="false" columnWidth="100px">
+    </gc-text-column>
+    <gc-text-column column-title="AssetTransfer.name" bind="assetName" [visible]=true [isDefaultColumn]="true"
+      isFilterAllowed="false" columnWidth="120px">
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.AssetType" bind="assetType" [visible]=true [isDefaultColumn]="true"
+      isFilterAllowed="false" columnWidth="120px">
+    </gc-text-column>
+    <gc-text-column column-title="PatientCpoe.Priority" bind="priority" [visible]=true [isDefaultColumn]="true"
+      isFilterAllowed="false" columnWidth="120px">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="complaintStatus" orderBy="status" [isDefaultColumn]=true
+      [visible]=true>
+    </gc-text-column>
+  </gc-mat-table>
+</div>

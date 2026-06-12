@@ -1,0 +1,101 @@
+.bed-browser-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.filter-section {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.summary-section {
+  padding: 8px 12px;
+}
+
+// Ward group (shown when "All" wards selected)
+.ward-group {
+  margin-bottom: 16px;
+  padding: 0 12px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #f8fafc;
+    border-left: 3px solid #3b82f6;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+  }
+
+  &__stats {
+    font-size: 12px;
+    color: #64748b;
+  }
+}
+
+.bed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  padding: 0 4px 8px;
+}
+
+// Top-level bed-grid (flat view) needs its own padding
+.bed-browser-container > .bed-grid,
+.bed-browser-container > ng-container > .bed-grid {
+  padding: 12px;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.virtual-viewport {
+  flex: 1;
+  min-height: 400px;
+}
+
+// Skeleton loading cards
+.skeleton-card {
+  min-width: 160px;
+  min-height: 110px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #d1d5db 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: pulse 1.5s ease-in-out infinite;
+
+  &.wide { width: 80%; }
+  &.narrow { width: 55%; }
+}
+
+@keyframes pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

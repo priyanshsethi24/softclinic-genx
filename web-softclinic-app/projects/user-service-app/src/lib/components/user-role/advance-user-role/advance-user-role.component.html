@@ -1,0 +1,59 @@
+<general-page-title heading="UserRole.Title" [formGroup]="fGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="fGroup" class="needs-validation mb-40" novalidate>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <gc-mat-textbox [fControl]="fGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'UserRole.RoleName'" name="UserRole_RoleName">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="container col-md-12">
+                        <div class="row align-items-start">
+                            <div class="col-sm-4 border bg-light">
+                                <label translate>UserRole.ModuleName</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <input id="name" [checked]="false" type="checkbox"
+                                    (change)="onChangeItem($event, null ,'selectAll')" />
+                                <label translate>UserRole.Select</label>
+                            </div>
+                        </div>
+                        <div class="row user-role-detail-section"
+                            *ngFor="let module of item.advmoduleRoleRightDTOs; let i = index">
+                            <div class="col-sm-4 border">
+                                {{module.name | titlecase }}
+                            </div>
+                            <div class="container col-sm-8">
+                                <div class="row">
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.advmoduleRoleRightDTOs[i].permissionGranted"
+                                            (change)="onChangeItem($event, item.advmoduleRoleRightDTOs[i],'permissionGranted')"
+                                            type="checkbox" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

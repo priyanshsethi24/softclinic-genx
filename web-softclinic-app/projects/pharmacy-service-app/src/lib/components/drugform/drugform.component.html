@@ -1,0 +1,18 @@
+<general-page-title class="mobile-title-head" heading="DrugForm.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="DrugForm.code" bind="code" orderBy="code" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl" controllerRoute="/drugforms">
+    </gc-text-column>
+    <gc-text-column column-title="DrugForm.name" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl" controllerRoute="/drugforms">
+    </gc-text-column>
+    <gc-text-column column-title="DrugForm.OrderQuantityCalculation" bind="orderQuantityCalculation"
+        orderBy="orderQuantityCalculation" isFilterAllowed="true" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

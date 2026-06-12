@@ -1,0 +1,427 @@
+<div class="main-card mb-3 card">
+  <div class="card-body">
+
+    <!-- KPI Cards -->
+    <div class="cm-kpi-row">
+      <div class="cm-kpi-card">
+        <div class="cm-kpi-icon cm-kpi-icon--campaign">
+          <mat-icon>campaign</mat-icon>
+        </div>
+        <div class="cm-kpi-content">
+          <span class="cm-kpi-value">{{ totalCampaigns }}</span>
+          <span class="cm-kpi-label" translate>CM_TotalCampaigns</span>
+        </div>
+      </div>
+      <div class="cm-kpi-card">
+        <div class="cm-kpi-icon cm-kpi-icon--active">
+          <mat-icon>play_circle</mat-icon>
+        </div>
+        <div class="cm-kpi-content">
+          <span class="cm-kpi-value">{{ activeCampaigns }}</span>
+          <span class="cm-kpi-label" translate>CM_ActiveCampaigns</span>
+        </div>
+      </div>
+      <div class="cm-kpi-card">
+        <div class="cm-kpi-icon cm-kpi-icon--reach">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="cm-kpi-content">
+          <span class="cm-kpi-value">{{ totalReach | number }}</span>
+          <span class="cm-kpi-label" translate>CM_TotalReach</span>
+        </div>
+      </div>
+      <div class="cm-kpi-card">
+        <div class="cm-kpi-icon cm-kpi-icon--conversion">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <div class="cm-kpi-content">
+          <span class="cm-kpi-value">{{ conversionRate }}</span>
+          <span class="cm-kpi-label" translate>CM_ConversionRate</span>
+        </div>
+      </div>
+      <div class="cm-kpi-card">
+        <div class="cm-kpi-icon cm-kpi-icon--delivery">
+          <mat-icon>mark_email_read</mat-icon>
+        </div>
+        <div class="cm-kpi-content">
+          <span class="cm-kpi-value">{{ deliveryRate }}</span>
+          <span class="cm-kpi-label" translate>CM_DeliveryRate</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Toggle: List | Calendar -->
+    <div class="cm-view-toggle">
+      <button type="button" class="btn btn-sm" [ngClass]="listView ? 'btn-primary' : 'btn-outline-primary'"
+        (click)="setListView(true)" matTooltip="List view" aria-label="List view">
+        <mat-icon>list</mat-icon>
+        <span translate>CM_List</span>
+      </button>
+      <button type="button" class="btn btn-sm" [ngClass]="!listView ? 'btn-primary' : 'btn-outline-primary'"
+        (click)="setListView(false)" matTooltip="Calendar view" aria-label="Calendar view">
+        <mat-icon>calendar_month</mat-icon>
+        <span translate>CM_Calendar</span>
+      </button>
+    </div>
+
+    <!-- Global Filters (Calendar Only) -->
+    <div class="cm-filters" *ngIf="!listView">
+      <div class="cm-filter-row">
+        <div class="cm-filter-group">
+          <gc-mat-select cssClass="form-control" [dataSource]="campaignTypeSelectData" value="id" title="displayName"
+            [fControl]="filtersForm.controls['globalCampaignType']"
+            [selected]="filtersForm.controls['globalCampaignType'].value" [showSelectOption]="true"
+            [canSelectFirstOne]="false" [lableinputmask]="'CM_CampaignTypeLabel'" [isRequired]="false"
+            (selectionChange)="onGlobalCampaignTypeSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="cm-filter-group">
+          <gc-mat-select cssClass="form-control" [dataSource]="statusSelectData" value="id" title="displayName"
+            [fControl]="filtersForm.controls['globalStatus']" [selected]="filtersForm.controls['globalStatus'].value"
+            [showSelectOption]="true" [canSelectFirstOne]="false" [lableinputmask]="'CM_StatusLabel'"
+            [isRequired]="false" (selectionChange)="onGlobalStatusSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="cm-filter-group">
+          <gc-mat-select cssClass="form-control" [dataSource]="durationSelectData" value="id" title="displayName"
+            [fControl]="filtersForm.controls['globalDuration']"
+            [selected]="filtersForm.controls['globalDuration'].value" [showSelectOption]="false"
+            [canSelectFirstOne]="true" [lableinputmask]="'CM_DurationLabel'" [isRequired]="false"
+            (selectionChange)="onGlobalDurationSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="cm-filter-group">
+          <gc-mask-date-input [fControl]="filtersForm.controls['globalStartDate']"
+            [inputvalue]="toMaskDateInput(filtersForm.controls['globalStartDate'].value)" [showError]="false"
+            [lableinputmask]="'CM_StartDateLabel'" [isRequired]="false"
+            (onDateValueChange)="onGlobalStartDateValueChange($event)">
+          </gc-mask-date-input>
+        </div>
+        <div class="cm-filter-group">
+          <gc-mask-date-input [fControl]="filtersForm.controls['globalEndDate']"
+            [inputvalue]="toMaskDateInput(filtersForm.controls['globalEndDate'].value)" [showError]="false"
+            [lableinputmask]="'CM_EndDateLabel'" [isRequired]="false"
+            (onDateValueChange)="onGlobalEndDateValueChange($event)">
+          </gc-mask-date-input>
+        </div>
+        <div class="cm-filter-actions">
+          <button type="button" class="btn-cm-clear" (click)="clearFilters()" title="Clear filters">
+            <mat-icon>close</mat-icon>
+            <span translate>CM_Clear</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- List View -->
+    <div *ngIf="listView">
+      <!-- Global Filters -->
+      <div class="cm-filters" *ngIf="false">
+        <div class="cm-filter-row">
+          <div class="cm-filter-group">
+            <gc-mat-select cssClass="form-control" [dataSource]="campaignTypeSelectData" value="id" title="displayName"
+              [fControl]="filtersForm.controls['globalCampaignType']"
+              [selected]="filtersForm.controls['globalCampaignType'].value" [showSelectOption]="true"
+              [canSelectFirstOne]="false" [lableinputmask]="'CM_CampaignTypeLabel'" [isRequired]="false"
+              (selectionChange)="onGlobalCampaignTypeSelected($event)">
+            </gc-mat-select>
+          </div>
+          <div class="cm-filter-group">
+            <gc-mat-select cssClass="form-control" [dataSource]="statusSelectData" value="id" title="displayName"
+              [fControl]="filtersForm.controls['globalStatus']" [selected]="filtersForm.controls['globalStatus'].value"
+              [showSelectOption]="true" [canSelectFirstOne]="false" [lableinputmask]="'CM_StatusLabel'"
+              [isRequired]="false" (selectionChange)="onGlobalStatusSelected($event)">
+            </gc-mat-select>
+          </div>
+          <div class="cm-filter-group">
+            <gc-mat-select cssClass="form-control" [dataSource]="durationSelectData" value="id" title="displayName"
+              [fControl]="filtersForm.controls['globalDuration']"
+              [selected]="filtersForm.controls['globalDuration'].value" [showSelectOption]="false"
+              [canSelectFirstOne]="true" [lableinputmask]="'CM_DurationLabel'" [isRequired]="false"
+              (selectionChange)="onGlobalDurationSelected($event)">
+            </gc-mat-select>
+          </div>
+          <div class="cm-filter-group">
+            <gc-mask-date-input [fControl]="filtersForm.controls['globalStartDate']"
+              [inputvalue]="toMaskDateInput(filtersForm.controls['globalStartDate'].value)" [showError]="false"
+              [lableinputmask]="'CM_StartDateLabel'" [isRequired]="false"
+              (onDateValueChange)="onGlobalStartDateValueChange($event)">
+            </gc-mask-date-input>
+          </div>
+          <div class="cm-filter-group">
+            <gc-mask-date-input [fControl]="filtersForm.controls['globalEndDate']"
+              [inputvalue]="toMaskDateInput(filtersForm.controls['globalEndDate'].value)" [showError]="false"
+              [lableinputmask]="'CM_EndDateLabel'" [isRequired]="false"
+              (onDateValueChange)="onGlobalEndDateValueChange($event)">
+            </gc-mask-date-input>
+          </div>
+          <div class="cm-filter-actions">
+            <button type="button" class="btn-cm-clear" (click)="clearFilters()" title="Clear filters">
+              <mat-icon>close</mat-icon>
+              <span translate>CM_Clear</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="cm-charts-row" *ngIf="!isLoading && filteredList && filteredList.length">
+    <div class="cm-chart-card">
+      <h3 class="cm-chart-title" translate>CM_CampaignPerformanceTitle</h3>
+      <div class="cm-chart-wrap">
+        <ngx-charts-bar-vertical [view]="chartView" [results]="barChartData" [scheme]="barChartColorScheme"
+          [xAxis]="true" [yAxis]="true" [legend]="false" [showDataLabel]="true" [animations]="false">
+        </ngx-charts-bar-vertical>
+      </div>
+    </div>
+    <div class="cm-chart-card">
+      <h3 class="cm-chart-title" translate>CM_StatusDistributionTitle</h3>
+      <div class="cm-chart-wrap">
+        <ngx-charts-pie-chart [view]="chartView" [results]="donutChartData" [scheme]="pieChartColorScheme"
+          [legend]="true" [doughnut]="true" [labels]="true" [animations]="false">
+        </ngx-charts-pie-chart>
+      </div>
+    </div>
+  </div>
+
+  <!-- Campaign Data Table -->
+  <div class="cm-section-header">
+    <div>
+      <div class="cm-section-title" translate>CM_CampaignData</div>
+      <p class="cm-section-desc" translate>CM_CampaignDataDesc</p>
+    </div>
+    <button type="button" class="btn-cm-add" (click)="openAddModal()" aria-label="Add Campaign"
+      matTooltip="Create a new campaign">
+      <mat-icon>add</mat-icon>
+      <span translate>CM_AddCampaign</span>
+    </button>
+  </div>
+
+  <!-- Table Filters -->
+  <div class="cm-filters cm-filters--table" *ngIf="showTableFilters">
+    <div class="row">
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="form-group mb-0">
+          <gc-mat-select cssClass="form-control" [dataSource]="campaignTypeSelectData" value="id" title="displayName"
+            [fControl]="filtersForm.controls['tableCampaignType']"
+            [selected]="filtersForm.controls['tableCampaignType'].value" [showSelectOption]="true"
+            [canSelectFirstOne]="false" [lableinputmask]="'CM_CampaignTypeLabel'" [isRequired]="false"
+            (selectionChange)="onTableCampaignTypeSelected($event)">
+          </gc-mat-select>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="form-group mb-0">
+          <gc-mat-select cssClass="form-control" [dataSource]="statusSelectData" value="id" title="displayName"
+            [fControl]="filtersForm.controls['tableStatus']" [selected]="filtersForm.controls['tableStatus'].value"
+            [showSelectOption]="true" [canSelectFirstOne]="false" [lableinputmask]="'CM_StatusLabel'"
+            [isRequired]="false" (selectionChange)="onTableStatusSelected($event)">
+          </gc-mat-select>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="form-group mb-0">
+          <gc-mask-date-input [fControl]="filtersForm.controls['tableStartDate']"
+            [inputvalue]="toMaskDateInput(filtersForm.controls['tableStartDate'].value)" [showError]="false"
+            [lableinputmask]="'CM_StartDateLabel'" [isRequired]="false"
+            (onDateValueChange)="onTableStartDateValueChange($event)">
+          </gc-mask-date-input>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 mb-2">
+        <div class="form-group mb-0">
+          <gc-mask-date-input [fControl]="filtersForm.controls['tableEndDate']"
+            [inputvalue]="toMaskDateInput(filtersForm.controls['tableEndDate'].value)" [showError]="false"
+            [lableinputmask]="'CM_EndDateLabel'" [isRequired]="false"
+            (onDateValueChange)="onTableEndDateValueChange($event)">
+          </gc-mask-date-input>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 mb-2">
+        <div class="form-group mb-0">
+          <gc-mat-textbox [fControl]="filtersForm.controls['tableSearchCampaignName']" [fieldText]="'campaignName'"
+            [lableinputmask]="'CM_CampaignNameLabel'" [isRequired]="false" [showError]="false"
+            (onTextValueChange)="onTableSearchCampaignNameTextChange($event)">
+          </gc-mat-textbox>
+        </div>
+      </div>
+      <div class="col-12 col-md-3 mb-2 d-flex align-items-end justify-content-end">
+        <button class="btn btn-add professional-btn" type="button" (click)="clearTableFilters()"
+          title="Clear table filters">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span translate>CM_Clear</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="cm-card" [class.cm-card--loading]="isLoading">
+    <div class="cm-loading-overlay" *ngIf="isLoading" aria-live="polite" aria-busy="true">
+      <div class="cm-loading-spinner"></div>
+      <span class="cm-loading-text">Loading…</span>
+    </div>
+    <gc-mat-table #campaignTable [listName]="'CampaignManagementList'" [showActionFilter]="false"
+      [showSrNoColumn]="true" [showActionColumn]="true" [actionColumnsList]="actionColumns" [actionalign]="'center'"
+      [showPagination]="true" noDataFoundString="No campaigns found." rowHeight="40px">
+      <gc-text-column column-title="CM_CampaignNameHeader" bind="campaignName" [columnWidth]="'220px'"
+        [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+      <gc-text-column column-title="CM_FormHeader" bind="formName" [columnWidth]="'160px'" [isDefaultColumn]="true"
+        [visible]="true"></gc-text-column>
+      <gc-text-column column-title="CM_ChannelsHeader" bind="channelDisplay" [columnWidth]="'150px'"
+        [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+      <gc-text-column column-title="CM_StartDateHeader" bind="startDateDisplay" [columnWidth]="'140px'"
+        [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="CM_EndDateHeader" bind="endDateDisplay" [columnWidth]="'140px'"
+        [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="CM_StatusHeader" bind="statusDisplay" [columnWidth]="'120px'"
+        [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="CM_SentHeader" bind="totalSent" [columnWidth]="'100px'" [isDefaultColumn]="true"
+        [visible]="true" textAlign="center"></gc-text-column>
+      <gc-text-column column-title="CM_DeliveredHeader" bind="totalDelivered" [columnWidth]="'110px'"
+        [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    </gc-mat-table>
+  </div>
+
+  <!-- Calendar View (campaign scheduling) -->
+  <div *ngIf="!listView" class="cm-calendar-wrap">
+    <div class="cm-calendar-header">
+      <button type="button" class="cm-calendar-nav" (click)="prevMonth()" aria-label="Previous month">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <h2 class="cm-calendar-title">{{ calendarMonthLabel }}</h2>
+      <button type="button" class="cm-calendar-nav" (click)="nextMonth()" aria-label="Next month">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+    <div class="cm-calendar-grid" role="grid" aria-label="Campaigns calendar">
+      <div class="cm-calendar-weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="cm-calendar-body">
+        <div *ngFor="let week of calendarWeeks" class="cm-calendar-row">
+          <div *ngFor="let cell of week" class="cm-calendar-cell" [class.cm-calendar-cell--empty]="cell.day == null">
+            <ng-container *ngIf="cell.day != null">
+              <div class="cm-calendar-day-num">{{ cell.day }}</div>
+              <div class="cm-calendar-day-campaigns">
+                <div *ngFor="let c of getCampaignsForDay(cell.day)" class="cm-calendar-campaign">
+                  <span class="cm-calendar-campaign-name">{{ c.campaignName }}</span>
+                  <span class="cm-calendar-campaign-meta">{{ getStatusDisplay(c) }} · {{ getChannelDisplay(c) }}</span>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Add/Edit Campaign Modal ==================== -->
+<div class="cm-modal-overlay" *ngIf="showCampaignModal" (click)="closeCampaignModal()" role="dialog" aria-modal="true"
+  aria-labelledby="cm-modal-title">
+  <div class="cm-modal" (click)="$event.stopPropagation()">
+    <div class="cm-modal-header">
+      <h2 class="cm-modal-title" id="cm-modal-title">{{ isEditMode ? 'Edit' : 'Add' }} Campaign</h2>
+      <button type="button" class="cm-modal-close" (click)="closeCampaignModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="cm-modal-body">
+      <div class="cm-form-row">
+        <div class="cm-form-group cm-form-group--full">
+          <label for="cm-name">Campaign Name *</label>
+          <input type="text" id="cm-name" class="form-control" [(ngModel)]="campaignName"
+            placeholder="e.g. New Services Launch" />
+        </div>
+      </div>
+      <div class="cm-form-row">
+        <div class="cm-form-group cm-form-group--full">
+          <label for="cm-form">Feedback Form *</label>
+          <select id="cm-form" class="form-control" [(ngModel)]="feedbackFormId" required>
+            <option value="">Select form</option>
+            <option *ngFor="let f of feedbackForms" [value]="f.id">{{ f.formName || f.name || f.displayName }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="cm-form-section-title">Target Audience (demographics)</div>
+      <div class="cm-form-row cm-form-row--3">
+        <div class="cm-form-group">
+          <label for="cm-age-min">Age (min)</label>
+          <input type="number" id="cm-age-min" class="form-control" min="0" max="120" [(ngModel)]="targetAgeMin"
+            placeholder="Optional" />
+        </div>
+        <div class="cm-form-group">
+          <label for="cm-age-max">Age (max)</label>
+          <input type="number" id="cm-age-max" class="form-control" min="0" max="120" [(ngModel)]="targetAgeMax"
+            placeholder="Optional" />
+        </div>
+        <div class="cm-form-group">
+          <label for="cm-treatment">Treatment Type</label>
+          <select id="cm-treatment" class="form-control" [(ngModel)]="targetTreatmentType">
+            <option *ngFor="let t of treatmentTypeOptions" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="cm-form-section-title">Message</div>
+      <div class="cm-form-row">
+        <div class="cm-form-group cm-form-group--full">
+          <label for="cm-template">Predefined template (optional)</label>
+          <select id="cm-template" class="form-control" [(ngModel)]="selectedTemplateId"
+            (ngModelChange)="applyTemplate()">
+            <option value="">— Select template to personalize —</option>
+            <option *ngFor="let t of messageTemplates" [value]="t.id">{{ t.name }} ({{ t.channel }})</option>
+          </select>
+          <span class="cm-form-hint">You can edit the message below after selecting a template.</span>
+        </div>
+      </div>
+      <div class="cm-form-row">
+        <div class="cm-form-group cm-form-group--full">
+          <label for="cm-message">Message Template</label>
+          <textarea id="cm-message" class="form-control cm-textarea" rows="3" [(ngModel)]="messageTemplate"
+            [placeholder]="messageTemplatePlaceholder"></textarea>
+        </div>
+      </div>
+      <div class="cm-form-row">
+        <div class="cm-form-group cm-form-group--full">
+          <label for="cm-link">Link (landing page, product, or service)</label>
+          <input type="url" id="cm-link" class="form-control" [(ngModel)]="messageLink" placeholder="https://..." />
+        </div>
+      </div>
+      <div class="cm-form-section-title">Channels (SMS, Email, WhatsApp)</div>
+      <div class="cm-form-row cm-form-row--channels">
+        <label class="cm-channel-check"><input type="checkbox" [(ngModel)]="channelSms" /> SMS</label>
+        <label class="cm-channel-check"><input type="checkbox" [(ngModel)]="channelEmail" /> Email</label>
+        <label class="cm-channel-check"><input type="checkbox" [(ngModel)]="channelWhatsApp" /> WhatsApp</label>
+      </div>
+      <div class="cm-form-section-title">Schedule</div>
+      <div class="cm-form-row cm-form-row--2">
+        <div class="cm-form-group">
+          <label for="cm-start">Start Date</label>
+          <input type="date" id="cm-start" class="form-control" [(ngModel)]="startDate" />
+        </div>
+        <div class="cm-form-group">
+          <label for="cm-end">End Date</label>
+          <input type="date" id="cm-end" class="form-control" [(ngModel)]="endDate" />
+        </div>
+      </div>
+      <div class="cm-form-row">
+        <div class="cm-form-group">
+          <label for="cm-status">Status</label>
+          <select id="cm-status" class="form-control" [(ngModel)]="campaignStatus">
+            <option value="Draft">Draft</option>
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="cm-modal-footer">
+      <button type="button" class="btn-cm-secondary" (click)="closeCampaignModal()">Cancel</button>
+      <button type="button" class="btn-cm-primary" (click)="saveCampaign()" [disabled]="isSaving">
+        {{ isSaving ? 'Saving…' : (isEditMode ? 'Update' : 'Create') }}
+      </button>
+    </div>
+  </div>
+</div>

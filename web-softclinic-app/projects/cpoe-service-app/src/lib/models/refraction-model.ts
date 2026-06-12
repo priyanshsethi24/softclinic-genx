@@ -1,0 +1,51 @@
+import { EntityModel } from 'pck-general-components';
+
+export class RefractionModel extends EntityModel {
+    id: string;
+    code: string;
+    name: string;
+    patientId: string;
+    visitNumberId: string;
+    appointmentId: string;
+    doctorId: string;
+    visitTypeId: string;
+    sequence: number;
+    eyeType: string;
+    rightSph: string;
+    rightCyl: string;
+    rightAxis: string;
+    rightVision: string;
+    leftSph: string;
+    leftCyl: string;
+    leftAxis: string;
+    leftVision: string;
+    IolPower: string;
+    Ishihara: string;
+    Remarks: string;
+    Others: string;
+    facilityId: string;
+    /*distanceRightSph: string;
+    distanceRightCyl: string;
+    distanceRightAxis: string;
+    distanceRightVision: string;
+    distanceLeftSph: string;
+    distanceLeftCyl: string;
+    distanceLeftAxis: string;
+    distanceLeftVision: string;
+    nearRightSph: string;
+    nearRightCyl: string;
+    nearRightAxis: string;
+    nearRightVision: string;
+    nearLeftSph: string;
+    nearLeftCyl: string;
+    nearLeftAxis: string;
+    nearLeftVision: string;
+    visionRightSph: string;
+    visionRightCyl: string;
+    visionRightAxis: string;
+    visionRightVision: string;
+    visionLeftSph: string;
+    visionLeftCyl: string;
+    visionLeftAxis: string;
+    visionLeftVision: string;*/
+}

@@ -1,0 +1,168 @@
+<div class="form-row">
+    <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="POSummatyReportSpinner"
+        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+    <div class="col-md-2">
+        <gc-mask-date-input [fControl]="formGroup.controls['FormDate']" [inputvalue]="fromdate"
+            (onDateValueChange)="onDateChange($event,'fromdate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+            name="ResourceCalendar_fromDate" [isRequired]="false">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-2">
+        <gc-mask-date-input [fControl]="formGroup.controls['ToDate']" [inputvalue]="todate"
+            (onDateValueChange)="onDateChange($event,'todate')" [lableinputmask]="'ResourceCalendar.toDate'"
+            name="ResourceCalendar_toDate" [isRequired]="false">
+        </gc-mask-date-input>
+    </div>
+    <div class="col-md-2">
+        <div class="position-relative form-group">
+            <gc-mat-select value="id" title="name" [selected]="selectedVendor" cssClass="form-control"
+                [fControl]="formGroup.controls['Vendor']" (selectionChange)="onVendorChange($event)"
+                [dataSource]="vendorList" [lableinputmask]="'Common.VendorName'" name="Vendor"
+                [isRequired]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <button class="btn btn-primary" (click)="searchingbutton()">
+            <span translate> Common.Search</span>
+        </button>
+        <button class="btn btn-primary ml-2" (click)="clear()">
+            <span translate> Common.Clear</span>
+        </button>
+        <button class="btn btn-primary ml-2" (click)="ExportCSV($event)">
+            <i aria-hidden="true" class="fa fa-file-excel-o mr-2"></i>
+            <span translate> Common.Export</span>
+        </button>
+    </div>
+</div>
+
+<div class="mat-elevation-z8">
+    <div class="table-container">
+        <table class="mat-table">
+            <thead>
+                <tr class="mat-header-row">
+                    <th class="mat-header-cell" style="width: 50px;"></th>
+                    <th class="mat-header-cell text-center">Supplier Name</th>
+                    <th class="mat-header-cell text-center">Items Count</th>
+                    <th class="mat-header-cell text-center">Total Quantity</th>
+                    <th class="mat-header-cell text-center">Total Tax</th>
+                    <th class="mat-header-cell text-center">Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let vendor of paginatedData">
+                    <tr class="mat-row">
+                        <td class="mat-cell text-center" (click)="toggleVendor(vendor.supplierName)" style="cursor: pointer;">
+                            <i [class]="isExpanded(vendor.supplierName) ? 'fa fa-minus-square' : 'fa fa-plus-square'"></i>
+                        </td>
+                        <td class="mat-cell text-center">{{vendor.supplierName}}</td>
+                        <td class="mat-cell text-center">{{vendor.items.length}}</td>
+                        <td class="mat-cell text-center">{{vendor.totalQuantity}}</td>
+                        <td class="mat-cell text-center">{{vendor.totalTax | number:'1.2-2'}}</td>
+                        <td class="mat-cell text-center">{{vendor.totalAmount | number:'1.2-2'}}</td>
+                    </tr>
+                    <tr class="mat-row" *ngIf="isExpanded(vendor.supplierName)">
+                        <td class="mat-cell" colspan="6" style="padding: 15px; background-color: #f5f5f5;">
+                            <table class="table table-bordered table-sm mb-0" style="table-layout: fixed; width: 100%;">
+                                <thead style="background-color: #e0e0e0;">
+                                    <tr>
+                                        <th class="text-center" style="width: 80px;">Voucher No</th>
+                                        <th class="text-center" style="width: 80px;">Invoice No</th>
+                                        <th class="text-center" style="width: 90px;">Invoice Date</th>
+                                        <th class="text-center" style="width: 80px;">Item Code</th>
+                                        <th class="text-center" style="width: 150px;">Item Name</th>
+                                        <th class="text-center" style="width: 100px;">Item Category</th>
+                                        <th class="text-center" style="width: 80px;">HSN Code</th>
+                                        <th class="text-center" style="width: 80px;">Batch No</th>
+                                        <th class="text-center" style="width: 90px;">Expiry Date</th>
+                                        <th class="text-center" style="width: 70px;">Quantity</th>
+                                        <th class="text-center" style="width: 70px;">Rate</th>
+                                        <th class="text-center" style="width: 70px;">MRP</th>
+                                        <th class="text-center" style="width: 90px;">Taxable Amount</th>
+                                        <th class="text-center" style="width: 70px;">CGST</th>
+                                        <th class="text-center" style="width: 70px;">SGST</th>
+                                        <th class="text-center" style="width: 70px;">IGST</th>
+                                        <th class="text-center" style="width: 80px;">Total Tax</th>
+                                        <th class="text-center" style="width: 90px;">Net Amount</th>
+                                        <th class="text-center" style="width: 100px;">Payment Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of vendor.items">
+                                        <td>{{item.voucherNo}}</td>
+                                        <td>{{item.invoiceNo}}</td>
+                                        <td>{{item.invoiceDate | date:'dd-MMM-yyyy'}}</td>
+                                        <td>{{item.itemCode}}</td>
+                                        <td>{{item.itemName}}</td>
+                                        <td>{{item.itemCategory}}</td>
+                                        <td>{{item.hsnCode}}</td>
+                                        <td>{{item.batchNo}}</td>
+                                        <td>{{item.expiryDate | date:'dd-MMM-yyyy'}}</td>
+                                        <td class="text-center">{{item.quantity}}</td>
+                                        <td class="text-center">{{item.rate | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.mrp | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.taxableAmount | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.cgst | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.sgst | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.igst | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.totalTax | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{item.netAmount | number:'1.2-2'}}</td>
+                                        <td>{{item.paymentStatus}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </ng-container>
+                <tr class="mat-row" style="font-weight: 700; background-color: #e3f2fd; font-size: 15px;"
+                    *ngIf="paginatedData && paginatedData.length > 0">
+                    <td class="mat-cell"></td>
+                    <td class="mat-cell text-center">Total</td>
+                    <td class="mat-cell text-center">{{getTotalItems()}}</td>
+                    <td class="mat-cell text-center">{{getTotalQuantity()}}</td>
+                    <td class="mat-cell text-center">{{getTotalTax() | number:'1.2-2'}}</td>
+                    <td class="mat-cell text-center">{{getTotalAmount() | number:'1.2-2'}}</td>
+                </tr>
+                <tr class="mat-row" *ngIf="!paginatedData || paginatedData.length === 0">
+                    <td class="mat-cell" colspan="6" style="text-align: center; padding: 20px;">{{noDataFoundString}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mat-paginator">
+            <div class="mat-paginator-container">
+                <div class="mat-paginator-page-size">
+                    <div class="mat-paginator-page-size-label">Items per page:</div>
+                    <select class="mat-paginator-page-size-select" [(ngModel)]="pageSize"
+                        (change)="onPageSizeChange(pageSize)">
+                        <option [value]="10">10</option>
+                        <option [value]="20">20</option>
+                        <option [value]="50">50</option>
+                        <option [value]="100">100</option>
+                    </select>
+                </div>
+                <div class="mat-paginator-range-label">
+                    {{totalCount > 0 ? (currentPage-1)*pageSize + 1 : 0}} - {{currentPage*pageSize > totalCount ?
+                    totalCount : currentPage*pageSize}} of {{totalCount}}
+                </div>
+                <button class="mat-paginator-navigation-first" [disabled]="currentPage === 1" (click)="onPageChange(1)">
+                    <span>«</span>
+                </button>
+                <button class="mat-paginator-navigation-previous" [disabled]="currentPage === 1"
+                    (click)="onPageChange(currentPage - 1)">
+                    <span>‹</span>
+                </button>
+                <button class="mat-paginator-navigation-next" [disabled]="currentPage * pageSize >= totalCount"
+                    (click)="onPageChange(currentPage + 1)">
+                    <span>›</span>
+                </button>
+                <button class="mat-paginator-navigation-last" [disabled]="currentPage * pageSize >= totalCount"
+                    (click)="onPageChange(Math.ceil(totalCount / pageSize))">
+                    <span>»</span>
+                </button>
+            </div>
+        </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="modal-header">
+  <!-- <general-page-title heading="TerminologyCodification.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title> -->
+
+  <div class="modal-title">
+    <label>{{translationService.translate("TerminologyCodification.Title")}}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="h-78">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="main-card mb-3 card">
+          <div class="card-body">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <!-- <label class="asterisk_input" for="code" translate>Common.Code</label> -->
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                      serviceName="commonserviceurl" [lableinputmask]="'TerminologyCodification.Code'"
+                      name="TerminologyCodification_Code" (onCodeValueChange)="onCodeChange($event)"
+                      controllerRoute="/tenantcodeconfiguraton">
+                    </gc-maskinput>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                      (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                    </gc-status>
+
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <!-- </div> -->
+                  <!-- <label class="asterisk_input" for="name" translate>Common.Name</label> -->
+                  <!-- <input autofocus formControlName="Name" type="text" class="form-control" id="name"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Name.errors
+                  }" [(ngModel)]="item.name" placeholder="{{translationService.translate('Common.NamePH')}}"name="item.name" placeholder="{{translationService.translate('Common_NamePH')}}"
+                                    required />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                  <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'" [fieldValue]="item.name"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'TerminologyCodification.Name'"
+                    name="TerminologyCodification_Name" [maxLength]="50" [inputType]="'text'">
+                  </gc-mat-textbox>
+                </div>
+              </div>
+              <!--<div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>-->
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+        <label translate> Common.Save</label>
+      </button>
+      <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+        <label translate> Common.Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

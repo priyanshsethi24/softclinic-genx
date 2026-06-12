@@ -1,0 +1,72 @@
+<div class="row">
+    <div class="col-md-12 ps-content mt-3">
+        <button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'"
+            ngbDropdown>
+            <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+            <div mat-menu-item *ngFor="let item of sections">
+                <button (click)="onSelectItemClick(item)" id="dropbtn">{{ item.displayName }}</button>
+            </div>
+        </mat-menu>
+
+        <perfect-scrollbar class="h-75">
+            <div (click)="OnDivClick()" class="mainDiv histories-section">
+                <div class="rcorners2 h-328 h-55vh">
+                    <p class="pCustome"> <label translate> DWB.Medical</label></p>
+                    <div class="demo-tab-content selectCustome">
+                        <gc-mat-textarea [fControl]="formGroup.controls['PastMedicalHistory']"
+                            [fieldText]="'medicalDetail'" [fieldValue]="item.medicalDetail"
+                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Details'"
+                            name="Common_Details" [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+
+                    <p class="pCustome2">
+                        <label translate> DWB.Family</label>
+                    </p>
+                    <div class="demo-tab-content selectCustome2">
+                        <gc-mat-textarea [fControl]="formGroup.controls['FamilyHistory']" [fieldText]="'familyDetail'"
+                            [fieldValue]="item.familyDetail" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'Common.Details'" name="Common_Details" [maxLength]="1000"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+
+                    <p class="pCustome3"> <label translate> DWB.Social</label></p>
+                    <div class="demo-tab-content selectCustome3">
+                        <gc-mat-textarea [fControl]="formGroup.controls['SocialHistory']" [fieldText]="'socialDetail'"
+                            [fieldValue]="item.socialDetail" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'Common.Details'" name="Common_Details" [maxLength]="1000"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+
+                    <p class="pCustome4"> <label translate> DWB.SurgicalHistory</label></p>
+                    <div class="demo-tab-content selectCustome4">
+                        <gc-mat-textarea [fControl]="formGroup.controls['SurgicalHistory']"
+                            [fieldText]="'surgicalHistory'" [fieldValue]="item.surgicalHistory"
+                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Details'"
+                            name="Common_Details" [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+        </perfect-scrollbar>
+
+        <!-- Footer Button Section -->
+        <div class="col-md-12" *ngIf="isViewEnable === false">
+            <gc-footer-button [formGroup]="formGroup" [saveButtonLbl]="false" [saveCloseLbl]="false"
+                [saveCloseButton]="false" [saveAddButton]="false" [saveAndNextButton]="true"
+                (saveAndNextClick)="save($event, true)" (cancelClick)="onBackClick(true)"
+                [cancelBtnCss]="'btn btn-secondary'"></gc-footer-button>
+        </div>
+
+        <div class="col-md-12" *ngIf="isViewEnable === true">
+            <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                [saveCloseLbl]="false" (cancelClick)="onBackClick($event)" [formGroup]="formGroup"
+                [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]="false">
+            </gc-footer-button>
+        </div>
+    </div>
+</div>

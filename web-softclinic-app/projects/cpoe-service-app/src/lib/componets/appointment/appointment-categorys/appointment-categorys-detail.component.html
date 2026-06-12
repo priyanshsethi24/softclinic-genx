@@ -1,0 +1,161 @@
+<general-page-title class="mobile-title-head" heading="AppointmentCategoryMaster.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'AppointmentCategoryMaster.Code'"
+                                    name="AppointmentCategoryMaster_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'AppointmentCategoryMaster.Name'"
+                                    name="AppointmentCategoryMaster_Name" [maxLength]="50">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="applicableGender"
+                                    [fControl]="formGroup.controls['ApplicableGender']" #genderDDL
+                                    [showError]="submitted" [selected]="item.applicableGender"
+                                    (selectionChange)="selectApplicableGender($event)"
+                                    [dataSource]="ApplicableGenderData" value="id" title="name" name="applicableGender"
+                                    [showSelectOption]=true tabindex="1"
+                                    [lableinputmask]="'AppointmentCategoryMaster.applicableGender'"
+                                    name="AppointmentCategoryMaster_applicableGender">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false"
+                                tabindex="3">
+                            </gc-status>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4 ">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isDefault" class="custom-control-input"
+                                        (change)="isDefaultChanged(item, 'isDefault')" [checked]="item.isDefault"
+                                        formControlName="IsDefault" /><label for="isDefault"
+                                        class="custom-control-label form-check-label" translate>
+                                        AppointmentCategoryMaster.IsDefault</label>
+                                </div>
+                                <div *ngIf="formGroup.get('IsDefault').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("IsDefault").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="extrachargeapplicable" class="custom-control-input"
+                                        (change)="onExtraChargeApplicableChange(item,'extraCharge')"
+                                        [checked]="item.extraCharge" /><label for="extrachargeapplicable"
+                                        class="custom-control-label form-check-label"
+                                        translate>AppointmentCategoryMaster.ExtraChargeApplicable</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="serviceGroup"
+                                    [canDisable]="extraChargedisabled" [fControl]="formGroup.controls['ServiceGroup']"
+                                    #serviceGroup [showError]="submitted" [selected]="item.serviceGroupId"
+                                    (selectionChange)="selectserviceGroupData($event)" [dataSource]="serviceGroupData"
+                                    value="id" title="name" name="serviceGroup" [showSelectOption]=true
+                                    [lableinputmask]="'AppointmentCategoryMaster.ServiceGroup'"
+                                    name="AppointmentCategoryMaster_ServiceGroup" [isRequired]="!extraChargedisabled">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="serviceName"
+                                    [canDisable]="extraChargedisabled" [fControl]="formGroup.controls['ServiceName']"
+                                    #serviceMasterId [showError]="submitted" [selected]="item.serviceMasterId"
+                                    (selectionChange)="selectserviceData($event)" [dataSource]="serviceData" value="id"
+                                    title="name" name="serviceMasterId" [showSelectOption]=true
+                                    [lableinputmask]="'AppointmentCategoryMaster.ServiceName'"
+                                    name="AppointmentCategoryMaster_ServiceName" [isRequired]="!extraChargedisabled">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="agespecificcategory" class="custom-control-input"
+                                        (change)="onAgeSpecificCategoryChange(item,'isAgeSpecificInCategory')"
+                                        [checked]="item.isAgeSpecificInCategory" /><label for="agespecificcategory"
+                                        class="custom-control-label form-check-label"
+                                        translate>AppointmentCategoryMaster.AgeSpecificAppointmentCategory</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4 ">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['FromAge']" [fieldText]="'fromAge'"
+                                    [fieldValue]="item.fromAge" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'AppointmentCategoryMaster.FromAge'" [inputType]="'number'"
+                                    name="AppointmentCategoryMaster_FromAge'"
+                                    [isRequired]="!isAgeSpecificInCategorydisabled"
+                                    [canDisable]="isAgeSpecificInCategorydisabled"
+                                    [patternValidationMsg]="'Common.OnlyNumber'"
+                                    [MinValueValidationMsg]="'Common.MinNumber'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['ToAge']" [fieldText]="'toAge'"
+                                    [fieldValue]="item.toAge" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'AppointmentCategoryMaster.ToAge'" [inputType]="'number'"
+                                    name="'AppointmentCategoryMaster_ToAge'"
+                                    [isRequired]="!isAgeSpecificInCategorydisabled"
+                                    [canDisable]="isAgeSpecificInCategorydisabled"
+                                    [patternValidationMsg]="'Common.OnlyNumber'"
+                                    [MinValueValidationMsg]="'Common.MinNumber'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)"
+                                    autofocus>
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

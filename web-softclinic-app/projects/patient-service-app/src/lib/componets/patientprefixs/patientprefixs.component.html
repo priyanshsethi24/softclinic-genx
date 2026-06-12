@@ -1,0 +1,37 @@
+<general-page-title class="mobile-title-head" heading="PatientPrefix.Title" [createButton]="true"
+  (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [actionalign]="'right'" [listName]="tableListName">
+  <gc-text-column column-title="Common.Code" bind="code" orderBy="code" isFilterAllowed="true" [isDefaultColumn]=true
+    [visible]=true serviceName="patientserviceodataurl" controllerRoute="/patientprefixs"
+    [columnWidth]="common.nameWidth">
+  </gc-text-column>
+  <gc-text-column column-title="PatientPrefix.name" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+    [isDefaultColumn]=true [visible]=true serviceName="patientserviceodataurl" controllerRoute="/patientprefixs"
+    filterAutoStartAfter="1" [columnWidth]="common.nameWidth">
+  </gc-text-column>
+
+  <gc-text-column column-title="PatientPrefix.prefixType" bind="prefixType" orderBy="prefixType" isFilterAllowed="true"
+    serviceName="patientserviceurl" [columnWidth]="common.maxWidth" controllerRoute="/general/enumsbytype/PrefixType"
+    [isDefaultColumn]=true [visible]=true>
+  </gc-text-column>
+
+  <gc-text-column column-title="Common.Gender" bind="applicableGender" orderBy="applicableGender" isFilterAllowed="true"
+    serviceName="patientserviceurl" [columnWidth]="common.maxWidth" controllerRoute="/general/enumsbytype/Gender"
+    [isDefaultColumn]=false [visible]=true>
+  </gc-text-column>
+
+
+  <gc-text-column column-title="PatientPrefix.Relationship" bind="relation" orderBy="relationship"
+    isFilterAllowed="false" [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]=true>
+  </gc-text-column>
+
+  <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" isFilterAllowed="false"
+    [columnWidth]="common.mediumWidth" [isDefaultColumn]=false [visible]=true></gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+  <psa-patientprefixs-detail [id]="prefixId" (closeModal)="OnModalContentClose()">
+  </psa-patientprefixs-detail>
+</ng-template>

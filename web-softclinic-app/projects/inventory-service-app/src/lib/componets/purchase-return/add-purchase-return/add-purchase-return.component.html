@@ -1,0 +1,133 @@
+<mat-tab-group class="multiline" [selectedIndex]="selectedIndex">
+    <mat-tab label="{{GEN}}">
+        <!--<invt-add-general-purchase-return *ngIf="item" [item]="item"></invt-add-general-purchase-return>-->
+        <div class="row">
+            <div class="col-md-12">
+                <form [formGroup]="formGroup" class="needs-validation">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item?.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="inventoryserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'OpeningStock.Code'" name="openingstock_code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input id="documentDate" [inputvalue]="item.documentDate"
+                                    [fControl]="formGroup.controls['documentDate']"
+                                    (onDateValueChange)="onDateChange($event,'documentDate')"
+                                    [lableinputmask]="'OpeningStock.DocumentDate'" name="OpeningStock_DocumentDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.documentStatus" #documentstatus value="id" title="name"
+                                    id="documentStatus" cssClass="form-control"
+                                    [lableinputmask]="'OpeningStock.DocumentStatus'" [isRequired]="true"
+                                    [fControl]="formGroup.controls['documentStatus']"
+                                    (selectionChange)="changeStatus($event)" [canDisable]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['netAmount']" [fieldText]="'netAmount'"
+                                    [fieldValue]="item.netAmount" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseReturn.netAmount'" [canDisable]="true" name="NetAmount"
+                                    [maxLength]="50">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #storelist [selected]="item.storeId" value="id" title="name" id="id"
+                                    cssClass="form-control" [lableinputmask]="'PurchaseReturn.store'"
+                                    [isRequired]="false" [fControl]="formGroup.controls['storeId']" [isRequired]="false"
+                                    [canDisable]="true" (selectionChange)="changeStore($event)">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.vendorId" #vendor value="id" title="name" id="id"
+                                    cssClass="form-control" [lableinputmask]="'PurchaseReturn.vendor'"
+                                    [isRequired]="true" [fControl]="formGroup.controls['vendorId']" [canDisable]="true"
+                                    (selectionChange)="onSupplierChange($event)">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #currencylist [selected]="item.currencyId" value="id" title="name"
+                                    (selectionChange)="onbaseCurrencyIdSelection($event)" cssClass="form-control"
+                                    [lableinputmask]="'Facility.BaseCurrency'" name="Facility_BaseCurrency"
+                                    [fControl]="formGroup.controls['currencyId']" [isRequired]="false"
+                                    [canDisable]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mtextbox" translate>GoodsReceipt.AddressDetails</span>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['vendorAddress']"
+                                    [fieldText]="'vendorAddress'" [fieldValue]="item.vendorAddress"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.AddVendor'" name="GoodsReceipt_AddVendor"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['shipTo']" [fieldText]="'shipTo'"
+                                    [fieldValue]="item.shipTo" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.AddShip'" name="GoodsReceipt_AddShip"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['billTo']" [fieldText]="'billTo'"
+                                    [fieldValue]="item.billTo" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'GoodsReceipt.AddBill'" name="GoodsReceipt_AddBill"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer modal-footer-fixed singlepage_footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="nextTab($event)">
+                                    <label translate> Common.Next</label>
+                                </button>
+                                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="saveReturn($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </mat-tab>
+    <mat-tab label="{{ID}}">
+        <invt-add-itemdetails-purchase-return #itemDetail [allitem]="getGRNItem" [item]="item.purchaseItemDetail">
+        </invt-add-itemdetails-purchase-return>
+    </mat-tab>
+</mat-tab-group>

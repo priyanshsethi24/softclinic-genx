@@ -1,0 +1,129 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="appointmentdetailsSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="radio-and-export">
+    <mat-radio-group [(ngModel)]="filterType" (change)="onFilterChange($event)" class="mat-radio-group">
+        <mat-radio-button value="appointment" class="mat-radio-button">
+            <label class="form-details button-margin" translate>
+                Appointment.Appointment
+            </label>
+        </mat-radio-button>
+
+        <mat-radio-button value="patient" class="mat-radio-button">
+            <label class="form-details button-margin" translate>
+                Appointment.PatientWise
+            </label>
+        </mat-radio-button>
+
+        <mat-radio-button value="doctor" class="mat-radio-button">
+            <label class="form-details button-margin" translate>
+                Appointment.DoctorWise
+            </label>
+        </mat-radio-button>
+    </mat-radio-group>
+
+    <div class="export-button-container">
+        <general-page-title class="mobile-title-head export-button" heading="mainBilling.Title" [exportButton]="true"
+            (onExportClick)="ExportCSV($event)" [createButton]="false">
+        </general-page-title>
+    </div>
+
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+        <gc-mat-select #filterTypeTime cssClass="form-control" [fControl]="formGroup.controls['filterTypeTime']"
+            [selected]="selectedValue" [dataSource]="filterTypeData" [isRequired]="false"
+            (selectionChange)="onFilterValueChange($event)" value="id" title="display" name="name"
+            [showSelectOption]="true" [lableinputmask]="'MISReports.FilterType'">
+        </gc-mat-select>
+
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+        <gc-mat-select #appointmentStatus [selected]="appoinmentData" [dataSource]="AppointmentStatus" value="id"
+            title="displayName" (selectionChange)="appointmentStatusChangeHandler($event)" cssClass="form-control"
+            [fControl]="formGroup.controls['AppointmentStatus']" name="Appointmentdetail_AppointmentStatus"
+            [lableinputmask]="'Common.AppointmentStatus'" [isRequired]="false">
+        </gc-mat-select>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2 mt-3">
+        <gc-mat-select #serviceStatus [dataSource]="serviceData" [selected]="selectedServiceData" value="id"
+            title="displayName" (selectionChange)="serviceWiseStatusChangeHandler($event)" cssClass="form-control"
+            [fControl]="formGroup.controls['serviceType']" name="Appointmentdetail_ServiceStatus"
+            [lableinputmask]="'Insurance.servicewise'" [isRequired]="false" [showSelectOption]="false">
+        </gc-mat-select>
+    </div>
+</div>
+
+<!-- <div>
+    <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+    </general-page-title>
+</div> -->
+
+
+<gc-mat-table #listTableappointment [showActionColumn]="false"
+    [ngClass]="filterType == 'appointment'? 'd-block':'d-none'">
+
+    <gc-text-column column-title="Appointmentdetail.AppointmentDate" bind="appointmentDate">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentList.startTime" bind="startTime">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentList.patientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentMetaData.DoctorName" bind="doctorName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Service.ServiceName" bind="serviceName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Appointmentdetail.AppointmentStatus" bind="appointmentStatus">
+    </gc-text-column>
+
+</gc-mat-table>
+
+
+<gc-mat-table #listTablePatient [showActionColumn]="false" [ngClass]="filterType === 'patient' ? 'd-block' : 'd-none'">
+
+    <gc-text-column column-title="AppointmentList.patientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Patient.Age" bind="age">
+    </gc-text-column>
+
+    <gc-text-column column-title="Patient.Gender" bind="gender">
+    </gc-text-column>
+
+    <gc-text-column column-title="Patient.ContactNo" bind="contactNo">
+    </gc-text-column>
+
+    <gc-text-column column-title="Service.ServiceName" bind="serviceName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Appointmentdetail.AppointmentStatus" bind="appointmentStatus">
+    </gc-text-column>
+
+</gc-mat-table>
+
+
+<gc-mat-table #listTableDoctor [showActionColumn]="false" [ngClass]="filterType === 'doctor' ? 'd-block' : 'd-none'">
+
+    <gc-text-column column-title="AppointmentList.patientName" bind="patientName">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentMetaData.DoctorName" bind="doctorName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Service.ServiceName" bind="serviceName">
+    </gc-text-column>
+
+    <gc-text-column column-title="Appointmentdetail.AppointmentStatus" bind="appointmentStatus">
+    </gc-text-column>
+
+</gc-mat-table>

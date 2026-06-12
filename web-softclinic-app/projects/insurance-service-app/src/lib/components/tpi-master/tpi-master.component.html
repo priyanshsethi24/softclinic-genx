@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="AddGroup()">
+        <mat-icon>add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+<form [formGroup]="formGroup" class="needs-validation">
+
+    <!-- <div class="col-md-12 col-sm-12 col-xl-12"> -->
+    <general-page-title class="mobile-title-head" heading="Insurance.TPIMaster" [exportButton]="false"
+        [createButton]="false" (onCreateClick)="AddGroup()">
+    </general-page-title>
+    <!-- </div> -->
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true"
+        (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+        <gc-text-column column-title="Insurance.TPICode" bind="code" [visible]=true [isDefaultColumn]="true"
+            orderBy="code" serviceName="insuranceserviceodataurl" controllerRoute="/tpiMaster" isFilterAllowed="true">
+        </gc-text-column>
+        <gc-text-column column-title="Insurance.TPIName" bind="displayName" [visible]=true [isDefaultColumn]="true"
+            orderBy="displayName" serviceName="insuranceserviceodataurl" controllerRoute="/tpiMaster"
+            isFilterAllowed="true">
+        </gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="statusString" [visible]=true [isDefaultColumn]="true"
+            orderBy="status" isFilterAllowed="true">
+        </gc-text-column>
+    </gc-mat-table>
+    <ng-template #ModelOpen let-close="close">
+        <ins-tpi-master-details [item]="item" (closeModal)="OnModalContentClose()"></ins-tpi-master-details>
+    </ng-template>
+</form>

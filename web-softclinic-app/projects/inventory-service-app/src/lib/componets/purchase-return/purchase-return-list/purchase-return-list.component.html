@@ -1,0 +1,99 @@
+<div class="row">
+    <div class="col-md-12">
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+            <div class="col-md-12">
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-select #storelist cssClass="form-control" [selected]="itemPurchaseSearch.storeId"
+                            [fControl]="formGroup.controls['storeId']" [isRequired]="true"
+                            (selectionChange)="changeStore($event)" value="id" title="name"
+                            [lableinputmask]="'PurchaseReturn.store'" name="PurchaseReturn_Store">
+                        </gc-mat-select>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <!--<gc-mat-select cssClass="form-control" #vendor [selected]="item.vendorName"
+                            [fControl]="formGroup.controls['vendor']" (selectionChange)="selectChangeVendor($event)"
+                            value="id" title="name" [lableinputmask]="'PurchaseReturn.vendor'"
+                            name="PurchaseReturn_VendorName" [isRequired]="false">
+                        </gc-mat-select>--->
+                        <ng-template #rt1 let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t">
+                            </ngb-highlight>
+                        </ng-template>
+                        <input #searchinstance="ngbTypeahead" [class.is-invalid]="searchFailed"
+                            formControlName="vendorId" placeholder="Vendor/Supplier"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            type="text" class=" form-control" id="search" [ngbTypeahead]="filtersearch"
+                            [(ngModel)]="invName" name="item_filterSearchData" (selectionChange)="changeVendor()"
+                            [inputFormatter]="formatter" [resultTemplate]="rt1" maxlength="50"
+                            (selectItem)="onSearchSelection($event)" (focus)="$event.target.select()" />
+
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <!--<gc-mat-select #documentstatus value="id" title="displayName"
+                            (selectionChange)="changeStatus($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['documentStatus']" name="PurchaseReturnDetail_DocumentStatus"
+                            [lableinputmask]="'OpeningStock.DocumentStatus'" [isRequired]="false">
+                        </gc-mat-select>-->
+                        <gc-mat-select [selected]="itemPurchaseSearch.documentStatus" #documentstatus value="id"
+                            title="name" id="documentStatus" cssClass="form-control"
+                            [lableinputmask]="'OpeningStock.DocumentStatus'" [isRequired]="true"
+                            [fControl]="formGroup.controls['documentStatus']" (selectionChange)="changeStatus($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mask-date-input [inputvalue]="itemPurchaseSearch.fromDate"
+                            [fControl]="formGroup.controls['fromDate']"
+                            (onDateValueChange)="onDateChange($event,'fromDate')"
+                            [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                            [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mask-date-input [inputvalue]="itemPurchaseSearch.toDate"
+                            [fControl]="formGroup.controls['toDate']"
+                            (onDateValueChange)="onDateChange($event,'toDate')"
+                            [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate"
+                            [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                    <div class="left-btn">
+                        <button class="btn btn-add professional-btn mt-2 mr-1"
+                            (click)="searchReturn(itemPurchaseSearch)">
+                            <mat-icon class="btn-icon">search</mat-icon>
+                            <span translate> Common.Search</span>
+                        </button>
+                        <button class="btn btn-add professional-btn mt-2 mr-1" (click)="clearAll()">
+                            <mat-icon class="btn-icon">clear</mat-icon>
+                            <span translate> Common.Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <gc-mat-table #listTable [showActionFilter]="true" [actionColumnsList]="actionColumns" [listName]="tableListName">
+        <gc-text-column column-title="OpeningStock.DocumentNumber" bind="code" orderBy="code" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentDate" bind="documentDate" [isDefaultColumn]=true
+            [visible]=true>
+            <gc-text-column column-title="PurchaseOrder.PurchaseType" bind="purchaseType" [isDefaultColumn]=true
+                [visible]=true>
+            </gc-text-column>
+        </gc-text-column>
+        <gc-text-column column-title="GoodsReceipt.VendorSupplier" bind="supplierName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatusName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.PreparedBy" bind="preparedByName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>

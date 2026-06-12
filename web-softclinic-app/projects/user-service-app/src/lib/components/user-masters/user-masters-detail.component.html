@@ -1,0 +1,197 @@
+<general-page-title heading="User.Title" [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" name="Common_Name">
+                                </gc-mat-textbox>
+                                <!-- <label for="name" class="asterisk_input" translate>Common.Name</label>
+                                <input autofocus formControlName="Name" type="text" class="form-control" id="name"
+                                    [ngClass]="{'is-invalid': submitted && f.Name.errors}" [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('Common.NamePH')}}" />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.Required</label>
+                                    </div>
+                                </div> -->
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DisplayName']"
+                                    [fieldText]="'DisplayName'" [fieldValue]="item.displayName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.DisplayName'" name="Common_DisplayName">
+                                </gc-mat-textbox>
+                                <!-- <label for="displayName" class="asterisk_input" translate>Common.DisplayName</label>
+                                <input formControlName="DisplayName" type="text" class="form-control" id="displayName"
+                                    [ngClass]="{'is-invalid': submitted && f.DisplayName.errors }"[(ngModel)]="item.displayName"name="item_displayName"
+                                    placeholder="{{translationService.translate('Common.DisplayNamePH')}}" />
+                                <div *ngIf="submitted && f.DisplayName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.DisplayName.errors.required">
+                                        <label translate> Common.Required</label>
+                                    </div> -->
+
+                                <div *ngIf="formGroup.get('DisplayName').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("DisplayName").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Email']" [fieldText]="'Email'"
+                                    [fieldValue]="item.email" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.EmailId'" name="Common_EmailId">
+                                </gc-mat-textbox>
+                                <!-- <label for="email" class="asterisk_input" translate>Common.EmailId</label>
+                        <input formControlName="Email" type="text" class="form-control" id="email" 
+                        [ngClass]="{'is-invalid': submitted && f.Email.errors}"[(ngModel)]="item.email"name="item_email" 
+                        placeholder="{{translationService.translate('Common.EmailPH')}}" />
+
+                        <div *ngIf="submitted && f.Email.errors" class="invalid-feedback">
+                            <div *ngIf="f.Email.errors.required">
+                                <label translate> Common.Required</label>
+                            </div>
+                            <div *ngIf="f.Email.errors.email">
+                                <label translate>Common.EmailFormat</label>
+                            </div> -->
+                                <div *ngIf="formGroup.get('Email').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Email").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.get('Phone')" [fieldText]="'phone'"
+                                    [fieldValue]="item.phone" (onTextValueChange)="onTextValueChange($event)"
+                                    [patternValidationMsg]="'Common.InvalidMobileNo '"
+                                    [MaxLengthValidationMsg]="'Common.Mobilenumberlength'"
+                                    [lableinputmask]="'Common.PhoneNumber'" [maxLength]="10" [inputType]="'text'"
+                                    name="Common_PhoneNumber'">
+                                </gc-mat-textbox>
+                                <!-- <label for="phone" class="asterisk_input" translate>Common.PhoneNumber</label>
+                                <input formControlName="Phone" maxlength="10" type="text" class="form-control"
+                                    id="phone" [ngClass]="{'is-invalid': submitted && f.Phone.errors}"
+                                    [(ngModel)]="item.phone"name="item_phone"
+                                    placeholder="{{translationService.translate('Common.PhoneNumberP')}}" />
+                                <div *ngIf="submitted && f.Phone.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Phone.errors.required">
+                                        <label translate> Common.Required</label>
+                                    </div>
+                                    <div *ngIf="f.Phone.errors.pattern">
+                                        <label translate> Common.InvalidMobileNo</label>
+                                    </div>
+                                    <div *ngIf="f.Phone.errors.minlength">
+                                        <label translate> Common.InvalidMobileNo</label>
+                                    </div>
+                                    <div *ngIf="f.Phone.errors.maxLength">
+                                        <label translate> Common.InvalidMobileNo</label>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="submitted && f.Phone.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Phone.errors.pattern">
+                                        <label translate>Common.InvalidMobileNo</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Phone').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Phone").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="IsVisiblePassword">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Password']" [fieldText]="'Password'"
+                                    [fieldValue]="item.password" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'User.Password'" [inputType]="'password'" name="User_Password'">
+                                </gc-mat-textbox>
+                                <!-- <label for="password" class="asterisk_input" translate>User.Password</label>
+                                <input formControlName="Password" type="password" class="form-control" id="password"
+                                    [ngClass]="{'is-invalid': submitted && f.Password.errors}" 
+                                    [(ngModel)]="item.password" placeholder="Password"name="item_password" placeholder="Password" />
+                                <div *ngIf="submitted && f.Password.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Password.errors.required">
+                                        <label translate> Common.Required</label>
+                                    </div>
+                                </div> -->
+                                <div *ngIf="formGroup.get('Password').errors?.serverError" class="invalid-feedback">
+                                    <label>{{getPasswordSettingJSON(formGroup.get("Password").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="role" class="asterisk_input" translate>User.SelectRole</label>
+                                <ng-multiselect-dropdown formControlName="Role" name="role" id="role"
+                                    [(ngModel)]="item.userRoles" [data]="RoleData" [settings]="dropdownSettings"
+                                    name="item_userRoles" [required]='requiredField' [ngClass]="setClass()">
+                                </ng-multiselect-dropdown>
+                                <p *ngIf="!requiredField">
+                                    <label translate class="text-danger">Common.Required</label>
+                                </p>
+                                <div *ngIf="formGroup.get('Role').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Role").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row" *ngIf="isSoftCath">
+                        <div class="col-md-12">
+                            <mat-accordion class="example-headers-align">
+                                <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title translate>
+                                            CenterUser.Title
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <div class="card-body">
+                                        <user-center-user-details #centerUserDetail [item]="item.userCenterDetail">
+                                        </user-center-user-details>
+                                    </div>
+                                </mat-expansion-panel>
+                            </mat-accordion>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

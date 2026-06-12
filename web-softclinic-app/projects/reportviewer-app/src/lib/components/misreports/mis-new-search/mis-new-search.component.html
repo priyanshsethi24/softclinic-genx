@@ -1,0 +1,139 @@
+<form [formGroup]="formGroup" class=" needs-validation requisitions-detail-section" style="margin-top:15px;"
+    id="mainform" novalidate>
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-2 ">
+            <div class="position-relative form-group" style="margin-left:20px;">
+                <gc-mat-select id="moduleId" [selected]="item.moduleId" value="id" title="name"
+                    (selectionChange)="onModuleChange($event)" [dataSource]="moduleData" cssClass="form-control"
+                    [fControl]="formGroup.controls['moduleId']" [lableinputmask]="'MISReports.Module'"
+                    name="MISReports_Module" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1" style="margin-top:5px;">
+            <div class="position-relative form-group">
+                <label translate>MISReports.ReportType</label>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <mat-radio-group [(ngModel)]="item.reportType" #radioGroup="matRadioGroup" name="item_reportType">
+                    <mat-radio-button value="List" (change)="radioChange('List')" [checked]="true">
+                        <label translate>MISReports.ReportList</label>
+                    </mat-radio-button>
+                    &nbsp; &nbsp;<mat-radio-button value="Chart" (change)="radioChange('Chart')">
+                        <label translate>MISReports.ReportChart</label>
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2" *ngIf="isChartResult">
+            <div class="position-relative form-group">
+                <gc-mat-select id="chartRow" [selected]="item.chartRow" value="id" title="name"
+                    (selectionChange)="onRowChange($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['chartRow']" [lableinputmask]="'MISReports.SelectRow'"
+                    name="MISReports_SelectRow" [isRequired]="isChartField">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2" *ngIf="isChartResult">
+            <div class="position-relative form-group">
+                <gc-mat-select id="chartColumn" [selected]="item.chartColumn" value="id" title="name"
+                    (selectionChange)="onColumnChange($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['chartColumn']" [lableinputmask]="'MISReports.SelectColumm'"
+                    name="MISReports_SelectColumm" [isRequired]="isChartField">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="create()">
+                    <label translate> MISReports.AdvanceFilter</label>
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3 ">
+            <div class="position-relative form-group">
+                <div class="card-body reportsel">
+                    <h5 class="card-title" translate>MISReports.SelectField</h5>
+                    <!--<perfect-scrollbar class="h-55vh">-->
+                    <ul class="list-group">
+                        <li class="list-group-item selField" (click)="addSelectField(field)"
+                            *ngFor="let field of moduleFields">{{field.displayName}}</li>
+                    </ul>
+                    <!--</perfect-scrollbar>-->
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <ul class="sfield">
+                    <li class="slistfield">
+                        <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="button"
+                            (click)="addAllField($event)">
+                            <i class="fa fa-angle-double-right" style="font-size: 20px; font-weight: bold;"></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="button"
+                            (click)="removeAllField($event)">
+                            <i class="fa fa-angle-double-left" style="font-size: 20px; font-weight: bold;"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3 ">
+            <div class="position-relative form-group">
+                <div class="card-body reportsel">
+                    <h5 class="card-title" translate>MISReports.SelectedField</h5>
+                    <ul class="list-group" *ngIf="selectedModuleFields.length > 0">
+                        <li class="list-group-item selField" (click)="removeSelectField(field)"
+                            *ngFor="let field of selectedModuleFields">{{field.displayName}}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <!--<pharmacy-search-item #inventoryList (changesInOrder)="changesInOrder($event)"
+                    (setItemPaymentValue)="setCollectedPrice()" [serviceTax]='serviceTax' [item]='item.inventoryItems'>
+                </pharmacy-search-item>-->
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row" id="patientOrder">
+        <div class="col-md-12">
+
+        </div>
+    </div>
+    <div class="form-row mb-20">
+        <div class="col-md-12 col-sm-12 col-xl-12 mt-10">
+
+        </div>
+    </div>
+</form>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Next</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>
+
+<ng-template #modalContent let-close="close">
+    <rpv-add-filter [edititem]="edititem" [moduleId]="item.moduleId" (closeModal)="OnModalContentClose($event)">
+    </rpv-add-filter>
+</ng-template>

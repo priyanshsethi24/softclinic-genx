@@ -1,0 +1,342 @@
+<mat-card>
+    <mat-card-content>
+        <mat-tab-group class="demo-tab-group diagnosis-data">
+            <mat-tab label={{associationTypeHeader}}>
+                <div class="demo-tab-content">
+                    <!-- AssoicationsData -->
+                    <gc-mat-inline-editable-table #DiagnosisData [createButton]="true"
+                        (onRowEditClick)="Edititem($event)" (onRowEditBind)="editDataBind($event)"
+                        (onCreateClick)="additem()">
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.AssociationType"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="diagnosisDataForm.controls['AssociationTypeId']" bind="associationTypeId">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getAssociationType(row.associationTypeId)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.associationTypeId" [formControl]="fControl"
+                                            name="row_associationTypeId" [formControl]="fControl">
+                                            <mat-option *ngFor="let data of AssociationTypeData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="diagnosisDataForm.controls['AssociationTypeId'].errors?.incorrect"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.Property"
+                            [columnWidth]="common.nameWidth" [fControl]="diagnosisDataForm.controls['PropertyTypeId']"
+                            bind="propertyTypeId">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getPropertyType(row.propertyTypeId)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.propertyTypeId" [formControl]="fControl"
+                                            name="row_propertyTypeId" [formControl]="fControl">
+                                            <mat-option *ngFor="let data of PropertyTypeData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="diagnosisDataForm.controls['PropertyTypeId'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.Description"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="diagnosisDataForm.controls['Description']" bind="description">
+                            <!-- <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getDescription(row.description)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.description" [formControl]="fControl"
+                                            name="row_description" [formControl]="fControl"
+                                            (selectionChange)="AssociationChange(row)">
+                                            <mat-option *ngFor="let data of descriptionData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="diagnosisDataForm.controls['Description'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template> -->
+
+                            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.displayNameDescription}} </span>
+                                <div *ngIf="editMode">
+
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <input #instance="ngbTypeahead" placeholder="{{
+                                        translationService.translate('Diagnosis.Description')
+                                      }}" (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="Description" [ngbTypeahead]="search" [formControl]="fControl"
+                                        [inputFormatter]="formatter" [(ngModel)]="row.description" [resultTemplate]="rt"
+                                        [formControl]="fControl" maxlength="500"
+                                        (selectionChange)="AssociationChange(row)"
+                                        (selectItem)="ondescriptionSelection($event,row)" />
+                                    <!-- <div *ngIf="DrugGenericInlineForm.controls['UOM'].errors?.required"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div> -->
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Common.Code"
+                            [columnWidth]="common.inlineMaxWidth" [fControl]="diagnosisDataForm.controls['Code']"
+                            bind="code">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.code}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <input matInput [formControl]="fControl" name="code" type="text"
+                                            [(ngModel)]="row.code" name="row_code">
+                                    </mat-form-field>
+
+                                    <div *ngIf="diagnosisDataForm.controls['Code'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+
+                    </gc-mat-inline-editable-table>
+                </div>
+            </mat-tab>
+            <mat-tab label={{inclusionHeader}}>
+                <div class="demo-tab-content">
+                    <!-- InclusionsData -->
+                    <gc-mat-inline-editable-table #InclusionsData [createButton]="true"
+                        (onRowEditClick)="Edititem($event)" (onRowEditBind)="editDataBind($event)"
+                        (onCreateClick)="addInclusionsItem()">
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.Property"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="inclusionDataForm.controls['PropertyTypeId']" bind="propertyTypeId">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getPropertyType(row.propertyTypeId)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.propertyTypeId" [formControl]="fControl"
+                                            name="row_propertyTypeId" [formControl]="fControl">
+                                            <mat-option *ngFor="let data of PropertyTypeData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="inclusionDataForm.controls['PropertyTypeId'].errors?.incorrect "
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.InclusionText"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="inclusionDataForm.controls['InclusionText']" bind="inclusionText">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.inclusionText}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <input matInput [formControl]="fControl" name="inclusionText" type="text"
+                                            [(ngModel)]="row.inclusionText" name="row_inclusionText">
+                                    </mat-form-field>
+
+                                    <div *ngIf="inclusionDataForm.controls['InclusionText'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.Description"
+                            [columnWidth]="common.inlineMaxWidth" [fControl]="inclusionDataForm.controls['Description']"
+                            bind="description">
+                            <!-- <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getDescription(row.description)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.description" [formControl]="fControl"
+                                            name="row_description" [formControl]="fControl"
+                                            (selectionChange)="InclusionsChange(row)">
+                                            <mat-option *ngFor="let data of descriptionData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="inclusionDataForm.controls['Description'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template> -->
+
+                            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.displayNameDescription}} </span>
+                                <div *ngIf="editMode">
+
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <input #instance="ngbTypeahead" placeholder="{{
+                                                                    translationService.translate('Diagnosis.Description')
+                                                                  }}" (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="Description" [ngbTypeahead]="search" [formControl]="fControl"
+                                        [inputFormatter]="formatter" [(ngModel)]="row.description" [resultTemplate]="rt"
+                                        [formControl]="fControl" maxlength="500"
+                                        (selectItem)="ondescriptionSelection($event,row)"
+                                        (selectionChange)="InclusionsChange(row)" />
+
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Common.Code"
+                            [columnWidth]="common.inlineMaxWidth" [fControl]="inclusionDataForm.controls['Code']"
+                            bind="code">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.code}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <input matInput [formControl]="fControl" name="code" type="text"
+                                            [(ngModel)]="row.code" name="row_code">
+                                    </mat-form-field>
+
+                                    <div *ngIf="inclusionDataForm.controls['Code'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+
+                    </gc-mat-inline-editable-table>
+                </div>
+            </mat-tab>
+            <mat-tab label={{exclusionHeader}}>
+                <div class="demo-tab-content">
+                    <!-- ExclusionsData -->
+                    <gc-mat-inline-editable-table #ExclusionsData [createButton]="true"
+                        (onRowEditClick)="Edititem($event)" (onRowEditBind)="editDataBind($event)"
+                        (onCreateClick)="addExclusionsItem()">
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.Property"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="exclusionDataForm.controls['PropertyTypeId']" bind="propertyTypeId">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getPropertyType(row.propertyTypeId)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.propertyTypeId" [formControl]="fControl"
+                                            name="row_propertyTypeId" [formControl]="fControl">
+                                            <mat-option *ngFor="let data of PropertyTypeData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="exclusionDataForm.controls['PropertyTypeId'].errors?.incorrect"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.ExclusionText"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="exclusionDataForm.controls['ExclusionText']" bind="exclusionText">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.exclusionText}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <input matInput [formControl]="fControl" name="exclusionText" type="text"
+                                            [(ngModel)]="row.exclusionText" name="row_exclusionText">
+                                    </mat-form-field>
+
+                                    <div *ngIf="exclusionDataForm.controls['ExclusionText'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Diagnosis.Description"
+                            [columnWidth]="common.inlineNameWidth"
+                            [fControl]="exclusionDataForm.controls['Description']" bind="description">
+                            <!-- <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{getDescription(row.description)}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [(ngModel)]="row.description" [formControl]="fControl"
+                                            name="row_description" [formControl]="fControl"
+                                            (selectionChange)="ExclusionChange(row)">
+                                            <mat-option *ngFor="let data of descriptionData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                    <div *ngIf="inclusionDataForm.controls['Description'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template> -->
+                            <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.displayNameDescription}} </span>
+                                <div *ngIf="editMode">
+
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <input #instance="ngbTypeahead"
+                                        placeholder="{{translationService.translate('Diagnosis.Description') }}"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="Description" [ngbTypeahead]="search" [formControl]="fControl"
+                                        [inputFormatter]="formatter" [(ngModel)]="row.description" [resultTemplate]="rt"
+                                        (selectionChange)="ExclusionChange(row)" [formControl]="fControl"
+                                        maxlength="500" (selectItem)="ondescriptionSelection($event,row)" />
+
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+                        <gc-mat-inline-editable-table-custom-column column-title="Common.Code"
+                            [columnWidth]="common.inlineNameWidth" [fControl]="exclusionDataForm.controls['Code']"
+                            bind="code">
+                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                let-fControl="fControl">
+                                <span *ngIf="!editMode">{{row.code}} </span>
+                                <div *ngIf="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <input matInput [formControl]="fControl" name="code" type="text"
+                                            [(ngModel)]="row.code" name="row_code">
+                                    </mat-form-field>
+
+                                    <div *ngIf="exclusionDataForm.controls['Code'].errors?.mustMatch"
+                                        class="invalid-feedback showerror">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>
+
+                    </gc-mat-inline-editable-table>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-card-content>
+</mat-card>

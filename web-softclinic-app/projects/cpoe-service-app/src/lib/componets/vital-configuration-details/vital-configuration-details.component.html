@@ -1,0 +1,98 @@
+<div class="modal-header vital-config-details-sticky-top">
+
+  <div class="d-flex align-items-center gap-3 flex-wrap w-100">
+
+    <div>
+
+      <div class="text-muted small mb-1" translate>Common.Slot</div>
+
+      <select class="form-control form-control-sm" [(ngModel)]="selectedSlotId">
+
+        <option *ngFor="let opt of slotOptions" [value]="opt.id">{{ opt.label }}</option>
+
+      </select>
+
+    </div>
+
+
+
+    <button type="button" class="btn btn-add btn-sm ml-3" (click)="onAdd()" translate>Common.Apply</button>
+
+  </div>
+
+
+
+  <button type="button" class="btn-close" aria-label="Close" (click)="onClose()">
+
+    <span aria-hidden="true">&times;</span>
+
+  </button>
+
+</div>
+
+
+
+<div class="modal-body p-0">
+
+  <div class="vital-config-vitals-scroll">
+
+    <table class="table table-sm mb-0">
+
+      <thead>
+
+        <tr>
+
+          <th translate>VitalSignRecording.VitalName</th>
+
+          <th style="width: 72px;"></th>
+
+          <th style="width: 110px;" class="text-center align-middle">
+
+            <div class="d-flex align-items-center justify-content-center flex-wrap">
+
+              <input type="checkbox" class="form-check-input m-0" [checked]="allActiveSelected"
+                (change)="onToggleAllActive($any($event.target).checked)"
+                [attr.title]="'VitalDataSheet.ToggleAllActive'" [attr.aria-label]="'VitalDataSheet.ToggleAllActive'" />
+
+              <span class="ml-1" translate>CPOE.Active</span>
+
+            </div>
+
+          </th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let v of vitalsToShow; trackBy: trackByVitalId">
+
+          <td>{{ v.displayText }}({{ v.unit }})</td>
+
+          <td>
+
+            <a href="javascript:void(0)" (click)="onEdit(v.id)" translate>Employee.BasicEdit</a>
+
+          </td>
+
+          <td>
+
+            <div class="form-check form-switch m-0">
+
+              <input class="form-check-input" type="checkbox" [checked]="enabledMap[v.id]"
+                (change)="onToggle(v.id, $any($event.target).checked)" />
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

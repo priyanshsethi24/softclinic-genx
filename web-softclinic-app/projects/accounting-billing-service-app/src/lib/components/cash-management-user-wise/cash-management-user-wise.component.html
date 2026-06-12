@@ -1,0 +1,205 @@
+<form class="needs-validation" novalidate>
+    <div class="form-row">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="selectedReport" [dataSource]="reportOptions" value="id"
+                            title="displayName" (selectionChange)="onReportChange($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['report']" [lableinputmask]="'MISReports.ReportType'"
+                            [showSelectOption]="true" name="CashManagement_Report" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mask-date-input [inputvalue]="itemSearch.fromDate" [fControl]="formGroup.controls['fromDate']"
+                        (onDateValueChange)="onDateChange($event,'FromDate')"
+                        [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mask-date-input [inputvalue]="itemSearch.toDate" [fControl]="formGroup.controls['toDate']"
+                        (onDateValueChange)="onDateChange($event,'ToDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                        name="ResourceCalendar_toDate">
+                    </gc-mask-date-input>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3"
+                    *ngIf="selectedReport === 'operatorwiseSummaryReceiptlist' || selectedReport === 'dailyOperatorwiseReceiptlist'">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="selectedFacilityId" [dataSource]="facilityData" value="id"
+                            title="displayName" (selectionChange)="onFacilityChange($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['facility']" [lableinputmask]="'SubMenu.Facility'"
+                            [showSelectOption]="true" name="CashManagement_Facility" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3"
+                    [ngClass]="selectedReport === 'cashManagementUserWise' ? 'col-xl-3' : 'col-xl-12'">
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn btn-add professional-btn mt-2 mr-2"
+                            (click)="searchCashManagement(itemSearch)">
+                            <mat-icon>search</mat-icon>
+                            <span translate> Common.Search</span>
+                        </button>
+                        <button class="btn btn btn-add professional-btn mt-2 mr-2" (click)="clearAll()">
+                            <mat-icon>clear</mat-icon>
+                            <span translate> Common.Clear</span>
+                        </button>
+                        <button class="btn btn btn-add professional-btn mt-2" (click)="ExportCSV($event)">
+                            <i class="fa fa-file-excel-o mr-1"></i>
+                            <span translate> Common.ExportToCSV</span>
+                        </button>
+                        <button
+                            *ngIf="selectedReport === 'operatorwiseSummaryReceiptlist' || selectedReport === 'dailyOperatorwiseReceiptlist'"
+                            class="btn btn btn-add professional-btn mt-2 ml-2" (click)="exportToPdf($event)">
+                            <i class="fa fa-file-pdf-o mr-1"></i>
+                            <span>Export To PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<general-page-title class="mobile-title-head" [heading]="selectedReportTitleKey" [exportButton]="false">
+</general-page-title>
+<gc-mat-table *ngIf="selectedReport === 'cashManagementUserWise'" #cashListTable [actionalign]="'right'"
+    [showActionColumn]=false [showFooterRow]="true" footerFontColor="#c52e2e" footerBgColor="#EEFAE6"
+    [listName]="tableListName">
+    <gc-text-column column-title="CashManagement.Date" bind="date" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.UserId" bind="userName" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.CashAmount" bind="cashAmount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.ChequeAmount" bind="chequeAmount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.CardAmount" bind="cardAmount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.OnlineAmount" bind="onlineAmount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.Total" bind="totalAmount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+</gc-mat-table>
+
+<gc-mat-table *ngIf="selectedReport === 'operatorwiseSummaryReceiptlist'" #operatorListTable [actionalign]="'right'"
+    [showActionColumn]=true [actionColumnsList]="operatorActionColumns" [showFooterRow]="true" footerFontColor="#c52e2e"
+    footerBgColor="#EEFAE6" [listName]="tableListName + '-operatorwise'">
+    <gc-text-column column-title="Billing.InvoiceBy" bind="invoiceByName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.Pharmacy" bind="pharmacy" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="NursingWorkBench.OutPatient" bind="outpatient" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="WardManagement.DIRECTINVOICE" bind="directinvoice" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="NursingWorkBench.InPatient" bind="inpatient" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Menu.Radiology" bind="radiology" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Menu.Laboratory" bind="laboratory" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="WardManagement.HomeCare" bind="homecare" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="WardManagement.Emergency" bind="emergency" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.Total" bind="total" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+</gc-mat-table>
+
+<gc-mat-table *ngIf="selectedReport === 'dailyOperatorwiseReceiptlist'" #dailyOperatorListTable [actionalign]="'right'"
+    [showActionColumn]=false [showFooterRow]="true" footerFontColor="#c52e2e" footerBgColor="#EEFAE6"
+    [listName]="tableListName + '-daily-operatorwise'">
+    <gc-text-column column-title="IpdBilling.InvoiceBy" bind="invoiceByName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Laboratory.InvoiceDate" bind="invoiceDate" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="CashManagement.PatientName" bind="patientName" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Receiptlist.PatientCrNo" bind="patientCode" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Receiptlist.VisitType" bind="visitType" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="PatientCpoe.Status" bind="status" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="GstReports.InvoiceNo" bind="code" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="IpdBilling.TotalAmount" bind="totalAmount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+</gc-mat-table>
+
+<ng-template #detailModalContent>
+    <div class="modal-header">
+        <label class="modal-title">Operator Detail - {{ selectedInvoiceByName || 'N/A' }}</label>
+        <button type="button" class="close" aria-label="Close" (click)="closeDetailModal()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="d-flex mb-2">
+            <button class="btn btn btn-add professional-btn mr-2" (click)="exportDetailCSV()">
+                <i class="fa fa-file-excel-o mr-1"></i>
+                <span>Export To CSV</span>
+            </button>
+            <button class="btn btn btn-add professional-btn" (click)="exportDetailPdf()">
+                <i class="fa fa-file-pdf-o mr-1"></i>
+                <span>Export To PDF</span>
+            </button>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm mb-0">
+                <thead>
+                    <tr>
+
+                        <th>Invoice Date</th>
+                        <th>Patient Name</th>
+                        <th>Patient Code</th>
+                        <th>Visit Type</th>
+                        <th>Status</th>
+                        <th>Code</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of detailRows">
+
+                        <td>{{ row.invoiceDate }}</td>
+                        <td>{{ row.patientName }}</td>
+                        <td>{{ row.patientCode }}</td>
+                        <td>{{ row.visitType }}</td>
+                        <td>{{ row.status }}</td>
+                        <td>{{ row.code }}</td>
+                        <td>{{ row.totalAmount }}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr style="background-color:#EEFAE6;color:#c52e2e;font-weight:600;">
+                        <td>Total</td>
+                        <td colspan="6"></td>
+                        <td>{{ detailTotals.totalAmount | number:'1.2-2' }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</ng-template>

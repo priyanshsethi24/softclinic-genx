@@ -1,0 +1,324 @@
+<form [formGroup]="facilityAffilitionformGroup" class="needs-validation" *ngIf="item">
+  <div class="form-row">
+    <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+         <label for="facilityAffiliationOrgName" [ngClass]="{'asterisk_input': RequiredfacilityOrgDetail}"
+          translate>Facility.OrganizationName</label> -->
+    <!-- <input formControlName="FacilityAffiliationOrgName" type="text" class="form-control"
+          id="facilityAffiliationOrgName" [ngClass]="{
+            'is-invalid': submitted && f.FacilityAffiliationOrgName.errors
+          }" placeholder="{{
+            translationService.translate('Facility.OrganizationNamePH')
+          }}" [(ngModel)]="item.facilityAffiliationOrgName" maxlength="50" (blur)="SetMandatoryField()"name="item_facilityAffiliationOrgName" maxlength="50" (blur)="SetMandatoryField()" />
+        <div *ngIf="submitted && f.FacilityAffiliationOrgName.errors" class="invalid-feedback">
+          <div *ngIf="f.FacilityAffiliationOrgName.errors.required">
+            <label translate>Common.OrganizationNameReq</label>
+          </div>
+          <div *ngIf="f.FacilityAffiliationOrgName.errors.pattern">
+            <label translate> Common.OnlyAlphaNumeric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('FacilityAffiliationOrgName').errors?.serverError"
+          class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("FacilityAffiliationOrgName").errors?.serverError)}}</label>
+        </div>
+         <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['FacilityAffiliationOrgName']"
+          [fieldText]="'facilityAffiliationOrgName'" [fieldValue]="item.facilityAffiliationOrgName"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Facility.OrganizationName'" name="Facility_OrganizationName"
+          [maxLength]="50" [inputType]="'text'" [isRequired]="RequiredfacilityOrgDetail"
+          [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+        </gc-mat-textbox> 
+
+      </div>
+    </div>-->
+
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="addressLine1" [ngClass]="{'asterisk_input': RequiredfacilityOrgDetail}"
+          translate>Common.AddressLine1</label>
+        <input formControlName="AddressLine1" type="text" class="form-control" id="addressLine1" [ngClass]="{
+            'is-invalid': submitted && f.AddressLine1.errors
+          }" placeholder="{{
+            translationService.translate('Common.AddressLine1PH')
+          }}" [(ngModel)]="item.addressLine1" maxlength="25"name="item_addressLine1" maxlength="25" />
+        <div *ngIf="submitted && f.AddressLine1.errors" class="invalid-feedback">
+          <div *ngIf="f.AddressLine1.errors.required">
+            <label translate>Facility.AddressLine1Req</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('AddressLine1').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("AddressLine1").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['AddressLine1']" [fieldText]="'addressLine1'"
+          [fieldValue]="item.addressLine1" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.AddressLine1'" [maxLength]="25" [inputType]="'text'" name="Common_AddressLine1'"
+          [isRequired]="RequiredfacilityOrgDetail">
+        </gc-mat-textbox>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-addressLine2" translate>Common.AddressLine2</label> -->
+        <!-- <input type="text" formControlName="AddressLine2" class="form-control"
+          id="facilityAffiliationOrgDetail-addressLine2"
+          [ngClass]="{ 'is-invalid': submitted && f.AddressLine2.errors }" placeholder="{{
+            translationService.translate('Common.AddressLine2PH')
+          }}" [(ngModel)]="item.addressLine2" maxlength="25"name="item_addressLine2" maxlength="25" />
+        <div *ngIf="facilityAffilitionformGroup.get('AddressLine2').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("AddressLine2").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['AddressLine2']" [fieldText]="'addressLine2'"
+          [fieldValue]="item.addressLine2" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.AddressLine2'" [maxLength]="25" [isRequired]="false" [inputType]="'text'"
+          name="Common_AddressLine2'">
+        </gc-mat-textbox>
+
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-country" [ngClass]="{'asterisk_input': RequiredfacilityOrgDetail}"
+          translate>Common.Country</label> -->
+        <gc-mat-select #CountryDDL [selected]="item.countryId" [dataSource]="CountryData" value="id" title="name"
+          (selectionChange)="onCountrySelectedChange($event)" cssClass="form-control"
+          [fControl]="facilityAffilitionformGroup.controls['CountryId']" [showError]="submitted"
+          [lableinputmask]="'Common.Country'" name="Common_Country" [isRequired]="RequiredfacilityOrgDetail">
+        </gc-mat-select>
+
+        <!-- <div *ngIf="submitted && facilityAffilitionformGroup.controls['CountryId'].errors?.required"
+          class="invalid-feedback showerror">
+          <label translate> Common.CountryReq </label>
+        </div>
+        <div *ngIf="submitted && facilityAffilitionformGroup.controls['CountryId'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ facilityAffilitionformGroup.controls["CountryId"].errors?.serverError }}
+        </div> -->
+
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-state" [ngClass]="{'asterisk_input': RequiredfacilityOrgDetail}"
+          translate>Common.State</label> -->
+        <gc-mat-select #StateDDL [selected]="item.stateId" [dataSource]="StateData" value="id" title="name"
+          (selectionChange)="onStateSelectedChange($event)" cssClass="form-control"
+          [fControl]="facilityAffilitionformGroup.controls['StateId']" [showError]="submitted"
+          [lableinputmask]="'Common.State'" name="Common_State" [isRequired]="RequiredfacilityOrgDetail">
+        </gc-mat-select>
+
+        <!-- <div *ngIf="submitted && facilityAffilitionformGroup.controls['StateId'].errors?.required"
+          class="invalid-feedback showerror">
+          <label translate> Common.StateReq </label>
+        </div>
+        <div *ngIf="submitted && facilityAffilitionformGroup.controls['StateId'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ facilityAffilitionformGroup.controls["StateId"].errors?.serverError }}
+        </div> -->
+
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-city" [ngClass]="{'asterisk_input': RequiredfacilityOrgDetail}"
+          translate>Common.City</label> -->
+        <gc-mat-select #CityDDL [selected]="item.cityId" [dataSource]="CityData" value="id" title="name"
+          (selectionChange)="onCitySelectedChange($event)" cssClass="form-control"
+          [fControl]="facilityAffilitionformGroup.controls['CityId']" [showError]="submitted"
+          [lableinputmask]="'Common.City'" name="Common_City" [isRequired]="RequiredfacilityOrgDetail">
+        </gc-mat-select>
+
+        <!-- <div *ngIf="submitted && facilityAffilitionformGroup.controls['CityId'].errors?.required"
+          class="invalid-feedback showerror">
+          <label translate> Common.CityReq </label>
+        </div>
+        <div *ngIf="submitted && facilityAffilitionformGroup.controls['CityId'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ facilityAffilitionformGroup.controls["CityId"].errors?.serverError }}
+        </div> -->
+
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-zip" [ngClass]="{'asterisk_input': RequiredfacilityOrgDetail}"
+            translate>Common.Zip</label> -->
+        <!-- <input formControlName="Zip" type="text" class="form-control" id="facilityAffiliationOrgDetail-zip"
+            [ngClass]="{ 'is-invalid': submitted && f.Zip.errors }"
+            placeholder="{{ translationService.translate('Common.ZipPH') }}" [(ngModel)]="item.zip" maxlength="25"name="item_zip" maxlength="25" />
+          <div *ngIf="submitted && f.Zip.errors" class="invalid-feedback">
+            <div *ngIf="f.Zip.errors.required">
+              <label translate>Common.ZipReq</label>
+            </div>
+            <div *ngIf="f.Zip.errors.pattern">
+              <label translate> Common.OnlyAlphaNumeric</label>
+            </div>
+          </div>
+          <div *ngIf="facilityAffilitionformGroup.get('Zip').errors?.serverError" class="invalid-feedback">
+            <label>{{translationService.translate(facilityAffilitionformGroup.get("Zip").errors?.serverError)}}</label>
+          </div> -->
+
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['Zip']" [fieldText]="'zip'"
+          [fieldValue]="item.zip" (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.Zip'"
+          name="Common_Zip" [maxLength]="25" [inputType]="'number'" [isRequired]="RequiredfacilityOrgDetail">
+        </gc-mat-textbox>
+
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-postBoxNumber" translate>Common.PostBoxNumber</label>
+        <input type="text" formControlName="PostBoxNumber" class="form-control"
+          [ngClass]="{ 'is-invalid': submitted && f.PostBoxNumber.errors }"
+          id="facilityAffiliationOrgDetail-postBoxNumber" placeholder="{{
+            translationService.translate('Common.PostBoxNumberPH')
+          }}" [(ngModel)]="item.postBoxNumber" maxlength="25"name="item_postBoxNumber" maxlength="25" /> -->
+
+
+        <!-- <div *ngIf="submitted && f.PostBoxNumber.errors" class="invalid-feedback">
+          <div *ngIf="f.PostBoxNumber.errors.pattern">
+            <label translate> Common.OnlyAlphaNumeric</label>
+          </div>
+          <div *ngIf="f.PostBoxNumber.errors.max">
+            <label translate> Common.MaxValueValidatePostBoxNumberMax</label>
+          </div>
+          <div *ngIf="f.PostBoxNumber.errors.min">
+            <label translate> Common.MaxValueValidatePostBoxNumberMin</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('PostBoxNumber').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("PostBoxNumber").errors?.serverError)}}</label>
+        </div> -->
+
+        <!-- <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['PostBoxNumber']" [fieldText]="'postBoxNumber'"
+          [fieldValue]="item.postBoxNumber" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.PostBoxNumber'" [maxLength]="25" [inputType]="'text'" name="Common_PostBoxNumber'" [maxLength]="25" [inputType]="'text" [isRequired]="false">
+        </gc-mat-textbox> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-phoneNumber1" translate>Common.PhoneNumber1</label>
+        <input type="text" formControlName="PhoneNumber1" class="form-control"
+          id="facilityAffiliationOrgDetail-phoneNumber1" placeholder="{{
+            translationService.translate('Common.PhoneNumber1PH')
+          }}" [(ngModel)]="item.phoneNumber1" maxlength="10"name="item_phoneNumber1" maxlength="10" />
+        <div *ngIf="submitted && f.PhoneNumber1.errors" class="invalid-feedback">
+          <div *ngIf="f.PhoneNumber1.errors.pattern">
+            <label translate> Common.OnlyNumeric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('PhoneNumber1').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("PhoneNumber1").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['PhoneNumber1']" [fieldText]="'phoneNumber1'"
+          [fieldValue]="item.phoneNumber1" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.PhoneNumber1'" [isRequired]="false" [maxLength]="10" [inputType]="'text'"
+          name="Common_PhoneNumber1'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-phoneNumber2" translate>Common.PhoneNumber2</label>
+        <input formControlName="PhoneNumber2" id="facilityAffiliationOrgDetail-phoneNumber2"
+          [(ngModel)]="item.phoneNumber2" type="text" [ngClass]="{ 'is-invalid': submitted && f.PhoneNumber2.errors }"name="item.phoneNumber2" type="text" [ngClass]="{ 'is-invalid': submitted && f.PhoneNumber2_errors }"
+          placeholder="{{
+            translationService.translate('Common.PhoneNumber2PH')
+          }}" class="form-control" maxlength="10" />
+        <div *ngIf="submitted && f.PhoneNumber2.errors" class="invalid-feedback">
+          <div *ngIf="f.PhoneNumber2.errors.pattern">
+            <label translate> Common.OnlyNumeric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('PhoneNumber2').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("PhoneNumber2").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['PhoneNumber2']" [fieldText]="'phoneNumber2'"
+          [fieldValue]="item.phoneNumber2" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.PhoneNumber2'" [isRequired]="false" [maxLength]="10" [inputType]="'text'"
+          name="Common_PhoneNumber2'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-emailId" translate>Common.EmailId</label>
+        <input name="emailId" formControlName="EmailId" id="facilityAffiliationOrgDetail-emailId"
+          [(ngModel)]="item.emailId" type="email" [ngClass]="{ 'is-invalid': submitted && f.EmailId.errors }"name="item.emailId" type="email" [ngClass]="{ 'is-invalid': submitted && f.EmailId_errors }"
+          placeholder="{{ translationService.translate('Common.EmailIdPH') }}" class="form-control" />
+        <div *ngIf="submitted && f.EmailId.errors" class="invalid-feedback">
+          <div *ngIf="f.EmailId.errors">
+            <label translate> Common.InvalidEmail</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('EmailId').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("EmailId").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['EmailId']" [fieldText]="'emailId'"
+          [fieldValue]="item.emailId" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.EmailId'" [inputType]="'email'" name="Common_EmailId'" [isRequired]="false">
+        </gc-mat-textbox>
+
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-faxNumber" translate>Common.FaxNumber</label>
+        <input type="number" formControlName="FaxNumber" class="form-control"
+          id="facilityAffiliationOrgDetail-faxNumber" [ngClass]="{ 'is-invalid': submitted && f.FaxNumber.errors }"
+          placeholder="{{ translationService.translate('Common.FaxNumberPH') }}" [(ngModel)]="item.faxNumber"name="item_faxNumber"
+          maxlength="25" />
+        <div *ngIf="submitted && f.FaxNumber.errors" class="invalid-feedback">
+          <div *ngIf="f.FaxNumber.errors.pattern">
+            <label translate> Common.OnlyNumeric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('FaxNumber').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("FaxNumber").errors?.serverError)}}</label>
+        </div> -->
+
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['FaxNumber']" [fieldText]="'faxNumber'"
+          [fieldValue]="item.faxNumber" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'Common.FaxNumber'" [maxLength]="25" [inputType]="'text'" name="Common_FaxNumber'"
+          [isRequired]="false">
+        </gc-mat-textbox>
+
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="facilityAffiliationOrgDetail-website" translate>Common.Website</label>
+        <input type="text" formControlName="Website" [ngClass]="{ 'is-invalid': submitted && f.Website.errors }"
+          class="form-control" id="facilityAffiliationOrgDetail-website"
+          placeholder="{{ translationService.translate('Facility.WebsitePH') }}" [(ngModel)]="item.website"name="item_website"
+          maxlength="25" />
+        <div *ngIf="submitted && f.Website.errors" class="invalid-feedback showerror">
+          <div *ngIf="f.Website.errors.pattern">
+            <label translate>Common.CorrectWebsite</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAffilitionformGroup.get('Website').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAffilitionformGroup.get("Website").errors?.serverError)}}</label>
+        </div> -->
+
+        <gc-mat-textbox [fControl]="facilityAffilitionformGroup.controls['Website']" [fieldText]="'website'"
+          [fieldValue]="item.website" (onTextValueChange)="onTextValueChange($event)"
+          [patternValidationMsg]="'Common.CorrectWebsite'" [lableinputmask]="'Common.Website'" name="Common_Website"
+          [maxLength]="25" [inputType]="'email'" [isRequired]="false">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+</form>

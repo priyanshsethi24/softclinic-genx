@@ -1,0 +1,506 @@
+<form [formGroup]="patientRegistrationformGroup" class="needs-validation " *ngIf="item">
+  <div class="row">
+    <div class="col-md-12 mt-15">
+      <div class="mb-3">
+        <div class="">
+          <div class="form-row" [ngClass]="{'d-none' : isHideForRegistrationType}">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select #facility cssClass="form-control" [selected]="item.facilityId"
+                  (selectionChange)="selectChangeFaclity($event)" [canDisable]="IsFacility"
+                  [fControl]="patientRegistrationformGroup.controls['FacilityId']" value="id" title="name"
+                  [showSelectOption]=false [lableinputmask]="'Department.Facility'"
+                  name="AppointmentOutPatient_facility" [isRequired]=true>
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                  <input type="checkbox" id="visibleAcrossFacility" class="custom-control-input"
+                    (change)="onAcrossFacilityChange(item)" [checked]="item.visibleAcrossFacility" /><label
+                    for="visibleAcrossFacility" class="custom-control-label form-check-label"
+                    translate>PatientRegistration.VisibleAcrossFacility</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row" [ngClass]="{'d-none': isHideForRegistrationType}">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-maskinput id="code" [module]="module" [code]="item.code" [formGroup]="patientRegistrationformGroup"
+                  [submitted]="submitted" serviceName="patientserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'PatientRegistration.Name'"
+                  name="PatientRegistration_Name">
+                </gc-maskinput>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group emp_status">
+                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                  [formGroup]="patientRegistrationformGroup" (statusChange)="onStatusChange($event)"
+                  [disbleForm]="false">
+                </gc-status>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="IsVisiblestylenewborn ? 'visible' : 'hidden'">
+              <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                  <input checked type="checkbox" [disabled]="true" id="newborn" class="custom-control-input"
+                    [checked]="item.newborn" /><label for="newborn" class="custom-control-label form-check-label"
+                    translate>PatientType.newborn</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select autofocus id="RegistrationtypeId" #RegistrationTypeDDL
+                  [selected]="item.registrationtypeId" value="id" title="name"
+                  (selectionChange)="onRegistrationTypeSelectedChange($event)"
+                  cssClass="form-control mat-select-control"
+                  [fControl]="patientRegistrationformGroup.controls['RegistrationtypeId']" [showError]="submitted"
+                  [lableinputmask]="'PatientRegistration.RegistrationType'" name="PatientRegistration_RegistrationType">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select #patienttypeidDDL id="PatienttypeId" [selected]="item.patienttypeId" value="id"
+                  title="name" (selectionChange)="onPatientTypeSelectedChange($event)" [canDisable]="disablepatienttype"
+                  cssClass="form-control" [fControl]="patientRegistrationformGroup.controls['PatienttypeId']"
+                  [showError]="submitted" [lableinputmask]="'PatientRegistration.PatientType'"
+                  name="PatientRegistration_PatientType" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : !isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-maskinput id="code" [module]="module" [code]="item.code" [formGroup]="patientRegistrationformGroup"
+                  [submitted]="submitted" serviceName="patientserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'PatientRegistration.Name'"
+                  name="PatientRegistration_Name">
+                </gc-maskinput>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <ng-template #rt let-r="result" let-t="term">
+                  <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+
+                <ng-template #Staffrt let-r="result" let-t="term">
+                  <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+
+                <div [style.visibility]="IsVisiblestylevip ? 'visible' : 'hidden'"
+                  [style.display]="IsVisiblestylevip ? 'block' : 'none'">
+                  <gc-mat-textbox id="AliasName" [fControl]="patientRegistrationformGroup.controls['AliasName']"
+                    [fieldText]="'aliasName'" [fieldValue]="item.aliasName"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PatientRegistration.AliasName'"
+                    name="PatientRegistration_AliasName" [maxLength]="50" [isRequired]="IsVisiblestylealias">
+                  </gc-mat-textbox>
+                </div>
+
+                <div class="mt-22-m Patient-input-visibil"
+                  [style.visibility]="IsVisiblestylenewborn ? 'visible' : 'hidden'"
+                  [style.display]="IsVisiblestylenewborn ? 'block' : 'none'">
+                  <label class="asterisk_input" for="motherCrNo" translate>PatientRegistration.MotherCrNo</label>
+                  <input #instance="ngbTypeahead" formControlName="MotherCrNo" placeholder="{{
+              translationService.translate(
+                'PatientRegistration.MotherCrNo'
+              )
+            }}" [ngClass]="{'is-invalid': submitted && f.MotherCrNo.errors }"
+                    (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                    class=" form-control" id="motherCrNo" [ngbTypeahead]="search" [(ngModel)]="item.motherCrNo"
+                    name="item_motherCrNo" [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                    (focusout)="onFocusOutEvent($event)" (selectItem)="onMothercrnochange($event)"
+                    (blur)="ClearFieldBasedNoCRNo()" />
+                  <div *ngIf="submitted && f.MotherCrNo.errors" class="invalid-feedback">
+                    <div *ngIf="f.MotherCrNo.errors.required">
+                      <label translate>PatientRegistration.MotherCrNoReq</label>
+                    </div>
+                    <div *ngIf="f.MotherCrNo.errors.incorrect">
+                      <label translate>PatientRegistration.MotherCrNoInvalid</label>
+                    </div>
+                  </div>
+                  <div *ngIf="patientRegistrationformGroup.get('MotherCrNo').errors?.serverError"
+                    class="invalid-feedback">
+                    <label>{{translationService.translate(patientRegistrationformGroup.get("MotherCrNo").errors?.serverError)}}</label>
+                  </div>
+                </div>
+
+                <div class="mt-22-m Patient-input-visibil"
+                  [style.visibility]="IsVisiblestylestaff ? 'visible' : 'hidden'"
+                  [style.display]="IsVisiblestylestaff ? 'block' : 'none'">
+                  <label class="asterisk_input" for="motherCrNo" translate>PatientRegistration.StaffCode</label>
+                  <input #staffinstance="ngbTypeahead" formControlName="StaffCode"
+                    placeholder="{{translationService.translate('PatientRegistration.StaffCode')}}"
+                    [ngClass]="{'is-invalid': submitted && f.StaffCode.errors }"
+                    (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                    class=" form-control" id="staffCode" [ngbTypeahead]="searchstaffcode" (blur)="clearstaffcode()"
+                    [(ngModel)]="item.staffCode" [inputFormatter]="formatter" [resultTemplate]="Staffrt" maxlength="50"
+                    name="item_staffCode" [inputFormatter]="formatter" [resultTemplate]="Staffrt"
+                    (selectItem)="onStaffCodechange($event)" />
+                  <div *ngIf="submitted && f.StaffCode.errors" class="invalid-feedback">
+                    <div *ngIf="f.StaffCode.errors.required">
+                      <label translate>PatientRegistration.StaffCodeReq</label>
+                    </div>
+                    <div *ngIf="f.StaffCode.errors.incorrect">
+                      <label translate>PatientRegistration.StaffCodeInvalid</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mask-date-input id="RegistrationDate" #dateControlregistrationDate
+                  [inputvalue]="item.registrationDate"
+                  [fControl]="patientRegistrationformGroup.controls['RegistrationDate']" [showError]="submitted"
+                  (onDateValueChange)="onDateChange($event,'registrationDate')"
+                  [lableinputmask]="'PatientRegistration.RegDate'" name="PatientRegistration_RegDate"
+                  [isRequired]="true">
+                </gc-mask-date-input>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mat-time id="FromTime" [fControl]="patientRegistrationformGroup.controls['FromTime']"
+                  [fieldText]="'fromTime'" [fieldValue]="item.fromTime" (onTimeValueChange)="onTimeValueChange($event)"
+                  [lableinputmask]="'PatientRegistration.regTime'" name="PatientRegistration_regTime"
+                  [isRequired]="true">
+                </gc-mat-time>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mask-date-input id="validTill" #dateControlvalidTillDate [inputvalue]="item.validTill"
+                  [fControl]="patientRegistrationformGroup.controls['validTill']" [showError]="submitted"
+                  [disabled]="true" [lableinputmask]="'PatientRegistration.ValidTill'"
+                  name="PatientRegistration_ValidTill" [isRequired]="false">
+                </gc-mask-date-input>
+              </div>
+            </div>
+          </div>
+          <div class="form-row" [ngClass]="{'d-none' : isHideForRegistrationType}">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select id="PatientprefixId" #PatientprefixIdDDL [canDisable]="disablefield"
+                  [selected]="item.patientprefixId" value="id" title="name"
+                  (selectionChange)="onPatientPrefixSelectedChange($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['PatientprefixId']" [showError]="submitted"
+                  [lableinputmask]="'PatientRegistration.PatientprefixId'" name="PatientRegistration_PatientprefixId"
+                  [isRequired]="PatientPrefixReq">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select id="Gender" #GenderDDL [canDisable]="disablefield" [selected]="item.gender" value="id"
+                  title="name" (selectionChange)="onGenderSelectedChange($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['Gender']" [showError]="submitted"
+                  [lableinputmask]="'Common.Gender'" name="Common_Gender" [isRequired]="GenderReq">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select id="BloodGroup" #BloodGroupDDL [dataSource]="BloodGroupData" [canDisable]="disablefield"
+                  [selected]="item.bloodGroup" value="id" title="name"
+                  (selectionChange)="onBloodGroupSelectedChange($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['BloodGroup']" [showError]="submitted"
+                  [lableinputmask]="'SubMenu.BloodGroup'" name="PatientRegistration_BloodGroup" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="FirstName" [fControl]="patientRegistrationformGroup.controls['FirstName']"
+                  [fieldText]="'firstName'" [fieldValue]="item.firstName" [canDisable]="disablefield"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PatientRegistration.FirstName'"
+                  name="PatientRegistration_FirstName" [maxLength]="50">
+                </gc-mat-textbox>
+                <div *ngIf="patientRegistrationformGroup.get('FirstName').errors?.serverError" class="invalid-feedback">
+                  <label>{{translationService.translate(patientRegistrationformGroup.get("FirstName").errors?.serverError)}}</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="MiddleName" [fControl]="patientRegistrationformGroup.controls['MiddleName']"
+                  [fieldText]="'middleName'" [fieldValue]="item.middleName"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PatientRegistration.MiddleName'"
+                  name="PatientRegistration_MiddleName" [maxLength]="50" [canDisable]="disablefield"
+                  [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="LastName" [fControl]="patientRegistrationformGroup.controls['LastName']"
+                  [fieldText]="'lastName'" [fieldValue]="item.lastName" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'PatientRegistration.LastName'" name="PatientRegistration_LastName" [maxLength]="50"
+                  [canDisable]="disablefield" [isRequired]="LastNameReq">
+                </gc-mat-textbox>
+                <div *ngIf="patientRegistrationformGroup.get('LastName').errors?.serverError" class="invalid-feedback">
+                  <label>{{
+                    translationService.translate(patientRegistrationformGroup.get("LastName").errors?.serverError)
+                    }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mask-date-input id="dob" #dateControldob [inputvalue]="item.dob" [disabled]="disablefield"
+                  [fControl]="patientRegistrationformGroup.controls['dob']" [showError]="submitted"
+                  (onDateValueChange)="onDateChange($event,'dob')" (blur)="calculateage()"
+                  [lableinputmask]="'PatientRegistration.Dob'" name="PatientRegistration_Dob" [isRequired]="DobReq">
+                </gc-mask-date-input>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+              <div class="position-relative form-group">
+                <!-- <label for="year" translate>PatientRegistration.Year</label>
+
+                <input type="text" [attr.disabled]="disablefield ? '' : null" class="form-control" id="year"
+                  [ngModelOptions]="{ standalone: true }" [(ngModel)]="ageyear" (change)="setdob(Month,Day)"
+                  placeholder="{{
+                    translationService.translate('PatientRegistration.Year')
+                  }}" /> -->
+
+                <gc-mat-textbox id="Year" #Year [fControl]="patientRegistrationformGroup.controls['Year']"
+                  [maxLength]="3" [fieldText]="'ageyear'" [fieldValue]="ageyear" (onTextValueChange)="setdob($event)"
+                  [showError]="submitted" [CustomErrorValidationMsg]="'Common.maxvalidation'"
+                  [lableinputmask]="'PatientRegistration.Year'" name="PatientRegistration_Year" [isRequired]="DobReq">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="Month" #Month [fControl]="patientRegistrationformGroup.controls['Month']"
+                  [fieldText]="'agemonth'" (onTextValueChange)="setMonth($event)" [fieldValue]="agemonth"
+                  [lableinputmask]="'PatientRegistration.Month'" name="PatientRegistration_Month"
+                  [canDisable]="dayMonthDisable">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="Day" #Day [fControl]="patientRegistrationformGroup.controls['Day']"
+                  [fieldText]="'ageday'" [fieldValue]="ageday" [lableinputmask]="'PatientRegistration.Days'"
+                  name="PatientRegistration_Days" (onTextValueChange)="setDay($event)" [canDisable]="dayMonthDisable">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <!-- <div class="col-md-12 col-sm-12 col-xl-2">
+              <div class="position-relative form-group">
+                <gc-mat-select id="AgeType" #AgeTypeDDL [canDisable]="disablefield" [selected]="item.agetype" value="id"
+                  title="name" (selectionChange)="setAgeType($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['AgeType']" name="Common_AgeType">
+                </gc-mat-select>
+              </div>
+            </div> -->
+            <div class="col-md-12 col-sm-12 col-xl-2">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="AgeType" #AgeType [fControl]="patientRegistrationformGroup.controls['AgeType']"
+                  [fieldText]="'ageType'" [fieldValue]="item.ageType" [lableinputmask]="'PatientRegistration.AgeType'"
+                  name="PatientRegistration_AgeType" [canDisable]="dayMonthDisable">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row" *ngIf="item && itemguardian">
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mat-select id="GuardianRelationshipSalutation" #RelationPrefixDDL [canDisable]="disablefield"
+                  [selected]="itemguardian.guardianRelationshipSalutation" value="id" title="name"
+                  (selectionChange)="onGuardianRelationshipSalutationSelection($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['GuardianRelationshipSalutation']"
+                  [showError]="submitted" [lableinputmask]="'PatientRegistration.GuardianRelationshipSalutation'"
+                  name="PatientRegistration_GuardianRelationshipSalutation" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mat-select id="GuardianPrefix" #guardianPrefixIdDDL [canDisable]="disablefield"
+                  [selected]="itemguardian.guardianPrefixId" value="id" title="name"
+                  (selectionChange)="onGuardianPrefixSelection($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['GuardianPrefix']" [showError]="submitted"
+                  [lableinputmask]="'PatientRegistration.GuardianPrefixId'" name="PatientRegistration_GuardianPrefixId"
+                  [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="GuardianMobileNo"
+                  [fControl]="patientRegistrationformGroup.controls['GuardianMobileNo']"
+                  [fieldText]="'guardianMobileNo'" [fieldValue]="itemguardian.guardianMobileNo"
+                  (onTextValueChange)="onGuardianTextValueChange($event)"
+                  [lableinputmask]="'PatientRegistration.GuardianMobileNo'" name="PatientRegistration_GuardianMobileNo"
+                  [maxLength]="10" [canDisable]="disablefield" [isRequired]="false" [inputType]="'tel'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="!isHideForRegistrationType">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="GuardianFirstName"
+                  [fControl]="patientRegistrationformGroup.controls['GuardianFirstName']"
+                  [fieldText]="'guardianFirstName'" [fieldValue]="itemguardian.guardianFirstName"
+                  (onTextValueChange)="onGuardianTextValueChange($event)"
+                  [lableinputmask]="'PatientRegistration.GuardianFirstName'"
+                  name="PatientRegistration_GuardianFirstName" [maxLength]="50" [canDisable]="disablefield"
+                  [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="GuardianMiddleName"
+                  [fControl]="patientRegistrationformGroup.controls['GuardianMiddleName']"
+                  [fieldText]="'guardianMiddleName'" [fieldValue]="itemguardian.guardianMiddleName"
+                  (onTextValueChange)="onGuardianTextValueChange($event)"
+                  [lableinputmask]="'PatientRegistration.GuardianMiddleName'"
+                  name="PatientRegistration_GuardianMiddleName" [maxLength]="50" [canDisable]="disablefield"
+                  [isRequired]="false" [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" [ngClass]="{'d-none' : isHideForRegistrationType}">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="GuardianLastName"
+                  [fControl]="patientRegistrationformGroup.controls['GuardianLastName']"
+                  [fieldText]="'guardianLastName'" [fieldValue]="itemguardian.guardianLastName"
+                  (onTextValueChange)="onGuardianTextValueChange($event)"
+                  [lableinputmask]="'PatientRegistration.GuardianLastName'" name="PatientRegistration_GuardianLastName"
+                  [maxLength]="50" [canDisable]="disablefield" [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row" [ngClass]="{'d-none' : !isHideForRegistrationType}">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select id="Gender2" #GenderDDL2 [canDisable]="disablefield" [selected]="item.gender" value="id"
+                  title="name" (selectionChange)="onGenderSelectedChange($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['Gender']" [showError]="submitted"
+                  [lableinputmask]="'Common.Gender'" name="Common_Gender" [isRequired]="GenderReq"
+                  [dataSource]="GenderData">
+                </gc-mat-select>
+              </div>
+            </div>
+            <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <ng-template #rt let-r="result" let-t="term">
+                  <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <label class="asterisk_input" for="CountryCode" translate>Country.Code</label>
+                <input #instance="ngbTypeahead" placeholder="{{
+                    translationService.translate('Country.Code')
+                  }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                  type="text" class="form-control" id="telephoneCode" [ngbTypeahead]="search"
+                  [(ngModel)]="countryData" [formControl]="
+                    patientContactDetailformGroup.controls[
+                      'CountryCode'
+                    ]
+                  " [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                  (selectItem)="ontelephonecodeSelectionEvent($event)" />
+              </div>
+            </div> -->
+            <div class="mt-22-m Patient-input-visibil" *ngIf="patientContactDetailformGroup">
+              <div>
+                <ng-template #rt let-r="result" let-t="term">
+                  <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <label class="asterisk_input" for="CountryCode" translate>Country.Code</label>
+                <input #instance="ngbTypeahead" placeholder="{{
+                            translationService.translate('Country.Code')
+                          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                  type="text" class="form-control" id="telephoneCode" [ngbTypeahead]="search" [(ngModel)]="countryData"
+                  [formControl]="
+                            patientContactDetailformGroup.controls[
+                              'CountryCode'
+                            ]
+                          " [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                  (selectItem)="ontelephonecodeSelectionEvent($event)" />
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="patientContactDetailformGroup">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="MobileNo" [fControl]="
+                    patientContactDetailformGroup.controls['MobileNo']
+                  " [fieldText]="'mobileNo'" [fieldValue]="patientContactDetail.mobileNo"
+                  (onTextValueChange)="onContactTextValueChangeEvent($event)"
+                  [lableinputmask]="'EmployeeContact.MobilePhone'" [patternValidationMsg]="'Common.InvalidMobileNo'"
+                  name="'Referrals.MobilePhone'" [MinLengthValidationMsg]="
+                    'Common.InvalidMin6MobileNo'
+                  " [MaxLengthValidationMsg]="'Common.InvalidMaxMobileNo'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row" [ngClass]="{'d-none' : isHideForRegistrationType}">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select id="Language" #LanguageDDL [selected]="item.language" [showSelectOption]="true"
+                  value="id" title="name" (selectionChange)="onLanguageSelectedChange($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['Language']" [showError]="submitted"
+                  [lableinputmask]="'Common.Language'" name="Common_Language" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+          </div>
+          <!-- *ngIf="patientContactDetailformGroup && isHideForRegistrationType"  -->
+          <div class="form-row" [ngClass]="{'d-none' : !isHideForRegistrationType}">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-textbox id="EmailId" [fControl]="
+                    patientContactDetailformGroup.controls['EmailId']
+                  " [fieldText]="'emailId'" [fieldValue]="patientContactDetail.emailId"
+                  (onTextValueChange)="onContactTextValueChangeEvent($event)"
+                  [lableinputmask]="'Referrals.EmailAddress'" name="Referrals_EmailAddress" [maxLength]="50"
+                  [isRequired]="false" [inputType]="'email'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select id="Language" #LanguageDDL [selected]="item.language" [showSelectOption]="true"
+                  value="id" title="name" (selectionChange)="onLanguageSelectedChange($event)" cssClass="form-control"
+                  [fControl]="patientRegistrationformGroup.controls['Language']" [showError]="submitted"
+                  [lableinputmask]="'Common.Language'" name="Common_Language" [isRequired]="false"
+                  [dataSource]="LanguageData">
+                </gc-mat-select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<ng-template #registrationtypescontent let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <label class="modal-title" translate>PatientReffereal.ReferralDetail</label>
+    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <perfect-scrollbar class="h-60 ">
+      <psa-registrationtypes-detail [IsPopup]="true" (callBackfn)="callBackfn($event)"
+        [newText]="newRegistrationTypeText"></psa-registrationtypes-detail>
+    </perfect-scrollbar>
+  </div>
+</ng-template>

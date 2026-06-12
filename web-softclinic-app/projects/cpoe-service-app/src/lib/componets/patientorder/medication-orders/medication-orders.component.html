@@ -1,0 +1,509 @@
+<div class="row">
+  <div class="col-md-12 medical-detail">
+    <div class="main-card mb-3 border-top-1" [style.height]="inputModuleName === 'cpoe' ? '450p    x' : ''">
+      <perfect-scrollbar class="h-328 h-55vh" [style.height]="inputModuleName === 'cpoe' ? '450px' : ''">
+        <div class="card-body pt1-rem">
+          <form [formGroup]="formGroup" class="needs-validation rightsideformreffer" novalidate>
+            <div class="no-padding">
+              <div class="form-row">
+                <label class="lable" for="" translate>LabOrderdetails.orderIitems</label>
+                <h4 class="title-tap">{{ item.displayMedication }}</h4>
+                <!-- new  field -->
+
+                <div class="col-md-12">
+                  <div class="form-row">
+                    <div class="col-md-9">
+                      <label [ngClass]="{
+                          mydrugred: !item.isGeneral
+                        }">
+                        {{ item.itemClass }}</label>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="freeTextToggle" class="custom-control-input"
+                          (change)="onFreeTextCheckboxChange(item)" [checked]="item.freeText" />
+                        <label for="freeTextToggle" class="custom-control-label form-check-label"
+                          translate>DiagnosisDetail.FreeText</label>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <!-- new field  -->
+
+                <div class="col-md-12" *ngIf="!isSequentialMode">
+                  <div class="form-row">
+                    <div class="col-md-9">
+                      <gc-mat-textbox [fControl]="formGroup.controls['FreeTextSIG']" [fieldText]="'freeTextSig'"
+                        [fieldValue]="item.freeTextSig" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Medicationdetails.FreeTextSIG'" name="Medicationdetails_FreeTextSIG"
+                        [isRequired]="freeTextRequire">
+                      </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-3" *ngIf="!item.freeText">
+                      <a class="btn sky-blue button-sky" (click)="onFreeTextSIGSelect(FreeTextcontent)"><label>{{
+                          Configure }}</label></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ng-container *ngIf="!isSequentialMode">
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #drugform cssClass="form-control" id="drugForm"
+                      [fControl]="formGroup.controls['DrugForm']" #drugForm [showError]="submitted"
+                      [selected]="item.drugForm" (selectionChange)="selectdrugForm($event)" value="id"
+                      title="displayName" name="drugForm" [showSelectOption]="true" [canDisable]="true"
+                      [lableinputmask]="'Medicationdetails.DrugForm'" name="Medicationdetails_DrugForm">
+                    </gc-mat-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['StrengthWithuom']" [fieldText]="'strengthWithuom'"
+                      [fieldValue]="item.strengthWithuom" (onTextValueChange)="onTextValueChange($event)"
+                      [isRequired]="false" [lableinputmask]="'Medicationdetails.Strength'"
+                      name="Medicationdetails_Strength" [maxLength]="50">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <gc-general-ng-select [items]="routeOfAdministrationData" [selected]="item.routeOfAdministration"
+                      id="routeOfAdministration" (selectionChange)="selectrouteOfAdministration($event)"
+                      [fControl]="formGroup.controls['RouteOfAdministration']"
+                      [lableinputmask]="'Medicationdetails.RouteOfAdministration'" name="routeOfAdministration"
+                      [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['IntakeUnit']" [fieldText]="'intakeUnit'"
+                      [fieldValue]="item.intakeUnit" (onTextValueChange)="onTextValueChange($event)" [isRequired]="true"
+                      [lableinputmask]="'Medicationdetails.IntakeUnit'"
+                      (keypress)="keyPressNumericWithCharacters($event)" name="Medicationdetails_IntakeUnit"
+                      [inputType]="'text'">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <!-- <label translate>Medicationdetails.Frequency</label> -->
+                    <!-- <span style="color: red;">*</span> -->
+                    <!-- <gc-general-ng-select [items]="frequencyData" [selected]="item.frequency"
+                                        id="frequency" (selectionChange)="selectfrequency($event)"
+                                        [fControl]="formGroup.controls['Frequency']" name="frequency"
+                                        [isRequiredAddFuntion]="false">
+                                    </gc-general-ng-select> -->
+                    <gc-mat-select cssClass="form-control" id="frequency" [dataSource]="frequencyData"
+                      [fControl]="formGroup.controls['Frequency']" [selected]="item.frequency"
+                      (selectionChange)="selectfrequency($event)" value="id" title="frequencySynonymName"
+                      name="frequency" [showSelectOption]="false" [lableinputmask]="'Medicationdetails.Frequency'">
+                    </gc-mat-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <gc-general-ng-select [items]="directionsData" [selected]="item.directions" id="directions"
+                      (selectionChange)="selectdirections($event)" [fControl]="formGroup.controls['Directions']"
+                      [lableinputmask]="'Medicationdetails.Directions'" name="directions"
+                      [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <label translate>Medicationdetails.Duration</label>
+                    <span style="color: red">*</span>
+                    <gc-general-ng-select [items]="durationData" [selected]="item.duration" id="duration"
+                      (selectionChange)="selectduration($event)" [fControl]="formGroup.controls['Duration']"
+                      name="duration" [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['DurationDays']" [fieldText]="'durationDays'"
+                      [fieldValue]="item.durationDays" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.DurationDays'" [inputType]="'number'"
+                      name="Medicationdetails_DurationDays'">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlStartDateTime [inputvalue]="item.startDateAndTime"
+                      [fControl]="formGroup.controls['StartDateTime']" [showError]="submitted" (onDateValueChange)="
+                      onDateChange($event, 'startDateAndTime')
+                    " [lableinputmask]="'Medicationdetails.StartDateTime'" name="Medicationdetails_StartDateTime"
+                      [isRequired]="true">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['TotalQuantity']" [fieldText]="'totalQuantity'"
+                      [fieldValue]="item.totalQuantity" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.TotalQuantity'" [inputType]="'number'"
+                      name="Medicationdetails_TotalQuantity'">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['Dosage']" [fieldText]="'dosage'"
+                      [fieldValue]="item.dosage" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.Dosage'" name="Medicationdetails_Dosage" [isRequired]="false"
+                      [maxLength]="120">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <gc-general-ng-select [items]="priorityData" [selected]="item.priority" id="priority"
+                      (selectionChange)="selectpriority($event)" [fControl]="formGroup.controls['Priority']"
+                      [lableinputmask]="'Medicationdetails.Priority'" name="priority" [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <label for="prn" translate>Medicationdetails.PRN</label>
+                    <gc-mat-select cssClass="form-control" id="prn" [fControl]="formGroup.controls['PRN']" #prn
+                      [showError]="submitted" [selected]="item.prn" (selectionChange)="selectprn($event)"
+                      [dataSource]="prnData" value="id" title="name" name="prn" [showSelectOption]="true"
+                      [lableinputmask]="'Medicationdetails.PRN'" name="Medicationdetails_PRN" [isRequired]="false">
+                    </gc-mat-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['UnitPrice']" [fieldText]="'unitPrice'"
+                      [fieldValue]="item.unitPrice" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.UnitPrice'" [inputType]="'number'"
+                      name="'Medicationdetails_UnitPrice'" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4 pt-25" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <div class="custom-checkbox custom-control form-group form-check">
+                      <input type="checkbox" id="refill" class="custom-control-input" (change)="onRefillChange(item)"
+                        [checked]="item.refill" /><label for="refill" class="custom-control-label form-check-label"
+                        translate>Medicationdetails.Refill</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['NoOfRefill']" [fieldText]="'noOfRefills'"
+                      [fieldValue]="item.noOfRefills" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.NoOfRefill'" [inputType]="'number'"
+                      name="'Medicationdetails_NoOfRefill'" [isRequired]="!NoOfRefillDisabled"
+                      [canDisable]="NoOfRefillDisabled">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #store cssClass="form-control" id="store" [fControl]="formGroup.controls['Store']"
+                      [showError]="submitted" [selected]="item.store" (selectionChange)="selectstore($event)" value="id"
+                      title="name" name="store" [showSelectOption]="true" [lableinputmask]="'Medicationdetails.Store'"
+                      name="Medicationdetails_Store" [isRequired]="false">
+                    </gc-mat-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['AvailableStockQuantity']"
+                      [fieldText]="'availableStockQuantity'" [fieldValue]="item.availableStockQuantity"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="
+                      'Medicationdetails.AvailableStockQuantity'
+                    " name="Medicationdetails_AvailableStockQuantity" [inputType]="'number'" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['AmountPrice']" [fieldText]="'amount'"
+                      [fieldValue]="item.amount" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.AmountPrice'" [inputType]="'number'"
+                      name="'Medicationdetails_AmountPrice'" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                  <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['SpecialInstruction']"
+                      [fieldText]="'specialInstructions'" [fieldValue]="item.specialInstructions"
+                      (onTextValueChange)="onTextAreaValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.SpecialInstruction'"
+                      name="Medicationdetails_SpecialInstruction" [maxLength]="300" [isRequired]="false">
+                    </gc-mat-textarea>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2 ml-5"></div>
+                <div class="col-md-12 col-sm-12 col-xl-1 mt-4">
+                  <button class="btn btn-add  professional-btn mr-2" (click)="save()" type="button">
+                    <label translate>Common.AddNew</label>
+                  </button>
+                </div>
+                <!-- </div> -->
+                <!-- </div> -->
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="'none'">
+                  <div class="form-row">
+                    <div class="position-relative form-group">
+                      <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="insuranceCoverage" class="custom-control-input"
+                          (change)="onInsuranceCoverageChange(item)" [checked]="item.insuranceCoverage" /><label
+                          for="insuranceCoverage" class="custom-control-label form-check-label"
+                          translate>Medicationdetails.InsuranceCoverage</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="position-relative form-group">
+                      <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="preAuthorizationRequired" class="custom-control-input"
+                          (change)="onPreAuthorizationChange(item)" [checked]="item.preAuthorizationRequired" /><label
+                          for="preAuthorizationRequired" class="custom-control-label form-check-label"
+                          translate>Medicationdetails.PreAuthorization</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="col-md-12" *ngIf="inputModuleName == 'cpoe'">
+                  <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                    <label translate *ngIf="!IsEditRecord">Common.Add</label>
+                    <label translate *ngIf="IsEditRecord">Common.Update</label>
+                  </button>
+                  <button class="btn btn-add  professional-btn mr-2" (click)="onTaperingDoseSelect(content)">
+                    <label>Tapering Dose</label>
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="isSequentialMode">
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['StrengthWithuom']" [fieldText]="'strengthWithuom'"
+                      [fieldValue]="item.strengthWithuom" (onTextValueChange)="onTextValueChange($event)"
+                      [isRequired]="false" [lableinputmask]="'Medicationdetails.Strength'" name="Sequential_Strength"
+                      [maxLength]="50">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <gc-general-ng-select [items]="routeOfAdministrationData" [selected]="item.routeOfAdministration"
+                      id="sequentialRouteOfAdministration" (selectionChange)="selectrouteOfAdministration($event)"
+                      [fControl]="formGroup.controls['RouteOfAdministration']"
+                      [lableinputmask]="'Medicationdetails.RouteOfAdministration'"
+                      name="sequentialRouteOfAdministration" [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <gc-mat-select cssClass="form-control" id="sequentialFrequency" [dataSource]="frequencyData"
+                      [fControl]="formGroup.controls['Frequency']" [selected]="item.frequency"
+                      (selectionChange)="selectfrequency($event)" value="id" title="frequencySynonymName"
+                      name="sequentialFrequency" [showSelectOption]="false"
+                      [lableinputmask]="'Medicationdetails.Frequency'">
+                    </gc-mat-select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <label translate>Medicationdetails.Duration</label>
+                    <span style="color: red">*</span>
+                    <gc-general-ng-select [items]="durationData" [selected]="item.duration" id="sequentialDuration"
+                      (selectionChange)="selectduration($event)" [fControl]="formGroup.controls['Duration']"
+                      name="sequentialDuration" [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['TotalQuantity']" [fieldText]="'totalQuantity'"
+                      [fieldValue]="item.totalQuantity" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.TotalQuantity'" [inputType]="'number'"
+                      name="Sequential_TotalQuantity">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" *ngIf="!item.freeText">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group medical-order-select" style="line-height: 1.1">
+                    <gc-general-ng-select [items]="directionsData" [selected]="item.directions"
+                      id="sequentialDirections" (selectionChange)="selectdirections($event)"
+                      [fControl]="formGroup.controls['Directions']" [lableinputmask]="'Medicationdetails.Directions'"
+                      name="sequentialDirections" [isRequiredAddFuntion]="false">
+                    </gc-general-ng-select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                  <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['SpecialInstruction']"
+                      [fieldText]="'specialInstructions'" [fieldValue]="item.specialInstructions"
+                      (onTextValueChange)="onTextAreaValueChange($event)"
+                      [lableinputmask]="'Medicationdetails.SpecialInstruction'"
+                      name="Medicationdetails_SpecialInstruction_Sequential" [maxLength]="300" [isRequired]="false">
+                    </gc-mat-textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12">
+                  <div class="form-row">
+                    <div class="col-md-9">
+                      <gc-mat-textbox [fControl]="formGroup.controls['FreeTextSIG']" [fieldText]="'freeTextSig'"
+                        [fieldValue]="item.freeTextSig" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Medicationdetails.FreeTextSIG'"
+                        name="Medicationdetails_FreeTextSIG_Sequential" [isRequired]="freeTextRequire">
+                      </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-3" *ngIf="!item.freeText">
+                      <a class="btn sky-blue button-sky" (click)="onFreeTextSIGSelect(FreeTextcontent)">
+                        <label>{{ Configure }}</label>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12 text-right mt-2">
+                  <button class="btn btn-add  professional-btn mr-2" (click)="save($event)" type="button">
+                    <label translate>Common.AddNew</label>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12" *ngIf="inputModuleName == 'cpoe'">
+                  <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                    <label translate *ngIf="!IsEditRecord">Common.Add</label>
+                    <label translate *ngIf="IsEditRecord">Common.Update</label>
+                  </button>
+                  <button class="btn btn-add  professional-btn mr-2" (click)="onTaperingDoseSelect(content)">
+                    <label>Tapering Dose</label>
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+          </form>
+        </div>
+      </perfect-scrollbar>
+      <div class="col-md-12" *ngIf="
+          inputModuleName == 'medication order' ||
+          inputModuleName == 'other order'
+        ">
+        <div class="col-md-12">
+          <div class="card-footer flex-end" style="display: block; margin-bottom: 15px; text-align: right">
+            <div class="form-row">
+              <div class="col-md-12 align-right" style="margin-left: -15px !important">
+                <button class="btn btn-add  professional-btn mr-2" *ngIf="isViewEnable === false" (click)="save(true)"
+                  type="button">
+                  <label translate>Common.SaveSign</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onCancel()">
+                </gc-general-cancel-button>
+                <!--<button class="btn btn-add  professional-btn mr-2" (click)="onCancel()" type="button">
+                                    <label translate>Common.Cancel</label>
+                                </button>-->
+                <!--<gc-footer-button (saveCloseClick)="save(true)" (saveAddClick)="save()"
+                            [saveAndNextButton]=false (cancelClick)="onCancel()">
+                        </gc-footer-button>-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <label class="modal-title">{{ TaperingTitle }}</label>
+      <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <perfect-scrollbar class="h-66">
+        <cpoe-tapering-details [mediItem]="item" [item]="Taperingitem">
+        </cpoe-tapering-details>
+      </perfect-scrollbar>
+    </div>
+  </ng-template>
+</div>
+
+<div>
+  <ng-template #FreeTextcontent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <label class="modal-title font-blod" translate>Medicationdetails.BuildInstruction
+      </label>
+      {{ buildInstructionTitle }}
+      <button type=" button" class="close" aria-label="Close" (click)="d('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body modal-body-medication">
+      <perfect-scrollbar class="h-76">
+        <cpoe-free-text-sig-details #freeTextSIG (onCancelFreetext)="onCancelFreetext()"
+          (onUpdateFreetext)="onUpdateFreetext($event)" [filterUnitSearchData]="unit" [unitItem]="unitItem"
+          [filterdosageSearchData]="dosage" [unitData]="unitData" [filterRouteSearchData]="route"
+          [routeItem]="routeItem" [routeData]="routeOfAdministrationData" [filterFrequencySearchData]="frequency"
+          [frequencyItem]="frequencyItem" [frequencyData]="frequencyData" [filterDirectionSearchData]="direction"
+          [directionItem]="directionItem" [directionsData]="directionsData" [dosageItem]="dosageItem"
+          [filterDurationSearchData]="duration" [durationItem]="durationItem" [durationData]="durationData"
+          [DosageData]="DosageData">
+        </cpoe-free-text-sig-details>
+      </perfect-scrollbar>
+    </div>
+  </ng-template>
+</div>

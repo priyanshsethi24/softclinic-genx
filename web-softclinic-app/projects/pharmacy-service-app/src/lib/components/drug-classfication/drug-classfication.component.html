@@ -1,0 +1,131 @@
+<div class="row drgu-classfication">
+    <div class=" col-md-12 col-sm-12 col-xl-6">
+        <div class="card main-card mb-3 overflow-auto">
+            <div class="card-header">
+                <div class="col-xl-9">
+                    <label translate>DrugClassfication.DrugClassficationViewMaster</label>
+                </div>
+                <div class="col-xl-3">
+                    <div class="pull-right">
+                        <button mat-stroked-button
+                            class="topAdd-node btn-shadow d-inline-flex align-items-center btn btn-add professional-btn ng-star-inserted"
+                            (click)="AddNewNode()"><label translate>DrugClassfication.CreateNew</label></button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body overflow-y h-460">
+                <div class="form-row">
+                    <div class="col">
+                        <mat-tree class="col-md-12 col-sm-12 col-xl-6" [dataSource]="nestedDataSource"
+                            [treeControl]="nestedTreeControl" class="example-tree mat-tree-position">
+                            <!-- Without Children -->
+                            <mat-tree-node *matTreeNodeDef="let node">
+                                <li class="mat-tree-node">
+                                    <div *ngIf="node.hasChild === true">
+                                        <button mat-icon-button matTreeNodeToggle
+                                            [attr.aria-label]="'toggle ' + node.name" (click)="changeState(node)">
+                                            <mat-icon class="mat-icon-rtl-mirror">
+                                                {{!node.hasChild ? 'expand_more' : 'chevron_right'}}
+                                            </mat-icon>
+                                        </button>
+                                    </div>
+                                    <div *ngIf="node.hasChild === false">
+                                        <button mat-icon-button disabled></button>
+                                    </div>
+                                    {{node.name}}
+                                    <div class="d-inline-block" ngbDropdown>
+                                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                                            <mat-icon>more_vert</mat-icon>
+                                        </button>
+                                        <mat-menu #menu="matMenu">
+
+                                            <mat-divider></mat-divider>
+                                            <button class="mat-menu-item" *ngIf="node.nodeLevel==0 || node.nodeLevel==1"
+                                                (click)="AddNewNode(node)">
+                                                <mat-icon>add</mat-icon>
+                                                <span> <label translate>Common.Add</label>
+                                                </span>
+                                            </button>
+                                            <mat-divider></mat-divider>
+                                            <button class="mat-menu-item" (click)="EditNewNode(node) ">
+                                                <mat-icon>edit</mat-icon>
+                                                <span><label translate>Common.Edit</label></span>
+                                            </button>
+                                            <mat-divider></mat-divider>
+                                            <!-- <button *ngIf="node.hasChild === false" class="mat-menu-item"
+                                                (click)="deleteNode(node)">
+                                                <mat-icon>delete</mat-icon>
+                                                <span><label translate>Common.Delete</label></span>
+                                            </button> -->
+                                        </mat-menu>
+                                    </div>
+                                </li>
+                            </mat-tree-node>
+
+                            <!-- With Children -->
+                            <mat-nested-tree-node *matTreeNodeDef="let node; when: hasNestedChild">
+                                <li>
+                                    <div class="mat-tree-node">
+                                        <button mat-icon-button matTreeNodeToggle
+                                            [attr.aria-label]="'toggle ' + node.name" (click)="changeState(node)">
+                                            <mat-icon class="mat-icon-rtl-mirror">
+                                                {{node.expanded ? 'expand_more' : 'chevron_right'}}
+
+                                            </mat-icon>
+                                        </button>
+                                        {{node.name}}
+
+                                        <div class="d-inline-block" ngbDropdown>
+                                            <button mat-icon-button [matMenuTriggerFor]="menu">
+                                                <mat-icon>more_vert</mat-icon>
+                                            </button>
+                                            <mat-menu #menu="matMenu">
+
+                                                <mat-divider></mat-divider>
+                                                <button class="mat-menu-item" (click)="AddNewNode(node)">
+                                                    <mat-icon>add</mat-icon>
+                                                    <span> <label translate>Common.Add</label>
+                                                    </span>
+                                                </button>
+                                                <mat-divider></mat-divider>
+                                                <button class="mat-menu-item" (click)="EditNewNode(node)">
+                                                    <mat-icon>edit</mat-icon>
+                                                    <span><label translate>Common.Edit</label></span>
+                                                </button>
+                                                <mat-divider></mat-divider>
+                                                <!-- <button class="mat-menu-item" (click)="deleteNode(node)">
+                                                    <mat-icon>delete</mat-icon>
+                                                    <span>delete</span>
+                                                </button> -->
+                                                <button *ngIf="node.hasChild === false" class="mat-menu-item"
+                                                    (click)="deleteNode(node)">
+                                                    <mat-icon>delete</mat-icon>
+                                                    <span><label translate>Common.Delete</label></span>
+                                                </button>
+                                            </mat-menu>
+                                        </div>
+                                    </div>
+                                    <mat-progress-bar *ngIf="node.isLoading" mode="indeterminate"
+                                        class="example-tree-progress-bar">
+                                    </mat-progress-bar>
+                                    <ul [class.example-tree-invisible]="!node.hasChild">
+                                        <ng-container matTreeNodeOutlet></ng-container>
+                                    </ul>
+                                </li>
+                            </mat-nested-tree-node>
+                        </mat-tree>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-6">
+        <div *ngIf="colvisibility && currentNode">
+            <pharmacy-drug-classfication-detail #pharmacydrugclassficationdetail (addedNode)="addChildNode($event)"
+                [formGroup]="formGroup" (addedParentNode)="AddParentNode($event)" [isTop]="false"
+                (edittedNode)="editNode($event)" (cancelNode)="cancelNode($event)" [submitted]="submitted"
+                [currentNode]="currentNode" [item]="currentNode" [disablefield]="disablefield">
+            </pharmacy-drug-classfication-detail>
+        </div>
+    </div>
+</div>

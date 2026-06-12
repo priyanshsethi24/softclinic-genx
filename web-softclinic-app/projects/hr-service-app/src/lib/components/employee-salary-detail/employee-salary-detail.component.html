@@ -1,0 +1,94 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="mb-3 ">
+            <div class="">
+
+
+                <form [formGroup]="tableForm">
+
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['annualCTC']" [fieldText]="'annualCTC'"
+                                [fieldValue]="annualCTC" (onTextValueChange)="getAnualCTCData($event)"
+                                [lableinputmask]="'NewEmployee.AnnualCTC'" name="EmployeeSalary_annualCTC"
+                                [maxLength]="50" [isRequired]="IsVisiblestylerular">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+
+                    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+                        <!-- ID Column -->
+                        <ng-container matColumnDef="id">
+                            <th mat-header-cell *matHeaderCellDef>ID</th>
+                            <td mat-cell *matCellDef="let element; let i = index">
+                                {{ element.id }}
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef>
+                            </td>
+                        </ng-container>
+
+
+                        <!-- Name Column (Editable) -->
+                        <ng-container matColumnDef="component">
+                            <th mat-header-cell *matHeaderCellDef>Component</th>
+                            <td mat-cell *matCellDef="let element; let i = index">
+                                <input matInput [formControl]="getRowControl(i, 'component')" />
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef>
+                                <strong>Total : </strong>
+                            </td>
+                        </ng-container>
+
+                        <!-- Age Column (Editable) -->
+                        <ng-container matColumnDef="calculation_type">
+                            <th mat-header-cell *matHeaderCellDef>Calculation type</th>
+                            <td mat-cell *matCellDef="let element; let i = index">
+                                <input matInput [formControl]="getRowControl(i, 'calculation_type')"
+                                    [disabled]="true" />
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef>
+                            </td>
+                        </ng-container>
+
+                        <!-- Monthly Column (Editable) -->
+                        <ng-container matColumnDef="monthly">
+                            <th mat-header-cell *matHeaderCellDef>Monthly</th>
+                            <td mat-cell *matCellDef="let element; let i = index">
+                                <input (change)="getFooter(i, 'monthly')" matInput
+                                    [formControl]="getRowControl(i, 'monthly')"
+                                    (keydown)="allowOnlyNumber($event, getRowControl(i, 'monthly').value)" />
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef>
+                                <strong>{{ calMonthly | number }}</strong>
+                            </td>
+                        </ng-container>
+
+                        <!-- annually Column (Editable) -->
+                        <ng-container matColumnDef="annually">
+                            <th mat-header-cell *matHeaderCellDef>Annually</th>
+                            <td mat-cell *matCellDef="let element; let i = index">
+                                <input (change)="getFooter(i, 'annually')" matInput
+                                    [formControl]="getRowControl(i, 'annually')"
+                                    (keydown)="allowOnlyNumber($event, getRowControl(i, 'annually').value)" />
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef>
+                                <strong>{{ calAnnually | number }} </strong>
+                            </td>
+                        </ng-container>
+
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+                    </table>
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

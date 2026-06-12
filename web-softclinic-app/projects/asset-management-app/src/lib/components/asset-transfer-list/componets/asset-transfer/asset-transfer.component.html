@@ -1,0 +1,187 @@
+<div class="modal-body pb-0 mb-5">
+  <div class="form-row">
+    <div class="col-md-12">
+      <div class="position-relative form-group d-flex justify-content-between">
+        <div class="pl-2">
+          <asset-info-search [assetDTO]="assetDTO" [assetId]="assetId"
+            (CallBackVehicleInfo)="CallBackVehicleInfo($event)" [isDisabled]="assetTransferId ? true : false">
+          </asset-info-search>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 mt-0">
+      <form [formGroup]="assetTransferForm" class="needs-validation">
+        <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start">
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-maskinput [code]="code" [formGroup]="assetTransferForm" submitted="false"
+                serviceName="assetserviceurl" controllerRoute="/tenantcodeconfiguraton">
+              </gc-maskinput>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="transferDate" [fControl]="assetTransferForm.controls['transferDate']"
+                [lableinputmask]="'AssetTransfer.transferDate'" name="transferDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="assetTransferForm.controls['assetId']" [dataSource]="assetlist"
+                [label]="'displayName'" [value]="'id'" [placeholder]="'AssetTransfer.assetId'"
+                [lableinputmask]="'AssetTransfer.assetId'" (selectionChange)="onSelectionChange($event, 'assetId')"
+                class="readonly-input">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="assetTransferForm.controls['name']" [fieldText]="'name'"
+                [lableinputmask]="'AssetTransfer.name'" name="name" [isRequired]="true" class="readonly-input">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-status *ngIf="assetTransferForm && assetTransferForm.get('Status')" name="status"
+                [selected]="assetTransferForm.get('Status')?.value" [formGroup]="assetTransferForm"
+                (statusChange)="setStatus($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+
+          <!--  <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="assetTransferForm.controls['currentLocationId']"
+                [dataSource]="currentLocationList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AssetTransfer.currentLocation'" [lableinputmask]="'AssetTransfer.currentLocation'"
+                (selectionChange)="
+                  onSelectionChange($event, 'currentLocationId')
+                ">
+              </asset-searchable-select>
+            </div>
+          </div> -->
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <gc-mat-select cssClass="form-control" [selected]="item.facilityId"
+                (selectionChange)="facilitySelection($event)" [dataSource]="facilityData"
+                [fControl]="assetTransferForm.controls['facilityId']" value="id" title="name" [showSelectOption]=false
+                [lableinputmask]="'AssetRegistration.facilityName'" name="AssetRegistration_facilityName"
+                [isRequired]=true>
+              </gc-mat-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <gc-mat-select #departmentlist cssClass="form-control" #departmentIdDDL [dataSource]="departmentList"
+                (selectionChange)="onSelectionChange($event,'departmentId')" [selected]="item.departmentId"
+                [fControl]="assetTransferForm.controls['departmentId']" value="id" title="name" [showSelectOption]=true
+                [lableinputmask]="'AppointmentOutPatient.departmentId'" name="AppointmentOutPatient_departmentId"
+                [isRequired]=true>
+              </gc-mat-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt3">
+              <gc-mat-select cssClass="form-control" [dataSource]="currentLocationList"
+                (selectionChange)="onSelectionChange($event,'locationId')" [selected]="item.currentLocationId"
+                [fControl]="assetTransferForm.controls['currentLocationId']" value="id" title="name"
+                [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.locationId'" name="currentLocationId"
+                [isRequired]=true>
+              </gc-mat-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="assetTransferForm.controls['newFacilityId']"
+                [dataSource]="newFacilityList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AssetTransfer.newFacilityId'" [lableinputmask]="'AssetTransfer.newFacilityId'"
+                (selectionChange)="onSelectionChange($event, 'newFacilityId')">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="assetTransferForm.controls['newDepartmentId']"
+                [dataSource]="newDepartmentList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AssetTransfer.newDepartment'" [lableinputmask]="'AssetTransfer.newDepartment'"
+                (selectionChange)="onSelectionChange($event, 'newDepartmentId')">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="assetTransferForm.controls['newLocationId']"
+                [dataSource]="newLocationList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'AssetTransfer.newLocationId'" [lableinputmask]="'AssetTransfer.newLocationId'"
+                (selectionChange)="onSelectionChange($event, 'newLocationId')">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="assetTransferForm.controls['authorizedBy']" [fieldText]="'authorizedBy'"
+                [lableinputmask]="'AssetTransfer.authorizedBy'" name="authorizedBy" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-6 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textarea [fControl]="assetTransferForm.controls['remarks']" [fieldText]="'remarks'"
+                [lableinputmask]="'AssetTransfer.remarks'" name="remarks" [isRequired]="false">
+              </gc-mat-textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <br />
+      <mat-accordion #accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title style="color: rgba(0, 0, 0, 0.87)">
+              Transfer History
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div>
+            <asset-transfer-history [assetId]="assetDTO.id" [currentLocationList]="currentLocationList"
+              [newDepartmentList]="newDepartmentList">
+            </asset-transfer-history>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer modal-footer-fixed singlepage_footer mr-13">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3" style="line-height: 2">
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="clearForm()">
+        <span translate>Common.Clear</span>
+      </button>
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="save()">
+        <span translate>Common.Save</span>
+      </button>
+      <button class="btn btn-secondary professional-btn mr-2" type="button" (click)="onBackClick()">
+        <span translate>Common.Cancel</span>
+      </button>
+    </div>
+  </div>
+</div>

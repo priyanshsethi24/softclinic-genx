@@ -1,0 +1,194 @@
+<div class="modal-body pb-0 mb-5">
+  <div class="form-row">
+    <div class="col-md-12">
+      <div class="position-relative form-group d-flex justify-content-between">
+        <div class="pl-2">
+          <asset-info-search [assetDTO]="assetDTO" [assetId]="assetId"
+            (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+          </asset-info-search>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <asset-info-card class="w-100" [assetId]="assetDTO?.id"></asset-info-card>
+  </div>
+  <div class="row">
+    <div class="col-md-12 mt-0">
+      <form [formGroup]="disposeDetailsForm" class="needs-validation">
+        <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start">
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="disposeDetailsForm.controls['transactionNo']" [fieldText]="'transactionNo'"
+                [lableinputmask]="'DisposeDetails.transactionNo'" name="transactionNo" [isRequired]="true">
+              </gc-mat-textbox>
+              <!-- <gc-maskinput
+                [code]="code"
+                [formGroup]="disposeDetailsForm"
+                submitted="false"
+                serviceName="vehicleserviceurl"
+                controllerRoute="/tenantcodeconfiguraton"
+              >
+              </gc-maskinput> -->
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="transactionDate" [fControl]="disposeDetailsForm.controls['transactionDate']"
+                [lableinputmask]="'DisposeDetails.transactionDate'" name="transactionDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="disposeDetailsForm.controls['assetId']" [dataSource]="assetlist"
+                [label]="'displayName'" [value]="'id'" [placeholder]="'DisposeDetails.assetId'"
+                [lableinputmask]="'DisposeDetails.assetId'" (selectionChange)="onSelectionChange($event, 'assetId')"
+                class="readonly-input">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-status *ngIf="disposeDetailsForm && disposeDetailsForm.get('Status')" name="status"
+                [selected]="disposeDetailsForm.get('Status')?.value" [formGroup]="disposeDetailsForm"
+                (statusChange)="setStatus($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="disposeDetailsForm.controls['name']" [fieldText]="'name'"
+                [lableinputmask]="'DisposeDetails.name'" name="name" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <!--     <gc-mat-select [fControl]="disposeDetailsForm.controls['facilityId']" [dataSource]="facilityData"
+                [label]="'displayName'" [value]="'id'" [placeholder]="'DisposeDetails.facilityId'"
+                [lableinputmask]="'DisposeDetails.facilityId'" (selectionChange)="
+                  facilitySelection($event)
+                ">
+
+
+
+              </gc-mat-select>
+ -->
+
+              <gc-mat-select #hospital cssClass="form-control" #hospitalDDL [selected]="item.facilityId"
+                (selectionChange)="facilitySelection($event)" [dataSource]="facilityData"
+                [fControl]="disposeDetailsForm.controls['facilityId']" value="id" title="name" [showSelectOption]=false
+                [lableinputmask]="'DisposeDetails.facilityId'" name="DisposeDetails_facilityId" [isRequired]=true>
+              </gc-mat-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="mt9">
+              <asset-searchable-select [fControl]="disposeDetailsForm.controls['currentDepartmentId']"
+                [dataSource]="currentDepartmentList" [label]="'displayName'" [value]="'id'"
+                [placeholder]="'DisposeDetails.currentDepartmentId'"
+                [lableinputmask]="'DisposeDetails.currentDepartmentId'" (selectionChange)="
+                  onSelectionChange($event, 'currentDepartmentId')
+                ">
+              </asset-searchable-select>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-6 p-3">
+            <div class="mt9">
+              <mat-radio-group [formControlName]="'disposedFlag'" class="radio-group">
+                <div class="d-flex justify-content-between align-items-center">
+                  <label class="form-label">Disposal Type</label>
+                  <mat-radio-button value="Disposed" class="radio-button">Disposed</mat-radio-button>
+                  <mat-radio-button value="Scrap" class="radio-button">Scrap</mat-radio-button>
+                  <mat-radio-button value="Sale" class="radio-button">Sale</mat-radio-button>
+                  <mat-radio-button value="Buy back" class="radio-button">Buy back</mat-radio-button>
+                </div>
+              </mat-radio-group>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="disposeDetailsForm.controls['disposalValue']" [fieldText]="'disposalValue'"
+                inputType="number" [lableinputmask]="'DisposeDetails.disposalValue'" name="disposalValue"
+                [maxLength]="15">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textbox [fControl]="disposeDetailsForm.controls['authorizedBy']" [fieldText]="'authorizedBy'"
+                [lableinputmask]="'AssetTransfer.authorizedBy'" name="authorizedBy" [isRequired]="true">
+              </gc-mat-textbox>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="authorizationDate" [fControl]="disposeDetailsForm.controls['authorizationDate']"
+                [lableinputmask]="'DisposeDetails.authorizationDate'" name="authorizationDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input id="effectiveDisposeDate"
+                [fControl]="disposeDetailsForm.controls['effectiveDisposeDate']"
+                [lableinputmask]="'DisposeDetails.effectiveDisposeDate'" name="effectiveDisposeDate">
+              </gc-mask-date-input>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-6 p-3">
+            <div class="position-relative form-group">
+              <gc-mat-textarea [fControl]="disposeDetailsForm.controls['remark']" [fieldText]="'remark'"
+                [lableinputmask]="'DisposeDetails.remark'" name="remark" [isRequired]="false">
+              </gc-mat-textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+      <br />
+      <mat-accordion #accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title style="color: rgba(0, 0, 0, 0.87)">
+              Dispose History
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div>
+            <dispose-details-history [assetId]="assetDTO.id" [currentDepartmentList]="currentDepartmentList">
+            </dispose-details-history>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer modal-footer-fixed singlepage_footer mr-13">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3" style="line-height: 2">
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="clearForm()">
+        <label>Clear</label>
+      </button>
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="save()">
+        <label>Save</label>
+      </button>
+      <button class="btn btn-secondary professional-btn  mr-2" type="button" (click)="onBackClick()">
+        <label>Cancel</label>
+      </button>
+    </div>
+  </div>
+</div>

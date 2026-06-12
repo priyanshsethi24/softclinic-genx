@@ -1,0 +1,149 @@
+<!-- Missing doctor id state -->
+<div class="qm-dr-page display-board-container qm-gov-waiting-display" *ngIf="missingDoctorId">
+  <main class="qm-dr-body qm-dr-body--center">
+    <div class="card display-card w-100">
+      <div class="card-body">
+        <div class="alert alert-warning mb-0">
+          <strong>Doctor id required.</strong>
+          <p class="mb-2 mt-2">Open this screen with a doctor id in the URL, or log in as a user whose token includes DoctorId / EmployeeId.</p>
+          <code class="d-block small">/queuemanagement/doctor-room-display/&lt;doctor-guid&gt;</code>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- <div class="qm-dr-footer-wrap">
+    <qm-queue-display-powered-by></qm-queue-display-powered-by>
+  </div> -->
+</div>
+
+<!-- Main display -->
+<div class="qm-dr-page display-board-container qm-gov-waiting-display" *ngIf="!missingDoctorId && display">
+
+  <p class="text-muted small mb-2" *ngIf="!queueHubConnected">
+    Live voice: open this screen while logged in (JWT) for SignalR announcements.
+  </p>
+
+  <div class="alert alert-warning py-2 mb-2 small" *ngIf="loadError">
+    Unable to refresh display — showing last data.
+  </div>
+
+  <div class="qm-voice-banner alert alert-info py-2 mb-3 d-flex align-items-center" *ngIf="lastAnnouncementText" role="alert" aria-live="assertive">
+    <span class="pe-7s-volume mr-2" aria-hidden="true"></span>
+    <strong>{{ lastAnnouncementText }}</strong>
+  </div>
+
+  <main class="qm-dr-body">
+    <div class="row no-gutters justify-content-center qm-dr-main flex-grow-1 w-100 mx-0">
+      <div class="col-12 d-flex qm-dr-col-stretch">
+        <div class="card display-card display-card--clip-visible mb-0 qm-dr-panel flex-fill w-100">
+
+          <!-- ── Card Header ── -->
+          <div class="card-header qm-dr-card-header">
+            <div class="qm-dr-header-inner">
+              <div class="qm-dr-header-left">
+                <div class="qm-dr-avatar" aria-hidden="true">
+                  <i class="pe-7s-user"></i>
+                </div>
+                <div>
+                  <div class="qm-dr-doctor-name">{{ display.doctorName || 'Doctor' }}</div>
+                  <div class="qm-dr-header-meta">
+                    <span *ngIf="display.departmentName" class="qm-dr-dept-chip">{{ display.departmentName }}</span>
+                    <span *ngIf="display.counterNo" class="qm-dr-room-chip">
+                      <i class="pe-7s-door-lock" aria-hidden="true"></i> Room: {{ display.counterNo }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="qm-dr-live-badge">
+                <span class="qm-dr-live-dot"></span>
+                <span class="qm-dr-live-text">LIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Card Body ── -->
+          <div class="card-body text-center qm-dr-body-inner">
+
+            <!-- Now serving -->
+            <div class="current-token">
+              <div class="qm-gov-board-label mb-2">Now serving</div>
+              <div
+                class="token-number doctor-room-token"
+                [class.text-muted]="!display.nowServing"
+                [class.qm-hms-token-pulse]="!!display.nowServing"
+              >{{ display.nowServing || '—' }}</div>
+              <div class="patient-name mt-2 qm-dr-patient" *ngIf="display.nowServingPatientName">
+                {{ display.nowServingPatientName }}
+              </div>
+            </div>
+
+            <hr class="qm-dr-hr">
+
+            <!-- Next tokens -->
+            <div *ngIf="display.nextTokenNumbers && display.nextTokenNumbers.length > 0">
+              <div class="qm-gov-board-label mb-3">Next</div>
+              <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <span class="qm-dr-next-badge" *ngFor="let t of display.nextTokenNumbers">{{ t }}</span>
+              </div>
+            </div>
+
+            <!-- Footer row: waiting + est wait -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 pt-3 border-top qm-dr-footer">
+              <div class="qm-dr-waiting-wrap">
+                <span class="badge qm-dr-waiting-badge">
+                  <i class="pe-7s-users mr-1" aria-hidden="true"></i>
+                  {{ display.totalWaiting }} Waiting
+                </span>
+              </div>
+              <div class="qm-dr-eta-wrap" *ngIf="display.totalWaiting > 0">
+                <i class="pe-7s-clock mr-1" aria-hidden="true"></i>
+                <span class="qm-dr-eta-text">Est. wait ~{{ display.totalWaiting * 8 }} min</span>
+              </div>
+              <span class="text-muted qm-dr-please-wait" *ngIf="!display.totalWaiting">Please wait</span>
+            </div>
+
+            <!-- Brand text -->
+            <div class="qm-dr-brand-row">
+              SMART QUEUE MANAGEMENT <span class="qm-dr-brand-by">by</span> SoftClinic GenX
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- <div class="qm-dr-footer-wrap">
+    <qm-queue-display-powered-by></qm-queue-display-powered-by>
+  </div> -->
+
+</div>
+
+<!-- Error state -->
+<div class="qm-dr-page display-board-container qm-gov-waiting-display" *ngIf="!missingDoctorId && loadError && loadAttempted">
+  <main class="qm-dr-body qm-dr-body--center">
+    <div class="card display-card w-100">
+      <div class="card-body">
+        <div class="alert alert-danger mb-0">
+          <strong>Could not load room display.</strong>
+          <p class="mb-0 mt-2">Check network, proxy, and that this doctor id is valid. You can retry by refreshing the page.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- <div class="qm-dr-footer-wrap">
+    <qm-queue-display-powered-by></qm-queue-display-powered-by>
+  </div> -->
+</div>
+
+<!-- Loading state -->
+<div class="qm-dr-page display-board-container qm-gov-waiting-display" *ngIf="!missingDoctorId && !display && !loadError && !loadAttempted">
+  <main class="qm-dr-body qm-dr-body--center">
+    <div class="card display-card p-5 text-center text-muted qm-dr-loading w-100">
+      <p class="mb-0">Loading display…</p>
+    </div>
+  </main>
+  <!-- <div class="qm-dr-footer-wrap">
+    <qm-queue-display-powered-by></qm-queue-display-powered-by>
+  </div> -->
+</div>

@@ -1,0 +1,83 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.get('Name')" [isRequired]="true"
+                                    [fieldText]="'name'" (onTextValueChange)="onTextValueChange($event)"
+                                    [fieldValue]="item.name" [lableinputmask]="'Service.ServiceName'" [maxLength]="200"
+                                    [inputType]="'text'" name="'Service_ServiceName'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ServiceGroupListData value="id" title="name"
+                                    (selectionChange)="onServiceGroupSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ServiceGroup']" [isRequired]="true"
+                                    [lableinputmask]="'Service.ServiceGroup'" name="Service_ServiceGroup">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #ServiceTypeListData value="id" title="name"
+                                    (selectionChange)="onServiceTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ServiceType']" [isRequired]="true"
+                                    [lableinputmask]="'Service.ServiceType'" name="Service_ServiceType">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #FacilityList value="id" title="name" [dataSource]="FacilityListData"
+                                        (selectionChange)="onServiceFacilitySelection($event)" cssClass="form-control"
+                                        [fControl]="formGroup.controls['FacilityName']" [isRequired]="false"
+                                        [lableinputmask]="'ServiceTariff.FacilityName'" name="Service_FacilityName">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['StandardTariff']" [isRequired]="false"
+                                    (onTextValueChange)="onStandardTariffChange($event)"
+                                    [lableinputmask]="'ServiceTariff.StandardTariff'" [inputType]="'number'"
+                                    name="'ServiceTariff_StandardTariff'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <gc-mat-select #Employeespecialities value="id" title="name"
+                                (selectionChange)="onSpecialtySelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['Specialty']" [isRequired]="false"
+                                [lableinputmask]="'SubMenu.Specialty'" name="Service_Specialty">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </form>
+                <div class="card-footer mt-10">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                (onCancelSelect)="onBackClick($event)">
+                            </gc-general-cancel-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

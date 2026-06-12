@@ -1,0 +1,264 @@
+<div [ngClass]="{ 'customeMargin1': customeClassMargin1 }">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="m-border">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="referenceRangeAvaiable" formControlName="referenceRangeAvaiable"
+                                class="custom-control-input" [(ngModel)]="item.referenceRangeAvaiable"
+                                name="item_referenceRangeAvaiable" [checked]="item.referenceRangeAvaiable"
+                                (click)="fnreferenceRangeAvaiable()" [attr.disabled]="disableAllFields ? true : null" />
+                            <label for="referenceRangeAvaiable" class="custom-control-label form-check-label"
+                                translate>Investigation.IsReferenceRangeAvailable</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="genderSpecificRange" formControlName="genderSpecificRange"
+                                [(ngModel)]="item.genderSpecificRange" name="item_genderSpecificRange"
+                                [attr.disabled]="!item.referenceRangeAvaiable ? disableAllFields ? true : '' : disableAllFields ? true : null"
+                                class="custom-control-input" (click)="fngenderSpecificRange()" />
+                            <label for="genderSpecificRange" class="custom-control-label form-check-label"
+                                translate>Investigation.GenderSpecificRange</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="ageSpecificRange" formControlName="ageSpecificRange"
+                                class="custom-control-input" [(ngModel)]="item.ageSpecificRange"
+                                name="item_ageSpecificRange"
+                                [attr.disabled]="!item.referenceRangeAvaiable ? disableAllFields ? true : '' : disableAllFields ? true : null"
+                                (click)="fnageSpecificRange()" />
+                            <label for="ageSpecificRange" class="custom-control-label form-check-label"
+                                translate>Investigation.AgeSpecificRange</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <gc-mat-inline-editable-table #referenceRangeTable class="col-md-12 referencerange-editable-table"
+            [createButton]="showCreateButton" (onCreateClick)="additem()" [showActionColumn]="!disableAllFields">
+            <!-- <gc-mat-inline-editable-table-custom-column column-title="Common.SrNo" bind="sequence"
+                [fControl]="f.controls['sequence']">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ row.sequence }} </span>
+                    <div *ngIf="editMode">
+                        <mat-form-field appearance="outline" class="ageNumericWidth">
+                            <input matInput name="sequence" [(ngModel)]="row.sequence" type="number" name="row_sequence"
+                                type="number" [formControl]="fControl">
+                        </mat-form-field>
+                        <div *ngIf="f.controls['sequence'].errors?.required" class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+                     <span class="invalid-feedback showerror"
+                        translate>{{geterror(rowNumber,'sequence')}}</span> 
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column> -->
+            <gc-mat-inline-editable-table-custom-column column-title="Common.Gender" [fControl]="f.controls['gender']"
+                bind="gender" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getGender(row.gender) }} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="agewidth">
+                        <mat-select [(ngModel)]="row.gender" [disabled]="!item.genderSpecificRange" name="row.gender"
+                            [formControl]="fControl">
+                            <mat-option *ngFor="let data of GenderData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf=" f.controls['gender'].errors?.required && !row.gender"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'gender')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.AgeFrom"
+                [fControl]="f.controls['ageFrom']" bind="ageFrom">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.ageFrom}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="ageNumericWidth">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.ageFrom"
+                            name="row_ageFrom" [attr.disabled]="!item.ageSpecificRange ? '' : null"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="f.controls['ageFrom'].errors?.required && !row.ageFrom && row.ageFrom != 0"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageFrom')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.UOM"
+                [fControl]="f.controls['ageFromUom']" bind="ageFromUom" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getAgeFromUOM(row.ageFromUom) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="agewidth">
+                        <mat-select [(ngModel)]="row.ageFromUom" [disabled]="!item.ageSpecificRange"
+                            name="row.ageFromUom" [formControl]="fControl">
+                            <mat-option *ngFor="let data of AgeFromUOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="f.controls['ageFromUom'].errors?.required && !row.ageFromUom"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageFromUom')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.AgeTo"
+                [fControl]="f.controls['ageTo']" bind="ageTo" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.ageTo}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="ageNumericWidth">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.ageTo"
+                            name="row_ageTo" [attr.disabled]="!item.ageSpecificRange ? '' : null"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="f.controls['ageTo'].errors?.required && !row.ageTo && row.ageTo != 0"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageTo')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.UOM"
+                [fControl]="f.controls['ageToUom']" bind="ageToUom" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getAgeToUOM(row.ageToUom) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="agewidth">
+                        <mat-select [(ngModel)]="row.ageToUom" [disabled]="!item.ageSpecificRange" name="row.ageToUom"
+                            [formControl]="fControl">
+                            <mat-option *ngFor="let data of AgeToUOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="f.controls['ageToUom'].errors?.required && !row.ageToUom"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'ageToUom')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="Investigation.RangeType"
+                [fControl]="f.controls['rangeType']" bind="rangeType" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getRangeType(row.rangeType) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="agewidth">
+
+                        <!-- <mat-select [(ngModel)]="row.rangeType" [disabled]="!item.referenceRangeAvaiable"name="row.rangeType" [disabled]="!item_referenceRangeAvaiable"
+                            [formControl]="fControl">
+                            <mat-option *ngFor="let data of RangeTypeData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select> -->
+
+                        <mat-select [(ngModel)]="row.rangeType" [disabled]="!item.referenceRangeAvaiable"
+                            name="row.rangeType" [formControl]="fControl">
+                            <mat-option *ngFor="let data of RangeTypeData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+
+                    </mat-form-field>
+                    <div *ngIf="f.controls['rangeType'].errors?.required" class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'rangeType')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="Investigation.RangeFrom"
+                [fControl]="f.controls['rangeFrom']" bind="rangeFrom">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.rangeFrom | number:'1.1-2'}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="ageNumericWidth">
+                        <input class="form-control" *ngIf="editMode" type="number" step="0.01" pattern="^[0-9]*(\.?[0-9]+)?$" [(ngModel)]="row.rangeFrom"
+                            name="row_rangeFrom" [attr.disabled]="!item.referenceRangeAvaiable ? '' : null"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="f.controls['rangeFrom'].errors?.required" class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <!--  <span>{{geterror(rowNumber,'rangeFrom')}}</span> -->
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="Investigation.RangeTo"
+                [fControl]="f.controls['rangeTo']" bind="rangeTo">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.rangeTo | number:'1.1-2'}} </span>
+                    <div appearance="outline" *ngIf="editMode" class="ageNumericWidth">
+                        <input class="form-control" *ngIf="editMode" type="number" step="0.01" pattern="^[0-9]*(\.?[0-9]+)?$" [(ngModel)]="row.rangeTo"
+                            name="row_rangeTo" [attr.disabled]="!item.referenceRangeAvaiable ? '' : null"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="f.controls['rangeTo'].errors?.required" class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <!--  <span>{{geterror(rowNumber,'ageFrom')}}</span> -->
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.UOM" [fControl]="f.controls['unit']"
+                bind="unit" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getUOM(row.unit) }} </span>
+                    <mat-form-field appearance="outline" *ngIf="editMode" class="agewidth">
+                        <mat-select [(ngModel)]="row.unit" name="row_unit"
+                            [disabled]="!item.referenceRangeAvaiable || (!row.rangeFrom == null) || (!row.rangeTo == null)"
+                            [formControl]="fControl">
+                            <mat-option *ngFor="let data of UOMData" [value]="data.id">
+                                {{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="f.controls['unit'].errors?.required && !row.unit" class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'unit')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.PrintRefRange"
+                [fControl]="f.controls['printReferenceRange']" bind="printReferenceRange"
+                [columnWidth]="common.maxWidth">
+
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                    <span *ngIf="!editMode" [innerHTML]="row.printReferenceRange" style="word-break: break-word; white-space: pre-wrap;"></span>
+
+                    <div *ngIf="editMode" style="min-width: 250px;">
+                        <div class="form-control" contenteditable="true" 
+                            style="min-height: 60px; width: 100%; overflow-y: auto; white-space: pre-wrap;"
+                            [innerHTML]="row.printReferenceRange"
+                            (blur)="row.printReferenceRange = $event.target.innerHTML"></div>
+                        <small class="text-muted">Select text and press Ctrl+B for bold</small>
+                    </div>
+
+                    <!-- <span>{{ geterror(rowNumber, 'printReferenceRange') }}</span> -->
+
+                </ng-template>
+
+            </gc-mat-inline-editable-table-custom-column>
+
+
+        </gc-mat-inline-editable-table>
+    </form>
+</div>

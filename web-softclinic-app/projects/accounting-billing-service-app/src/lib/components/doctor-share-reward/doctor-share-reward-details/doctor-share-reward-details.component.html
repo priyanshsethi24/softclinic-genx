@@ -1,0 +1,239 @@
+<general-page-title class="mobile-title-head" heading="Country.Title" [formGroup]="fGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="row" [ngClass]="{'disabled-div': disabledDiv}">
+                    <div class=" col-md-8">
+                        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="fGroup"
+                                            [submitted]="submitted" serviceName="accountingserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)" [lableinputmask]="'Common.Code'"
+                                            name="code" controllerRoute="/tenantcodeconfiguraton">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [dataSource]="facilityData" [selected]="item.facilityId"
+                                            value="id" title="name" [lableinputmask]="'DoctorShareReward.Facility'"
+                                            name="DoctorShareReward_Hospital"
+                                            (selectionChange)="onFacilitySelection($event)" cssClass="form-control"
+                                            [isRequired]="true" [fControl]="fGroup.controls['FacilityId']">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                        [formGroup]="fGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false">
+                                    </gc-status>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-md-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #pattrenTypeDDL value="id" title="name"
+                                            [dataSource]="patternTypeData" [selected]="item.pattrenType"
+                                            (selectionChange)="onPattrenTypeChange($event)" cssClass="form-control"
+                                            [isRequired]="false" [fControl]="fGroup.controls['PattrenType']"
+                                            [showError]="submitted" [lableinputmask]="'DoctorShareReward.DefinePattern'"
+                                            name="DoctorShareReward_DefinePattern" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-md-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #defineOnDDL value="id" title="name" [dataSource]="defineOnData"
+                                            [selected]="item.defineOn" (selectionChange)="onDefineOnChange($event)"
+                                            cssClass="form-control" [isRequired]="false"
+                                            [fControl]="fGroup.controls['DefineOn']" [showError]="submitted"
+                                            [lableinputmask]="'DoctorShareReward.DefineOn'"
+                                            name="DoctorShareReward_DefineOn" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [dataSource]="doctorData" [selected]="item.doctorId" value="id"
+                                            title="name" [lableinputmask]="'DoctorShareReward.DoctorName'"
+                                            name="DoctorShareReward_Doctor" (selectionChange)="onDoctorOnChange($event)"
+                                            cssClass="form-control" [isRequired]="true"
+                                            [fControl]="fGroup.controls['DoctorId']">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [dataSource]="doctorTypeData" [selected]="item.doctorTypeId"
+                                            value="id" title="name" [lableinputmask]="'DoctorShareReward.DoctorType'"
+                                            name="DoctorShareReward_DoctorType"
+                                            (selectionChange)="onDoctorTypeOnChange($event)" cssClass="form-control"
+                                            [isRequired]="true" [fControl]="fGroup.controls['DoctorTypeId']">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-md-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #minGuaranteeAppFlagDDL value="id" title="name"
+                                            [dataSource]="minGuaranteeAppFlagData" [selected]="item.minGuaranteeAppFlag"
+                                            (selectionChange)="onMinGuaranteeAppFlagOnChange($event)"
+                                            cssClass="form-control" [isRequired]="false"
+                                            [fControl]="fGroup.controls['MinGuaranteeAppFlag']" [showError]="submitted"
+                                            [lableinputmask]="'DoctorShareReward.MinGuaranteeApplicable'"
+                                            name="DoctorShareReward_minGuaranteeAppFlag" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox id="discountMethodValue"
+                                            [fControl]="fGroup.controls['MinGuaranteeAmount']"
+                                            [fieldText]="'minGuaranteeAmount'"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [fieldValue]="item.minGuaranteeAmount" name="minGuaranteeAmount"
+                                            [lableinputmask]="'DoctorShareReward.MinGuaranteeAmount'" [maxLength]="50"
+                                            [isRequired]="true" [inputType]="'number'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [dataSource]="minGuaranteeCurrencyData"
+                                            [selected]="item.minGuaranteeCurrency" value="id" title="name"
+                                            [lableinputmask]="'DoctorShareReward.MinGuaranteeCurrency'"
+                                            name="DoctorShareReward_MinGuaranteeCurrency"
+                                            (selectionChange)="onMinGuaranteeCurrencyChange($event)"
+                                            cssClass="form-control" [isRequired]="true"
+                                            [fControl]="fGroup.controls['MinGuaranteeCurrency']">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-3">
+                        <form [formGroup]="filterFormGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-md-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #ShareTypeDDL value="id" title="name"
+                                            [dataSource]="shareTypeData" [selected]="filterItem.shareType"
+                                            (selectionChange)="onShareTypeChange($event)" cssClass="form-control"
+                                            [isRequired]="false" [fControl]="filterFormGroup.controls['ShareType']"
+                                            [showError]="submitted" [lableinputmask]="'DoctorShareReward.ShareType'"
+                                            name="DoctorShareReward_ShareType" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-md-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #OrganizationNameDDL value="id" title="name"
+                                            [dataSource]="OrganizationData" [selected]="filterItem.organizationId"
+                                            (selectionChange)="onOrganizationChange($event)" cssClass="form-control"
+                                            [isRequired]="false" [fControl]="filterFormGroup.controls['OrganizationId']"
+                                            [showError]="submitted"
+                                            [lableinputmask]="'DoctorShareReward.OrganizationName'"
+                                            name="DoctorShareReward_OrganizationName" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-md-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox id="discountMethodValue"
+                                            [fControl]="filterFormGroup.controls['Value']" [fieldText]="'value'"
+                                            (onTextValueChange)="onFilterTextValueChange($event)"
+                                            [fieldValue]="filterItem.value" name="value"
+                                            [lableinputmask]="'DoctorShareReward.Value'" [maxLength]="50"
+                                            [isRequired]="false" [inputType]="'number'">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <button class="btn btn-add professional-btn mr-2" type="submit"
+                                    (click)="ShowServices()">
+                                    <mat-icon class="btn-icon">search</mat-icon>
+                                    <span translate> DoctorShareReward.ShowServices</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <gc-mat-inline-editable-table #billAdjustmentTable [showActionColumn]=false [editButton]=false
+                            [deleteButton]="false">
+                            <gc-mat-inline-editable-table-text-column column-title="DoctorShareReward.ServiceGroup"
+                                bind="serviceGroupName">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="DoctorShareReward.ServiceName"
+                                bind="serviceName">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="DoctorShareReward.OrganizationName"
+                                bind="organizationName">
+                            </gc-mat-inline-editable-table-text-column>
+                            <!-- <gc-mat-inline-editable-table-text-column column-title="DoctorShareReward.ShareType"
+                                bind="shareType">
+                            </gc-mat-inline-editable-table-text-column> -->
+                            <gc-mat-inline-editable-table-text-column column-title="DoctorShareReward.ClassName"
+                                bind="className">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-custom-column column-title="DoctorShareReward.ShareType"
+                                textAlign="right" bind="shareType">
+                                <ng-template let-row="row" let-editMode="editMode">
+                                    <mat-form-field appearance="outline">
+                                        <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.shareType"
+                                            name="row_shareType" (selectionChange)="onChangeShareType($event,row)">
+                                            <mat-option *ngFor="let data of shareTypeData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                            <gc-mat-inline-editable-table-custom-column column-title="DoctorShareReward.Value"
+                                textAlign="right" bind="value" columnWidth="80px">
+                                <ng-template let-row="row" let-editMode="editMode">
+                                    <mat-form-field appearance="outline" style="width:80px !important;">
+                                        <input type="number" style="text-align: right !important;" matInput
+                                            name="row_percentage" maxlength="2" (change)="onChangeValue($event,row)"
+                                            maxlength="2" [ngModelOptions]="{standalone: true}" [(ngModel)]="row.value">
+                                    </mat-form-field>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12 align-right mb-3">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

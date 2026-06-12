@@ -1,0 +1,40 @@
+<form [formGroup]="rateplanListformGroup" class="needs-validation ">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-9">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <label class="title" translate>Insurance.OrganizationBaseRatePlan</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <general-page-title heading="Insurance.Addcontract" [createButton]="true"
+                    (onCreateClick)="addrateplan()">
+                </general-page-title>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <gc-mat-table #listTable [actionColumnsList]="actionColumns" class="col-md-12"
+            (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+            <gc-text-column column-title="Insurance.rateplanId" bind="code" orderBy="code"
+                serviceName="accountingserviceodataurl" controllerRoute="/BaseRatePlan" [isDefaultColumn]=true
+                [visible]=true></gc-text-column>
+            <gc-text-column column-title="Insurance.ratePlanName" bind="displayName"
+                serviceName="accountingserviceodataurl" controllerRoute="/BaseRatePlan" orderBy="name"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Package.EffectiveStartDate" bind="startDate" orderBy="effectiveStartDate"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Insurance.effectiveEndDate" bind="endDate" orderBy="endDate"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="status" orderBy="status"
+                serviceName="accountingserviceodataurl" controllerRoute="/BaseRatePlan" [isDefaultColumn]=true
+                [visible]=true>
+            </gc-text-column>
+        </gc-mat-table>
+    </div>
+</form>

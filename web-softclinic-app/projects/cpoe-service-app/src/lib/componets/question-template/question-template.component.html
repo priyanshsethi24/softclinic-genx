@@ -1,0 +1,221 @@
+<general-page-title heading="QuestionTemplate.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" [maxLength]="50" [inputType]="'text'"
+                                    name="Common_Name'" [isRequired]="true">
+                                </gc-mat-textbox>
+                                <!-- <label for="name" class="asterisk_input" translate>Common.Name</label>
+                                <input autofocus formControlName="Name" type="text" class="form-control" id="name"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Name.errors
+                  }" [(ngModel)]="item.name" placeholder="{{translationService.translate('Common.NamePH')}}"name="item.name" placeholder="{{translationService.translate('Common_NamePH')}}"
+                                    required />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isdate" class="custom-control-input"
+                                        (change)="onchargeisdateChange(item)" [checked]="item.isDate" /><label
+                                        for="isdate" class="custom-control-label form-check-label"
+                                        translate>QuestionTemplate.IsDate</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label>
+
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="issign" class="custom-control-input"
+                                        (change)="onchargeissignChange(item)" [checked]="item.isSign" /><label
+                                        for="issign" class="custom-control-label form-check-label"
+                                        translate>QuestionTemplate.IsSign</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label for="name" translate>QuestionTemplate.HeaderDetail
+                                </label>
+                                <angular-editor formControlName="headerdetail" name="headerdetail"
+                                    [(ngModel)]="item.headerDetail" [config]="config" name="item_headerDetail">
+                                </angular-editor>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label translate>QuestionTemplate.ReportHeaderDetail
+                                </label>
+                                <angular-editor formControlName="reportheaderdetail" id="reportHeaderDetail"
+                                    [(ngModel)]="item.reportHeaderDetail" [config]="config"
+                                    name="item_reportHeaderDetail">
+                                </angular-editor>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label translate>QuestionTemplate.ReportFooterDetail
+                                </label>
+                                <angular-editor formControlName="reportfooterdetail" name="reportFooterDetail"
+                                    [(ngModel)]="item.reportFooterDetail" [config]="config"
+                                    name="item_reportFooterDetail">
+                                </angular-editor>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label for="footerdetail" translate>QuestionTemplate.FooterDetail</label>
+                                <angular-editor formControlName="footerdetail" name="footerdetail"
+                                    [(ngModel)]="item.footerDetail" [config]="config" name="item_footerDetail">
+                                </angular-editor>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <cpoe-questiontemplate-detail #formTempletDetails *ngIf="item && item.questiontemplatedetail"
+                            [data]="item.questiontemplatedetail" [submitted]="submitted">
+                        </cpoe-questiontemplate-detail>
+                    </div>
+                    <ng-template #previewcontent let-c="close" class="container" let-d="dismiss">
+
+                        <button type="button" class="pull-right" aria-label="Close" (click)="d('Cross click')">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <div class="col-md-12" [innerHTML]="headerdata"></div>
+                        <div class="col-md-12" [innerHTML]="reportheaderdata"></div>
+
+                        <div class="modal-body h-350">
+                            <perfect-scrollbar class="h-60">
+                                <div class="tablecontainer col-md-12 col-sm-12 col-xl-12">
+                                    <table mat-table class="table  table-q" cellpadding="5px" cellpadding="2px"
+                                        [dataSource]="dataSource">
+                                        <ng-container matColumnDef="tempQuestion">
+                                            <th mat-header-row *matHeaderCellDef> Questions</th>
+                                            <td width="70%" mat-cell *matCellDef="let element">
+                                                {{element.tempQuestion}}
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="tempAnswerTtype">
+                                            <th mat-header-row *matHeaderCellDef>Answers</th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span *ngIf="element.tempAnswerTtype=='YESNO'">
+                                                    <input type="radio" [checked]="element.defaultValue=='yes'"
+                                                        name="chkvalue" />Yes
+                                                    <input type="radio" [checked]="element.defaultValue=='no'"
+                                                        name="chkvalue" />No
+                                                </span>
+                                                <span *ngIf="element.tempAnswerTtype=='PICKLIST'">
+
+                                                    <div
+                                                        *ngIf="element.defaultValue==undefined || element.defaultValue=='' ">
+                                                        <select name="users" ng-model="userSelect">
+                                                            <option></option>
+                                                            <option *ngFor="let answer of element.tempPickList"
+                                                                value="{{answer}}">{{answer}}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div
+                                                        *ngIf="element.defaultValue!=undefined && element.defaultValue!='' ">
+                                                        <select #selectlist ng-model="userSelect">
+                                                            <option hidden value="" ng-show=false>
+                                                                {{element.defaultValue}}
+                                                            </option>
+                                                            <option *ngFor="let answer of element.tempPickList"
+                                                                value="{{answer}}">{{answer}}</option>
+                                                        </select>
+
+                                                    </div>
+                                                </span>
+                                                <span *ngIf="element.tempAnswerTtype=='TEXT'">
+                                                    <input type="text" value="{{element.defaultValue}}" />
+                                                </span>
+                                                <span *ngIf="element.tempAnswerTtype=='NUMBER'">
+                                                    <input type="number" value="{{element.defaultValue}}" />
+                                                </span>
+                                            </td>
+                                        </ng-container>
+
+                                        <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
+                                        <tr mat-row *matRowDef="let element; columns: displayedColumns;"
+                                            class="element-row">
+                                        </tr>
+                                    </table>
+                                </div>
+                            </perfect-scrollbar>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-12" [innerHTML]="reportfooterdata"></div>
+                        <div class="col-md-12 col-sm-12 col-xl-12" [innerHTML]="foooterdata"></div>
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="fl-left" *ngIf="item.isSign">
+                                <input class="form-control form-control-input" />
+                            </div>
+                            <div class="float-right" *ngIf="item.isDate">
+                                <input type="date" class="form-control form-control-input" />
+                            </div>
+                        </div>
+                    </ng-template>
+
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                                &nbsp;&nbsp;
+                                <button class="btn btn-success btn-sm" type="button" (click)="getPreview()">
+                                    <label translate> QuestionTemplate.Preview</label>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

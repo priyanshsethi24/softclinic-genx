@@ -1,0 +1,64 @@
+<form [formGroup]="PatientOtherDetailformGroup" class="needs-validation" *ngIf="item">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="PatientOtherDetailformGroup.controls['OtherDetails']"
+                                    [fieldText]="'otherDetails'" [fieldValue]="item.otherDetails"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'PatientOtherDetails.OtherDetails'"
+                                    name="PatientOtherDetails_OtherDetails" [maxLength]="300" [isRequired]="false">
+                                </gc-mat-textarea>
+
+                                <!-- <label for="otherDetails" translate>PatientOtherDetails.OtherDetails</label>
+                                <textarea formControlName="OtherDetails" maxlength="300" type="text"
+                                    class="form-control" id="otherDetails" [ngClass]="{
+                                  'is-invalid': submitted && f.OtherDetails.errors
+                                }" [(ngModel)]="item.otherDetails" placeholder="Other Details"name="item_otherDetails" placeholder="Other Details"></textarea>
+                                <div *ngIf="PatientOtherDetailformGroup.get('OtherDetails').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(PatientOtherDetailformGroup.get("OtherDetails").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea
+                                    [fControl]="PatientOtherDetailformGroup.controls['CancellationReasons']"
+                                    [fieldText]="'cancellationReasons'" [fieldValue]="item.cancellationReasons"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'PatientOtherDetails.CancellationReasons'"
+                                    name="PatientOtherDetails_CancellationReasons" [maxLength]="300"
+                                    [isRequired]="isRequiredReason">
+                                </gc-mat-textarea>
+
+                                <!-- <label for="cancellationReasons"
+                                    translate>PatientOtherDetails.CancellationReasons</label>
+                                <textarea formControlName="CancellationReasons" maxlength="300" type="text"
+                                    class="form-control" id="cancellationReasons" [ngClass]="{
+                                  'is-invalid': submitted && f.CancellationReasons.errors
+                                }" [(ngModel)]="item.cancellationReasons"name="item_cancellationReasons"
+                                    placeholder="Cancellation Reasons"></textarea>
+                                <div *ngIf="submitted && PatientOtherDetailformGroup.get('CancellationReasons').errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="PatientOtherDetailformGroup.get('CancellationReasons').errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="PatientOtherDetailformGroup.get('CancellationReasons').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(PatientOtherDetailformGroup.get("CancellationReasons").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

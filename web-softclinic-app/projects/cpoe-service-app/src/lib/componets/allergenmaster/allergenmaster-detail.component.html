@@ -1,0 +1,124 @@
+<general-page-title class="mobile-title-head" heading="AllergenMaster.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="allergen" class="asterisk_input" translate>AllergenMaster.Allergen</label>
+                                <input autofocus formControlName="Name" type="text" class="form-control" id="allergen"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Name.errors
+                  }" [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('AllergenMaster.Allergen')}}" />
+
+
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> AllergenMaster.AllergenReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textbox autofocus [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'AllergenMaster.Allergen'" [maxLength]="50" [isRequired]="'true'"
+                                    name="AllergenMaster_Allergen'" [maxLength]="50">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="56" class="asterisk_input"
+                                    translate>AllergenMaster.Allergytype</label> -->
+                                <gc-mat-select #allergyCategoryDDL [selected]="item.allergyCategory" value="id"
+                                    title="name" (selectionChange)="selectChange($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['AllergyCategory']" [showError]="submitted"
+                                    [lableinputmask]="'AllergenMaster.Allergytype'" name="AllergenMaster_Allergytype">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && formGroup.controls['AllergyCategory'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['AllergyCategory'].errors.required">
+                                        <label translate> AllergenMaster.AllergytypeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['AllergyCategory'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{translationService.translate(formGroup.controls["AllergyCategory"].errors?.serverError)
+                                    }}
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="terminology" translate>AllergenMaster.Terminology</label> -->
+                                <gc-mat-select #terminologyDDL [selected]="item.terminology" value="id" title="name"
+                                    (selectionChange)="onterminologySelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Terminology']" [showError]="submitted"
+                                    [lableinputmask]="'AllergenMaster.Terminology'" name="AllergenMaster_Terminology"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="terminologycode" translate>AllergenMaster.TerminologyCode</label>
+                                <input type="text" disabled formControlName="TerminologyCode" class="form-control"
+                                    id="terminologycode" [(ngModel)]="item.terminologyCode"name="item_terminologyCode"
+                                    placeholder="{{translationService.translate('AllergenMaster.TerminologyCode')}}" /> -->
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['TerminologyCode']"
+                                    [fieldText]="'terminologyCode'" [fieldValue]="item.terminologyCode"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'AllergenMaster.TerminologyCode'"
+                                    name="AllergenMaster_TerminologyCode" [isRequired]="false" [canDisable]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

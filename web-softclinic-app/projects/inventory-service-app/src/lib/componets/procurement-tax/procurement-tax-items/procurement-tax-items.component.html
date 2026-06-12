@@ -1,0 +1,79 @@
+<div class="col-md-12 mt-15">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3" style="margin-top: 5px;">
+                <div class="position-relative form-group">
+                    <label translate>Procurement.ItemDefinition</label>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-9">
+                <div class="position-relative form-group">
+                    <mat-radio-group [(ngModel)]="searchType" #radioGroup="matRadioGroup" name="item_admissionMode"
+                        [ngModelOptions]="{ standalone: true }">
+                        <mat-radio-button (change)="radioChange('itemCategory')" value="itemCategory" checked>
+                            <label translate>SubMenu.ItemCategory</label>
+                        </mat-radio-button>
+                        <!-- &nbsp; &nbsp;<mat-radio-button (change)="radioChange('itemName')" value="itemName">
+                            <label translate>Item.ItemName</label>
+                        </mat-radio-button> -->
+                    </mat-radio-group>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <input formControlName="itemCategoryId" type="text"
+                        [ngClass]="{'is-invalid': submitted && f.itemCategoryId.errors }" #instance="ngbTypeahead"
+                        placeholder="{{translationService.translate('Item.ItemName')}}"
+                        (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                        class=" form-control" id="itemCategoryId" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                        maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                        (selectItem)="onItemChange($event)" />
+
+                    <!--<div *ngIf="submitted && f.itemName.errors" class="mat-error">
+                        <div *ngIf="f.itemName.errors.required">
+                            <label translate>OpeningStock.ItemNameRequired</label>
+                        </div>
+                        <div *ngIf="f.itemName.errors.incorrect">
+                            <label translate>OpeningStock.ItemNameInvalid</label>
+                        </div>
+                    </div>-->
+                </div>
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3" style="margin-top: 8px;margin-left: 20px;">
+                <div class="position-relative form-group">
+
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="isItemCategory" name="isItemCategory"
+                            [checked]="applicableItem.isItemCategory" [disabled]="true"
+                            (change)="selectType(applicableItem)" class="custom-control-input">
+                        <label for="isItemCategory" class="custom-control-label form-check-label"
+                            translate>Procurement.IsItemCategory</label>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="" style="text-align: right;">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" (click)="save($event)">
+                <label translate> Common.Add</label>
+            </button>
+        </div>
+    </div>
+</div>
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Procurement.ItemCatName" bind="itemName" orderBy="code" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Procurement.IsItemCategory" bind="isItemCategory" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

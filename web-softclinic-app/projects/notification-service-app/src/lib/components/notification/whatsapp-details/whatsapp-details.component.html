@@ -1,0 +1,64 @@
+<div class="col-md-12">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <perfect-scrollbar class="h-60">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['AppName']"
+                                            [fieldText]="'appName'" [fieldValue]="WhatsappDetails.appName"
+                                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'text'"
+                                            [lableinputmask]="'Notification.AppName'" name="Notification_AppName">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['ApiKey']" [fieldText]="'apiKey'"
+                                            [fieldValue]="WhatsappDetails.apiKey"
+                                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'text'"
+                                            [lableinputmask]="'Notification.ApiKey'" name="Notification_ApiKey">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['BusinessAccountNumber']"
+                                            [fieldText]="'businessAccountNumber'"
+                                            [fieldValue]="WhatsappDetails.businessAccountNumber"
+                                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                                            [MaxLengthValidationMsg]="'Notification.MaxLengthValidation10'"
+                                            [patternValidationMsg]="'Common.OnlyAlphaNumeric'"
+                                            [lableinputmask]="'Notification.BusinessAccountNumber'"
+                                            name="Notification_BusinessAccountNumber" [maxLength]="10">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </perfect-scrollbar>
+                <div class="modal-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add  professional-btn mr-2" (click)="save()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <button class="btn btn-secondary professional-btn" (click)="onBackClick()">
+                                <label translate> Common.Cancel</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

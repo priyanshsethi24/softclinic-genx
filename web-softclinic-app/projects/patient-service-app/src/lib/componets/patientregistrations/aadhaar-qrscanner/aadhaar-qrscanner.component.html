@@ -1,0 +1,138 @@
+<div class="modal-header">
+  <h5 class="modal-title">Aadhaar QR Scanner</h5>
+  <button type="button" class="close" (click)="onClose()">
+    <span>&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <!-- <div class="alert alert-warning" role="alert">
+    <strong>OCR Not Working?</strong> If image quality is poor, manually enter patient details in
+    the form below.
+  </div> -->
+
+  <div class="row mb-3">
+    <div class="col-md-12">
+
+      <!-- Label row: upload label on left, camera button on right -->
+      <div class="upload-label-row">
+        <label class="upload-label"><strong>Upload Aadhaar Documents (Max 2 files):</strong></label>
+        <button *ngIf="!cameraStarted" type="button" class="btn btn-primary btn-sm" (click)="startCamera()">
+          <i class="fa fa-camera"></i> Start Camera
+        </button>
+      </div>
+
+      <!-- File upload zone (hidden when camera is active) -->
+      <div *ngIf="!cameraStarted">
+        <div class="drag-drop-zone" [class.drag-over]="isDragOverFront" (dragover)="onDragOver($event, 'front')"
+          (dragleave)="onDragLeave($event, 'front')" (drop)="onDrop($event, 'front')" (click)="frontInput.click()">
+          <input #frontInput type="file" class="d-none" accept="image/*" multiple (change)="uploadAadhaarImages($event)">
+
+          <div *ngIf="uploadedImages.length === 0" class="drag-drop-content">
+            <i class="fa fa-cloud-upload upload-icon"></i>
+            <p class="drag-text">Drag & drop your Aadhaar documents here (Max 2 files)</p>
+            <button type="button" class="btn btn-outline-secondary choose-btn">
+              <i class="fa fa-folder-open"></i> Choose Files
+            </button>
+            <p class="support-text">Supports: JPG, PNG, PDF</p>
+          </div>
+
+          <div *ngIf="uploadedImages.length > 0" class="uploaded-images-grid">
+            <div *ngFor="let image of uploadedImages; let i = index" class="uploaded-image-container">
+              <img [src]="image" class="uploaded-image">
+              <div class="image-overlay">
+                <!-- <span class="image-label">{{i === 0 ? 'Image 1' : 'Image 2'}}</span> -->
+                <button type="button" class="btn btn-danger btn-sm"
+                  (click)="removeAadhaarImage(i); $event.stopPropagation()">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="uploadedImages.length < 2" class="add-more-container" (click)="frontInput.click()">
+              <i class="fa fa-plus-circle add-more-icon"></i>
+              <p class="add-more-text">Add another image</p>
+            </div>
+          </div>
+        </div>
+        <small class="text-success d-block mt-2"><i class="fa fa-info-circle"></i> Upload clear photos of
+          both sides of your Aadhaar card for automatic data extraction</small>
+      </div>
+
+      <!-- Camera view (shown when camera is active, replaces upload zone) -->
+      <div *ngIf="cameraStarted">
+        <video #video autoplay playsinline style="width:100%; max-width:500px;"></video>
+        <canvas #canvas style="display:none;"></canvas>
+        <div class="mt-2">
+          <button type="button" class="btn btn-info ml-2" (click)="captureOCR()">
+            <i class="fa fa-camera"></i> Capture OCR
+          </button>
+          <button type="button" class="btn btn-danger ml-2" (click)="stopCamera()">
+            <i class="fa fa-stop"></i> Stop Camera
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="uploadedImages.length > 0 && !cameraStarted" class="mb-3">
+    <button type="button" class="btn btn-primary" (click)="processAadhaarImages()">
+      <i class="fa fa-check"></i> Process Documents ({{uploadedImages.length}})
+    </button>
+  </div>
+
+  <!-- Extracted Data Display -->
+  <div *ngIf="hasExtractedData()" class="card mb-3">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+      <h6 class="mb-0"><i class="fa fa-check"></i> Extracted Data</h6>
+      <button type="button" class="btn btn-sm btn-outline-light" (click)="clearExtractedData()"
+        title="Clear extracted data">
+        <i class="fa fa-trash"></i>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6" *ngIf="extractedData?.firstName">
+          <strong>First Name:</strong> {{ extractedData.firstName }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.middleName">
+          <strong>Middle Name:</strong> {{ extractedData.middleName }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.lastName">
+          <strong>Last Name:</strong> {{ extractedData.lastName }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.dob && extractedData.dob.isValid()">
+          <strong>Date of Birth:</strong> {{ extractedData.dob | date:'dd/MM/yyyy' }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.gender">
+          <strong>Gender:</strong> {{ extractedData.gender }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.mobileNo">
+          <strong>Mobile:</strong> {{ extractedData.mobileNo }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.emailId">
+          <strong>Email:</strong> {{ extractedData.emailId }}
+        </div>
+        <div class="col-md-6" *ngIf="extractedData?.pincode">
+          <strong>Pincode:</strong> {{ extractedData.pincode }}
+        </div>
+        <div class="col-12" *ngIf="extractedData?.street">
+          <strong>Address:</strong> {{ extractedData.street }}
+        </div>
+        <div class="col-12" *ngIf="extractedData?.aadhaarNumber">
+          <strong>Aadhaar Number:</strong> {{ extractedData.aadhaarNumber }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-success" (click)="useExtractedData()" [disabled]="!hasExtractedData()">
+    <i class="fa fa-check"></i> Use This Data
+  </button>
+  <button type="button" class="btn btn-secondary" (click)="onClose()">
+    <i class="fa fa-times"></i> Cancel
+  </button>
+</div>

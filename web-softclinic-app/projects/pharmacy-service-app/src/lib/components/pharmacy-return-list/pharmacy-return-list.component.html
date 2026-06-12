@@ -1,0 +1,61 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+
+                    <acc-cmn-billing-field #cmnbill (onGetdata)="searchAppointment($event)"
+                        (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                        (selectedfacilityid)="selectedfacilityid($event)" (selectedstoreid)="selectedstoreid($event)"
+                        (selectedinvtype)="selectedinvtype($event)" isStatus="" [isPharmacy1]="1"
+                        [isVisitTypeDataFilter]="1" [hideOrderNumber]="true">
+                        <button class="btn btn btn-add professional-btn ml-2" (click)="ExportCSV($event)">
+                            <i class="fa fa-file-excel-o mr-1"></i>
+                            <span translate>Common.ExportToCSV</span>
+                        </button>
+                    </acc-cmn-billing-field>
+
+                    <div>
+                        <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="false"
+                            [createButton]="false">
+                        </general-page-title>
+                    </div>
+
+                </form>
+            </div>
+
+            <div id="generalcontent" class="form-row class card-body">
+                <div class="col-md-12">
+                    <gc-mat-table #listTable [showActionColumn]="true" [actionColumnsList]="actionColumns"
+                        [listName]="tableListName">
+                        <gc-text-column column-title="BillingMain.CRNO" bind="crNo" [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="Common.PatientName" bind="patientName" isFilterAllowed="true"
+                            serviceName="patientserviceurl" filterFieldName="firstName"
+                            controllerRoute="/patientregistration/getencpatientlist" [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="BillingMain.ReturnDate" bind="createdAt" [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="BillingMain.Ward" bind="departmentName" [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.ConsultantName" bind="doctorname"
+                            [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.DispenseType" bind="dispenseReturnType"
+                            [columnWidth]="'130px'">
+                        </gc-text-column>
+                        <gc-text-column column-title="mainBilling.Properblity" bind="prepairddata" orderBy="doctorId"
+                            [columnWidth]="'100px'" [isDefaultColumn]=true [visible]=true>
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf" (onCloseClick)="onCloseprintpreviewClick($event)">
+    </gc-pdf-viewer>
+</div>

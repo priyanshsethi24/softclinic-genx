@@ -1,0 +1,58 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+            <gc-mat-select #InvestigationName value="id" title="displayName"
+                (selectionChange)="InvestigationNameChangeHandler($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['InvestigationName']"
+                [lableinputmask]="'Investigation.InvestigationName'" name="Investigation_InvestigationName"
+                [isRequired]="false">
+            </gc-mat-select>
+
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+            <gc-mat-select #Duration title="displayName" [dataSource]="durationEnumData" value="id"
+                cssClass="form-control" [fControl]="formGroup.controls['Duration']"
+                (selectionChange)="durationTypeChangeHandler($event)" [lableinputmask]="'Medicationdetails.Duration'"
+                [isRequired]="false" name="Medicationdetails_Duration">
+            </gc-mat-select>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+        <div class="position-relative form-group">
+            <gc-mat-select #visitType [dataSource]="VisitTypeData" value="id" title="displayName"
+                [selected]="item.visitType" (selectionChange)="visitTypeChangeHandler($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['visitType']" [lableinputmask]="'BillingMain.VisitType'"
+                name="BillingMain_VisitType" [isRequired]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+</div>
+<perfect-scrollbar class="h-150">
+    <div class="row lab-result-rsult-entru-entery-section">
+        <gc-mat-inline-editable-table id="investigationResultCertifiedEntry" #InvestigationTable class="col-md-12"
+            (onRowEditClick)="onRowEdit($event)" [deleteButton]="false" [showActionColumn]="false" [editButton]="false"
+            [downloadButton]="false">
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.RequestedOn"
+                bind="createdAt" orderBy="createdAt" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Profile"
+                bind="profileName" orderBy="profileName" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="InvestigationProfile.Investigation"
+                bind="investigationName" orderBy="investigationName" [isEditable]=false
+                [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="InvestigationProfile.Parameter"
+                bind="parameterName" orderBy="parameterName" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <!-- <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.SampleNo"
+                bind="sampleNumber" orderBy="sampleNumber" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column> -->
+            <gc-mat-inline-editable-table-text-column column-title="PointOfSale.Result" bind="result"
+                [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+        </gc-mat-inline-editable-table>
+    </div>
+</perfect-scrollbar>

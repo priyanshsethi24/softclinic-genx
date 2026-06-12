@@ -1,0 +1,161 @@
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation">
+            <perfect-scrollbar class="h-40">
+                <div class="main-card mb-3 card">
+                    <div class="card-body notification-section">
+                        <mat-card>
+                            <mat-card-content>
+                                <mat-tab-group class="demo-tab-group">
+                                    <mat-tab label={{emailHeader}}>
+                                        <div class="demo-tab-content mt-3">
+                                            <div class="form-row">
+                                                <div class="col-sm-12 col-md-12 col-xl-1">
+                                                    <div class="position-relative ">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="email"
+                                                                class="custom-control-input"
+                                                                (change)="onChange(item,'isEmail')"
+                                                                [checked]="item.isEmail" />
+                                                            <label for="email"
+                                                                class="custom-control-label form-check-label "
+                                                                translate>Notification.Email</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select [selected]="item.emailType" value="name"
+                                                            title="displayName"
+                                                            (selectionChange)="emailOnChange($event)"
+                                                            cssClass="form-control" [dataSource]="emailTypeData"
+                                                            [fControl]="formGroup.controls['Name']" [isRequired]="false"
+                                                            [showError]="submitted" [lableinputmask]="'Common.Email'"
+                                                            name="Common_Email"
+                                                            [CustomErrorValidationMsg]="'Common.NameExist'">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab label={{smsHeader}}>
+                                        <div class="demo-tab-content mt-3">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-1">
+                                                    <div class="position-relative ">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="sms" class="custom-control-input"
+                                                                (change)="onChange(item,'isSms')"
+                                                                [checked]="item.isSms" />
+                                                            <label for="sms"
+                                                                class="custom-control-label form-check-label "
+                                                                translate>Notification.SMS</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select [selected]="item.routeTransectional"
+                                                            value="provider" title="providerName"
+                                                            (selectionChange)="routeTransectionalChange($event)"
+                                                            cssClass="form-control"
+                                                            [dataSource]="routeTransectionalData"
+                                                            [fControl]="formGroup.controls['TransectionalRoute']"
+                                                            [isRequired]="false" [showError]="submitted"
+                                                            [lableinputmask]="'Notification.TRANSECTIONAL'"
+                                                            name="Notification_TRANSECTIONAL"
+                                                            [CustomErrorValidationMsg]="'Common.NameExist'">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-12 ml-5">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select [selected]="item.routePromotional"
+                                                            value="provider" title="providerName"
+                                                            (selectionChange)="routePromotionalChange($event)"
+                                                            cssClass="form-control" [dataSource]="routePromotionalData"
+                                                            [fControl]="formGroup.controls['PromotionalRoute']"
+                                                            [isRequired]="false" [showError]="submitted"
+                                                            [lableinputmask]="'Notification.PROMOTIONAL'"
+                                                            name="Notification_PROMOTIONAL"
+                                                            [CustomErrorValidationMsg]="'Common.NameExist'">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-3 ml-5">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select [selected]="item.routeOtp" value="provider"
+                                                            title="providerName"
+                                                            (selectionChange)="routeOtpChange($event)"
+                                                            cssClass="form-control" [dataSource]="routeOtpData"
+                                                            [fControl]="formGroup.controls['OTPRoute']"
+                                                            [isRequired]="false" [showError]="submitted"
+                                                            [lableinputmask]="'Notification.OTP'"
+                                                            name="Notification_OTP"
+                                                            [CustomErrorValidationMsg]="'Common.NameExist'">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab label={{whatsappHeader}}>
+                                        <div class="demo-tab-content mt-3">
+                                            <div class="form-row">
+                                                <div class="col-sm-12 col-md-12 col-xl-1">
+                                                    <div class="position-relative ">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="email"
+                                                                class="custom-control-input"
+                                                                (change)="onChange(item,'isWhatsapp')"
+                                                                [checked]="item.isWhatsapp" />
+                                                            <label for="email"
+                                                                class="custom-control-label form-check-label "
+                                                                translate>Notification.WhatsApp</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                                    <div class="position-relative form-group">
+                                                        <gc-mat-select [selected]="item.whatsappType" value="appName"
+                                                            title="appName" (selectionChange)="whatsappOnChange($event)"
+                                                            cssClass="form-control" [dataSource]="whatsappTypeData"
+                                                            [fControl]="formGroup.controls['WhatsappTypeName']"
+                                                            [isRequired]="false" [showError]="submitted"
+                                                            [lableinputmask]="'Common.Name'" name="Common_Name"
+                                                            [CustomErrorValidationMsg]="'Common.NameExist'">
+                                                        </gc-mat-select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <!-- <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button> -->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

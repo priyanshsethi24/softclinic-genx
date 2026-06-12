@@ -1,0 +1,68 @@
+<div class="row">
+    <div class="col-md-12" style="margin-top: 15px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-maskinput [module]="module" [code]="item?.code" [formGroup]="formGroup"
+                            [submitted]="submitted" serviceName="inventoryserviceurl"
+                            (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                            [lableinputmask]="'OpeningStock.DocumentNumber'" name="openingstock_DocumentNumber">
+                        </gc-maskinput>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #storelist [selected]="item.store" value="id" title="name" id="store"
+                            cssClass="form-control" [lableinputmask]="'PORequisition.Store'" [isRequired]="true"
+                            [fControl]="formGroup.controls['store']" (selectionChange)="onStoreSelection($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="documentDate" [disabled]="true" [inputvalue]="item.documentDate"
+                            [fControl]="formGroup.controls['documentDate']"
+                            (onDateValueChange)="onDateChange($event,'documentDate')"
+                            [lableinputmask]="'OpeningStock.DocumentDate'" name="OpeningStock_DocumentDate"
+                            [isRequired]="false">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="item.documentStatus" #documentstatus value="id" title="name"
+                            id="documentStatus" cssClass="form-control" [lableinputmask]="'OpeningStock.DocumentStatus'"
+                            [isRequired]="true" [fControl]="formGroup.controls['documentStatus']"
+                            (selectionChange)="onStatus($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                            [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.remarks'" name="StockAdjustment_Remarks"
+                            [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3 mt-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [canDisable]="true" [fControl]="formGroup.controls['requestedBy']"
+                            [fieldText]="'requestedBy'" [fieldValue]="item.requestedByName"
+                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PORequisition.UserName'"
+                            [isRequired]="false" name="requestedBy">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

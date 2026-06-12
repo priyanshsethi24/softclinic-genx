@@ -1,0 +1,103 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="StockTransferspinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="row">
+    <div class="form-inline">
+        <input [style.background]="'#ff8080'" class="Confirmed ml-3 mr-2" [disabled]="true" />
+        <label for="favcolor" translate>StockTransfer.OutOfStock</label>
+    </div>
+</div>
+
+<!-- Filter Dropdowns -->
+<div class="row m-2 align-items-end">
+    <div class="col-md-3">
+        <div class="position-relative form-group">
+            <label class="form-details">Request No</label>
+            <ng-select [(ngModel)]="selectedRequestNo" [items]="requestNumbers" bindLabel="code" bindValue="code"
+                placeholder="All" [clearable]="true" (ngModelChange)="onRequestNoChange($event)" class="form-control">
+                <ng-option value="">All</ng-option>
+            </ng-select>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="position-relative form-group">
+            <label class="form-details">Requested By</label>
+            <ng-select [(ngModel)]="selectedRequestedBy" [items]="requestedByUsers" bindLabel="name" bindValue="id"
+                placeholder="All" [clearable]="true" (ngModelChange)="onRequestedByChange($event)" class="form-control">
+                <ng-option value="">All</ng-option>
+            </ng-select>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="position-relative form-group">
+            <label class="form-details">Approved By</label>
+            <ng-select [(ngModel)]="selectedApprovedBy" [items]="approvedByUsers" bindLabel="name" bindValue="id"
+                placeholder="All" [clearable]="true" (ngModelChange)="onApprovedByChange($event)" class="form-control">
+                <ng-option value="">All</ng-option>
+            </ng-select>
+        </div>
+    </div>
+    <div class="col-md-3" style="margin: auto; margin-left: inherit;">
+        <button class="btn btn-primary mb-3" type="button" (click)="onSearch()">
+            <i class="fa fa-search mr-3"></i>
+            <span>Search</span>
+        </button>
+    </div>
+</div>
+<div class="form-row m-2">
+    <perfect-scrollbar class="h-60">
+        <div class="row">
+            <gc-mat-inline-editable-table #listTable rowHeight="24px" footerRowHeight="26px" headerRowHeight="26px"
+                headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                [editButton]=false [showFooterRow]="false" headerFontSize="10px" [showActionColumn]=false
+                [deleteButton]="false" (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+
+                <gc-mat-inline-editable-table-custom-column column-title="" bind="selectAll" [enableCheckBox]="true">
+                    <ng-template let-row="row" columnWidth="20px">
+                        <mat-checkbox [checked]="row.selectAll" (change)="onSelectFilterCheckbox($event,row)"
+                            [disabled]="row.batchDetails == null">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.RequestNo" bind="code"
+                    columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ItemName" bind="itemName"
+                    columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.RequestedQty"
+                    columnWidth="'200px'" bind="transferRequestQty" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ApprovedQty" columnWidth="'200px'"
+                    bind="transferApprovedQty" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.RequestByUser"
+                    columnWidth="'200px'" bind="requestByUserName" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ApprovedByUser"
+                    columnWidth="'200px'" bind="approvedByUserName" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+            </gc-mat-inline-editable-table>
+        </div>
+        <!-- <mat-paginator #paginator [pageSize]="100" [length]="Count" [pageSizeOptions]="[10, 20, 30, 40, 50, 100, 200]"
+            (page)="onPageChange($event)">
+        </mat-paginator> -->
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2 addntn" type="submit" (click)="save()">
+                <label translate> Billing.Select</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (click)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

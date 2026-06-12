@@ -1,0 +1,429 @@
+<div class="border" [hidden]="!calendarVisibility">
+  <calendar-view #calendarcontent [view]="view" (OnAppointmentDateTime)="setAppointmentDate($event)"
+    (OnChangeView)="OnChangeView($event)" (OnEditAppointment)="OnEditAppointment($event)"
+    (OnRescheduleAppointment)="OnRescheduleAppointment($event)" (OnCancelAppointment)="OnCancelAppointment($event)"
+    (onSoapNotesAppointment)="onSoapNotesAppointmentClick($event)" (onPatientOrder)="onPatientOrder($event)"
+    (onBilling)="onBillingClick($event)" [dashboard]="callBackRequired">
+  </calendar-view>
+</div>
+
+<ng-template #modalContent let-close="close">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title" *ngIf="flag===1">
+        <label>{{translationService.translate("Appointmentdetail.NewAppointmnet")}}</label>
+      </div>
+      <div class="modal-title" *ngIf="flag===2">
+        <label class="colam-wpaer-1">{{translationService.translate("Appointmentdetail.EditAppointmnet")}}</label>
+      </div>
+      <div class="modal-title" *ngIf="flag===3">
+        <label class="colam-wpaer-1">{{translationService.translate("Appointmentdetail.CancelAppointmnet")}}</label>
+      </div>
+      <div class="modal-title" *ngIf="flag===4">
+        <label class="colam-wpaer-1">{{translationService.translate("Appointmentdetail.RescheduleAppointmnet")}}</label>
+      </div>
+
+      <div class="float-right ">
+        <button type="button" class="close close-ap-cross" (click)="modalClose('appointmentsection','cancel')">
+          <label class="modal-title">&times;</label>
+
+        </button>
+      </div>
+      <div [hidden]="!calendarVisibility">
+        <div class="row">
+          <!-- <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="colam-wpaer-1">
+                                    <span>For</span>
+                                    <div class="colam-label-box">
+                                        <label class="blue-font" translate>Appointmentdetail.SelectedDoctor</label><br>
+                                        <label *ngIf="doctorName!=''">{{doctorName}} </label>
+                                        <label *ngIf="doctorName==''">-</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="colam-wpaer-1">
+                                    <span>At</span>
+                                    <div class="colam-label-box">
+                                        <label class="blue-font"
+                                            translate>Appointmentdetail.SelectedHospital</label><br>
+                                        <label *ngIf="hospitalName!=''">{{hospitalName}}</label>
+                                        <label *ngIf="hospitalName==''">-</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <div class="colam-wpaer-1">
+                                    <label class="blue-font" translate>Appointmentdetail.SelectedClinic</label><br>
+                                    <label *ngIf="hospitalName!=''">{{clinicName}}</label>
+                                    <label *ngIf="hospitalName==''">-</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="colam-wpaer-1">
+                                    <label class="blue-font" translate>Appointmentdetail.SelectedDepartment</label><br>
+                                    <label *ngIf="departmentName!=''">{{departmentName}}</label>
+                                    <label *ngIf="departmentName==''">-</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group mb-0">
+                  <gc-mat-select #hospital cssClass="form-control"
+                    [fControl]="appointmentDetailformGroup.controls['hospital']" [showError]="submitted"
+                    [selected]="item.facilityId" [dataSource]="HospitalData"
+                    (selectionChange)="selecthospitalData($event)" value="id" title="name" [showSelectOption]=true
+                    [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_hospital"
+                    [canDisable]="disbaled">
+                  </gc-mat-select>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group mb-0">
+                  <gc-mat-select cssClass="form-control" id="departmentId"
+                    [fControl]="appointmentDetailformGroup.controls['department']" #departmentId [showError]="submitted"
+                    [selected]="item.departmentId" (selectionChange)="selectdepartment($event)"
+                    [dataSource]="departmentData" value="id" title="name" name="departmentId" [showSelectOption]=true
+                    [lableinputmask]="'AppointmentOutPatient.departmentId'" name="AppointmentOutPatient_departmentId"
+                    [canDisable]="disbaled">
+                  </gc-mat-select>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group mb-0">
+                  <gc-mat-select cssClass="form-control" id="clinicId"
+                    [fControl]="appointmentDetailformGroup.controls['clinic']" #clinicId [showError]="submitted"
+                    [selected]="item.clinicId" (selectionChange)="selectclinicId($event)"
+                    [dataSource]="clinicDataDisplay" value="clinicId" title="name" name="clinicId"
+                    [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                    name="AppointmentOutPatient_clinicId" [canDisable]="disbaled">
+                  </gc-mat-select>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group mb-0" style="line-height: 0.75;">
+                  <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName
+                  </label><span class="required-asterisk">*</span>
+                  <ng-select #primaryDDL [items]="primaryConsultantData"
+                    [formControl]="appointmentDetailformGroup.controls['primaryConsultant']" bindLabel="displayName"
+                    placeholder="Select Doctor" name="primary" bindValue="id" cssClass="form-control"
+                    (change)="selectdoctorIds($event)" [required]="true">
+                  </ng-select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--     <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="appointmentStatusSpinner"
+        [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+ -->
+  <div class="modal-body pb-0">
+    <div [hidden]="calendarVisibility">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <div class="position-relative form-group mb-0">
+                    <gc-mat-select #hospital cssClass="form-control"
+                      [fControl]="appointmentDetailformGroup.controls['hospital']" [showError]="submitted"
+                      [selected]="item.facilityId" [dataSource]="hospitalData"
+                      (selectionChange)="selecthospitalData($event)" value="id" title="name" [showSelectOption]=true
+                      [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_hospital"
+                      [canDisable]="disbaled">
+                    </gc-mat-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <div class="position-relative form-group mb-0">
+                    <gc-mat-select cssClass="form-control" id="departmentId"
+                      [fControl]="appointmentDetailformGroup.controls['department']" #departmentId
+                      [showError]="submitted" [selected]="item.departmentId"
+                      (selectionChange)="selectdepartment($event)" [dataSource]="departmentData" value="id" title="name"
+                      name="departmentId" [showSelectOption]=true
+                      [lableinputmask]="'AppointmentOutPatient.departmentId'" name="AppointmentOutPatient_departmentId"
+                      [canDisable]="disbaled">
+                    </gc-mat-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <div class="position-relative form-group mb-0">
+                    <gc-mat-select cssClass="form-control" id="clinicId"
+                      [fControl]="appointmentDetailformGroup.controls['clinic']" #clinicId [showError]="submitted"
+                      [selected]="item.clinicId" (selectionChange)="selectclinicId($event)"
+                      [dataSource]="clinicDataDisplay" value="clinicId" title="name" name="clinicId"
+                      [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                      name="AppointmentOutPatient_clinicId" [canDisable]="disbaled">
+                    </gc-mat-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                  <div class="position-relative form-group mb-0" style="line-height: 0.75;">
+                    <!--  <gc-mat-select cssClass="form-control" id="primary"
+                                            [fControl]="appointmentDetailformGroup.controls['primaryConsultant']"
+                                            #primary [showError]="submitted" [selected]="item.doctorId"
+                                            (selectionChange)="selectdoctorIds($event)"
+                                            [dataSource]="primaryConsultantData" value="id" title="name" name="primary"
+                                            [showSelectOption]=true
+                                            [lableinputmask]="'AppointmentOutPatient.primaryConsultant'"
+                                            name="AppointmentOutPatient_primaryConsultant" [canDisable]="disbaled">
+                                        </gc-mat-select> -->
+                    <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName
+                    </label><span class="required-asterisk">*</span>
+                    <ng-select #primaryDDL [items]="primaryConsultantData" [(ngModel)]="item.doctorId"
+                      bindLabel="displayName" placeholder="Select Doctor" name="primary" bindValue="id"
+                      cssClass="form-control" (change)="selectdoctorIds($event)" [required]="true">
+                    </ng-select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-row mt-1">
+          <div class="col-md-12">
+            <psa-patientinfo-search [item]="item" [IsVisibilitySelectPatient]="isVisibilitySelectPatient"
+              [IsVisibilityCRVisit]="false" (CallBackPatientInfo)="CallBackPatientInfo($event)"
+              (CallBackGetPatientId)="CallBackGetSelectPatientId($event)" [text]="text"
+              [IsDisabledVisitTypeId]="visitNumberVisitIdDisebled"
+              [IsDisabledvisitNumberId]="visitNumberVisitIdDisebled" [canDisable]="visitNumberVisitIdDisebled"
+              [IsVisibilityVisit]="false" [IsLoadAppointmentList]="false" [consultingdoctorData]="primaryConsultantData"
+              [selectedAppointmentDate]="selectedSlotDate" [selectedAppointmentTime]="selectedSlotStartTime">
+            </psa-patientinfo-search>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 patient-info">
+            <gc-patient-info [item]="item">
+            </gc-patient-info>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #rt let-r="result" let-t="term">
+      <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+    </ng-template>
+    <mat-tab-group [selectedIndex]="step">
+      <mat-tab label="{{appointmentDetailLable}}">
+        <div class="row mx-auto">
+          <div class="col-md-12">
+            <div class="form-row">
+              <div class="col-md-12">
+                <psa-appointmentdetail #appointmentDetail [item]="item"
+                  [appointmentDetailformGroup]="appointmentDetailformGroup" [submitted]="submitted"
+                  [serviceData]="getServiceData" (AppoinmentStatusEvent)="AppoinmentStatusEvent($event)"
+                  [isCancel]="cancelResonRequired" (AppoinmentDateEvent)="AppoinmentDateEvent($event)"
+                  [diffTime]="diffTime">
+                </psa-appointmentdetail>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{patienteligibilityDetailLable}}">
+        <div class="row mx-auto">
+          <div class="col-md-12">
+            <psa-patienteligibilitydetail #patientEligibility
+              [PatientEligibilityDetailformGroup]="PatientEligibilityDetailformGroup" [submitted]="submitted"
+              [item]="item.patienteligibilitydetailModel">
+            </psa-patienteligibilitydetail>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{referraldetail}}" *ngIf="item.isReferralPatient">
+        <div class="row mx-auto">
+          <div class="col-md-12">
+            <psa-referral-details [ReferralDetailformGroup]="ReferralDetailformGroup" [submitted]="submitted"
+              [item]="item.referralDetailsModel">
+            </psa-referral-details>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{recurrenceTitle}}" *ngIf="item.isRecurrence">
+        <div class="row mx-auto">
+          <div class="col-md-12">
+            <div [formGroup]="recursiveformGroup">
+              <div class="modal-body">
+                <div class="form-row">
+                  <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group appointment-box-time">
+                      <gc-mat-time [fControl]="recursiveformGroup.controls['startTime']" [fieldText]="'startTime'"
+                        [fieldValue]="item.appointmentRecursive.startTime"
+                        [lableinputmask]="'Appointmentdetail.AppointmentStartTime'"
+                        name="Appointmentdetail_AppointmentStartTime" [isRequired]="true">
+                      </gc-mat-time>
+                    </div>
+                  </div>
+                  <!-- <div class="col-md-12 col-sm-12 col-xl-6">
+                                        <div class="position-relative form-group appointment-box-time">
+                                            <gc-mat-time [fControl]="recursiveformGroup.controls['endTime']"
+                                                [fieldText]="'endTime'" [fieldValue]="item.appointmentRecursive.endTime"
+                                                [lableinputmask]="'Appointmentdetail.AppointmentEndTime'"
+                                                name="Appointmentdetail_AppointmentEndTime" [isRequired]="true">
+                                            </gc-mat-time>
+                                        </div>
+                                    </div> -->
+                </div>
+                <div class="form-row multiline">
+                  <span
+                    class="mtextbox">{{translationService.translate("AppointmentCalendar.RecurrencePattern")}}</span>
+                  <div class="col-md-4 col-sm-12 col-xl-2">
+                    <div class="position-relative">
+                      <mat-radio-group [(ngModel)]="item.appointmentRecursive.recurrenceType"
+                        #radioGroup="matRadioGroup" name="itemcontact_residentType"
+                        formControlName="recursiveformGroup.controls['recurrenceType']">
+                        <mat-radio-button value="daily" (change)="radioChange($event)"> <label
+                            translate>Common.Daily</label>
+                        </mat-radio-button><br>
+                        <mat-radio-button value="weekly" (change)="radioChange($event)">
+                          <label translate>Common.Weekly</label>
+                        </mat-radio-button><br>
+                        <!-- <mat-radio-button value="Monthly"> <label
+                                                        translate>Common.Monthly</label> </mat-radio-button><br>
+                                                <mat-radio-button value="Yearly">
+                                                    <label translate>Common.Yearly</label>
+                                                </mat-radio-button> -->
+                      </mat-radio-group>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-12 col-xl-4">
+                    <div class="row">
+                      <div class="col-6 position-relative form-group">
+                        <gc-mat-textbox [fControl]="recursiveformGroup.controls['repeatEvery']"
+                          [fieldText]="'repeatEvery'" [fieldValue]="item.appointmentRecursive.repeatEvery"
+                          [patternValidationMsg]="'Common.OnlyNumeric'"
+                          [MinLengthValidationMsg]="'Common.Mobilenumberlength'" [maxLength]="2"
+                          [lableinputmask]="'Appointmentdetail.repeatEvery'" name="Appointmentdetail_repeatEvery"
+                          [isRequired]="true">
+                        </gc-mat-textbox>
+                      </div>
+                      <label translate *ngIf="item.appointmentRecursive.recurrenceType === 'weekly'"
+                        class="smaller-font col-6 align-m">Appointmentdetail.WeeksOn</label>
+                      <label translate *ngIf="item.appointmentRecursive.recurrenceType === 'daily'"
+                        class="smaller-font col-6 align-m">Appointmentdetail.DailyOn</label>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <!-- <div class="custom-checkbox custom-control form-check checkbox-pl"
+                                                *ngFor="let day of WeekDays" id="weeklyOffDays">
+                                                <input id="isweekDay" type="checkbox"
+                                                    [(ngModel)]="item.appointmentRecursive.repeatOnDay"
+                                                    (selectionChange)="onSelection($event)" />
+                                                <label for="isweekDay">{{translate('Common.'+day)}}</label>
+                                            </div> -->
+                      <mat-selection-list #days [(ngModel)]="item.appointmentRecursive.repeatOnDay"
+                        (selectionChange)="onSelection($event, days.selectedOptions)"
+                        name="item.appointmentRecursive.repeatOnDay">
+                        <mat-list-option *ngFor="let day of WeekDays" id="weekdays" [value]="day">
+                          {{ day }}
+                        </mat-list-option>
+                      </mat-selection-list>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row multiline">
+                  <span
+                    class="mtextbox">{{translationService.translate("AppointmentCalendar.RangeOfRescurrence")}}</span>
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <gc-mask-date-input [inputvalue]="item.appointmentRecursive.startDate"
+                        [fControl]="recursiveformGroup.controls['startDate']"
+                        [lableinputmask]="'Appointmentdetail.recurrencestartdate'" name="Appointmentdetail_startDate"
+                        [isRequired]="true" (onDateValueChange)="onDateChange($event,'startDate')">
+                      </gc-mask-date-input>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <gc-mat-textbox [fControl]="recursiveformGroup.controls['occurrence']" [fieldText]="'occurrence'"
+                        [fieldValue]="item.appointmentRecursive.occurrence"
+                        [lableinputmask]="'Appointmentdetail.EndAfter'" name="item.appointmentRecursive_occurrence"
+                        [inputType]="'number'" [isRequired]="true" [canDisable]="false">
+                      </gc-mat-textbox>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <gc-mask-date-input [inputvalue]="item.appointmentRecursive.endDate"
+                        [fControl]="recursiveformGroup.controls['endDate']"
+                        [lableinputmask]="'Appointmentdetail.recurrenceenddate'"
+                        name="Appointmentdetail_recurrenceenddate" [isRequired]="true"
+                        (onDateValueChange)="onDateChange($event,'endDate')">
+                      </gc-mask-date-input>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{previousAppointmen}}">
+        <div class="row mx-auto">
+          <div class="col-md-12">
+            <psa-previous-appointments #previousAppointments [data]="item.previousAppointmentsModel">
+            </psa-previous-appointments>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{otherdetail}}">
+        <div class="row mx-auto">
+          <div class="col-md-12">
+            <psa-other-details [PatientOtherDetailformGroup]="PatientOtherDetailformGroup" [submitted]="submitted"
+              [item]="item.otherDetailsModel" [isRequiredReason]="cancelResonRequired">
+            </psa-other-details>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+
+  </div>
+  <div class="modal-footer">
+    <div class="form-row">
+      <div class="col-md-12 align-right">
+        <button class="btn btn-add professional-btn mr-2" type="button" [disabled]="appointmentSaveInProgress"
+          (click)="save($event)">
+          <label translate> Common.Save</label>
+        </button>
+        <button class="btn btn-secondary professional-btn" type="button"
+          (click)="modalClose('appointmentsection','cancel')">
+          <label translate> Common.Cancel</label>
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #modalContentfilemanager let-close="close">
+  <div class="modal-header">
+    <div class="modal-title">
+      <label class="colam-wpaer-1">{{translationService.translate("Common.filemanager")}}</label>
+    </div>
+    <psa-file-manager [filemanagerforPatientId]="filemanagerforPatientId" [PatentCodeforFile]="PatentCodeforFile"
+      [PatentNameforFile]="PatentNameforFile"></psa-file-manager>
+  </div>
+  <div class="modal-footer">
+    <div class="form-row file">
+      <div class="col-md-12 align-right">
+        <button class="btn btn-secondary" type="button" (click)="modalClose('appointmentsection','cancel')">
+          <label translate> Common.Close</label>
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

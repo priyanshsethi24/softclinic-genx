@@ -1,0 +1,137 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("ParameterMaster.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-80 pr-3">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12 detailTopMargin">
+                <form [formGroup]="formGroup" class="needs-validation investigation-section-pop">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                            [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                            class="emp_status" [disbleForm]="false">
+                                        </gc-status>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Code']" [fieldText]="'code'"
+                                            [fieldValue]="item.code" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Investigation.InvCode'" name="Investigation_InvCode"
+                                            [maxLength]="50" [canDisable]="true" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.get('ServiceName')"
+                                            [fieldText]="'serviceName'" [fieldValue]="item.name"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Service.ServiceName'" [inputType]="'text'"
+                                            name="'Service_ServiceName'" [canDisable]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['ShortName']"
+                                            [fieldText]="'shortName'" [fieldValue]="item.shortName"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Common.ShortName'" name="Common_ShortName"
+                                            [maxLength]="25" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #sectionDDL [selected]="item.sectionMasterId" value="id"
+                                            title="name" (selectionChange)="onSectionTypeSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['Section']"
+                                            [showError]="submitted" [lableinputmask]="'Investigation.SectionType'"
+                                            name="Investigation_Section" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #ServiceTypeDDL [selected]="item.investigationServiceTypeCode"
+                                            [dataSource]="ServiceTypeData" value="id" title="name"
+                                            (selectionChange)="onInvestigationSelectedChange($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['ServiceType']"
+                                            [showError]="submitted" [lableinputmask]="'Investigation.ServiceType'"
+                                            name="Investigation_ServiceType" [canDisable]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #InvestigationTypeDDL
+                                            [dataSource]="InvestigationTypeData" value="id" title="name"
+                                            cssClass="form-control" [selected]="item.investigationType"
+                                            (selectionChange)="onInvestigationTypeSelectedChange($event)"
+                                            [fControl]="formGroup.controls['InvestigationType']" [showError]="submitted"
+                                            [lableinputmask]="'Investigation.InvestigationType'"
+                                            name="Investigation_InvestigationType"
+                                            [canDisable]="isDisableInvestigationType">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row detailTopMargin">
+                        <div class="col-md-12 col-sm-12 col-xl-12 lab-investigation-profile">
+                            <mat-tab-group disablePagination="true" class="multiline">
+                                <mat-tab *ngIf="IsDeltaCheckProfile" label="{{inv_deltacheck}}">
+                                    <lab-delta-check *ngIf="item" [item]="item" [formGroup]="formGroup"
+                                        [submitted]="submitted" [IsDeltaCheckProfile]="IsDeltaCheckProfile">
+                                    </lab-delta-check>
+                                </mat-tab>
+                                <mat-tab
+                                    *ngIf="IsDerivedResults && item.resultEntryConfigurationDetail && item.resultEntryConfigurationDetail.resultType == 'NUMERIC'"
+                                    label="{{inv_derived}}">
+                                    <lab-derived-result #derivedResults *ngIf="item.derivedResults"
+                                        [item]="item.derivedResults" [formGroup]="formGroup.controls['derivedResults']">
+                                    </lab-derived-result>
+                                </mat-tab>
+                                <mat-tab label="{{inv_parameter}}">
+                                    <lab-parameter-definition #parameterDefinition
+                                        [formGroup]="formGroup.controls['resultEntryConfigurationDetails']"
+                                        *ngIf="item.resultEntryConfigurationDetail"
+                                        [item]="item.resultEntryConfigurationDetail"
+                                        [InvestigationType]="item.investigationType"></lab-parameter-definition>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class=" modal-footer modal-footer-fixed ">
+    <div class=" form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

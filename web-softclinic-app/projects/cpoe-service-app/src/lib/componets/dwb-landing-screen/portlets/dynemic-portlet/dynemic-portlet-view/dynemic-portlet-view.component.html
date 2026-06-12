@@ -1,0 +1,148 @@
+<div *ngIf="hideHistory == false">
+    <form>
+        <div class="row">
+            <div class="col-md-12 dynamic-porlet">
+                <div class="main-card mb-3 mt-3 card dynemic-portlet-section">
+                    <ng-container>
+                        <div class="card-body">
+                            <!-- <div class="form-row"
+                                *ngIf="questionAnswerData[0].notesQuestionnaire[0].responseType=='LISTOFVALUES'">
+                                <div class="col-md-8">
+                                    <div class="position-relative form-group" *ngIf="questionAnswerData[0].answer">
+                                        <lable class="dynemic" translate>{{date}}</lable>
+                                    </div>
+                                    <div class="position-relative form-group">
+                                        <label
+                                            for={{questionAnswerData[0].notesQuestionnaire[0].displayName}}>{{questionAnswerData[0].notesQuestionnaire[0].displayName}}
+                                            : </label>
+                                    </div>
+                                    <div class="position-relative form-group" *ngFor="let answer of allListValues">
+                                        <label for={{answer}}>{{answer}}</label>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="form-row"
+                                *ngIf="questionAnswerData[0].notesQuestionnaire[0].responseType=='TEXT' && textCount === 1">
+                                <div class="col-md-12">
+                                    <div class="col-md-12 col-sm-12 col-xl-12">
+                                        <div class="col-md-12 col-sm-12 col-xl-12 mt-2" *ngFor="let answer of allTaxes">
+                                            <lable class="dynemic" translate>{{answer.DateTime}}</lable>
+                                            <div class="col-md-12 col-sm-12 col-xl-12" *ngIf="answer.Question">
+                                                <label class="dynemic">{{answer.Question}}
+                                                    : </label>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-12" *ngIf="answer.Answer">
+                                                <label class="lbldata" for={{answer.Answer}}>{{answer.Answer}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row"
+                                *ngIf="questionAnswerData[0].notesQuestionnaire[0].responseType=='MULTIPLEANSWERS' &&  multipleCount === 1">
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group" *ngFor="let answer of multipleAns">
+                                        <section class="clinical-note-section">
+                                            <div class="container">
+                                                <div class="position-relative form-group" *ngIf="answer.DateTime">
+                                                    <lable class="dynemic" translate>{{answer.DateTime}}</lable>
+                                                </div>
+                                                <div class="dev">
+                                                    <div class="col-xs-12">
+                                                        <div class="position-relative form-group"
+                                                            *ngIf="answer.Question">
+                                                            <label style='font-weight:bold'>{{answer.Question}}</label>
+                                                        </div>
+
+                                                        <div class="position-relative form-group" *ngIf="answer.Answer">
+                                                            <div class="position-relative form-group"
+                                                                *ngFor="let dataArray of answer.Answer">
+                                                                <label>{{dataArray.answerOrResponse}}</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="position-relative form-group"
+                                                            *ngIf="answer.ChildItem">
+                                                            <div class="position-relative form-group"
+                                                                *ngFor="let child of answer.ChildItem">
+                                                                <label>{{child.answerOrResponse}}</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="position-relative form-group"
+                                                            *ngIf="answer.TxtAnswer">
+                                                            <label style='font-weight:bold'>{{answer.TxtData}}</label>
+                                                        </div>
+
+                                                        <div class="position-relative form-group"
+                                                            *ngIf="answer.TxtAnswer">
+                                                            <label>{{answer.TxtAnswer}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row" id="CALENDAR_{{0}}"
+                                *ngIf="questionAnswerData[0].notesQuestionnaire[0].responseType=='CALENDAR' && calenderCount === 1">
+                                <div class="col-md-12" id="CALENDAR_div_{{0}}">
+                                    <div class="position-relative form-group" *ngFor="let answer of allDateValue">
+                                        <div class="position-relative form-group">
+                                            <lable class="dynemic" translate>{{answer.DateTime}}</lable>
+                                        </div>
+                                        <div class="position-relative form-group">
+                                            <label for={{questionAnswerData[0].notesQuestionnaire[0].displayName}}
+                                                id="myLabel">{{questionAnswerData[0].notesQuestionnaire[0].displayName}}
+                                                :</label>
+                                        </div>
+                                        <div class="position-relative form-group">
+                                            <label for={{answer.Answer}} id="myLabel">{{answer.Answer}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="form-row"
+                                *ngIf="questionAnswerData[0].notesQuestionnaire[0].responseType=='DRAWINGPAD'  || questionAnswerData[0].notesQuestionnaire[0].responseType=='DRAWINGPADSMALL' || questionAnswerData[0].notesQuestionnaire[0].responseType=='DRAWINGPADMEDIUM' || questionAnswerData[0].notesQuestionnaire[0].responseType=='DRAWINGPADLARGE'">
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group">
+                                        <div class="position-relative form-group" *ngIf="questionAnswerData[0].answer">
+                                            <lable class="dynemic" *ngFor="let dt of date" translate>{{dt}}</lable>
+                                        </div>
+                                        <div class="position-relative form-group">
+                                            <label
+                                                for={{questionAnswerData[0].notesQuestionnaire[0].displayName}}>{{questionAnswerData[0].notesQuestionnaire[0].displayName}}
+                                                :</label>
+                                        </div>
+                                        <div class="position-relative form-group" *ngFor="let answer of allDrawingAns">
+                                            <label for={{answer}} id="myLabel">{{answer}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div *ngIf="hideHistory == true">
+    <form>
+        <div class="row">
+            <div class="ml-5 mt-3">
+                <h5>There are no History for this patient.</h5>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

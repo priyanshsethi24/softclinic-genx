@@ -1,0 +1,193 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <gc-mat-inline-editable-table #PurchaseSalesTable [createButton]="true"
+                            (onCreateClick)="addPurchaseSalesitem()">
+                            <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno"
+                                orderBy="srno" [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+                            </gc-mat-inline-editable-table-text-column> -->
+
+                            <gc-mat-inline-editable-table-custom-column column-title="AccPurchaseSales.Facility"
+                                bind="facilityCode" [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                    <span *ngIf="!editMode">{{getFacilityName(row.facilityCode)}} </span>
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.facilityCode" name="row_facilityCode"
+                                            (selectionChange)="facilitychange(row)">
+                                            <mat-option *ngFor="let data of facilityData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="AccPurchaseSales.PricingMethod"
+                                bind="pricingMethod" [fControl]="itemPurchaseSales.controls['PricingMethod']"
+                                [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                    let-fControl="fControl">
+                                    <span *ngIf="!editMode">
+                                        {{getPricingMethodName(row.pricingMethod)}}
+                                    </span>
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.pricingMethod" [formControl]="fControl"
+                                            name="row_pricingMethod" [formControl]="fControl"
+                                            (selectionChange)="pricingMethodchange(row)">
+                                            <mat-option *ngFor="let data of pricingMethodData" [value]="data.id">
+                                                {{data.displayName}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+
+                                    <div *ngIf="PricingMethodlag && editMode" class="invalid-feedback showerror">
+                                        <label class="asterisk_input" translate> Common.Required </label>
+                                    </div>
+
+
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                            <gc-mat-inline-editable-table-custom-column column-title="AccPurchaseSales.SellingPrice"
+                                bind="sellingPrice" [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+                                    <span *ngIf="!editMode">{{ row.sellingPrice }} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <input matInput type="number" min="0" name="sellingPrice"
+                                            [(ngModel)]="row.sellingPrice" [ngModelOptions]="{standalone: true}"
+                                            name="row_sellingPrice" [ngModelOptions]="{standalone: true}">
+                                    </mat-form-field>
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-custom-column column-title="AccPurchaseSales.MarkUpPercentage"
+                                bind="markUpPercentage" [columnWidth]="common.inlineMaxWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                    <span *ngIf="!editMode">{{ row.markUpPercentage }} </span>
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <input matInput type="number" min="1" max="100" name="markUpPercentage"
+                                            [(ngModel)]="row.markUpPercentage" [disabled]="disableMarkUpPercentage"
+                                            name="row_markUpPercentage">
+                                    </mat-form-field>
+                                    <!-- <div *ngIf="MarkUpPercentagereq && !row.markUpPercentage && editMode"
+                                        class="invalid-feedback showerror">
+                                        <label class="asterisk_input" translate> Common.Required </label>
+                                    </div> -->
+                                    <span>{{geterror(rowNumber,'registrationType')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+    <form [formGroup]="itemuomaccountformGroup" class="needs-validation" *ngIf="item">
+        <div class="main-card mb-3 card width-1205 mt-l-7">
+            <div class="card-body">
+                <div class="row mb-20">
+                    <div class="col-md-12">
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="itemuomaccountformGroup.controls['PurchaseUomCode']"
+                                        [fieldText]="'name'" [fieldValue]="item.purchaseUomCodeName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'AccPurchaseSales.PurchaseUOM'" [isRequired]="false"
+                                        name="AccPurchaseSales_PurchaseUOM">
+                                    </gc-mat-textbox>
+                                    <!--<gc-mat-select #purchaseUomCodeDDL [selected]="item.purchaseUomCode" value="id"
+                                        title="name" (selectionChange)="onpurchaseUomCodeChange($event)"
+                                        cssClass="form-control"
+                                        [fControl]="itemuomaccountformGroup.controls['PurchaseUomCode']"
+                                        [showError]="submitted" [lableinputmask]="'AccPurchaseSales.PurchaseUOM'"
+                                        name="AccPurchaseSales_PurchaseUOM" [isRequired]="false">
+                                    </gc-mat-select>-->
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="itemuomaccountformGroup.controls['SalesUomCode']"
+                                        [fieldText]="'name'" [fieldValue]="item.salesUomCodeName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'AccPurchaseSales.SalesUOM'" [isRequired]="false"
+                                        name="AccPurchaseSales_SalesUOM">
+                                    </gc-mat-textbox>
+                                    <!--<gc-mat-select #SalesUOMDDL [selected]="item.salesUomCode" value="id" title="name"
+                                        (selectionChange)="onsalesUomCodeChange($event)" cssClass="form-control"
+                                        [fControl]="itemuomaccountformGroup.controls['SalesUomCode']"
+                                        [showError]="submitted" [lableinputmask]="'AccPurchaseSales.SalesUOM'"
+                                        name="AccPurchaseSales_SalesUOM" [isRequired]="false">
+                                    </gc-mat-select>-->
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-row hide">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #inventoryAccountDDL [selected]="item.inventoryAccount"
+                                        [dataSource]="inventoryAccountData" value="id" title="name"
+                                        (selectionChange)="oninventoryAccountChange($event)" cssClass="form-control"
+                                        [fControl]="itemuomaccountformGroup.controls['InventoryAccountCode']"
+                                        [showError]="submitted" [lableinputmask]="'AccPurchaseSales.InventoryAC'"
+                                        name="AccPurchaseSales_InventoryAC" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #SaleAccountDDL [selected]="item.salesAccountCode"
+                                        [dataSource]="SaleAccountData" value="id" title="name"
+                                        (selectionChange)="onsalesAccountCodeChange($event)" cssClass="form-control"
+                                        [fControl]="itemuomaccountformGroup.controls['SalesAccountCode']"
+                                        [showError]="submitted" [lableinputmask]="'AccPurchaseSales.SalesAC'"
+                                        name="AccPurchaseSales_SalesAC" [isRequired]="false">
+                                    </gc-mat-select>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row hide">
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <label for="stockAccountCode" translate>AccPurchaseSales.StockControlAC</label>
+
+                                    <gc-mat-select #StockControlDDL [selected]="item.stockAccountCode"
+                                        [dataSource]="StockControlData" value="id" title="name"
+                                        (selectionChange)="onstockAccountCodeChange($event)" cssClass="form-control"
+                                        [fControl]="itemuomaccountformGroup.controls['StockAccountCode']"
+                                        [showError]="submitted" [isRequired]="false"
+                                        [lableinputmask]="'AccPurchaseSales.StockControlAC'"
+                                        name="AccPurchaseSales_StockControlAC">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #costSalesDDL [selected]="item.costSalesAccountCode"
+                                        [dataSource]="costSalesData" value="id" title="name"
+                                        (selectionChange)="oncostSalesAccountCodeChange($event)" cssClass="form-control"
+                                        [fControl]="itemuomaccountformGroup.controls['CostSalesAccountCode']"
+                                        [showError]="submitted" [isRequired]="false"
+                                        [lableinputmask]="'AccPurchaseSales.CostOfSalesAC'"
+                                        name="AccPurchaseSales_CostOfSalesAC">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

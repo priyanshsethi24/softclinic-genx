@@ -1,0 +1,94 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("EmployeeSpeciality.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="employeeSpecialitySpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+<div class="modal-body pb-0 mt-10">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+
+
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                        serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                        controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'" name="Common_Code">
+                    </gc-maskinput>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <!-- <div class="position-relative form-group">
+                        <label for="status" translate>Common.Status</label> -->
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                        (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                    </gc-status>
+                    <!-- </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                        [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Name'" [maxLength]="50" [inputType]="'text'" name="Common_Name'">
+                    </gc-mat-textbox>
+
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <!-- <label for="serviceGroup" translate>EmployeeSpeciality.ServiceGroup</label> -->
+                    <gc-mat-select #ServiceGroupListData [selected]="item.serviceGroup" [dataSource]="ServiceGroupList"
+                        value="id" title="name" (selectionChange)="onEmployeeSpecialitySelection($event)"
+                        cssClass="form-control" [fControl]="formGroup.controls['ServiceGroup']"
+                        [lableinputmask]="'EmployeeSpeciality.ServiceGroup'" name="EmployeeSpeciality_ServiceGroup"
+                        [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <!-- <label for="resultEntryType" translate>EmployeeSpeciality.ResultEntryType</label> -->
+                    <gc-mat-select #ResultEntryTypedataList [canDisable]="!isResultTypeEnable"
+                        [dataSource]="ResultEntryTypeList" value="id" title="name"
+                        [fControl]="formGroup.controls['ResultEntryType']" [selected]="item.resultEntryType"
+                        (selectionChange)="onResultEntryTypeListSelection($event)" cssClass="form-control"
+                        [lableinputmask]="'EmployeeSpeciality.ResultEntryType'"
+                        name="EmployeeSpeciality_ResultEntryType" [isRequired]="false">
+                    </gc-mat-select>
+                    <!-- <div *ngIf="submitted && formGroup.controls['ResultEntryType'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> EmployeeSpeciality.ResultEntryTyperequired </label>
+                    </div>
+                    <div *ngIf="submitted && formGroup.controls['ResultEntryType'].errors?.serverError"
+                        class="invalid-feedback showerror">
+                        {{ formGroup.controls["ResultEntryType"].errors?.serverError }}
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

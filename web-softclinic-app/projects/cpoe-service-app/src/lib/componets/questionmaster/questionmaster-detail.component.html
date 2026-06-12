@@ -1,0 +1,114 @@
+<general-page-title heading="QuestionMaster.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code"
+                                    (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'QuestionMaster.Question'" [maxLength]="250" [inputType]="'text'"
+                                    name="QuestionMaster_Question'" [isRequired]="true">
+                                </gc-mat-textbox>
+                                <!-- <label for="name" class="asterisk_input" translate>QuestionMaster.Question</label>
+                                <input autofocus formControlName="Name" type="text" class="form-control" id="name"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.Name.errors
+                  }" [(ngModel)]="item.name" placeholder="{{translationService.translate('Common.NamePH')}}"name="item.name" placeholder="{{translationService.translate('Common_NamePH')}}"
+                                    required />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> QuestionMaster.QuestionReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #answerType [selected]="item.answerType" [dataSource]="answertypeData"
+                                    value="id" title="name" (selectionChange)="selectChangeHandler($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['AnswerType']"
+                                    [showError]="submitted" [lableinputmask]="'QuestionMaster.AnswerType'"
+                                    name="QuestionMaster_AnswerType" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label for="answerType" class="asterisk_input"
+                                    translate>QuestionMaster.AnswerType</label>
+                                <gc-mat-select cssClass="form-control" id="answerType"
+                                    [fControl]="formGroup.controls['AnswerType']" #answerType [showError]="submitted"
+                                    [selected]="item.answerType" (selectionChange)="selectChangeHandler($event)"
+                                    [dataSource]="answertypeData" value="id" title="name" name="answerType"
+                                    [showSelectOption]=true>
+                                </gc-mat-select>
+                                <div *ngIf="submitted && f.AnswerType.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.AnswerType.errors.required">
+                                        <label translate> QuestionMaster.AnswerTypeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('AnswerType').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("AnswerType").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12" *ngIf="picklistselected">
+                            <label for="picklist" class="asterisk_input" translate>QuestionMaster.PickList</label>
+                            <!-- <ng-select [ngModelOptions]="{standalone: true}" class="form-control" [items]="picklist"
+                                bindLabel="name" bindValue="name" [addTag]="addCustomUser" id="picklist"
+                                [multiple]="true" [(ngModel)]="item.pickList"name="item_pickList" required
+                                placeholder="{{translationService.translate('QuestionMaster.PickList')}}">
+                            </ng-select> -->
+                            <ng-select [ngModelOptions]="{standalone: true}" [items]="picklist" bindLabel="name"
+                                bindValue="name" [(ngModel)]="item.pickList" [multiple]="true" [addTag]="addCustomUser"
+                                name="item_pickList">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right mb-3">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,93 @@
+<div class="form-group">
+    <div class="form-row" [style.visibility]="
+    Vendorgrid ? 'visible' : 'hidden'
+  " [style.display]="Vendorgrid ? 'block' : 'none'">
+        <gc-mat-inline-editable-table #listOfValueTable class="col-md-12" [createButton]="true"
+            (onCreateClick)="additem()">
+
+            <!-- <gc-mat-inline-editable-table-custom-column column-title="Common.SrNo" bind="srno">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.srno}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.srno"name="row_srno"
+                            [ngModelOptions]="{standalone: true}">
+                    </div>
+                    <span>{{geterror(rowNumber,'srno')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column> -->
+
+            <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno" orderBy="srno"
+                [isEditable]=false [columnWidth]="common.inlineNameWidth">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.ListOfValueCode"
+                [fControl]="listOfValueGridForm.controls['code']" bind="code" [columnWidth]="common.inlineNameWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.code}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.code" name="row_code"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="!row.code && listOfValueGridForm.controls['code'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'code')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.ListOfValueName" bind="name"
+                [fControl]="listOfValueGridForm.controls['name']" [columnWidth]="common.inlineNameWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.name}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.name" name="row_name"
+                            [formControl]="fControl">
+                    </div>
+                    <div *ngIf="!row.name && listOfValueGridForm.controls['name'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'name')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.Score" bind="score"
+                [fControl]="listOfValueGridForm.controls['score']" [columnWidth]="common.inlineNameWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.score}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="number" [(ngModel)]="row.score"
+                            name="row_score" [disabled]="isScroe" [formControl]="fControl">
+                    </div>
+                    <div *ngIf="!row.score && listOfValueGridForm.controls['score'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <span>{{geterror(rowNumber,'score')}}</span>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.IsDefault" bind="isDefault"
+                [fControl]="listOfValueGridForm.controls['isDefault']" [columnWidth]="common.inlineNameWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.isDefault}} </span>
+                    <mat-checkbox class="ml-2" *ngIf="editMode" [(ngModel)]="row.isDefault" [formControl]="fControl"
+                        name="row_isDefault" [formControl]="fControl">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="VitalMaster.Active" bind="status"
+                [fControl]="listOfValueGridForm.controls['status']" [columnWidth]="common.inlineNameWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.status}} </span>
+                    <mat-checkbox *ngIf="editMode" [(ngModel)]="row.status" [formControl]="fControl" name="row_status"
+                        [formControl]="fControl">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="mb-3 patient-soap-notes-medication">
+    <perfect-scrollbar class="h-80">
+        <div class="row">
+            <gc-mat-textbox class="col-md-12 col-sm-12 col-xl-8 mt-1 mb-1" *ngIf="isPopup"
+                [fControl]="formGroup.controls['Name']" [fieldText]="'templateName'" [fieldValue]="items.templateName"
+                (onTextValueChange)="onTextValueChange($event)" [isRequired]="true"
+                [lableinputmask]="'Common.TemplateName'" name="Common_Name" [maxLength]="50" [inputType]="'text'"
+                [CustomErrorValidationMsg]="'Common.NameExist'">
+            </gc-mat-textbox>
+        </div>
+        <gc-mat-table #listTable [actionColumnsList]="isPopup ? popupactionColumns :actionColumns"
+            [showActionFilter]="false" [showPagination]="false" [actionalign]="'right'"
+            tableMaxHeight={{maxTableHeight}} [listName]="tableListName" [showFooterRow]="!isPopup && isOtherOrder"
+            footerFontColor="#c52e2e" footerBgColor="#EEFAE6">
+            <gc-text-column column-title=" LabOrderdetails.OrderItem" bind="moduleName"
+                serviceName="cpoeserviceodataurl" [isDefaultColumn]=true [visible]=true
+                [columnWidth]="common.phonewidth">
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="orderStatus" [isDefaultColumn]=false [visible]="!isPopup"
+                [columnWidth]="common.lowWidth">
+            </gc-text-column>
+            <gc-text-column column-title="LabOrderdetails.OrderDetail" bind="detail" serviceName="cpoeserviceodataurl"
+                [isDefaultColumn]=true [visible]=true [columnWidth]="'130px'">
+            </gc-text-column>
+            <gc-text-column column-title="InsuranceApplication.Amount" bind="orderAmount" [isDefaultColumn]=false
+                [visible]="!isPopup && isOtherOrder" [columnWidth]="common.lowWidth">
+            </gc-text-column>
+        </gc-mat-table>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button *ngIf="isPopup" class="btn btn-add  professional-btn mr-2" type="submit" (click)="savetemplate()">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button *ngIf=" isPopup" [label]="'Cancel'" (onCancelSelect)="popupclose()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

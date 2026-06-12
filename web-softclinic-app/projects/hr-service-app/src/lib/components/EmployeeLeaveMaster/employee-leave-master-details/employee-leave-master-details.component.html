@@ -1,0 +1,53 @@
+<div class="w-100 patientregistration-wrpaer">
+    <gc-mat-inline-editable-table #stateTable [createButton]="true" (onCreateClick)="additem()"
+        HeaderText="EmployeeLeaveMaster.EmployeeLeaveDetails">
+
+        <gc-mat-inline-editable-table-custom-column column-title="LeavetypeMaster.Leavetype"
+            [fControl]="leaveDetailsform.controls['leaveType']" bind="leaveType" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getLeavetypeName(row.leaveType) }}</span>
+                <div *ngIf="editMode" class="patientregistration-1">
+                    <mat-form-field appearance="outline">
+                        <mat-select name="row_code" [formControl]="fControl" [(ngModel)]="row.leaveType"
+                            (selectionChange)="onNameChange(row, $event.value)">
+                            <!-- (selectionChange)="row.payScaleName = $event.value" -->
+                            <mat-option *ngFor="let data of LeaveTypeData" [value]="data.id">{{data.displayName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="leaveDetailsform.controls['leaveType'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror">{{geterror(rowNumber,'leaveType')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="EmployeeLeaveMaster.NoOfLeave" bind="noOfLeave"
+            [fControl]="leaveDetailsform.controls['noOfLeave']" [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                <span *ngIf="!editMode">{{ row.noOfLeave }} </span>
+                <div *ngIf="editMode" class="patientregistration-1">
+                    <mat-form-field appearance="outline">
+                        <input matInput name="noOfLeave" [(ngModel)]="row.noOfLeave" name="row_noOfLeave"
+                            (paste)="blockNonNumericPaste($event, rowNumber)"
+                            (change)="row.noOfLeave=row.noOfLeave.trim()" pattern="[0-9]*" inputmode="numeric"
+                            (keypress)="allowOnlyNumber($event)" [formControl]="fControl">
+                    </mat-form-field>
+                    <div *ngIf="leaveDetailsform.controls['noOfLeave'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                    <div *ngIf="leaveDetailsform.controls['noOfLeave'].errors?.maxLength"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.MaxLengthValidation20 </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'noOfLeave')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+    </gc-mat-inline-editable-table>
+</div>

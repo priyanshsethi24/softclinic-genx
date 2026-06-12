@@ -1,0 +1,31 @@
+<general-page-title class="mobile-title-head" heading="DrugGeneric.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="DrugGeneric.code" bind="code" orderBy="code" isFilterAllowed="true"
+        [columnWidth]="common.nameWidth" [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl"
+        controllerRoute="/druggenerics">
+    </gc-text-column>
+    <gc-text-column column-title="DrugGeneric.name" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl" controllerRoute="/druggenerics"
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="DrugGeneric.DrugClassification" bind="drugClassisficationName" [isDefaultColumn]=true
+        [visible]=true serviceName="pharmacyserviceodataurl" [columnWidth]="common.maxWidth"></gc-text-column>
+    <gc-text-column column-title="DrugGeneric.AuthorizationRequired" bind="authorizationRequired"
+        orderBy="authorizationRequired" isFilterAllowed="true" [columnWidth]="common.phonewidth" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [columnWidth]="common.mediumWidth" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

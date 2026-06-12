@@ -1,0 +1,38 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+        <div class="position-relative form-group">
+            <gc-mat-select #visitType [dataSource]="VisitTypeData" value="id" title="displayName"
+                [selected]="item.visitType" (selectionChange)="visitTypeChangeHandler($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['visitType']" [lableinputmask]="'BillingMain.VisitType'"
+                name="BillingMain_VisitType" [isRequired]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-2">
+        <div class="position-relative form-group">
+            <gc-mat-select #Duration title="displayName" [dataSource]="durationEnumData" value="id"
+                cssClass="form-control" [fControl]="formGroup.controls['Duration']"
+                (selectionChange)="visitTypeChangeHandler($event)" [lableinputmask]="'Medicationdetails.Duration'"
+                [isRequired]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+</div>
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <gc-mat-table #listTable [showActionColumn]="true" [showPagination]="true" [actionalign]="'right'"
+            [listName]="tableListName">
+            <gc-text-column column-title="Investigation.InvestigationName" bind="appointmentDate"
+                orderBy="InvestigationName" isFilterAllowed="true" [isDefaultColumn]="false"
+                [columnWidth]="commonmethod.nameWidth" [filterFieldName]="">
+            </gc-text-column>
+            <gc-text-column column-title="LabReport.LabNo" bind="labno" orderBy="labno" isFilterAllowed="false"
+                [isDefaultColumn]="false" [columnWidth]="commonmethod.nameWidth">
+            </gc-text-column>
+            <gc-text-column column-title="LabReport.CollectionDateTime" bind="CollectionDateTime"
+                orderBy="CollectionDateTime" isFilterAllowed="true" [isDefaultColumn]="false"
+                [columnWidth]="commonmethod.nameWidth">
+            </gc-text-column>
+        </gc-mat-table>
+    </div>
+</div>

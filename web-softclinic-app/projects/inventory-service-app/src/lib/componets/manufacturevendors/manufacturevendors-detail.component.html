@@ -1,0 +1,166 @@
+<general-page-title heading="ManufactureVendor.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row" *ngIf="item">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation manufacturevendors-detail-section" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="inventoryserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" name="Common_Name" [maxLength]="50">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #VendorTypeDDL [selected]="item.vendorType" [dataSource]="VendorTypeData"
+                                    value="id" title="name" (selectionChange)="onvendorTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['VendorType']"
+                                    [showError]="submitted" [lableinputmask]="'ManufactureVendor.VendorType'"
+                                    name="ManufactureVendor_VendorType">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <label for="AccountCode" translate>ManufactureVendor.AccountCode</label>
+                                        <ng-select formControlName="AccountCode" [items]="AccountCodeData"
+                                            bindLabel="displayName" [(ngModel)]="item.accountCode" name="accountCode"
+                                            bindValue="id" (change)="onaccountCodeSelection($event)" [required]="false"
+                                            [ngClass]="{'is-invalid': submitted && formGroup.controls['AccountCode'].errors}">
+                                        </ng-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['AccountCode'].errors"
+                                            class="invalid-feedback showerror">
+                                            <div *ngIf="formGroup.controls['AccountCode'].errors.required">
+                                                <label translate>Common.Required</label>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="formGroup.get('AccountCode').errors?.serverError"
+                                            class="invalid-feedback">
+                                            <label>{{translationService.translate(formGroup.get("AccountCode").errors?.serverError)}}</label>
+                                        </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #AccountCodeDDL [selected]="item.accountCode" value="id" title="name"
+                                    (selectionChange)="onaccountCodeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['AccountCode']" [showError]="submitted"
+                                    [lableinputmask]="'ManufactureVendor.AccountCode'"
+                                    name="ManufactureVendor_AccountCode" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div> -->
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            *ngIf="item.vendorType == 'SUPPLIER' || item.vendorType == 'VENDOR'">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.supplierType" [dataSource]="SupplierTypeData" value="id"
+                                    title="name" (selectionChange)="onsupplierTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['SupplierType']"
+                                    [showError]="submitted" [lableinputmask]="'ManufactureVendor.SupplierType'"
+                                    name="ManufactureVendor_SupplierType" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    ManufactureVendor.ContactDetails
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <gc-general-vendor-contact-detail [addReq]="addReq"
+                                    *ngIf="item && item.manufacturerVendorContactDetails"
+                                    [item]="item.manufacturerVendorContactDetails"
+                                    [ContactDetailformGroup]="manufacturerVendorContactDetailsformGroup"
+                                    [submitted]="submitted">
+                                </gc-general-vendor-contact-detail>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    ManufactureVendor.VendorRegInfo
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <invt-vendorregistrationinfo #Vendorregistrationinfo
+                                    *ngIf="item && item.vendorRegistration && item.vendorBankDetail && item.vendorDistributer"
+                                    [itemvr]="item.vendorRegistration" [itemvb]="item.vendorBankDetail"
+                                    [data]="item.vendorDistributer" [disabledall]="disabledall" [item]="item"
+                                    [vendorBankDetailformGroup]="vendorBankDetailformGroup" [formGroup]="formGroup"
+                                    [submitted]="submitted">
+                                </invt-vendorregistrationinfo>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,139 @@
+<div class="form-row" id="patientInfoSearch" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row height50">
+            <div class="form-block col-md-12 col-xl-4" *ngIf="patientInfoHide && !isAppointment">
+                <div class="form-serch">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name " [term]="t"></ngb-highlight>
+                        <div class="gender-input">
+                            <small *ngIf="r.dob">&nbsp; {{r.dob}} </small>
+                            <small *ngIf="r.gender"> / {{r.gender}}</small>
+                        </div>
+                        <div class="code-input">
+                            <small *ngIf="r.code">, {{r.code}}</small>
+                            <small *ngIf="r.city">, {{r.city}}</small>
+                            <small *ngIf="r.mobileNo">, Mob. - {{r.mobileNo}}</small>
+                        </div>
+                        <div class="identification-input">
+                            <small *ngIf="r.identificationTypeName">, {{r.identificationTypeName}}</small>
+                            <small *ngIf="r.identificationNo">- {{r.identificationNo}}</small>
+                        </div>
+                        <div class="fileno-input">
+                            <small *ngIf="r.fileNo">, FileNo-{{r.fileNo}}</small>
+                        </div>
+                    </ng-template>
+                    <input (keyup)="keyupFunc($event)" type="search" id="CRNumber" #instance="ngbTypeahead"
+                        [attr.disabled]="canDisable ? '' : null" formControlName="MotherCrNo"
+                        placeholder="{{translationService.translate('Common.PlaceholderCRNumber')}}"
+                        [ngClass]="{'is-invalid': submitted && f.MotherCrNo.errors }"
+                        (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                        class=" form-control" id="motherCrNo" [ngbTypeahead]="search" [(ngModel)]="item.motherCrNo"
+                        container="body" name="item_motherCrNo" [resultTemplate]="rt" maxlength="50"
+                        (selectItem)="onMothercrnochange($event)" (dblclick)="PatientOnclick(patientcontent,item)"
+                        (blur)="blurObj()" (focusout)="clear(item.motherCrNo)" />
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                </div>
+            </div>
+            <div class="form-block col-md-12 col-xl-12" *ngIf="isAppointment">
+                <div class="form-serch">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name " [term]="t"></ngb-highlight>
+                        <div class="gender-input">
+                            <small *ngIf="r.dob">&nbsp; {{r.dob}} </small>
+                            <small *ngIf="r.gender"> / {{r.gender}}</small>
+                        </div>
+                        <div class="code-input">
+                            <small *ngIf="r.code">, {{r.code}}</small>
+                            <small *ngIf="r.city">, {{r.city}}</small>
+                            <small *ngIf="r.mobileNo">, Mob. - {{r.mobileNo}}</small>
+                        </div>
+                        <div class="identification-input">
+                            <small *ngIf="r.identificationTypeName">, {{r.identificationTypeName}}</small>
+                            <small *ngIf="r.identificationNo">- {{r.identificationNo}}</small>
+                        </div>
+                        <div class="fileno-input">
+                            <small *ngIf="r.fileNo">, FileNo-{{r.fileNo}}</small>
+                        </div>
+                    </ng-template>
+                    <input (keyup)="keyupFunc($event)" type="search" id="CRNumber" #instance="ngbTypeahead"
+                        [attr.disabled]="canDisable ? '' : null" formControlName="MotherCrNo"
+                        placeholder="{{translationService.translate('Common.PlaceholderCRNumber')}}"
+                        [ngClass]="{'is-invalid': submitted && f.MotherCrNo.errors }"
+                        (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                        class=" form-control" id="motherCrNo" [ngbTypeahead]="search" [(ngModel)]="item.motherCrNo"
+                        container="body" name="item_motherCrNo" [resultTemplate]="rt" maxlength="50"
+                        (selectItem)="onMothercrnochange($event)" (dblclick)="PatientOnclick(patientcontent,item)"
+                        (blur)="blurObj()" (focusout)="clear(item.motherCrNo)" />
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                </div>
+            </div>
+            <div class="col-md-12 col-xl-4" [style.display]="IsVisibilityVisit ? 'visible' : 'hidden'"
+                [style.display]="IsVisibilityVisit ? 'block' : 'none'">
+                <div class="position-relative form-group">
+                    <gc-mat-select cssClass="form-control" id="visitTypeId"
+                        [fControl]="formGroup.controls['VisitTypeId']" #visitTypeId [showError]="submitted"
+                        [selected]="item.visitTypeId" (selectionChange)="selectVisitType($event)"
+                        [dataSource]="visitTypeData" value="id" title="displayName" name="visitTypeId"
+                        [showSelectOption]=true [lableinputmask]="'PatientOrder.VisitType'"
+                        name="PatientOrder_VisitType" [isRequired]="false" [canDisable]="IsDisabledVisitTypeId">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-xl-4" [style.display]="IsVisibilityVisit ? 'visible' : 'hidden'"
+                [style.display]="IsVisibilityVisit ? 'block' : 'none'">
+                <div class="position-relative form-group">
+                    <gc-mat-select #VisitNumberComponent cssClass="form-control" id="visitNumberId"
+                        [fControl]="formGroup.controls['VisitNumber']" [showError]="submitted"
+                        [selected]="item.visitNumberId" (selectionChange)="selectvisitNumber($event)"
+                        [dataSource]="visitNumberData" value="id" title="displayName" name="visitNumberId"
+                        [showSelectOption]=true [lableinputmask]="'Common.VisitNumber'" name="Common_VisitNumber"
+                        [isRequired]="false" [canDisable]="IsDisabledvisitNumberId">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <ng-template #patientcontent let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>PatientOrder.PatientList</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="position-unset">
+                    <gc-patien-list [HideVisibilityAddPatient]="HideVisibilityAddPatient" [item]="text"
+                        [patientItemType]="patientType" (onPatientSelect)="onPatientDetailSelect($event)"
+                        (onCancle)="onCancel()">
+                    </gc-patien-list>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+        <ng-template #modalContent let-close="close">
+            <div class="modal-header">
+                <h5 class="modal-title"> <label translate>Appointmentdetail.AddNewPatient</label>
+                </h5>
+                <button type="button" class="close" (click)="modalClose('appointmentsection','cancel')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-60">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <!--    <lib-patientregistrations-detail [IsPatientModal]=true
+                                (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                                (CallBackOnCancel)="CallBackOnCancel($event)">
+                            </lib-patientregistrations-detail> -->
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </ng-template>
+    </div>

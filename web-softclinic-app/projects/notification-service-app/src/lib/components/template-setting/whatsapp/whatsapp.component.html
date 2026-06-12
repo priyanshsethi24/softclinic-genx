@@ -1,0 +1,42 @@
+<form [formGroup]="whatsappFormGroup" class="needs-validation" novalidate>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="body" translate>Notification.Body</label>
+                    <angular-editor [ngModelOptions]="{standalone: true}" name="body" [(ngModel)]="itemDetail.body"
+                        name="itemDetail_body" [config]="config">
+                    </angular-editor>
+                    <!-- <div *ngIf="submitted && f.Body.errors" class="invalid-feedback">
+                        <div *ngIf="f.Body.errors.required">
+                            <label translate> Notification.BodyReq</label>
+                        </div>
+                    </div>
+                    <div *ngIf="whatsappFormGroup.get('Body').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(whatsappFormGroup.get("Body").errors?.serverError)}}</label>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="StatusWhaData" translate>Common.Status</label>
+                    <div class="custom-checkbox custom-control form-group form-check">
+                        <input type="checkbox" id="StatusWhaData" class="custom-control-input"
+                            (change)="onStatusChange($event)" [checked]="itemDetail.status == 'ACTIVE'"
+                            [ngClass]="{'is-invalid': submitted && f.Status.errors}" />
+                        <label for="StatusWhaData" class="custom-control-label form-check-label"
+                            translate>Common.IsActive</label>
+                    </div>
+                    <div *ngIf="whatsappFormGroup.get('Status').errors?.serverError" class="invalid-feedback">
+                        <label>{{translationService.translate(whatsappFormGroup.get("Status").errors?.serverError)}}</label>
+                    </div>
+                </div>
+                <!-- <gc-status name="status" *ngIf="itemDetail.status" [selected]="itemDetail.status"
+                    [formGroup]="whatsappFormGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status> -->
+            </div>
+        </div>
+    </div>
+</form>

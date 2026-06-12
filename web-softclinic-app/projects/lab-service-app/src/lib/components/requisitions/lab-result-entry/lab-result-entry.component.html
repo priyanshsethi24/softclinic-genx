@@ -1,0 +1,414 @@
+<div class="row infoCustom">
+    <div class="col-md-12">
+        <div class="patient-card">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="example-headers-align" #listTable>
+                        <div class="patient-body display-flex">
+                            <div class="col-md-5">
+                                <div class="dec-content">
+                                    <p translate>PointOfSale.Facility</p>
+                                    <h6 *ngIf="item && item.facilityName">{{ item.facilityName }}
+                                    </h6>
+                                    <address>
+                                        <p translate>PointOfSale.CRNumber</p>
+                                        <h6 *ngIf="item && item.code">{{ item.code | titlecase }}</h6>
+                                    </address>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="dec-content-3">
+                                    <p translate>PointOfSale.Department</p>
+                                    <h6 *ngIf="item && item.departmentName">{{ item.departmentName | titlecase }}</h6>
+                                    <address>
+                                        <p translate>PointOfSale.PatientName</p>
+                                        <h6 *ngIf="item && item.name">{{ item.name | titlecase }}</h6>
+                                    </address>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="dec-content-2">
+                                    <p translate>SubMenu.Clinic</p>
+                                    <h6 *ngIf="item && item.clinicName">{{ item.clinicName | titlecase }}</h6>
+                                    <address>
+                                        <p translate>PointOfSale.AgeGender</p>
+                                        <h6 *ngIf="item && item.AgeCalculate">{{ item.AgeCalculate | titlecase }}</h6>
+                                    </address>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 flex-right">
+        <mat-radio-group class="patient-body mp-5" #radioGroup="matRadioGroup" [(ngModel)]="PointOfSaleAllFilter">
+            &nbsp;
+            <mat-radio-button value="ALL" [checked]="true" (change)="filterClick('ALL')">
+                <label translate>PointOfSale.All</label>
+            </mat-radio-button>&nbsp;
+            &nbsp;
+            <mat-radio-button value="NOTENTERED" (change)="filterClick('NOTENTERED')">
+                <label translate>PointOfSale.NotEntered</label>
+            </mat-radio-button>
+        </mat-radio-group>
+        <div class="custom-checkbox custom-control form-group form-check">
+            <input type="checkbox" id="IsAllCertified" class="custom-control-input" (click)="allCertified()"
+                [checked]="IsAllCertified" [disabled]="!isCertified || allItemCertified" /><label for="IsAllCertified"
+                class="custom-control-label form-check-label" translate>Requisitions.AllCertified</label>
+        </div>
+        <div class="custom-checkbox custom-control form-group repeat form-check">
+            <input type="checkbox" id="IsAllRepeat" class="custom-control-input" (click)="allRetest($event)"
+                [checked]="IsAllRepeat" [disabled]="!isCertified || allItemRepeat" /><label for="IsAllRepeat"
+                class="custom-control-label form-check-label" translate>Requisitions.AllRepeat</label>
+        </div>
+    </div>
+</div>
+
+<perfect-scrollbar class="h-150">
+    <div class="row lab-result-rsult-entru-entery-section">
+        <gc-mat-inline-editable-table id="investigationResultCertifiedEntry" #InvestigationTable class="col-md-12"
+            (onRowEditClick)="onRowEdit($event)" [deleteButton]="false" [showActionColumn]="true"
+            [actionColumnsList]="actionColumns" [editButton]="false" [downloadButton]="false">
+            <!-- <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column> -->
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Profile"
+                bind="profileName" orderBy="profileName" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="InvestigationProfile.Investigation"
+                bind="investigationName" orderBy="investigationName" [isEditable]=false
+                [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="InvestigationProfile.Parameter"
+                bind="parameterName" orderBy="parameterName" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <!--<gc-mat-inline-editable-table-text-column column-title="PointOfSale.Remarks" bind="remarks"
+                orderBy="Remarks" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>-->
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.SampleNo"
+                bind="sampleNumber" orderBy="sampleNumber" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column column-title="PointOfSale.Result" bind="result"
+                [isEditable]="!isCertified && !isResultCertification" [columnWidth]="customLargeWidth">
+                <ng-template let-row="row" let-rowNumber="rowNumber">
+                    <div>
+                        <mat-form-field *ngIf="!row.isFILE && !row.isTemplate" appearance="outline">
+                            <input [style.visibility]="
+                                                        !row.isDDl ? 'visible' : 'hidden'
+                                                      " [ngClass]="!row.isDDl ? 'd-block' : 'd-none'" matInput
+                                name="result" [(ngModel)]="row.result" name="row_result"
+                                (keypress)="disablecheckbox($event,row)"
+                                [disabled]="row.isMachine || (row.certified && !isResultCertification) || row.derivedFormula || row?.resultType == 'DISPLAY' "
+                                type=text id="f_{{row.derivedFormulaID}}" (keyup)="findFormula($event,row)"
+                                (focusout)="onRowEdit($event)" (keydown)="onResultKeyDown($event,row)">
+                            <mat-select [style.visibility]="
+                                                            row.isDDl ? 'visible' : 'hidden'
+                                                          " [ngClass]="row.isDDl ? 'd-block' : 'd-none'"
+                                [(ngModel)]="row.result" name="row_result"
+                                [disabled]="row.isMachine || (row.certified && !isResultCertification) || row.derivedFormula || row?.resultType == 'DISPLAY'">
+                                <mat-option *ngFor="let items of row.filteredCodedDataList"
+                                    [value]="items.codedElement">
+                                    {{items.displayName}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <label [style.display]="row.isFILE ? 'block' : 'none !important'">
+                            <a (click)="openTextFile(row.result,row)">
+                                <i
+                                    [ngClass]="!row.result ? 'fa fa-file-text-o greycolor' : 'fa fa-file-text-o greencolor'"></i>
+                            </a>
+                        </label>
+                        <label [style.display]="row.isTemplate ? 'block' : 'none !important'">
+                            <a (click)="openTemplateText(row.result,row)">
+                                <i
+                                    [ngClass]="!row.result ? 'fa fa-file-text-o greycolor' : 'fa fa-file-text-o greencolor'"></i>
+                            </a>
+                        </label>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <!-- <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Uom" bind="uomName"
+                orderBy="specimen" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>-->
+            <gc-mat-inline-editable-table-custom-column column-title="PointOfSale.Uom"
+                [fControl]="formGroup.controls['uomName']" bind="volumeUom" [columnWidth]="customLargeWidth">
+                <ng-template let-row="row" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <div>
+                        <mat-form-field appearance="outline">
+                            <input matInput name="uom" [style.visibility]="'hidden'" [(ngModel)]="row.uom"
+                                name="row_uom" (focusout)="onRowEdit($event)">
+                            <mat-select [(ngModel)]="row.uom" [disabled]="true" name="row_uom">
+                                <mat-option *ngFor="let items of row.filteredUOMDataList" [value]="items.id">
+                                    {{items.displayName}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.Specimen"
+                bind="specimen" orderBy="specimen" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="PointOfSale.Entered"
+                bind="entered" orderBy="entered" [isEditable]=!isCertified>
+                <ng-template let-row="row">
+                    <input type="checkbox" [disabled]="true" (click)="returnFunction()" [checked]="row.entered" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="PointOfSale.Certified"
+                bind="certified" orderBy="certified" [isEditable]=isCertified>
+                <ng-template let-row="row">
+                    <input type="checkbox" [disabled]="!row.result || !isCertified || row.dbcertified"
+                        (click)="certifiedClick($event,row)" [checked]="row.certified" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Requisitions.Repeat"
+                bind="repeat" orderBy="repeat" [isEditable]=isCertified>
+                <ng-template let-row="row">
+                    <input type="checkbox"
+                        [disabled]="row.isMachine && (!row.isCertified && !row.entered && !row.repeat) || (row.repeat && row.entered && row.result) || (row.result && row.entered && row.certified) || (row.entered && row.result && row.rectify)  || (!row.entered && !row.result && !row.certified) || (row.entered && row.result && !row.certified && !isCertified) || row.repeatDisable"
+                        (click)="repeatClick($event,row)" [checked]="row.repeat" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="PointOfSale.Rectify"
+                bind="rectify" orderBy="rectify" [isEditable]=true>
+                <ng-template let-row="row">
+                    <input type="checkbox" [disabled]="true" [checked]="row.rectify" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="PointOfSale.EntryRemarks" bind="entryRemarks"
+                [isEditable]=!isCertified>
+                <ng-template let-row="row" let-rowNumber="rowNumber">
+                    <div appearance="outline">
+                        <textarea class="form-control" type="text" [(ngModel)]="row.entryRemarks"
+                            name="row_entryRemarks" [disabled]="row?.resultType == 'DISPLAY'"></textarea>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="Requisitions.CertifiedRemarks"
+                bind="certifiedRemark" [isEditable]=!isCertified>
+                <ng-template let-row="row" let-rowNumber="rowNumber">
+                    <div appearance="outline">
+
+                        <gc-mat-textarea
+                            [fControl]="formGroup.controls['certifiedRemark']['controls'][row.certifiedIndex]['controls']['cer'+row.certifiedIndex]"
+                            [fieldText]="'certifiedRemark'" [fieldValue]="row.certifiedRemark" [lableinputmask]=""
+                            name="row_certifiedRemark" [maxLength]="500" [isRequired]="row.entryCertifiedRequired"
+                            [canDisable]="disabledCertificate(row)">
+                        </gc-mat-textarea>
+
+
+
+                        <!--<textarea class="form-control" [formControlName]="row.SrNo" type="text"
+                            [(ngModel)]="row.certifiedRemark" name="row_certifiedRemark" required></textarea>-->
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mt-5">
+            <label for="uploadchequefield" class="UploadSlipHeader" translate>Insurance.UploadFile</label>
+            <div class="custom-file">
+                <input type="file" (change)="picked($event)" id="uploadchequefield" class="custom-file-input">
+                <label class="custom-file-label" id="fileLabel">Choose file</label>
+            </div>
+            <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+        </div>
+        <div class="col-md-4 mt-5" *ngIf="showCertificationDiv">
+            <form [formGroup]="formGroup">
+                <label class="form-details" translate for="User.EmployeeList">User.DoctorList</label>
+                <ng-select formControlName="doctorName" [items]="employeelistData" bindLabel="displayName"
+                    [(ngModel)]="selectedSmsEmployeeNames" placeholder="Select Doctor" name="name" bindValue="id"
+                    (change)="onItemSelect($event)" [required]="false" appendTo="body">
+                </ng-select>
+            </form>
+        </div>
+        <div class="col-md-4 mt-5" *ngIf="showCertificationDiv">
+            <form [formGroup]="formGroup">
+                <label class="form-details" translate for="User.EmployeeList">User.TechnicianSignature</label>
+                <ng-select formControlName="technicianName" [items]="technicianlistData" bindLabel="displayName"
+                    [(ngModel)]="selectedTechnicianName" placeholder="Select Technician" name="name" bindValue="id"
+                    (change)="onTechnicianSelect($event)" [required]="false" appendTo="body">
+                </ng-select>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10">
+            <div class="form-row mb-5 ml-2 customeMargin">
+                <gc-mat-textarea *ngIf="item?.resultRemark" class="textareaCustom"
+                    [fControl]="formGroup.controls['EntryRemarks']" [fieldText]="'resultRemark'"
+                    [fieldValue]="item.resultRemark" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PointOfSale.EntryRemarks'" name="PointOfSale_EntryRemarks" [maxLength]="300"
+                    [isRequired]="false">
+                </gc-mat-textarea>
+            </div>
+        </div>
+    </div>
+</perfect-scrollbar>
+
+<div class="card-footer lab-result-entery-section">
+    <div class="form-row pull-right">
+
+        <div class="col-md-12">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" [disabled]="!isFileUploaded"
+                (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Close'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+
+    </div>
+</div>
+
+<ng-template #modalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title"
+            *ngIf="normalrange">{{translationService.translate("PointOfSale.NormalRange")}}</label>
+        <label class="modal-title"
+            *ngIf="previousrange">{{translationService.translate("PointOfSale.PreviousResult")}}</label>
+        <!-- <label class="modal-title" translate>DWB.NormalRange</label> -->
+
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-60">
+            <label class="modal-lable">{{selectedInvTitle}}</label>
+            <ng-container *ngIf="resultEntry && resultEntry.freeText">
+                <span [innerHTML]="resultEntry.freeText"></span>
+            </ng-container>
+            <ng-container *ngIf="resultEntry && resultEntry.resultEntryReferenceRange">
+                <ng-container *ngFor="let ranges of resultEntry.resultEntryReferenceRange">
+                    <span class="titlecase"
+                        *ngIf="ranges.gender != '' && ranges.gender != 'BOTH' && ranges.gender != '00000000-0000-0000-0000-000000000000'">
+                        {{ranges.gender}}&nbsp;:&nbsp;
+                    </span>
+                    <div *ngIf="normalrange"><span>{{ranges.rangeFrom}}-{{ranges.rangeTo}}</span>
+                        &nbsp;
+                        <span *ngIf="normalrange && ranges.unitName != null">{{ranges.unitName}}</span>
+                        <br />
+                    </div>
+                </ng-container>
+            </ng-container>
+            <ng-container *ngIf="previousResultData.length > 0 && previousrange">
+
+
+                <!-- <gc-mat-table #listTable [showActionFilter]="false" [showActionColumn]="false" [showPagination]="false"
+                    [actionalign]="'right'" [showSrNoColumn]="true">
+                    <gc-text-column column-title="BillingMain.CRNO" bind="date" orderBy="date" [isDefaultColumn]="true"
+                        [visible]="true" [columnWidth]="common.nameWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title="Common.VisitNumber" bind="result" orderBy="result"
+                        isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true"
+                        [columnWidth]="common.nameWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title="AppointmentList.patientName" bind="uom" orderBy="uom"
+                        [isDefaultColumn]="true" [visible]="true" [columnWidth]="common.nameWidth">
+                    </gc-text-column>
+
+                </gc-mat-table> -->
+                <table class="table">
+                    <tr>
+                        <th>Date</th>
+                        <th>Result</th>
+                        <th>Uom</th>
+                    </tr>
+                    <tr *ngFor="let ran of previousResultData">
+                        <td>{{ran.date}}</td>
+                        <td>{{ran.result}}</td>
+                        <td>{{ran.uom}}</td>
+                    </tr>
+                </table>
+            </ng-container>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+<div class="hide">
+    <lab-investigation-report-print [jsonvalue]="jsonvalue" #printInvestigation></lab-investigation-report-print>
+</div>
+
+
+<ng-template #textFilemodalContent let-close="close">
+    <div class="modal-header">
+        <label class="modal-title">{{investigationPopUp}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="OnModalContentClose()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <label for="name" translate>Enum.Lab.TEXTFILE</label>
+                    <angular-editor [ngModelOptions]="{standalone: true}" name="freeText" [(ngModel)]="freeTextData"
+                        name="item_freeText" [config]="config">
+                    </angular-editor>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer modal-footer-fixed ">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="saveTextFile($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <button class="btn btn-secondary professional-btn" type="button" (click)="OnBackClick()">
+                    <label translate> Common.Cancel</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #templatemodalContent let-close="close">
+    <div class="modal-header">
+        <label class="modal-title">{{investigationPopUp}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="OnModalContentClose()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [dataSource]="templateDropDown" value="id" title="name"
+                        (selectionChange)="onTemplateChnage($event)" [canSelectFirstOne]="false" cssClass="form-control"
+                        [fControl]="templateId" [lableinputmask]="'Investigation.TemplateName'"
+                        name="Investigation_TemplateName" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <label for="name" translate>SubMenu.template</label>
+                    <angular-editor [ngModelOptions]="{standalone: true}" name="freeText" [(ngModel)]="templateTextData"
+                        name="item_freeText" [config]="config">
+                    </angular-editor>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer modal-footer-fixed ">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="saveTemplateText($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <button class="btn btn-secondary professional-btn" type="button" (click)="OnBackClick()">
+                    <label translate> Common.Cancel</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

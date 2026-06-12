@@ -1,0 +1,31 @@
+<general-page-title class="mobile-title-head" heading="AppointmentSlotType.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" isFilterAllowed="true" [isDefaultColumn]=true
+        [visible]=true serviceName="cpoeserviceodataurl" controllerRoute="/appointmentslottype"
+        [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="cpoeserviceodataurl" controllerRoute="/appointmentslottype"
+        [columnWidth]="common.inlineMaxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentSlotType.FromTime" bind="fromTimeDisplay" orderBy="fromTime"
+        [columnWidth]="common.nameWidth" isFilterAllowed="true" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AppointmentSlotType.ToTime" bind="toTimeDisplay" orderBy="toTime"
+        isFilterAllowed="true" [columnWidth]="common.nameWidth" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [columnWidth]="common.mediumWidth"
+        isFilterAllowed="true" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

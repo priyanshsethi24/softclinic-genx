@@ -1,0 +1,308 @@
+<general-page-title class="mobile-title-head" heading="VitalSignChartConfiguration.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row ">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    VitalSignChartConfiguration.ChartCode [lableinputmask]="'VitalMaster.ParameterCode'"
+                                    name="VitalMaster_ParameterCode" (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input"
+                                    translate>VitalSignChartConfiguration.ChartName</label>
+                                <input formControlName="Name" type="text" class="form-control" id="Name" [ngClass]="{
+                    'is-invalid': submitted && f.Name.errors
+                  }" [(ngModel)]="item.name" placeholder="{{translationService.translate('Item.name')}}"name="item.name" placeholder="{{translationService.translate('Item_name')}}"
+                                    maxlength="50" />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> VitalSignChartConfiguration.ChartNameReq</label>
+                                    </div>
+                                    <div *ngIf="f.Name.errors.pattern">
+                                        <label translate> Common.OnlyAlphaNumric</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div>
+-->
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalSignChartConfiguration.ChartName'"
+                                    name="VitalSignChartConfiguration_ChartName" [maxLength]="50" [inputType]="'text'"
+                                    [isRequired]="true" [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row vital-sign-chart-section-configuration">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <!-- <label for="Specialty" translate>VitalSignChartConfiguration.Speciality</label> -->
+                                <gc-mat-select #specialityData #SpecialityDDL [selected]="item.specialty" value="id"
+                                    title="name" (selectionChange)="onSpecialitySelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Specialty']"
+                                    [showError]="submitted" [lableinputmask]="'VitalSignChartConfiguration.Speciality'"
+                                    name="VitalSignChartConfiguration_Speciality" [isRequired]="false">
+                                </gc-mat-select>
+
+                                <!-- <div *ngIf="submitted && formGroup.controls['Specialty'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> VitalSignChartConfiguration.Specialtyrequired </label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['Specialty'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["Specialty"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <div class="position-relative form-group">
+                                <label for="Location" translate>Common.Location</label>
+                                <input formControlName="Location" type="text" #instance="ngbTypeahead"
+                                    class="form-control" id="Location" [ngClass]="{
+                    'is-invalid': submitted && f.Location.errors
+                  }" [(ngModel)]="item.locationName" [ngbTypeahead]="search" (focus)="focus$.next($event.target.value)"
+                                    name="item.locationName" (focus)="focus$.next($event.target_value)"
+                                    (click)="click$.next($event.target.value)" [inputFormatter]="formatter"
+                                    [resultTemplate]="rt"
+                                    placeholder="{{translationService.translate('Common.Location')}}"
+                                    (selectItem)="onLocationchange($event)" (blur)="onLocationBlur($event)"
+                                    maxlength="50" />
+
+                                <!-- <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead" formControlName="Name"
+                  placeholder="{{
+                  translationService.translate('Facility.FacilityName')
+                }}" [ngClass]="{'is-invalid': submitted && f.Name.errors }"
+                  (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                  class=" form-control" id="displayName" [ngbTypeahead]="search" [ngModel]="selectedLocationName"
+                  [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                  (selectItem)="onFacilityNamechange($event)" (blur)="onLocationNameBlur($event)" /> -->
+                                <div *ngIf="submitted && f.Location.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Location.errors.required">
+                                        <label translate> VitalSignChartConfiguration.LocationReq</label>
+                                    </div>
+                                    <div *ngIf="submitted && f.Location.errors.incorrect">
+                                        <label translate>VitalSignChartConfiguration.LocationInvalid</label>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="formGroup.get('Location').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Location").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-1">
+                            <div class="position-relative form-group vital-sign-chart-section-configuration-2">
+                                <!-- <label for="FromAge" translate>VitalSignChartConfiguration.FromAge</label>
+                                <input formControlName="FromAge" type="number" class="form-control" id="FromAge"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.FromAge.errors
+                  }" [(ngModel)]="item.fromAge" placeholder="{{translationService.translate('Item.fromAge')}}" min="0"name="item.fromAge" placeholder="{{translationService.translate('Item_fromAge')}}" min="0"
+                                    (blur)="validationStar(item.fromAge,'FromAge')" />
+                                <div *ngIf="submitted && f.FromAge.errors" class="invalid-feedback">
+                                    <div *ngIf="f.FromAge.errors.required">
+                                        <label translate> VitalSignChartConfiguration.FromAgeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('FromAge').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("FromAge").errors?.serverError)}}</label>
+                                </div> -->
+
+
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['FromAge']" [fieldText]="'fromAge'"
+                                    [fieldValue]="item.fromAge" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalSignChartConfiguration.FromAge'"
+                                    name="VitalSignChartConfiguration_FromAge" [maxLength]="3" [inputType]="'number'"
+                                    [isRequired]="false"
+                                    [CustomErrorValidationMsg]="'VitalSignChartConfiguration.FromAgeValidation'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <!-- <div class="position-relative form-group VitalSignChartConfigurationMaster"> -->
+                            <!-- <label for="FromAge" [ngClass]="{'asterisk_input':FromAgeUoMReq}"
+                                    translate>VitalSignChartConfiguration.FromAgeUoMName</label> -->
+                            <gc-mat-select #FromAgeUoMDDL [selected]="item.fromAgeUom" value="id" title="name"
+                                (selectionChange)="onFromAgeSelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['FromAgeUoM']" [showError]="submitted"
+                                [lableinputmask]="'VitalSignChartConfiguration.FromAgeUoMName'"
+                                name="VitalSignChartConfiguration_FromAgeUoMName" [isRequired]="starReuired">
+                            </gc-mat-select>
+
+                            <!-- <div *ngIf="submitted && formGroup.controls['FromAgeUoM'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> VitalSignChartConfiguration.FromAgerequired </label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['FromAgeUoM'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["FromAgeUoM"].errors?.serverError }}
+                                </div> -->
+                            <!-- </div> -->
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-1">
+                            <div class="position-relative form-group VitalSignChartConfigurationMaster-2">
+                                <!-- <label for="ToAge" translate>VitalSignChartConfiguration.ToAge</label>
+                                <input formControlName="ToAge" type="number" class="form-control" id="ToAge" [ngClass]="{
+                    'is-invalid': submitted && f.ToAge.errors
+                  }" [(ngModel)]="item.toAge" placeholder="{{translationService.translate('Item.toAge')}}" min="0"name="item.toAge" placeholder="{{translationService.translate('Item_toAge')}}" min="0"
+                                    (blur)="validationStar(item.toAge,'ToAge')" />
+
+                                <div *ngIf="formGroup.get('ToAge').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ToAge").errors?.serverError)}}</label>
+                                </div> -->
+
+
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['ToAge']" [fieldText]="'toAge'"
+                                    [fieldValue]="item.toAge" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'VitalSignChartConfiguration.ToAge'"
+                                    name="VitalSignChartConfiguration_ToAge" [maxLength]="3" [inputType]="'number'"
+                                    [isRequired]="starReuired">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group ">
+                                <!-- <label for="FromAge" [ngClass]="{'asterisk_input':ToAgeUoMReq}"
+                                    translate>VitalSignChartConfiguration.ToAgeUoMName</label> -->
+                                <gc-mat-select #ToAgeUoMDDL [selected]="item.toAgeUom" value="id" title="name"
+                                    (selectionChange)="onToAgeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ToAgeUoM']" [showError]="submitted"
+                                    [lableinputmask]="'VitalSignChartConfiguration.ToAgeUoMName'"
+                                    name="VitalSignChartConfiguration_ToAgeUoMName" [isRequired]="starReuired">>
+                                </gc-mat-select>
+                                <!-- 
+                                <div *ngIf="submitted && formGroup.controls['ToAgeUoM'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> VitalSignChartConfiguration.FromAgerequired </label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['ToAgeUoM'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ToAgeUoM"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>VitalSignChartConfiguration.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row vital-sign-chart-detail">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    VitalSignChartConfiguration.ChartParameterDetails
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+
+                            <div class="card-body">
+                                <div class=" form-row">
+                                    <div class="col-md-12">
+                                        <button type="button"
+                                            class="btn-shadow mb-2 d-inline-flex align-items-center btn btn-primary float-right"
+                                            (click)="openvitalChart(chartparametercontent, undefined)">
+                                            <!-- <fa class="mr-2" name="plus"></fa> -->
+                                            <label translate> Common.AddNew</label>
+
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- <button (click)="openDependent(dependentcontent)"
+                                    translate>Common.AddNew</button> -->
+                                <cpoe-chart-parameter-detail-table #chartParameterDetailTableComponent
+                                    (onChartParameterEdit)="onChartParameterDetailEdit($event)"
+                                    [item]="item.vitalsignchartdetails">
+                                </cpoe-chart-parameter-detail-table>
+                            </div>
+                            <div class="card-body">
+                                <ng-template #chartparametercontent let-c="close" let-d="dismiss">
+                                    <div class="modal-header">
+                                        <label class="modal-title"
+                                            translate>VitalSignChartConfiguration.ChartParameterDetails</label>
+                                        <button type="button" class="close" aria-label="Close"
+                                            (click)="d('Cross click')">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body vital-sign-chart-section">
+                                        <!-- <perfect-scrollbar class="h-60"> -->
+                                        <!-- <hr-employee-dependent-detail *ngIf="item && item.employeeDependentDetail"
+                                                (onNewRowDependentAdd)="onNewRowDependentAddClick()"
+                                                [item]="item.employeeDependentDetail">
+                                            </hr-employee-dependent-detail> -->
+
+                                        <cpoe-chart-parameter-detail #itemChart
+                                            (onNewRowVitalSignChartAdd)="onNewRowVitalSignChartAddClick()"
+                                            [item]="item.vitalsignchartdetails">
+                                        </cpoe-chart-parameter-detail>
+                                        <!-- </perfect-scrollbar> -->
+                                    </div>
+
+                                </ng-template>
+                            </div>
+
+                            <!-- <cpoe-chart-parameter-detail #itemChartParameterDetail
+                                    *ngIf="item && item.vitalsignchartdetails" [data]="item.vitalsignchartdetails">
+                                </cpoe-chart-parameter-detail> -->
+
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row mb-3">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

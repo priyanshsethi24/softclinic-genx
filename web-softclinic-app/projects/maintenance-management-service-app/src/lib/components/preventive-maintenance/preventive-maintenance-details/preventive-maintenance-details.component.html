@@ -1,0 +1,176 @@
+<!-- <perfect-scrollbar class="h-78 "> -->
+<div class="modal-body pb-0 mb-5">
+	<div class="row">
+		<form [formGroup]="formGroup">
+			<div class="col-md-12 col-sm-12 col-xl-3">
+				<div class="position-relative form-group">
+					<!-- <input formControlName="assetId" type="text" #instance="ngbTypeahead"
+						placeholder="{{translationService.translate('assetManagement.AssetName')}}"
+						(focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+						class=" form-control" id="assetId" [ngbTypeahead]="search" [inputFormatter]="formatter"
+						maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+						(selectItem)="onItemChange($event)" /> -->
+					<asset-info-search [assetDTO]="assetDTO" [assetId]="assetDTO.assetId"
+						(CallBackVehicleInfo)="CallBackVehicleInfo($event)"
+						[isDisabled]="preventiveMaintenanceId ? true : false">
+					</asset-info-search>
+				</div>
+				<ng-template #rt let-r="result" let-t="term">
+					<ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+				</ng-template>
+			</div>
+			<div class="col-md-12 mt-0">
+				<mat-accordion #accordion>
+					<mat-expansion-panel>
+						<mat-expansion-panel-header>
+							<mat-panel-title style="color: rgba(0, 0, 0, 0.87);">
+								Asset Detail
+							</mat-panel-title>
+						</mat-expansion-panel-header>
+						<div class="m-3 row">
+							<div class="col-md-3 col-sm-2 col-xl-3">
+								<label>Asset Name: </label> {{itemSearch?.name}}
+							</div>
+							<div class="col-md-3 col-sm-2 col-xl-3">
+								<label>Manufacturer: </label> {{itemSearch?.manufacturer}}
+							</div>
+							<div class="col-md-3 col-sm-2 col-xl-3">
+								<label>Model: </label> {{itemSearch?.modelName}}
+							</div>
+							<div class="col-md-3 col-sm-2 col-xl-3">
+								<label>Serial No: </label> {{itemSearch?.serialNumber}}
+							</div>
+						</div>
+					</mat-expansion-panel>
+				</mat-accordion>
+			</div>
+			<div class="col-md-12 mt-0">
+				<mat-accordion #accordion>
+					<mat-expansion-panel>
+						<mat-expansion-panel-header>
+							<mat-panel-title style="color: rgba(0, 0, 0, 0.87);">
+								Task List
+							</mat-panel-title>
+						</mat-expansion-panel-header>
+						<div class="m-3">
+							<div class="col-md-2 col-sm-2 col-xl-2" *ngIf="showOdoMeterAndStatus">
+								<div class="position-relative form-group">
+									<gc-mat-select [fControl]="formGroup.controls['maintenanceStatus']"
+										[lableinputmask]="'MaintenaneManagement.MaintenanceScheduleStatus'" value="id"
+										title="name" name="maintenanceStatus" [isRequired]="false"
+										[dataSource]="maintenanceStatusData" [selected]="item.maintenanceStatus"
+										(selectionChange)="onMaintenanceStatusChange($event)">
+									</gc-mat-select>
+								</div>
+							</div>
+							<gc-mat-inline-editable-table *ngIf='!showOdoMeterAndStatus' #pmDetailsTableBasic
+								[showActionColumn]=true [editButton]=true [deleteButton]="false"
+								(onSelectAllCheckBox)="onSelectAllCheckBox($event)" [showFooterRow]="false"
+								footerFontColor="#46990F">
+								<gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.Code"
+									bind="selectAll" [enableCheckBox]="true">
+									<ng-template let-row="row">
+										<mat-checkbox [checked]="row.selectAll"
+											(change)="onSelectFilterCheckbox($event,row)">
+										</mat-checkbox>
+									</ng-template>
+								</gc-mat-inline-editable-table-custom-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Task"
+									bind="maintenanceTaskName" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Value"
+									bind="freqValue" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Type"
+									bind="freqTypeName" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Grace"
+									bind="grace" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.DueDate"
+									bind="dueDate">
+									<ng-template let-row="row" let-editMode="editMode">
+										<span *ngIf="!editMode">{{row.dueDate | date:'dd-MM-yyyy'}} </span>
+										<div appearance="outline" *ngIf="editMode">
+											<mat-form-field appearance="outline">
+												<input matInput type="date" [value]="formatDateForInput(row.dueDate)"
+													(input)="row.dueDate = $event.target.value" name="row_dueDate" />
+											</mat-form-field>
+										</div>
+									</ng-template>
+								</gc-mat-inline-editable-table-custom-column>
+							</gc-mat-inline-editable-table>
+							<gc-mat-inline-editable-table *ngIf='showOdoMeterAndStatus' #pmDetailsTableExtended
+								[showActionColumn]=true [editButton]=true [deleteButton]="false"
+								(onSelectAllCheckBox)="onSelectAllCheckBox($event)" [showFooterRow]="false"
+								footerFontColor="#46990F">
+								<gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.Code"
+									bind="selectAll" [enableCheckBox]="true">
+									<ng-template let-row="row">
+										<mat-checkbox [checked]="row.selectAll"
+											(change)="onSelectFilterCheckbox($event,row)">
+										</mat-checkbox>
+									</ng-template>
+								</gc-mat-inline-editable-table-custom-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Task"
+									bind="maintenanceTaskName" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Value"
+									bind="freqValue" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Type"
+									bind="freqTypeName" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-text-column column-title="MaintenaneManagement.Grace"
+									bind="grace" [isEditable]="false">
+								</gc-mat-inline-editable-table-text-column>
+								<gc-mat-inline-editable-table-custom-column column-title="MaintenaneManagement.DueDate"
+									bind="dueDate">
+									<ng-template let-row="row" let-editMode="editMode">
+										<span *ngIf="!editMode">{{row.dueDate | date:'dd-MM-yyyy'}} </span>
+										<div appearance="outline" *ngIf="editMode">
+											<mat-form-field appearance="outline">
+												<input matInput type="date" [value]="formatDateForInput(row.dueDate)"
+													(input)="row.dueDate = $event.target.value" name="row_dueDate" />
+											</mat-form-field>
+										</div>
+									</ng-template>
+								</gc-mat-inline-editable-table-custom-column>
+								<gc-mat-inline-editable-table-custom-column
+									column-title="MaintenaneManagement.DueOdometer" bind="dueOdometer">
+									<ng-template let-row="row" let-editMode="editMode">
+										<span *ngIf="!editMode">{{row.dueOdometer}} </span>
+										<div appearance="outline" *ngIf="editMode">
+											<input matInput [ngModelOptions]="{standalone: true}" class="form-control"
+												*ngIf="editMode" name="dueOdometer" [(ngModel)]="row.dueOdometer"
+												type="number" name="row_freqValue">
+										</div>
+									</ng-template>
+								</gc-mat-inline-editable-table-custom-column>
+							</gc-mat-inline-editable-table>
+						</div>
+					</mat-expansion-panel>
+				</mat-accordion>
+			</div>
+		</form>
+	</div>
+</div>
+
+
+<div class="modal-footer modal-footer-fixed singlepage_footer mr-13">
+	<div class="form-row">
+		<div class="col-md-12 mr-3" style="line-height:2">
+			<button *ngIf="!showOdoMeterAndStatus" class="btn btn-add professional-btn mr-2 clearButton" type="submit"
+				(click)="clearForm()">
+				<label translate> Common.Clear</label>
+			</button>
+			<button *ngIf="!isView" class="btn btn-add professional-btn mr-2 " type="submit" [disabled]="isSubmitted"
+				(click)="save()">
+				<label translate> Common.Save</label>
+			</button>
+			<button class="btn btn-secondary" type="button" (click)="redirectToListingScreen()">
+				<label translate> Common.Cancel</label>
+			</button>
+		</div>
+	</div>
+</div>

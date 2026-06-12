@@ -1,0 +1,205 @@
+<general-page-title heading="inventorySettings.Title" [formGroup]="formGroup">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12 indColor">
+        <form [formGroup]="formGroup" class="needs-validation general-configurations-section" novalidate>
+            <span class="mtextbox">
+                {{translationService.translate("SubMenu.inventoryNotificationSettings")}}
+            </span>
+
+            <div class="form-row">
+                <div class="col-md-4">
+                    <div>
+                        <gc-mat-select [selected]="item.facilityId" value="id" title="name"
+                            [lableinputmask]="'ServiceTariff.FacilityName'" name="ServiceTariff_FacilityName"
+                            (selectionChange)="onFacilityIdSelection($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['FacilityId']" [showError]="submitted" [isRequired]="true"
+                            [dataSource]="facilityData">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <gc-mat-textbox [fControl]="formGroup.controls['Days']" [fieldValue]="item.days"
+                        [fieldText]="'Days'" (onTextValueChange)="onTextValueChangeSMS($event)" [inputType]="'Number'"
+                        [lableinputmask]="'Employee.Days'" name="SMSGatewaySetting_DAYSCOUNT" [isRequired]="true">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <mat-accordion class="col-md-12">
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title translate>ApplicationConfiguration.SMSGatewaySetting</mat-panel-title>
+                        <button class="edit-button btn btn-add professional-btn mr-2" type="submit"
+                            (click)="save($event)">
+                            <label translate>Common.Save</label>
+                        </button>
+                    </mat-expansion-panel-header>
+
+                    <perfect-scrollbar class="h-50">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group m-2">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="sms" class="custom-control-input"
+                                        (change)="onSMSChange($event)" [checked]="item.sms" />
+                                    <label for="sms" class="custom-control-label form-check-label"
+                                        translate>NotificationChannelSetting.SMS</label>
+                                </div>
+                            </div>
+
+                            <div class="position-relative form-group m-2">
+                                <label class="form-details" translate for="User.EmployeeList">User.EmployeeList</label>
+                                <ng-multiselect-dropdown name="name" [ngModelOptions]="{standalone: true}" id="id"
+                                    [settings]="dropdownSettings" [data]="employeelist" [disabled]="!item.sms"
+                                    (onSelect)="onItemSelect($event, 'sms')" (onDeSelect)="onItemSelect($event, 'sms')"
+                                    [(ngModel)]="selectedSmsEmployeeNames">
+                                </ng-multiselect-dropdown>
+                            </div>
+                        </div>
+                    </perfect-scrollbar>
+
+
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title translate>ApplicationConfiguration.WhatsappSetting</mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <perfect-scrollbar class="h-50">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group m-2">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="WahtsApp" class="custom-control-input"
+                                            (change)="onWhatsappChange($event)" [checked]="item.whatsapp" />
+                                        <label for="WahtsApp" class="custom-control-label form-check-label"
+                                            translate>NotificationChannelSetting.WahtsApp</label>
+                                    </div>
+                                </div>
+
+                                <div class="position-relative form-group m-2">
+                                    <label class="form-details" translate
+                                        for="User.EmployeeList">User.EmployeeList</label>
+                                    <ng-multiselect-dropdown name="name" [ngModelOptions]="{standalone: true}" id="id"
+                                        [settings]="dropdownSettingsforWhatsapp" [data]="whatsappEmployeelist"
+                                        (onSelect)="onItemSelect($event, 'whatsapp')" [disabled]="!item.whatsapp"
+                                        (onDeSelect)="onItemSelect($event, 'whatsapp')"
+                                        [(ngModel)]="selectedwhatsappEmployeeNames">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+                    </mat-expansion-panel>
+
+
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title translate>ApplicationConfiguration.EmailSetting</mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <perfect-scrollbar class="h-50">
+                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                <div class="position-relative form-group m-2">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="email" class="custom-control-input"
+                                            (change)="onEmailChange($event)" [checked]="item.email" />
+                                        <label for="email" class="custom-control-label form-check-label"
+                                            translate>Common.Email</label>
+                                    </div>
+                                </div>
+
+                                <div class="position-relative form-group m-2">
+                                    <label class="form-details" translate
+                                        for="User.EmployeeList">User.EmployeeList</label>
+                                    <ng-multiselect-dropdown name="name" [ngModelOptions]="{standalone: true}" id="id"
+                                        [settings]="dropdownSettings" [data]="emailEmployeelist"
+                                        (onSelect)="onItemSelect($event, 'email')"
+                                        (onDeSelect)="onItemSelect($event, 'email')" [disabled]="!item.email"
+                                        [(ngModel)]="selectedEmailEmployeeNames">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+                        </perfect-scrollbar>
+                    </mat-expansion-panel>
+
+                </mat-expansion-panel>
+
+            </mat-accordion>
+
+            <mat-accordion class="col-md-12">
+                <mat-expansion-panel [expanded]="true">
+                    <mat-expansion-panel-header #panelH (click)="panelH._toggle()" header
+                        style="background: whitesmoke;">
+                        <mat-panel-title translate>ApplicationConfiguration.RoundOffSetting</mat-panel-title>
+                        <!-- <button class="edit-button btn btn-add  professional-btn mr-2" type="submit" (click)="RoundTypesave($event)">
+                            <label translate>Common.Save</label>
+                        </button> -->
+                        <!-- <button *ngIf="saveHidePa" class="edit-button btn btn-add  professional-btn mr-2" type="submit"
+                            (click)="RoundTypesave($event)">
+                            <label translate> Common.Save</label>
+                        </button> -->
+
+                        <!--  <button *ngIf="saveHidePa" class="edit-button btn btn-add  professional-btn mr-2" type="submit"
+                            (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button> -->
+
+                        <button *ngIf="cancelHidePa" class="edit-button btn btn-secondary professional-btn mr-2"
+                            type="submit" (click)="cancelButtonReport($event)">
+                            <label translate> ApplicationConfigurations.cancel</label>
+                        </button>
+
+                        <button *ngIf="!editHidePa" class=" edit-button btn btn-add professional-btn mr-2 "
+                            type="submit" (click)="EditButtonReport($event)">
+                            <i class="fa fa-pencil mr-2" aria-hidden="true"> </i>
+                            <label translate> Common.Edit</label>
+                        </button>
+                    </mat-expansion-panel-header>
+                    <div [ngClass]="PapersettingDetail?'disableDiv':null">
+                        <div class="card-body">
+                            <perfect-scrollbar class="h-50">
+                                <gc-mat-inline-editable-table #listTable class="col-md-12" [deleteButton]="false"
+                                    [showActionColumn]="true" [editButton]="true" [downloadButton]="false"
+                                    rowHeight="24px" headerFontColor="#6666a7" headerBgColor="#eaf3f1"
+                                    footerFontColor="#46990F" footerBgColor="#EEFAE6" HeaderText=""
+                                    [showFooterRow]="true" headerFontSize="15px" (onRowEditClick)="onRowEdit($event)">
+                                    <gc-mat-inline-editable-table-text-column class="col-md-1" bind="roundName"
+                                        [isEditable]=false>
+                                    </gc-mat-inline-editable-table-text-column>
+
+                                    <gc-mat-inline-editable-table-custom-column class="col-md-1"
+                                        column-title="ApplicationConfigurations.RoundType"
+                                        [fControl]="formGroup.controls['RoundType']" bind="roundType">
+                                        <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                                            <span *ngIf="!editMode">{{row.roundType}}</span>
+
+                                            <mat-form-field appearance="outline" class="w-100" *ngIf="editMode">
+                                                <mat-select [(ngModel)]="row.roundType" [formControl]="fControl">
+                                                    <mat-option *ngFor="let type of RoundTypeModel" [value]="type.id">
+                                                        {{ type.displayName }}
+                                                    </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+
+                                    <gc-mat-inline-editable-table-custom-column class="col-md-1"
+                                        column-title="ApplicationConfigurations.AccountCode" bind="roundtypename1">
+                                        <ng-template let-row="row" let-editMode="editMode">
+                                            <mat-form-field appearance="outline">
+                                                <mat-select>
+                                                    <mat-option>
+                                                    </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                </gc-mat-inline-editable-table>
+                            </perfect-scrollbar>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="row infoCustom">
+    <div class="col-md-12">
+        <div class="patient-card">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="example-headers-align" #listTable>
+                        <div class="patient-body display-flex">
+                            <div class="col-md-5">
+                                <div class="dec-content">
+                                    <p translate>PointOfSale.Facility</p>
+                                    <h6>{{ item?.facilityName }}
+                                    </h6>
+                                    <address>
+                                        <p translate>PointOfSale.CRNumber</p>
+                                        <h6>{{ item?.code | titlecase }}</h6>
+                                    </address>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="dec-content-3">
+                                    <p translate>PointOfSale.Department</p>
+                                    <h6>{{ item?.departmentName | titlecase }}</h6>
+                                    <address>
+                                        <p translate>PointOfSale.PatientName</p>
+                                        <h6>{{ item?.name | titlecase }}</h6>
+                                    </address>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="dec-content-2">
+                                    <p translate>SubMenu.Clinic</p>
+                                    <h6>{{ item?.clinicName | titlecase }}</h6>
+                                    <address>
+                                        <p translate>PointOfSale.AgeGender</p>
+                                        <h6>{{ item?.AgeCalculate | titlecase }}</h6>
+                                    </address>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<perfect-scrollbar class="h-150">
+    <div class="row">
+        <gc-mat-inline-editable-table #sampleReceiveAcceptance [showActionColumn]="false" [createButton]="false"
+            id="investigationResultCertifiedEntry" class="col-md-12" (onRowEditClick)="onRowEdit($event)"
+            [deleteButton]="false">
+            <!-- <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Common.SrNo" bind="srNo"
+                orderBy="srNo" [isEditable]=true>
+            </gc-mat-inline-editable-table-text-column> -->
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Requisitions.Speciment"
+                bind="sampleName" orderBy="sampleName" [isEditable]=true>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.SampleNo"
+                bind="sampleNumber" orderBy="sampleNumber" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.LaboratorySection"
+                bind="labSectionName" orderBy="labSectionName" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="PointOfSale.Recieived"
+                bind="recieived" orderBy="recieived">
+                <ng-template let-row="row">
+                    <input type="checkbox" [disabled]="row.isRevChecked" (change)="returnFunction($event,row)"
+                        [checked]="row.recieived" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.DateTime"
+                bind="recieivedDisplayDateTime" orderBy="recieivedDisplayDateTime" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+
+
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="PointOfSale.Accepted"
+                bind="accepted" orderBy="accepted">
+                <ng-template let-row="row">
+                    <input type="checkbox" [disabled]="!row.isSampleRecieved && row.isRevChecked"
+                        (change)="acceptFunction($event,row)" [checked]="row.accepted" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PointOfSale.DateTime"
+                bind="acceptedDisplayDateTime" orderBy="acceptedDisplayDateTime" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="PointOfSale.RecollectRejection"
+                bind="recollectRejection" orderBy="recollectRejection">
+                <ng-template let-row="row">
+                    <input type="checkbox" [disabled]="row.collectRejection" (change)="rejectFunction($event,row)"
+                        [checked]="row.recollectRejection" />
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="PointOfSale.ReasonForReject"
+                bind="reasonForRejectionId">
+                <ng-template let-row="row" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <div>
+                        <mat-form-field appearance="outline">
+                            <mat-select [disabled]="!row.isRevChecked" [(ngModel)]="row.reasonForRejectionId"
+                                name="row_reasonForRejectionId">
+                                <mat-option *ngFor="let items of rejectionData" [value]="items.id">
+                                    {{items.displayName}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+</perfect-scrollbar>
+
+<div class="card-footer lab-result-entery-section">
+    <div class="form-row pull-right">
+
+        <div class="col-md-12">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Close'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

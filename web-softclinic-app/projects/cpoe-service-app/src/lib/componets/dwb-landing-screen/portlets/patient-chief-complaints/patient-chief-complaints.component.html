@@ -1,0 +1,204 @@
+<!-- <div class="app-page-title">
+    <div class="page-title-wrapper" border: 1px solid;">
+        <div class="page-title-heading">
+            <div>
+                <h6><label translate>DWB.ChiefComplaint</label></h6>
+            </div>
+        </div>
+        <div class="page-title-actions">
+            <a *ngIf="cancelBtn" (click)="onCancel($event)"><i class="material-icons" cursor: pointer;">cancel
+                </i></a>
+            <a (click)="openContent(content,true)"><i class="material-icons" cursor: pointer;">launch</i></a>
+            <a (click)="hideTextArea()"><i class="material-icons" cursor: pointer;">minimize</i></a>
+        </div>
+    </div>
+    <div class="position-relative form-group">
+        <ng-select [multiple]="true" [(ngModel)]="chiefComplaints" [ngModelOptions]="{standalone: true}"
+            (change)="chiefChange($event)">
+            <ng-option *ngFor="let data of chifCompaitsData" [value]="data.id">
+                {{data.name}}
+            </ng-option>
+
+        </ng-select>
+    </div>
+
+</div>
+
+<ng-template #content>
+    <div class="app-page-title">
+        <div class="page-title-wrapper" border: 1px solid;">
+            <div class="page-title-heading">
+                <div>
+                    <h6><label translate>DWB.ChiefComplaint</label></h6>
+                </div>
+            </div>
+            <div class="page-title-actions">
+                <a><i class="material-icons" cursor: pointer;">refresh</i></a>
+                <a (click)="openContent(content,false)"><i class="material-icons"
+                        cursor: pointer;">launch</i></a>
+            </div>
+        </div>
+        <div [style.display]="hideTxt ? 'block' : 'none'" height: 80vh !important;">
+             <textarea maxlength="1000" border: 1px solid;height: 88vh !important;" type="text"
+                class="form-control" id="chiefComplaint" [(ngModel)]="chiefComplaints"></textarea>
+            <ng-select [multiple]="true" [(ngModel)]="chiefComplaints">
+                <ng-option *ngFor="let data of chifCompaitsData" [value]="data.id">
+                    {{data.name}}
+                </ng-option>
+            </ng-select>
+        </div>
+    </div>  
+</ng-template> -->
+<button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'" ngbDropdown>
+    <mat-icon>arrow_drop_down</mat-icon></button>
+<mat-menu #menu="matMenu">
+    <div mat-menu-item *ngFor="let item of sections">
+        <button (click)="onSelectItemClick(item)" id="dropbtn"
+            style="width: inline-block;border:none">{{item.displayName}}</button>
+    </div>
+</mat-menu>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 mt-4 card patien-chife-complaient">
+            <perfect-scrollbar class="h-328 h-55vh">
+                <div class="card-body ">
+                    <form [formGroup]="chiefComplaintsDataForm" class="needs-validation" novalidate>
+                        <div class="form-row">
+                            <div class="col-md-10">
+                                <div class="position-relative form-group">
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <div class="position-relative form-group">
+                                        <label for="chiefComplaints" class="asterisk_input"
+                                            translate>SoapNoteChiefComplaints.chiefComplaint</label>
+                                        <input #instance="ngbTypeahead" formControlName="chiefComplaintsC" placeholder="{{
+                            translationService.translate('SoapNoteChiefComplaints.chiefComplaint')
+                          }}" [ngClass]="{'is-invalid': submitted && f.chiefComplaintsC.errors }"
+                                            (focus)="onfocus($event)" (click)="click$.next($event.target.value)"
+                                            type="text" class="form-control" id="chiefComplaintName"
+                                            [ngbTypeahead]="search" [(ngModel)]="selectedCheifName"
+                                            [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                                            (selectItem)="onComplaintchange($event)" (blur)="onBlur($event)" />
+                                        <div *ngIf="submitted && f.chiefComplaintsC.errors"
+                                            class="invalid-feedback showerror">
+                                            <div *ngIf="f.chiefComplaintsC.errors.required">
+                                                <label translate> SoapNoteChiefComplaints.chiefComplaintReq
+                                                </label>
+                                            </div>
+                                            <div *ngIf="f.chiefComplaintsC.errors.mustMatch">
+                                                <label translate> SoapNoteChiefComplaints.chiefComplaintinvalide
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div id="myDropdown_" class="dropdown-content">
+                                            <!-- <div *ngIf="autoSuggestionVisible[i]"> -->
+                                            <gc-auto-suggestion id="suggestion_"
+                                                [autoSuggestionData]="autoSuggestionData"
+                                                (selectedValue)="onselectvalue($event)">
+                                            </gc-auto-suggestion>
+                                            <!-- </div> -->
+                                        </div>
+                                        <div *ngIf="chiefComplaintsDataForm.get('chiefComplaintsC').errors?.serverError"
+                                            class="invalid-feedback">
+                                            <label>{{translationService.translate(chiefComplaintsDataForm.get("chiefComplaintsC").errors?.serverError)}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 mt-4" align="center">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="horns" class="custom-control-input"
+                                            (change)="onFreeTextChange(item, $event)" [checked]="item.freetext"
+                                            [disabled]="isFreeTextEnable">
+                                        <label for="horns" class="custom-control-label form-check-label"
+                                            translate>DiagnosisDetail.FreeText</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <gc-mat-textbox [fControl]="chiefComplaintsDataForm.controls['onsetNumber']"
+                                    [fieldText]="'onsetNumber'" [fieldValue]="item.onsetNumber"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'DiagnosisDetail.OnsetNumber'" name="DiagnosisDetail_OnsetNumber"
+                                    [inputType]="'text'" (keydown)="numberOnly($event)" (blur)="onvalueset($event)"
+                                    [isRequired]="showonsetnumber">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="item.onsetDuration" [dataSource]="durationData"
+                                        value="id" title="name" (selectionChange)="onDurationSelection($event)"
+                                        cssClass="form-control"
+                                        [fControl]="chiefComplaintsDataForm.controls['Duration']"
+                                        [isRequired]="disabled" [lableinputmask]="'DiagnosisDetail.Duration'"
+                                        name="DiagnosisDetail_Duration">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textarea [fControl]="chiefComplaintsDataForm.controls['Remarks']"
+                                        [fieldText]="'remarks'" [fieldValue]="item.remarks"
+                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'DiagnosisDetail.Remarks'" name="DiagnosisDetail_Remarks"
+                                        [maxLength]="300" [isRequired]="false">
+                                    </gc-mat-textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 mt-4">
+                                <button type="button"
+                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right mb-2"
+                                    (click)="save($event)">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="offset-md-8 col-md-12 col-sm-12 col-xl-4" float="right">
+                                <gc-mat-select #DisplayDataList [fControl]="chiefComplaintsDataForm.controls['display']"
+                                    [selected]="item.display" [dataSource]="displayData" [showError]="submitted"
+                                    value="id" title="name" (selectionChange)="disPlayDataMethod($event)"
+                                    cssClass="form-control" [lableinputmask]="'SoapNoteChiefComplaints.display'"
+                                    name="SoapNoteChiefComplaints_display" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <cpoe-soap-note-chief-complaints-list #chiefComplaintList
+                                    [patientId]="chiefComplaints.patientId"
+                                    [appointmentId]="chiefComplaints.appointmentId"
+                                    [visitId]="chiefComplaints.visitNumberId"
+                                    (onchiefComplaintEdit)="onchiefComplaintEdit($event)">
+                                </cpoe-soap-note-chief-complaints-list>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </perfect-scrollbar>
+            <div class="col-md-12" *ngIf="isViewEnable === false">
+                <gc-footer-button [saveButtonLbl]=false [saveCloseLbl]=false [saveCloseButton]=false
+                    [saveAddButton]=false [saveAndNextButton]=true (saveAndNextClick)="save($event,false,true)"
+                    (cancelClick)="onBackClick('chiefComplaints')" [cancelBtnCss]="'btn btn-secondary'"
+                    [formGroup]="chiefComplaintsDataForm">
+                </gc-footer-button>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable === true">
+                <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                    [saveCloseLbl]="false" (cancelClick)="onBackClick('chiefComplaints')"
+                    [formGroup]="chiefComplaintsDataForm" [cancelBtnCss]="'btn btn-secondary'"
+                    [saveAndNextButton]=false>
+                </gc-footer-button>
+            </div>
+        </div>
+    </div>
+</div>

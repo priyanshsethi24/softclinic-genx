@@ -1,0 +1,295 @@
+<!-- <button autofocus *ngIf="IsVisibilitySelectPatient" type="button" class="btn btn-add  professional-btn mr-2 mb-2"
+    (click)="PatientOnclick(patientcontent)" [attr.disabled]="canDisable ? '' : null">
+    <label translate>PatientOrder.SelectPatient</label>
+</button>
+<button *ngIf="!HideVisibilityAddPatient" type="button" class="btn btn-primary mb-2"
+    (click)="addPatientOnClick(modalContent)">
+    <label translate>PatientOrder.AddPatient</label>
+</button>
+<div class="form-row form-group" [formGroup]="formGroup">
+    <div [ngClass]="{'col-md-9':IsVisibilityCRVisit,'col-md-12':!IsVisibilityCRVisit}"
+        >
+        <div *ngIf=" item.firstName" class="form-row border">
+            <div class="col-md-2">
+                <div class="row">
+                    <div class="col">
+                        <div class="overlay" >
+                            <img [src]="item.imagePath"  />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-10" >
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <label for="Name"  translate>Common.Name</label>
+                        <div class="input-group">
+                            <label for="name" >{{item.firstName |
+                                titlecase}} {{item.middleName}}
+                                {{item.lastName}} </label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <label for="Born"  translate>PatientOrder.Born</label>
+                        <div class="input-group">
+                            <label for="dob" >{{item.dob}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <label for="Gender" 
+                            translate>Common.Gender</label>
+                        <div class="input-group">
+                            <label for="gender" >{{item.gender}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10">
+                        <label for="Address" 
+                            translate>PatientOrder.AdressPhone</label>
+                        <div class="input-group">
+                            <label for="Address" >{{item.address}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row border" *ngIf="!item.firstName" >
+            <div class="span text-center h3" >
+                <label translate>PatientOrder.Pleasechoosepatientfor</label>
+            </div>
+        </div>
+    </div>
+    <ng-template #rt let-r="result" let-t="term">
+        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+    </ng-template>
+    <div class="col-md-3" *ngIf="IsVisibilityCRVisit">
+        <div class="form-row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <label for="CRNumber" class="asterisk_input" translate>PatientOrder.CRNumber</label>
+                    <div class="input-group">
+                        <input id="CRNumber" #instance="ngbTypeahead" [attr.disabled]="canDisable ? '' : null"
+                            formControlName="MotherCrNo" placeholder="{{
+                    translationService.translate(
+                        'PatientOrder.CRNumber'
+                    )
+                    }}" [ngClass]="{'is-invalid': submitted && f.MotherCrNo.errors }"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            type="text" class=" form-control" id="motherCrNo" [ngbTypeahead]="search"
+                            [(ngModel)]="item.motherCrNo" [inputFormatter]="formatter" [resultTemplate]="rt"name="item_motherCrNo" [inputFormatter]="formatter" [resultTemplate]="rt"
+                            maxlength="50" (selectItem)="onMothercrnochange($event)"
+                            (dblclick)="PatientOnclick(patientcontent)" />
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">
+                                <fa name="search">
+                                </fa>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-6">
+                <label for="visittype" class="asterisk_input" translate>PatientOrder.VisitType</label>
+                <select id="visitTypeId" [attr.disabled]="canDisable ? '' : null" formControlName="VisitTypeId"
+                    class="form-control" [(ngModel)]="item.visitTypeId" [ngClass]="name="item_visitTypeId" [ngClass]="{
+'is-invalid': submitted && f.VisitTypeId.errors
+}">
+                    <option value=""> --Select-- </option>
+                    <option *ngFor="let data of visitTypeData" [ngValue]="data.displayName">
+                        {{ data.displayName }}</option>
+                    >
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="visitnumber" class="asterisk_input" translate>Common.VisitNumber</label>
+                <select class="form-control" [attr.disabled]="canDisable ? '' : null" id="visitNumberId"
+                    formControlName="VisitNumber" [(ngModel)]="item.visitNumberId" (change)="onVisitNumberchange(item)"name="item_visitNumberId" (change)="onVisitNumberchange(item)">
+                    <option value=""> --Select-- </option>
+                    <option *ngFor="let data of visitNumberData" [ngValue]="data.id">
+                        {{ data.displayName }}</option>
+                    >
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card-body" >
+    <ng-template #patientcontent let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>PatientOrder.PatientList</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <gc-patien-list [HideVisibilityAddPatient]="HideVisibilityAddPatient"
+                    (onPatientSelect)="onPatientDetailSelect($event)" (onCancle)="onCancel()">
+                </gc-patien-list>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+    <ng-template #modalContent let-close="close">
+        <div class="modal-header">
+            <h5 class="modal-title"> <label translate>Appointmentdetail.AddNewPatient</label>
+            </h5>
+            <button type="button" class="close" (click)="modalClose('appointmentsection','cancel')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <lib-patientregistrations-detail [IsPatientModal]=true
+                            (CallBackOnSubmit)="CallBackOnSubmit($event)" (CallBackOnCancel)="CallBackOnCancel($event)">
+                        </lib-patientregistrations-detail>
+                    </div>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="modal-footer">
+        </div>
+    </ng-template>
+</div> -->
+<div class="patient-card">
+    <!-- <p>PATIENT CARD</p> -->
+    <div class="row">
+        <div class="col-md-12">
+            <mat-accordion class="example-headers-align" #listTable>
+                <mat-expansion-panel [expanded]="expand" hideToggle="false" (opened)="panelOpenState = true"
+                    (closed)="panelOpenState = false">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title class="mt-2" *ngIf="item.patientId && panelOpenState==true">
+                            <h6 class="accordian-lable " translate>PatientOrder.PatientCard</h6>
+                        </mat-panel-title>
+                        <mat-panel-title class="mt-2" *ngIf="!item.patientId">
+                            <!-- <h6 class="accordian-lable " translate>
+                                PatientOrder.SelectPatient</h6> -->
+                            <h6 class="accordian-lable " translate>PatientOrder.PatientCard</h6>
+                        </mat-panel-title>
+                        <mat-panel-title class="mt-2" *ngIf="item.patientId && panelOpenState===false">
+                            <div class="col-xl-3">
+                                <h6 class="info">
+
+                                    <label translate>PatientOrder.Name :&nbsp;</label>
+                                    {{item.displayName || (item.firstName | titlecase) + ' ' + (item.middleName || '') +
+                                    ' ' + (item.lastName || '')}}
+                                </h6>
+                            </div>
+
+                            <!-- <div class="col-xl-3" *ngIf="!item.organisationId"></div> -->
+                            <div class="col-xl-3">
+                                <h6 class="accordian-lable">
+                                    <label translate>PatientOrder.Age/Gender :&nbsp;</label>
+                                    {{item.ageGender}}
+                                </h6>
+                            </div>
+                            <div class="col-xl-3">
+                                <h6 class="accordian-lable">
+                                    <label translate>PatientOrder.Consulting Doctor
+                                        :&nbsp;</label>
+                                    {{item.doctorName}}
+                                </h6>
+                            </div>
+                            <div class="col-xl-3" *ngIf="item.organisationId">
+                                <h6 class="accordian-lable">
+                                    <label translate>PatientOrder.OrganizationName :&nbsp;</label>
+                                    {{item.organizationName}}
+                                </h6>
+                            </div>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="patient-body display-flex edit-appointment">
+                        <div class="col-md-12 col-md-12 col-lg-5">
+                            <div class="cursor" (click)="openFile()">
+                                <img [src]="item.imagePath" />
+                            </div>
+                            <div class="dec-content">
+                                <p translate>PatientOrder.NameCrNumber</p>
+                                <h6>{{item.displayName || (item.firstName | titlecase) + ' ' + (item.middleName || '') +
+                                    ' ' + (item.lastName || '')}}<span *ngIf="item.displayCode"> /
+                                        {{item.displayCode}}</span>
+                                </h6>
+                                <address>
+                                    <p translate>Common.Address</p>
+                                    <h6 class="address">{{item.address}}</h6>
+                                </address>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-lg-2">
+                            <div class="dec-content-2">
+                                <p translate>PatientOrder.Born</p>
+                                <h6>{{item.dob}}</h6>
+                                <address>
+                                    <p translate>PatientOrder.Phone</p>
+                                    <h6>{{item.mobileNo}}</h6>
+                                </address>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-lg-2">
+                            <div class="dec-content-2">
+                                <p translate>Common.Gender</p>
+                                <h6>{{item.gender}}</h6>
+                                <address>
+                                    <p translate>PatientOrder.ConsultingDoctor</p>
+                                    <h6>{{item.doctorName}}</h6>
+                                </address>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-lg-2" *ngIf="item.organisationId">
+                            <div class="dec-content-2">
+                                <p translate *ngIf="item.organisationId">PatientOrder.OrganizationName</p>
+                                <h6>{{item.organizationName}}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-md-12 col-lg-2" *ngIf="item.tpiDetails">
+                            <div class="dec-content-2">
+                                <p translate *ngIf="item.tpiDetails">PatientOrder.EligibilityDetails</p>
+                                <h6>{{item.tpiDetails}}</h6>
+                            </div>
+                        </div>
+                        <div *ngIf="item.patientId">
+                            <div class="dec-content-2">
+                                <a routerLinkActive="active" (click)="openModal()">
+                                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                                    <label translate>Common.Edit</label>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <input id="btnOpenFile" (change)="photographPicked($event)" class="hide" type="file"
+                        name="photograph" />
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+
+        <ng-template #modalContent let-c="close" let-d="dismiss">
+            <div class="modal-header">
+                <label class="modal-title" translate>PatientOrder.EditPatient</label>
+                <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <perfect-scrollbar class="h-80">
+                    <div class="form-row ">
+                        <div class="col-md-12">
+                            <!--  <lib-patientregistrations-detail [IsPatientModal]=true
+                                (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                                (CallBackOnCancel)="CallBackOnCancel($event)" [IsPatientId]="item.patientId">
+                            </lib-patientregistrations-detail> -->
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </ng-template>
+
+    </div>
+</div>

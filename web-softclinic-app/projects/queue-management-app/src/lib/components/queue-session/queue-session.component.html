@@ -1,0 +1,26 @@
+<div class="app-page-title app-page-title-simple mb-2">
+  <div class="page-title-wrapper">
+    <div class="page-title-heading">Queue Session</div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div *ngIf="!currentSession" class="text-center py-4">
+      <p class="text-muted">No active session</p>
+      <button class="btn btn-success" (click)="openSession()">Open Session</button>
+    </div>
+    <div *ngIf="currentSession">
+      <div class="row">
+        <div class="col-md-3"><strong>Status:</strong> <span class="badge" [ngClass]="currentSession.sessionStatus === 'Open' ? 'badge-success' : currentSession.sessionStatus === 'Paused' ? 'badge-warning' : 'badge-secondary'">{{currentSession.sessionStatus}}</span></div>
+        <div class="col-md-3"><strong>Counter:</strong> {{currentSession.counterNo || 'N/A'}}</div>
+        <div class="col-md-3"><strong>Opened:</strong> {{currentSession.openedAt | date:'shortTime'}}</div>
+        <div class="col-md-3"><strong>Date:</strong> {{currentSession.queueDate | date:'mediumDate'}}</div>
+      </div>
+      <hr>
+      <button *ngIf="currentSession.sessionStatus === 'Open'" class="btn btn-warning mr-2" (click)="pauseSession()">Pause</button>
+      <button *ngIf="currentSession.sessionStatus === 'Paused'" class="btn btn-success mr-2" (click)="resumeSession()">Resume</button>
+      <button class="btn btn-danger" (click)="closeSession()">Close Session</button>
+    </div>
+  </div>
+</div>

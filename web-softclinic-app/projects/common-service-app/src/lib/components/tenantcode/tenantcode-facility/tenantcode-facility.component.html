@@ -1,0 +1,103 @@
+<div class="card-body tenantcode-section">
+    <gc-mat-inline-editable-table #codeTable (onRowEditClick)="onRowEdit($event)" [editButton]="!viewMode"
+        [deleteButton]="false">
+        <gc-mat-inline-editable-table-text-column column-title="CodeGeneration.CodeType" bind="codeType"
+            [columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column column-title="ApplicationConfiguration.FacilityName"
+            bind="facilityName" [columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column column-title="ApplicationConfiguration.Store" bind="storeName"
+            [columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column column-title="ApplicationConfiguration.Event" bind="eventName"
+            [columnWidth]="common.inlineMaxWidth" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Prefix" bind="prefix"
+            [columnWidth]="common.inlinePrefixWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                <span *ngIf="!editMode">{{ row.prefix }} </span>
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <input matInput name="prefix" *ngIf="editMode" [(ngModel)]="row.prefix" name="row_prefix"
+                        [disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+                </mat-form-field>
+                <span>{{geterror(rowNumber,'Prefix')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.IdFormat" bind="formatType"
+            [columnWidth]="common.inlinePhonewidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getIdFormatName(row.formatType)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [(ngModel)]="row.formatType" (selectionChange)="formatTypeChange(row)"
+                        name="row_formatType">
+                        <mat-option *ngFor="let data of IdFormatListData" [value]="data.name">
+                            {{data.name}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Seperator" bind="seperator"
+            [columnWidth]="common.inlineLowWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getSeperatorListName(row.seperator)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [(ngModel)]="row.seperator" name="row_seperator"
+                        [disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+                        <mat-option *ngFor="let data of seperatorListData" [value]="data.name">
+                            {{data.name}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.CodeDigit" bind="codeDigit"
+            [columnWidth]="common.inlineWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+                <span *ngIf="!editMode">{{ row.codeDigit }} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <input matInput name="codeDigit" (keypress)="validateNumber($event)" maxlength="1"
+                        (keypress)="validateNumber($event)" [(ngModel)]="row.codeDigit" name="row_codeDigit"
+                        [disabled]="row.formatType.replace(' ', '') === 'UserDefined'">
+                </mat-form-field>
+
+                <span>{{geterror(rowNumber,'CodeDigit')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-text-column column-title="CodeGeneration.Codesample" bind="codeSample"
+            [isEditable]=false [columnWidth]="common.inlineMaxWidth">
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-custom-column column-title="CodeGeneration.Resetmonth" bind="resetMonth"
+            [columnWidth]="common.inlinePrefixWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getResetMonthName(row.resetMonth)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [(ngModel)]="row.resetMonth" name="row_resetMonth"
+                        [disabled]="row.formatType.replace(' ', '') === 'UserDefined' || row.formatType.replace(' ', '') != 'Year'">
+                        <mat-option *ngFor="let data of resetMonthListData" [value]="data.name">
+                            {{data.name}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button *ngIf="!viewMode" id="btnSaveId" class="btn btn-add professional-btn mr-2 addntn" type="submit"
+                (click)="save()" [disabled]="false">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

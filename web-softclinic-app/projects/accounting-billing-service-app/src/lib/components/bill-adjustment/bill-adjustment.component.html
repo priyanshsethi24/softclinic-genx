@@ -1,0 +1,268 @@
+<gc-patient-info [item]="item"></gc-patient-info>
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <mat-accordion class="example-headers-align" [multi]="true">
+                <mat-expansion-panel [expanded]="true">
+                    <mat-expansion-panel-header header style="background: whitesmoke;">
+                        <mat-panel-title translate>
+                            SubMenu.ServiceGroups
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="col-md-12">
+                        <div class="form-row">
+                            <div class="col-md-12 col-md-12 col-xl-4 pt-2">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [canDisable]="true"
+                                        [fControl]="formGroup.controls['invoiceAdjustedBy']"
+                                        [fieldText]="'invoiceAdjustedBy'" [fieldValue]="adjustmentName"
+                                        [lableinputmask]="'BillAdjustment.BillInvoiceAdjustedby'" [isRequired]="false"
+                                        name="invoiceAdjustedBy">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 pt-2">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #AdjustmentStatusDDL value="id" title="name"
+                                        [dataSource]="AdjustmentStatusData" [selected]="item.adjustmentStatus"
+                                        (selectionChange)="onAdjustmentStatusChange($event)" cssClass="form-control"
+                                        [isRequired]="false" [fControl]="formGroup.controls['AdjustmentStatus']"
+                                        [showError]="submitted" [lableinputmask]="'BillAdjustment.AdjustmentStatus'"
+                                        name="BillAdjustment_AdjustmentStatus">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 pt-2">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select value="id" title="displayName" cssClass="form-control"
+                                        [fControl]="formGroup.controls['Package']"
+                                        [lableinputmask]="'Package.PackageDetails'" name="package_details"
+                                        [isRequired]="false" [selected]="selectedPackageId"
+                                        [dataSource]="filteredPackageDetails"
+                                        (selectionChange)="onPackageChange($event)">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overview-bracket-row">
+                            <div class="overview-bracket">
+                                <div class="balance-item compact">
+                                    <span class="label">Bill Amount</span>
+                                    <span class="value">{{ balanceOverview.billAmount | number:'1.2-2' }}</span>
+                                </div>
+                                <div class="balance-item compact">
+                                    <span class="label">Deposit</span>
+                                    <span class="value">{{ balanceOverview.depositAmount | number:'1.2-2' }}</span>
+                                </div>
+                                <div class="balance-item compact">
+                                    <span class="label">Paid</span>
+                                    <span class="value">{{ balanceOverview.paidAmount | number:'1.2-2' }}</span>
+                                </div>
+                                <div class="balance-item compact">
+                                    <span class="label">Refund</span>
+                                    <span class="value">{{ balanceOverview.refundAmount | number:'1.2-2' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <gc-mat-inline-editable-table #tableComponent [showActionColumn]=false [editButton]=false
+                            [deleteButton]="false" (onSelectAllCheckBox)="onSelectAllCheckBox($event)"
+                            [showFooterRow]="true" footerFontColor="#46990F">
+                            <gc-mat-inline-editable-table-custom-column column-title="" bind="select"
+                                [enableCheckBox]="true">
+                                <ng-template let-row="row">
+                                    <mat-checkbox [checked]="row.select" (change)="onSelectFilterCheckbox($event,row)">
+                                    </mat-checkbox>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.ServiceGroup"
+                                bind="serviceGroupName">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.totalamount"
+                                bind="amount">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.PatientAmt"
+                                bind="patientAmount">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.SponsorAmt"
+                                bind="SponsorAmt">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.PatientDiscAmt"
+                                bind="patientDiscount">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.SponsorDiscAmt"
+                                bind="SponsorDiscAmt">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.PatientNetAmt"
+                                bind="patientNetAmount">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.SponsorNetAmt"
+                                bind="SponsorNetAmt">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.CoPayment"
+                                bind="CoPayment">
+                            </gc-mat-inline-editable-table-text-column>
+                            <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.DeductibleAmt"
+                                bind="DeductibleAmt">
+                            </gc-mat-inline-editable-table-text-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+    <div class="overview-action-row">
+        <div class="action-buttons">
+            <button type="button" class="btn btn-add professional-btn mr-1" (click)="AddServiceClick()"><label
+                    translate>BillAdjustment.AddService</label></button>
+            <!-- <button type="button" class="btn btn-secondary" (click)="DiscountClick()"><label
+                    translate>BillAdjustment.Discount</label></button>
+            <button type="button" class="btn btn-secondary" (click)="DepositClick()"><label
+                    translate>BillAdjustment.Deposit</label></button> -->
+            <button type="button" class="btn btn-add professional-btn mr-1" (click)="PackageClick()"
+                [disabled]="!selectedPackageId"><label translate>BillAdjustment.PackageReconciliation</label></button>
+            <div class="hide">
+                <button type="button" class="btn btn-add professional-btn mr-1" [disabled]="true"><label
+                        translate>BillAdjustment.Package</label></button>
+                <button type="button" class="btn btn-add professional-btn mr-1" [disabled]="true"><label
+                        translate>BillAdjustment.Contract</label></button>
+                <button type="button" class="btn btn-add professional-btn mr-1" [disabled]="true"><label
+                        translate>BillAdjustment.CoPay</label></button>
+                <button type="button" class="btn btn-add professional-btn mr-1" [disabled]="true"><label
+                        translate>BillAdjustment.Deductible</label></button>
+                <button type="button" class="btn btn-add professional-btn mr-1" [disabled]="true"><label
+                        translate>BillAdjustment.RecalculatarBill</label></button>
+                <button type="button" class="btn btn-add professional-btn mr-1" [disabled]="true"><label
+                        translate>BillAdjustment.PreAuthorization</label></button>
+                <button type="button" class="btn btn-add professional-btn" [disabled]="true"><label
+                        translate>BillAdjustment.ApplyRevisedTarif</label></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <gc-mat-inline-editable-table #billAdjustmentTable [showActionColumn]="true"
+                [actionColumnsList]="actionColumns" [editButton]=false [deleteButton]="false"
+                (onSelectAllCheckBox)="onSelectAllRender($event)">
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.RequisitionNumber" bind="code">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Date" bind="displayDate">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.ServiceGroup"
+                    bind="serviceGroupName">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.ServiceITemName"
+                    bind="serviceName">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="Package.PackageName" bind="packageName">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.DoctorName"
+                    [columnWidth]="'250px'" bind="shrDocName">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Qty" bind="serviceItemQty">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Price" bind="serviceItemMrp">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Amount" bind="serviceItemAmt">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.DoctorShareAmount"
+                    bind="docShrAmt">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Rendered" bind="render"
+                    [enableCheckBox]="true">
+                    <ng-template let-row="row">
+                        <input type="checkbox" [checked]="row.render"
+                            [disabled]="row.isRawDisabled || row.isDisabledRender || row.cancellation"
+                            (change)="onSelectRenderCheckbox($event,row)" style="width: 80px;" />
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Percentage" textAlign="right"
+                    bind="taxPrcnt" columnWidth="80px">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:80px !important;">
+                            <input type="number" style="text-align: right !important;" matInput name="row_percentage"
+                                maxlength="2" (change)="onChangePercentage($event,row)" maxlength="2"
+                                [ngModelOptions]="{standalone: true}" [(ngModel)]="row.taxPrcnt"
+                                [disabled]="!isLineWiseDiscountWithPercentage">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Discount" textAlign="right"
+                    bind="patientDiscount" columnWidth="80px">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:80px !important;">
+                            <input type="number" style="text-align: right !important;" matInput name="row_discount"
+                                maxlength="2" (change)="onChangeDiscount($event,row)" maxlength="2"
+                                [(ngModel)]="row.patientDiscount" [ngModelOptions]="{standalone: true}"
+                                [disabled]="!isLineWiseDiscount">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.NetPrice" bind="netPrice">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Cancel" bind="cancellation">
+                    <ng-template let-row="row">
+                        <input type="checkbox" [checked]="row.cancellation"
+                            (change)="onSelectCancelCheckbox($event,row)"
+                            [disabled]="row.isRawDisabled || row.IspharmacyService" />
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="BillAdjustment.Reasonforcancellation"
+                    bind="cancellationRemark">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                        <mat-form-field appearance="outline">
+                            <input matInput name="reasonForCancellation" [(ngModel)]="row.cancellationRemark"
+                                [ngModelOptions]="{standalone: true}" name="row_reasonForCancellation"
+                                [disabled]="!row.cancellation || row.isRawDisabled || row.IspharmacyService"
+                                [required]="row.cancellation">
+                        </mat-form-field>
+                    </ng-template>
+
+                </gc-mat-inline-editable-table-custom-column>
+
+            </gc-mat-inline-editable-table>
+        </div>
+    </div>
+
+    <div class="card-footer bottom-20">
+        <div class="form-row">
+            <div class="col-md-12 button">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<ng-template #discountContent let-close="close">
+    <acc-bill-adjustment-discount [patientDiscountItem]="item.billAdjustmentDiscount"
+        (closeModal)="OnModalContentClose()">
+    </acc-bill-adjustment-discount>
+</ng-template>
+
+<ng-template #depositContent let-close="close">
+    <acc-bill-adjustment-deposit [patientDepostItem]="item.patientDepositDetails" [appointmentId]="item.appointmentId"
+        (closeModal)="OnModalContentClose()">
+    </acc-bill-adjustment-deposit>
+</ng-template>
+
+<ng-template #addServiceContent let-close="close">
+    <acc-bill-adjustment-add-services [billAdjustmentItem]="item" [preInvoiceData]="preInvoiceData"
+        (closeModal)="addServiceModalContentClose($event)">
+    </acc-bill-adjustment-add-services>
+</ng-template>
+
+<ng-template #packageContent let-close="close">
+    <acc-bill-adjustment-package-reconciliation [admissionId]="item.appointmentId" [serviceDetail]="serviceDetail"
+        (closeModal)="packageModalContentClose($event)">
+    </acc-bill-adjustment-package-reconciliation>
+</ng-template>

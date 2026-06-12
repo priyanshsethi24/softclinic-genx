@@ -1,0 +1,119 @@
+<general-page-title class="mobile-title-head" heading="Country.Title" [formGroup]="fGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <div class="card-body">
+        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="code" class="asterisk_input" translate>Country.Code</label> -->
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="fGroup" [submitted]="submitted"
+                  serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  [lableinputmask]="'Country.Code'" name="Country_Code" controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="countryName" class="asterisk_input" translate>Country.CountryName</label>
+                <input autofocus formControlName="CountryName" name="countryName" id="countryName"
+                  [(ngModel)]="item.countryName"name="item_countryName"
+                  [ngClass]="{ 'is-invalid': submitted && CountryFormGroup.CountryName.errors }" type="text"
+                  class="form-control" placeholder="{{translationService.translate('Country.CountryNamePH')}}"
+                  maxlength="50" />
+                <div *ngIf="submitted && CountryFormGroup.CountryName.errors" class="invalid-feedback">
+                  <div *ngIf="CountryFormGroup.CountryName.errors.required"><label translate>
+                      Country.countryNameRequired </label></div>
+                </div>
+                <div *ngIf="fGroup.get('CountryName').errors?.serverError" class="invalid-feedback">
+                  <label>{{translationService.translate(fGroup.get("CountryName").errors?.serverError)}}</label>
+                </div> -->
+                <gc-mat-textbox [fControl]="fGroup.controls['CountryName']" [fieldText]="'name'"
+                  [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Country.CountryName'" [maxLength]="50" [inputType]="'text'"
+                  name="Country_CountryName'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="shortName" translate>Country.ShortName</label>
+                <input formControlName="ShortName" name="shortName" id="shortName" [(ngModel)]="item.shortName"name="item_shortName"
+                  type="text" class="form-control" maxlength="15"
+                  placeholder="{{translationService.translate('Country.ShortNamePH')}}" [ngClass]="{
+                    'is-invalid': submitted && CountryFormGroup.ShortName.errors
+                  }" />
+                <div *ngIf="submitted && CountryFormGroup.ShortName.errors" class="invalid-feedback">
+                  <div *ngIf="CountryFormGroup.ShortName.errors">
+                    <label translate> Common.OnlyAlpha</label>
+                  </div>
+                </div>
+                <div *ngIf="fGroup.get('ShortName').errors?.serverError" class="invalid-feedback">
+                  <label>{{translationService.translate(fGroup.get("ShortName").errors?.serverError)}}</label>
+                </div> -->
+                <gc-mat-textbox [fControl]="fGroup.controls['ShortName']" [fieldText]="'shortName'"
+                  [fieldValue]="item.shortName" (onTextValueChange)="onTextValueChange($event)" [isRequired]="false"
+                  [lableinputmask]="'Country.ShortName'" [maxLength]="50" [inputType]="'text'" name="Country_ShortName'"
+                  [patternValidationMsg]="'Common.OnlyAlpha'">
+                </gc-mat-textbox>
+
+
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="telephoneCode" translate>Country.TelephoneCode</label>
+                <input formControlName="TelephoneCode" name="telephoneCode" id="telephoneCode"
+                  [(ngModel)]="item.telephoneCode" type="text" class="form-control" [ngClass]="name="item_telephoneCode" [ngClass]="{
+                    'is-invalid': submitted && CountryFormGroup.TelephoneCode.errors
+                  }" placeholder="{{translationService.translate('Country.TelephoneCodePH')}}" />
+
+                <div *ngIf="fGroup.get('TelephoneCode').errors?.serverError" class="invalid-feedback">
+                  <label>{{translationService.translate(fGroup.get("TelephoneCode").errors?.serverError)}}</label>
+                </div> -->
+                <gc-mat-textbox [fControl]="fGroup.controls['TelephoneCode']" [fieldText]="'telephoneCode'"
+                  [fieldValue]="item.telephoneCode" (onTextValueChange)="onTextValueChange($event)" [isRequired]="false"
+                  [lableinputmask]="'Country.TelephoneCode'" [maxLength]="50" [inputType]="'text'"
+                  name="Country_TelephoneCode'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <!-- <div class="position-relative form-group">
+                <label for="status" translate>Common.Status</label> -->
+              <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="fGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+              <!-- </div> -->
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                  <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

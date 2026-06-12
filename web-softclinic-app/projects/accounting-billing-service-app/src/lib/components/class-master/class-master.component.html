@@ -1,0 +1,35 @@
+<general-page-title class="mobile-title-head" heading="BedClass.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [actionalign]="'center'" [listName]="tableListName">
+    <gc-text-column column-title="BedClass.Code" isFilterAllowed="true" bind="code" orderBy="code"
+        [isDefaultColumn]=true filterAutoStartAfter="1" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass"
+        [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="BedClass.Name" bind="name" isFilterAllowed="true" orderBy="name" [visible]=true
+        [columnWidth]="common.nameWidth" serviceName="ipdServiceODataUrl" controllerRoute="/bedclass">
+    </gc-text-column>
+    <gc-text-column column-title="BedClass.HospitalName" isFilterAllowed="true" bind="facilityname" orderBy="facilityid"
+        [visible]=true controllerRoute="/BedClass" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <!--<gc-text-column column-title="BedClass.IsBilling" bind="billingclass" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.mediumWidth">
+    </gc-text-column>-->
+    <gc-text-column column-title="Common.Status" bind="status" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <acc-class-master-detail [bedclassId]="bedclassId" (closeModal)="OnModalContentClose()">
+    </acc-class-master-detail>
+</ng-template>

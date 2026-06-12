@@ -1,0 +1,205 @@
+<div class="col-md-12 m-border requisition-setting-section">
+  <div class="row">
+    <div class="col-sm-12 col-xl-12">
+      <form [formGroup]="labrequisitionsetting" class="needs-validation" novalidate>
+        <mat-tab-group>
+          <mat-tab label="{{PatientDetailslable}}">
+            <lab-patient-details [collecthome]="this.chkhome" (onGetdata)="checkPatient($event)"
+              [item]="item.patregiDetails"
+              [patientRegistrationformGroup]="labrequisitionsetting.controls['patientDetails']">
+            </lab-patient-details>
+          </mat-tab>
+          <mat-tab label="{{OtherDetaillable}}">
+            <div class="row mx-auto">
+              <div class="col-md-12">
+                <div class="form-row mt-3">
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group pt-3">
+                      <div class="custom-checkbox custom-control form-group form-check">
+                        <input (change)="checkSampleCollect(item,'sampleCollect')" type="checkbox" id="sampleCollect"
+                          class="custom-control-input" [checked]="item.sampleCollect" />
+                        <label for="sampleCollect" class="custom-control-label form-check-label"
+                          translate>Serviceslist.SampleCollect</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <gc-mask-date-input [inputvalue]="item.collectionDate"
+                        [fControl]="labrequisitionsetting.controls['CollectionDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event)" [disabled]="SampleCollectCheck"
+                        [lableinputmask]="'Serviceslist.CollectionDate'" name="Serviceslist_CollectionDate"
+                        [isRequired]="false">
+                      </gc-mask-date-input>
+                    </div>
+                  </div>
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                      <gc-mat-time [disabled]="SampleCollectCheck"
+                        [fControl]="labrequisitionsetting.controls['CollectionTime']" [fieldText]="'collectionTime'"
+                        [fieldValue]="item.collectionTime" (onTimeValueChange)="onTimeValueChange($event)"
+                        [lableinputmask]="'Serviceslist.CollectionTime'" name="Serviceslist_CollectionTime"
+                        [isRequired]="false">
+                      </gc-mat-time>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="position-relative form-group">
+                      <gc-mat-textbox id="collectionAddress"
+                        [fControl]="labrequisitionsetting.controls['CollectionAddress']"
+                        [fieldText]="'collectionAddress'" [fieldValue]="item.collectionAddress"
+                        (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Serviceslist.CollectionAddress'" name="Serviceslist_CollectionAddress"
+                        [maxLength]="50" [isRequired]="false">
+                      </gc-mat-textbox>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="position-relative form-group">
+                      <gc-mat-textarea [fControl]="labrequisitionsetting.controls['remarks']" [fieldText]="'remarks'"
+                        [fieldValue]="item.remarks" (onTextValueChange)="onremarkstextAreaValueChange($event)"
+                        [lableinputmask]="'Diagnosis.Remark'" name="Serviceslist_Remark" [maxLength]="1000"
+                        [isRequired]="false">
+                      </gc-mat-textarea>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <div class="w-100 patientregistration-wrpaer">
+              <gc-mat-inline-editable-table #stateTable [createButton]="true" (onCreateClick)="additem()"
+                HeaderText="PersonalIdentification.PersonalIdentity">
+                <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srNo" orderBy="srNo"
+                  [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="PersonalIdentification.Identificationtype"
+                  [fControl]="personalIdentificationform.controls['IdentificationTypeId']" bind="identificationTypeId"
+                  [columnWidth]="common.inlineMaxWidth">
+                  <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{ getIdentificationtypeName(row.identificationTypeId) }} </span>
+                    <div *ngIf="editMode" class="patientregistration-1">
+                      <mat-form-field appearance="outline">
+                        <mat-select [(ngModel)]="row.identificationTypeId" [formControl]="fControl"
+                          name="row_identificationTypeId" [formControl]="fControl">
+                          <mat-option *ngFor="let data of IdentificationTypeData" [value]="data.id">{{data.displayName}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                      <div *ngIf="personalIdentificationform.controls['IdentificationTypeId'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                      </div>
+                    </div>
+                    <span class="invalid-feedback showerror">{{geterror(rowNumber,'IdentificationTypeId')}}</span>
+                  </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-custom-column column-title="PersonalIdentification.Identificationno"
+                  bind="identificationNo" [fControl]="personalIdentificationform.controls['IdentificationNo']"
+                  [columnWidth]="common.inlineMaxWidth">
+                  <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+
+                    <span *ngIf="!editMode">{{ row.identificationNo }} </span>
+                    <div *ngIf="editMode" class="patientregistration-1">
+                      <mat-form-field appearance="outline">
+                        <input matInput name="identificationNo" [(ngModel)]="row.identificationNo"
+                          name="row_identificationNo" (change)="row.identificationNo=row.identificationNo.trim()"
+                          [formControl]="fControl">
+                      </mat-form-field>
+                      <div *ngIf="personalIdentificationform.controls['IdentificationNo'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                      </div>
+                      <div *ngIf="personalIdentificationform.controls['IdentificationNo'].errors?.maxLength"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.MaxLengthValidation20 </label>
+                      </div>
+                    </div>
+                  </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+
+              </gc-mat-inline-editable-table>
+            </div>
+          </mat-tab>
+          <mat-tab [disabled]=false label="{{Eligibilitylable}}">
+            <!-- <div class="row mx-auto">
+              <div class="col-md-12">
+                <div class="form-row "> -->
+
+            <perfect-scrollbar class="h-560">
+              <!-- <psa-patientinsurance [item]="item.patientInsurance"></psa-patientinsurance> -->
+              <!-- <acc-patienteligibility [item]="item"></acc-patienteligibility> -->
+              <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                  <mat-radio-group #radioGroup="matRadioGroup" name="item_pattern" [(ngModel)]="item.eligibilityType">
+                    <mat-radio-button [value]="1" (change)="onEligibilityTypeChange($event)">
+                      <label translate>AdmissionEligibilityDetails.Selfpaying</label>
+                    </mat-radio-button>
+                    &nbsp; &nbsp;<mat-radio-button [value]="2" (change)="onEligibilityTypeChange($event)">
+                      <label translate>AdmissionEligibilityDetails.InsuredPatient</label>
+                    </mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </div>
+              <div [style.visibility]="item.eligibilityType == 2 ? 'visible' : 'hidden'"
+                [style.display]="item.eligibilityType == 2 ? 'block' : 'none'">
+                <gc-mat-inline-editable-table id="listTable" #listTable class="col-md-12" [deleteButton]="false"
+                  [showActionColumn]=false [downloadButton]="false" rowHeight="40px" headerFontColor="#6666a7"
+                  headerBgColor="#eaf3f1" [editButton]=false footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                  HeaderText="" [showFooterRow]="false" headerFontSize="15px">
+                  <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="active"
+                    columnWidth="50px">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                      <mat-radio-group #radioGroup="matRadioGroup" name="item_Ins">
+                        <mat-radio-button value="Active" (change)="onRadioChange(row,'Active')"
+                          [checked]="row.organizationName === item.organisationId">
+                        </mat-radio-button>
+                      </mat-radio-group>
+                    </ng-template>
+                  </gc-mat-inline-editable-table-custom-column>
+                  <gc-mat-inline-editable-table-text-column class="col-md-1"
+                    column-title="PatientInsurance.OrganizationName" bind="eligibilityName" orderBy="eligibilityName"
+                    [isEditable]=false>
+                  </gc-mat-inline-editable-table-text-column>
+                  <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.SponsorType"
+                    bind="sponsorType" orderBy="sponsorType" [isEditable]=false>
+                  </gc-mat-inline-editable-table-text-column>
+                </gc-mat-inline-editable-table>
+              </div>
+            </perfect-scrollbar>
+            <!-- </div>
+              </div>
+            </div> -->
+          </mat-tab>
+          <mat-tab [disabled]=true label="{{VitalsAllergylable}}">
+            <div class="row mx-auto">
+              <div class="col-md-12">
+                <div class="form-row ">
+
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+          <mat-tab [disabled]=true label="{{DocumentUploadlable}}">
+            <div class="row mx-auto">
+              <div class="col-md-12">
+                <div class="form-row ">
+
+                </div>
+              </div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>

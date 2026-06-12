@@ -1,0 +1,44 @@
+<!-- <form [formGroup]="BillingClassDetailsformGroup" class="needs-validation "> -->
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="OPDDetailstransaction" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+<perfect-scrollbar class="h-150">
+    <div class="row">
+        <gc-mat-inline-editable-table #listTable class="col-md-12" [deleteButton]="false" [showActionColumn]="false"
+            [editButton]="false" [downloadButton]="false" rowHeight="24px" headerFontColor="#6666a7"
+            headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6" [showActionColumn]=false
+            HeaderText="" [showFooterRow]="true" headerFontSize="15px">
+            <gc-mat-inline-editable-table-custom-column column-title="" bind="select" [enableCheckBox]="false">
+                <ng-template let-row="row" columnWidth="20px">
+                    <mat-checkbox [checked]="row.select" (change)="onSelectFilterCheckbox($event,row)">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceGroupName"
+                bind="serviceGroup" orderBy="serviceType" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceName"
+                bind="serviceName" orderBy="serviceType" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+
+        </gc-mat-inline-editable-table>
+    </div>
+    <mat-paginator #paginator [pageSize]="10" [length]="Count" [pageSizeOptions]="[10, 20, 30, 40, 50]"
+        (page)="onPageChange($event)">
+    </mat-paginator>
+</perfect-scrollbar>
+<!-- </form> -->
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save()"
+                [disabled]="isSaveDisabled">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

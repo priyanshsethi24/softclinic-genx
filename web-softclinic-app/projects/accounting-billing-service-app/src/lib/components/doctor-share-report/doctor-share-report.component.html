@@ -1,0 +1,117 @@
+<form [formGroup]="formGroup">
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mat-select value="id" title="displayName" [selected]="facilityId" cssClass="form-control"
+          [fControl]="formGroup.controls['FacilityName']" (selectionChange)="selectFacilityChangeHandler($event)"
+          [dataSource]="facilityData" [lableinputmask]="'Facility.FacilityName'" [isRequired]="true"
+          name="Facility_Name">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col-md-2 column1-5 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mask-date-input [fControl]="formGroup.controls['FromDate']" [lableinputmask]="'BillingMain.FromDatePOS'"
+          [inputvalue]="fromDate" (onDateValueChange)="onDateChange($event, 'FromDate')" [isRequired]="false"
+          name="BillingMain_FromDate">
+        </gc-mask-date-input>
+      </div>
+    </div>
+
+    <div class="col-md-2 column1-5 col-xl-2">
+      <div class="position-relative form-group">
+        <gc-mask-date-input [fControl]="formGroup.controls['ToDate']" [lableinputmask]="'BillingMain.ToDatePOS'"
+          [inputvalue]="toDate" (onDateValueChange)="onDateChange($event, 'ToDate')" [isRequired]="false"
+          name="BillingMain_ToDate">
+        </gc-mask-date-input>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-select #visitType [selected]="visitType" [dataSource]="VisitTypeData" value="id" title="displayName"
+          (selectionChange)="onVisitTypeChange($event)" cssClass="form-control"
+          [fControl]="formGroup.controls['VisitType']" [showError]="submitted"
+          [lableinputmask]="'BillingMain.VisitType'" [showSelectOption]="true" name="BillingMain_VisitType"
+          [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group" style="line-height: 0.75">
+        <label class="form-details" translate for="User.EmployeeList">mainBilling.ConsultantName</label><span
+          class="required-asterisk">*</span>
+        <ng-select formControlName="ConsultentName" #ConsultentName [items]="doctorData" bindLabel="displayName"
+          placeholder="Select Doctor" name="doctor" bindValue="id" cssClass="form-control"
+          (change)="selectChangeconsultentname($event)" [required]="false">
+        </ng-select>
+      </div>
+    </div>
+
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 d-flex  justify-content-start">
+      <button class="btn btn-add professional-btn mr-2" type="button" (click)="search()">
+        <mat-icon class="btn-icon">search</mat-icon>
+        <span translate>Common.Search</span>
+      </button>
+      <button class="btn btn-add professional-btn" type="button" (click)="clearData()">
+        <mat-icon class="btn-icon">clear</mat-icon>
+        <span translate>Common.Clear</span>
+      </button>
+      <general-page-title class="mobile-title-head ml-1" heading="SubMenu.DoctorShareReport" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+      </general-page-title>
+    </div>
+  </div>
+
+  <br />
+
+  <gc-mat-table #listTable [listName]="tableListName" [showActionColumn]=false>
+    <gc-text-column column-title="Payment.billId" bind="invoiceNo" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="Pharmacy.DoctorName" bind="doctorName" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="AppointmentCategoryMaster.ServiceName" bind="serviceName"
+      [columnWidth]="commonmethod.maxWidth" [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="Billing.ServiceDate" bind="serviceDate" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="mainBilling.patientname" bind="patientName" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+
+    <gc-text-column column-title="mainBilling.Visittype" bind="visitTypeId" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="Receiptlist.VisitNo" bind="visitNo" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="DoctorShareReward.ShareType" bind="shareType" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="mainBilling.serviceAmount" bind="amount" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="BillAdjustment.DoctorShareAmount" bind="shareAmount"
+      [columnWidth]="commonmethod.maxWidth" [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="AddServices.Amount" bind="invoiceAmount" [columnWidth]="commonmethod.maxWidth"
+      [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+
+  </gc-mat-table>
+</form>

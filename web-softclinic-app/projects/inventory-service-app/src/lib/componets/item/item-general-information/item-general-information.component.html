@@ -1,0 +1,304 @@
+<form [formGroup]="itemuomaccountformGroup" class="needs-validation" *ngIf="item">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #itemCategoryCodeDDL [selected]="item.itemCategoryCode" value="id" title="name"
+                            (selectionChange)="onCategoryChange($event)" cssClass="form-control" [isRequired]="true"
+                            [fControl]="itemuomaccountformGroup.controls['ItemCategoryCode']" [showError]="submitted"
+                            [lableinputmask]="'AccGeneralInformation.Category'" name="AccGeneralInformation_Category">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <div class="form-serch form-serch-tap">
+
+                            <label class="" for="motherCrNo" translate>AccGeneralInformation.Manufacturer</label>
+
+                            <input formControlName="ManufacturerCode" type="text"
+                                [ngClass]="{'is-invalid': submitted && f.ManufacturerCode.errors }"
+                                #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('AccGeneralInformation.Manufacturer')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="ManufacturerCode" [ngbTypeahead]="manufacturerSearch"
+                                [inputFormatter]="formatter" maxlength="50" [resultTemplate]="rt"
+                                [(ngModel)]="manufacturerName" (selectItem)="onManufacturerCodeChange($event)" />
+
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t">
+                                </ngb-highlight>
+                            </ng-template>
+                        </div>
+                        <!--<gc-mat-select #ManufacturerCodeDDL [selected]="item.manufacturerCode" value="id" title="name"
+                            (selectionChange)="onManufacturerCodeChange($event)" cssClass="form-control"
+                            [isRequired]="false" [fControl]="itemuomaccountformGroup.controls['ManufacturerCode']"
+                            [showError]="submitted" [lableinputmask]="'AccGeneralInformation.Manufacturer'"
+                            name="AccGeneralInformation_Manufacturer">
+                        </gc-mat-select>-->
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <div class="form-serch form-serch-tap">
+                            <label class="asterisk_input" for="motherCrNo"
+                                translate>AccGeneralInformation.BaseUOM</label>
+
+                            <input formControlName="BaseUOMCode" type="text"
+                                [ngClass]="{'is-invalid': submitted && f.BaseUOMCode.errors }" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('AccGeneralInformation.BaseUOM')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="BaseUOMCode" [ngbTypeahead]="uomSearch"
+                                [inputFormatter]="formatter" maxlength="50" [resultTemplate]="rt1"
+                                [(ngModel)]="baseUOMName" (selectItem)="onBaseUomCodeChange($event)" />
+
+                            <ng-template #rt1 let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t">
+                                </ngb-highlight>
+                            </ng-template>
+                        </div>
+                        <!--<gc-mat-select #BaseUomCodeDDL [selected]="item.baseUomCode" value="id" title="name"
+                            (selectionChange)="onBaseUomCodeChange($event)" cssClass="form-control"
+                            [fControl]="itemuomaccountformGroup.controls['BaseUOMCode']" [showError]="submitted"
+                            [lableinputmask]="'AccGeneralInformation.BaseUOM'" name="AccGeneralInformation_BaseUOM"
+                            [isRequired]="true">
+                        </gc-mat-select>-->
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <div class="form-serch form-serch-tap">
+                            <label class="asterisk_input" for="motherCrNo"
+                                translate>AccGeneralInformation.TrackUOM</label>
+
+                            <input formControlName="TrackUOMCode" type="text"
+                                [ngClass]="{'is-invalid': submitted && f.TrackUOMCode.errors }" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('AccGeneralInformation.TrackUOM')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="TrackUOMCode" [ngbTypeahead]="uomSearch"
+                                [inputFormatter]="formatter" maxlength="50" [resultTemplate]="rt2"
+                                [(ngModel)]="trackUOMName" (selectItem)="onTrackUomCodeChange($event)" />
+
+                            <ng-template #rt2 let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t">
+                                </ngb-highlight>
+                            </ng-template>
+                        </div>
+                        <!--<gc-mat-select #TrackUomCodeDDL [selected]="item.trackUomCode" value="id" title="name"
+                            (selectionChange)="onTrackUomCodeChange($event)" cssClass="form-control"
+                            [fControl]="itemuomaccountformGroup.controls['TrackUOMCode']" [showError]="submitted"
+                            [lableinputmask]="'AccGeneralInformation.TrackUOM'" name="AccGeneralInformation_TrackUOM"
+                            [isRequired]="true">
+                        </gc-mat-select>-->
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="inventorymaintain" class="custom-control-input"
+                                (change)="onInventoryMaintainedChange(item)"
+                                [checked]="item.inventoryMaintained" /><label for="inventorymaintain"
+                                class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.InventoryMaintained</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="serialized" class="custom-control-input"
+                                [checked]="item.serialized" [attr.disabled]="serializeDisable ? '' : null"
+                                (change)="isserializeChanged(item, 'serialized')" /><label for="serialized"
+                                class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.Serialized</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="SerialNumberAutoGeneration" class="custom-control-input"
+                                (change)="onSerialNumberAutoGenerationChange(item)"
+                                [checked]="item.serialNumberAutoGeneration"
+                                [attr.disabled]="serialNumberDisable ? '' : null" /><label
+                                for="SerialNumberAutoGeneration" class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.SerialNumberAutoGeneration</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="chargeable" class="custom-control-input"
+                                (change)="onchargeableChange(item)" [checked]="item.chargeable" /><label
+                                for="chargeable" class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.Chargeable</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3 mb-65-m mt-35">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check mb-89">
+                            <input type="checkbox" id="discountApplicable" class="custom-control-input"
+                                (change)="ondiscountApplicableChange(item)" [checked]="item.discountApplicable"
+                                [attr.disabled]="discountDisable ? '' : null" /><label for="discountApplicable"
+                                class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.DiscountApplicable</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3 mb-65-m mt-35">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check mb-89">
+                            <input type="checkbox" id="batchTracked" class="custom-control-input"
+                                [checked]="item.batchTracked" [attr.disabled]="batchTrackedDisable ? '' : null"
+                                (change)="isbatchChanged(item, 'batchTracked')" /><label for="batchTracked"
+                                class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.BatchTracked</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12  col-sm-12 col-xl-6 mb-25-m">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body mb-10-m mt-10-m">
+                            <div class="row mb-20">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                                    <input type="checkbox" id="reusable" class="custom-control-input"
+                                                        (change)="onreusableChange(item)"
+                                                        [checked]="item.reusable" /><label for="reusable"
+                                                        class="custom-control-label form-check-label"
+                                                        translate>AccGeneralInformation.Reusable</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <div class="form-row">
+                                                    <div class="col-md-12 col-sm-12 col-xl-6">
+                                                        <gc-mat-textbox
+                                                            [fControl]="itemuomaccountformGroup.controls['ReuseCount']"
+                                                            [fieldText]="'reuseCount'" [fieldValue]="item.reuseCount"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'AccGeneralInformation.ReuseCount'"
+                                                            name="AccGeneralInformation_ReuseCount"
+                                                            [inputType]="'number'" [isRequired]="false"
+                                                            [canDisable]="ReuseCountDisabled">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body mb-10-m mt-10-m">
+                            <div class="row mb-20">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                                                    <input type="checkbox" id="sharableToMultiplePatients"
+                                                        class="custom-control-input"
+                                                        (change)="onSharableToMultiplePatientsChange(item)"
+                                                        [checked]="item.sharableToMultiplePatients" /><label
+                                                        for="sharableToMultiplePatients"
+                                                        class="custom-control-label form-check-label"
+                                                        translate>AccGeneralInformation.SharableToMultiplePatients</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-6">
+                                            <div class="position-relative form-group">
+                                                <div class="form-row">
+                                                    <div class="col-md-12 col-sm-12 col-xl-6">
+                                                        <gc-mat-textbox
+                                                            [fControl]="itemuomaccountformGroup.controls['ShareCount']"
+                                                            [fieldText]="'shareCount'" [fieldValue]="item.shareCount"
+                                                            (onTextValueChange)="onTextValueChange($event)"
+                                                            [lableinputmask]="'AccGeneralInformation.ShareCount'"
+                                                            name="AccGeneralInformation_ShareCount"
+                                                            [inputType]="'number'" [isRequired]="!ShareCountDisabled"
+                                                            [canDisable]="ShareCountDisabled">
+                                                        </gc-mat-textbox>
+
+                                                        <!-- <label for="shareCount"
+                                                            [ngClass]="{'asterisk_input': !ShareCountDisabled}"
+                                                            translate>AccGeneralInformation.ShareCount</label> -->
+                                                    </div>
+                                                    <div class="col-md-12 col-sm-12 col-xl-6">
+                                                        <!-- <input [attr.disabled]="ShareCountDisabled ? '' : null"
+                                                            formControlName="ShareCount" type="number"
+                                                            class="form-control" id="shareCount" [ngClass]="{
+                                                                'is-invalid': submitted && f.ShareCount.errors
+                                                            }" [(ngModel)]="item.shareCount"name="item_shareCount" />
+                                                        <div *ngIf="submitted && f.ShareCount.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="f.ShareCount.errors.required">
+                                                                <label translate>
+                                                                    AccGeneralInformation.ShareCountReq</label>
+                                                            </div>
+                                                        </div> -->
+                                                    </div>
+                                                    <div *ngIf="itemuomaccountformGroup.get('ShareCount').errors?.serverError"
+                                                        class="invalid-feedback">
+                                                        <label>{{translationService.translate(itemuomaccountformGroup.get("ShareCount").errors?.serverError)}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check mt-4">
+                            <input type="checkbox" id="expiryPeriodApplicable" class="custom-control-input"
+                                (change)="onExpiryPeriodApplicableChange(item)"
+                                [checked]="item.expiryPeriodApplicable" /><label for="expiryPeriodApplicable"
+                                class="custom-control-label form-check-label"
+                                translate>AccGeneralInformation.ExpiryPeriodApplicable</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select-multiple [selected]="mainItem.itemCountry" [dataSource]="countryData" value="id"
+                            title="displayName" [lableinputmask]="'AccGeneralInformation.ApplicableCountry'"
+                            name="item_itemCountry" [fControl]="formGroup.controls['itemcountry']"
+                            (selectionChange)="selectedCountries($event)" [canDisable]="countryDisabled"
+                            [isRequired]="false">
+                        </gc-mat-select-multiple>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

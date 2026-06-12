@@ -1,0 +1,57 @@
+<general-page-title class="mobile-title-head" heading="Nationality.Title" [formGroup]="fGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <div class="card-body">
+        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="fGroup" [submitted]="submitted"
+                  serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  [lableinputmask]="'Nationality.Code'" name="Nationality_Code"
+                  controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+
+                <gc-mat-textbox [fControl]="fGroup.controls['Name']" [fieldText]="'name'" [fieldValue]="item.name"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Nationality.NationalityName'"
+                  name="Nationality_NationalityName" [maxLength]="50" [inputType]="'text'" [isRequired]="true">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="fGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="form-row">
+              <div class="col-md-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                  <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

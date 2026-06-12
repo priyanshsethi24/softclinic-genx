@@ -1,0 +1,130 @@
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row" style="margin-top:15px;">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <input formControlName="itemId" type="text"
+                            [ngClass]="{'is-invalid': submitted && f.itemId.errors }" #instance="ngbTypeahead"
+                            placeholder="{{translationService.translate('Item.ItemName')}}"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            class=" form-control" id="itemId" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                            maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                            (selectItem)="onItemChange($event)" />
+
+                        <div *ngIf="submitted && f.itemId.errors" class="mat-error">
+                            <div *ngIf="f.itemId.errors.required">
+                                <label translate>OpeningStock.ItemNameRequired</label>
+                            </div>
+                            <div *ngIf="f.itemId.errors.incorrect">
+                                <label translate>OpeningStock.ItemNameInvalid</label>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['itemName']" [fieldText]="'itemName'"
+                            [fieldValue]="itemInfo.itemName" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'Item.ItemName'" [isRequired]="false" name="OpeningStock_BatchNumber"
+                            [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="itemInfo.combineNameExp" [dataSource]="batchData"
+                            value="combineNameExp" title="name" id="batchId" cssClass="form-control"
+                            [lableinputmask]="'OpeningStock.BatchNumber'" [isRequired]="true"
+                            [fControl]="formGroup.controls['batchId']" (selectionChange)="onBatchSelect($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['transferQty']" [fieldText]="'transferQty'"
+                            [fieldValue]="itemInfo.transferQty" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'StockTransfer.TransferQty'" [isRequired]="true" name="transferQty"
+                            [maxLength]="4" [minLength]="0" [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                            [inputType]="'number'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <!--<div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['destinationBin']" [fieldText]="'destinationBin'"
+                            [fieldValue]="itemInfo.destinationBin" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'StockTransfer.DestinationBin'" [isRequired]="true" name="destinationBin"
+                            [maxLength]="4" [minLength]="0" [inputType]="'number'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>-->
+            </div>
+            <div class="form-row">
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['reason']" [fieldText]="'reason'"
+                            [fieldValue]="itemInfo.reason" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.reason'" name="StockAdjustment_Reason"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-1" style="text-align: right;">
+                    <div class="position-relative form-group">
+                        <button id="btnSaveId" class="btn btn-add professional-btn mr-2 mt-2" type="submit"
+                            (click)="save($event)">
+                            <mat-icon class="btn-icon">add</mat-icon>
+                            <label translate> Common.Add</label>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-add professional-btn mt-2" (click)="loadRequest($event)">
+                            <label translate>StockConsumption.LoadRequest</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="generalcontent" class="mb-40">
+    <gc-mat-table #listTable [showPagination]="false" [showActionFilter]="true" [actionColumnsList]="actionColumns"
+        [listName]="tableListName">
+        <gc-text-column column-title="Item.Code" bind="itemCode" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Item.ItemName" bind="itemName" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="DrugGeneric.UOM" bind="uomName" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.TransferQty" bind="transferQty" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.BatchNumber" bind="batchNumber" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockAdjustment.RatePerUnit" bind="rate" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="currentStockSummary.MRP" bind="mrp" [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>
+
+<ng-template class="modal-content" #loadmodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>PurchaseOrder.LoadRequest</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <invt-stock-transfer-load-request [item]="allitem" [itemDetail]="item"
+                (closeModal)="OnModalContentClose($event)"></invt-stock-transfer-load-request>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

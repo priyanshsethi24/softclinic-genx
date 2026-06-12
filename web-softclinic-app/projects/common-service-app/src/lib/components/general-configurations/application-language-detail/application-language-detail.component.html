@@ -1,0 +1,78 @@
+<form [formGroup]="ApplicationLanguageDetailformGroup" class="needs-validation">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #PrimarylanguageDDL value="id" title="name"
+                            (selectionChange)="onPrimarylanguageChange($event)" cssClass="form-control"
+                            [isRequired]="false" [dataSource]="PrimaryLanguageData" [selected]="item.primaryLanguageId"
+                            [fControl]="ApplicationLanguageDetailformGroup.controls['Primarylanguage']"
+                            [showError]="submitted" [lableinputmask]="'ApplicationConfigurations.Primarylanguage'"
+                            name="ApplicationConfigurations_Primarylanguage">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #ScreenFeatureOrientationDDL value="id" title="name"
+                            (selectionChange)="onScreenFeatureOrientationChange($event)" cssClass="form-control"
+                            [isRequired]="false" [selected]="item.screenOrientationId"
+                            [fControl]="ApplicationLanguageDetailformGroup.controls['ScreenFeatureOrientation']"
+                            [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.ScreenFeatureOrientation'"
+                            name="ApplicationConfigurations_ScreenFeatureOrientation">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="applicationpsuports" name="applicationpsuports"
+                                [checked]="item.isApplicationSupportKey" (change)="applicationpsuports($event)"
+                                class="custom-control-input">
+                            <label for="applicationpsuports" class="custom-control-label form-check-label"
+                                translate>ApplicationConfigurations.SecondaryCheckbox</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #SecondarylanguageDDL value="id" title="name"
+                            (selectionChange)="onSecondarylanguageChange($event)" cssClass="form-control"
+                            [isRequired]="false" [dataSource]="SecondaryLanguageData"
+                            [selected]="item.sacondaryLanguageId"
+                            [fControl]="ApplicationLanguageDetailformGroup.controls['Secondarylanguage']"
+                            [showError]="submitted" [lableinputmask]="'ApplicationConfigurations.SecondaryLanguage'"
+                            name="ApplicationConfigurations_SecondaryLanguage">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="applicationtooltipsuports" name="applicationtooltipsuports"
+                                [checked]="item.isApplicationTooltip" (change)="applicationtooltipsuports(item)"
+                                class="custom-control-input">
+                            <label for="applicationtooltipsuports" class="custom-control-label form-check-label"
+                                translate>ApplicationConfigurations.applicationtooltipsuports</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="PrimarySecondary" name="PrimarySecondary"
+                                [checked]="item.isApplicationSupportLabel" (change)="PrimarySecondarycheckbox(item)"
+                                class="custom-control-input">
+                            <label for="PrimarySecondary" class="custom-control-label form-check-label"
+                                translate>ApplicationConfigurations.PrimaryCheckbox</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

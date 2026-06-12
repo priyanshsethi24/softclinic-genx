@@ -1,0 +1,137 @@
+<div class="row infoCustom">
+  <div class="col-md-12">
+    <div class="patient-card">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="example-headers-align" #listTable>
+            <div class="patient-body display-flex">
+              <div class="col-md-5">
+                <div class="dec-content">
+                  <p translate>PointOfSale.Facility</p>
+                  <h6 *ngIf="detail && detail.facilityName">{{ detail.facilityName }}
+                  </h6>
+                  <address>
+                    <p translate>PointOfSale.CRNumber</p>
+                    <h6 *ngIf="detail && detail.code">{{ detail.code | titlecase }}</h6>
+                  </address>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="dec-content-3">
+                  <p translate>PointOfSale.Department</p>
+                  <h6 *ngIf="detail && detail.departmentName">{{ detail.departmentName | titlecase }}</h6>
+                  <address>
+                    <p translate>PointOfSale.PatientName</p>
+                    <h6 *ngIf="detail && detail.name">{{ detail.name | titlecase }}</h6>
+                  </address>
+                </div>
+              </div>
+              <div class="col-md-2">
+                <div class="dec-content-2">
+                  <p translate>SubMenu.Clinic</p>
+                  <h6 *ngIf="detail && detail.clinicName">{{ detail.clinicName | titlecase }}</h6>
+                  <address>
+                    <p translate>PointOfSale.AgeGender</p>
+                    <h6 *ngIf="detail && detail.AgeCalculate">{{ detail.AgeCalculate | titlecase }}</h6>
+                  </address>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12 psa-file-manager-section">
+    <mat-card class="main-card">
+      <!--  <div class="card-header">
+        <h5 class="card-title text-color mb-0">File Manager</h5>
+      </div> -->
+      <div class="card-body">
+        <form>
+          <div class="form-row" *ngIf="!isSubmit">
+            <div class="col-md-12 col-sm-12 col-xl-12 mt-2">
+              <ngx-dropzone class="form-group file-dropzone" (change)="picked($event)">
+                <ngx-dropzone-label class="text-color" translate>Common.ClickDragFiles
+                </ngx-dropzone-label>
+                <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
+                  <ngx-dropzone-label class="word-break text-color">{{ f.name }} ({{ f.type }})
+                  </ngx-dropzone-label>
+                </ngx-dropzone-preview>
+              </ngx-dropzone>
+            </div>
+          </div>
+          <!-- <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+              <button type="button" (click)="fileUpload($event, false)" [disabled]="isUploading"
+                class="btn btn-primary upload-btn">
+                <i class="material-icons">cloud_upload</i>
+                <span translate>Common.UploadDocument</span>
+              </button>
+            </div>
+          </div> -->
+
+          <!-- Uploaded Files List -->
+          <div class="form-row mt-3" *ngIf="uploadedFiles && uploadedFiles.length > 0">
+            <div class="col-md-12">
+              <h6>Uploaded Files:</h6>
+              <div class="uploaded-files-list">
+                <div class="file-item" *ngFor="let file of uploadedFiles">
+                  <div class="file-info">
+                    <i class="material-icons">insert_drive_file</i>
+                    <span>{{ file.fileName }}</span>
+                  </div>
+                  <div class="file-actions">
+                    <button type="button" class="btn btn-sm btn-info" (click)="openPreview(file)">
+                      <i class="material-icons">visibility</i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-success" (click)="downloadFile(file)">
+                      <i class="material-icons">download</i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </mat-card>
+  </div>
+</div>
+
+<!-- Preview Modal -->
+<ng-template #previewModal>
+  <div class="modal-header">
+    <h5 class="modal-title">File Preview</h5>
+    <button type="button" class="close" (click)="closeModal()">
+      <span>&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="preview-container">
+      <img *ngIf="previewFileType === 'image'" [src]="previewFile" class="preview-image" />
+      <iframe *ngIf="previewFileType === 'pdf'" [src]="previewFile" class="preview-iframe"></iframe>
+      <div *ngIf="previewFileType === 'other'" class="preview-message">
+        <p>Preview not available for this file type. Please download to view.</p>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<div class="card-footer lab-result-entery-section">
+  <div class="form-row pull-right">
+
+    <div class="col-md-12">
+      <button *ngIf="!isSubmit" class="btn btn-add  professional-btn mr-2" type="submit"
+        (click)="fileUpload($event, false)" [disabled]="isUploading">
+        <label translate> Common.Save</label>
+      </button>
+      <gc-general-cancel-button [label]="'Close'" (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+
+  </div>
+</div>

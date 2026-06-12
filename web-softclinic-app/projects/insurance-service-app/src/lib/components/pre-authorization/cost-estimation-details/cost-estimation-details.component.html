@@ -1,0 +1,545 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12 mt-3">
+        <form [formGroup]="costEstimationFormGroup" class="needs-validation">
+            <span class="mtextbox" translate>Insurance.AdmissionVisitDetails</span>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select id="estimationRequest" #estimationRequest value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['estimationRequest']"
+                                    [showError]="false" [lableinputmask]="'Insurance.EstimationRequest'"
+                                    name="Insurance_EstimationRequest" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mask-date-input id="expectedDate" #dateControlexpectedDate [disabled]="false"
+                                    [fControl]="costEstimationFormGroup.controls['expectedDate']" [showError]="false"
+                                    [lableinputmask]="'Insurance.ExpectedDate'" name="Insurance_ExpectedDate"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-textbox [fControl]="costEstimationFormGroup.controls['expectedLength']"
+                                    [fieldText]="'expectedLength'" [lableinputmask]="'Insurance.ExpectedLength'"
+                                    [inputType]="'text'" name="Insurance_ExpectedLength'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <gc-mat-textbox [fControl]="costEstimationFormGroup.controls['approvedLength']"
+                                    [fieldText]="'approvedLength'" [lableinputmask]="'Insurance.ApprovedLength'"
+                                    [inputType]="'text'" name="Insurance_ApprovedLength'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-1">
+                                <general-page-title heading="Common.Add" [createButton]="true">
+                                </general-page-title>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-table #contactpersonTable [showActionColumn]="true" [showPagination]="false"
+                        [actionalign]="'right'">
+                        <gc-text-column column-title="Insurance.EstimationRequest" bind="EstimationRequest"
+                            isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'170px'"
+                            [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.ExpectedDate" bind="ExpectedDate" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'170px'" [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.ExpectedLength" bind="ExpectedLength"
+                            isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                            [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.ApprovedLength" bind="ApprovedLength"
+                            isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                            [filterFieldName]="">
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.BedCharges
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 55%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-select id="billingClass" #billingClass value="id"
+                                                        title="name" cssClass="form-control"
+                                                        [fControl]="costEstimationFormGroup.controls['billingClass']"
+                                                        [showError]="false"
+                                                        [lableinputmask]="'Insurance.PatientBillingFinancialClass'"
+                                                        name="Insurance_PatientBillingFinancialClass"
+                                                        [isRequired]="false">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-select id="roomCharges" #roomCharges value="id" title="name"
+                                                        cssClass="form-control"
+                                                        [fControl]="costEstimationFormGroup.controls['roomCharges']"
+                                                        [showError]="false" [lableinputmask]="'Insurance.RoomCharges'"
+                                                        name="Insurance_RoomCharges" [isRequired]="false">
+                                                    </gc-mat-select>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-select id="dailyHourly" #dailyHourly value="id" title="name"
+                                                        cssClass="form-control"
+                                                        [fControl]="costEstimationFormGroup.controls['dailyHourly']"
+                                                        [showError]="false" [lableinputmask]="'Insurance.DailyHourly'"
+                                                        name="Insurance_DailyHourly" [isRequired]="false">
+                                                    </gc-mat-select>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-textbox
+                                                        [fControl]="costEstimationFormGroup.controls['noOfDaysHours']"
+                                                        [fieldText]="'noOfDaysHours'"
+                                                        [lableinputmask]="'Insurance.NoOfDaysHours'"
+                                                        [inputType]="'text'" name="Insurance_NoOfDaysHours'"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                                    <gc-mat-textbox
+                                                        [fControl]="costEstimationFormGroup.controls['charges']"
+                                                        [fieldText]="'charges'" [lableinputmask]="'Insurance.Charges'"
+                                                        [inputType]="'text'" name="Insurance_Charges'"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-1">
+                                                    <general-page-title heading="Common.Add" [createButton]="true">
+                                                    </general-page-title>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <psa-availability-details *ngIf="slotTypesData"
+                                    [item]="item.rcAvailabilityDetails" [slotTypesData]="slotTypesData"
+                                    [availabilityDetailsformGroup]="availabilityDetailsformGroup">
+                                </psa-availability-details> -->
+                            </div>
+                            <!-- <mat-action-row>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row> -->
+                        </mat-expansion-panel>
+                        <!-- <mat-expansion-panel *ngIf="item.id" [expanded]="step === 2" (opened)="setStep(2)"
+                            hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.NonAvailabilityDetails
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <psa-non-availability-details *ngIf="slotTypesData"
+                                [item]="item.rcNonAvailabilityDetails" [slotTypesData]="slotTypesData"
+                                [formGroup]="formGroup.get('nonavailabilityFG')">
+                            </psa-non-availability-details>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()" translate>
+                                    Common.Previous
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel> -->
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-table #contactpersonTable [showActionColumn]="true" [showPagination]="false"
+                        [actionalign]="'right'" [actionColumnsList]="actionColumns">
+                        <gc-text-column column-title="Insurance.RoomCharges" bind="RoomCharges" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.DailyHourly" bind="DailyHourly" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.NoOfDaysHours" bind="NoOfDaysHours"
+                            isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                            [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.Charges" bind="Charges" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+                        <div class="form-row">
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-textbox [fControl]="costEstimationFormGroup.controls['bedCharges']"
+                                    [fieldText]="'bedCharges'" [lableinputmask]="'Insurance.BedCharges'"
+                                    [inputType]="'text'" name="Insurance_BedCharges'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-select id="bedCurrencyId" #bedCurrencyId value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['bedCurrencyId']" [showError]="false"
+                                    [lableinputmask]="'Common.Currency'" name="Common_bedCurrencyId"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.SurgicalProcedure
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 38%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-select id="surgicalProcedure" #surgicalProcedure value="id"
+                                                        title="name" cssClass="form-control"
+                                                        [fControl]="costEstimationFormGroup.controls['surgicalProcedure']"
+                                                        [showError]="false" [lableinputmask]="'Insurance.SurProcedure'"
+                                                        name="Insurance_SurProcedure" [isRequired]="false">
+                                                    </gc-mat-select>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-textbox
+                                                        [fControl]="costEstimationFormGroup.controls['price']"
+                                                        [fieldText]="'price'" [lableinputmask]="'Insurance.Price'"
+                                                        [inputType]="'text'" name="Insurance_Price'"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                                    <gc-mat-textbox
+                                                        [fControl]="costEstimationFormGroup.controls['quantity']"
+                                                        [fieldText]="'quantity'" [lableinputmask]="'Insurance.Quantity'"
+                                                        [inputType]="'text'" name="Insurance_Quantity'"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                                    <gc-mat-textbox
+                                                        [fControl]="costEstimationFormGroup.controls['totalPrice']"
+                                                        [fieldText]="'totalPrice'"
+                                                        [lableinputmask]="'Insurance.TotalPrice'" [inputType]="'text'"
+                                                        name="Insurance_TotalPrice'" [isRequired]="false">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xl-1">
+                                                    <general-page-title heading="Common.Add" [createButton]="true">
+                                                    </general-page-title>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <psa-availability-details *ngIf="slotTypesData"
+                                    [item]="item.rcAvailabilityDetails" [slotTypesData]="slotTypesData"
+                                    [availabilityDetailsformGroup]="availabilityDetailsformGroup">
+                                </psa-availability-details> -->
+                            </div>
+                            <!-- <mat-action-row>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row> -->
+                        </mat-expansion-panel>
+                        <!-- <mat-expansion-panel *ngIf="item.id" [expanded]="step === 2" (opened)="setStep(2)"
+                            hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.NonAvailabilityDetails
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <psa-non-availability-details *ngIf="slotTypesData"
+                                [item]="item.rcNonAvailabilityDetails" [slotTypesData]="slotTypesData"
+                                [formGroup]="formGroup.get('nonavailabilityFG')">
+                            </psa-non-availability-details>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()" translate>
+                                    Common.Previous
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel> -->
+                    </mat-accordion>
+                </div>
+            </div>
+            <!-- <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-textbox [fControl]="costEstimationFormGroup.controls['estimationRequest']"
+                                    [fieldText]="'authorizerName'" [lableinputmask]="'Insurance.DiagnosisDetails'"
+                                    [inputType]="'text'" name="authorizername'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select id="destination" #DesignationIdDDL value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['expectedDate']" [showError]="false"
+                                    [lableinputmask]="'Insurance.DiagnosisType'" name="PatientRegistration_Designation"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select id="destination" #DesignationIdDDL value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['expectedLength']" [showError]="false"
+                                    [lableinputmask]="'Insurance.DiagnosisType'" name="PatientRegistration_Designation"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                <gc-mat-select id="destination" #DesignationIdDDL value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['approvedLength']" [showError]="false"
+                                    [lableinputmask]="'Insurance.DiagnosisType'" name="PatientRegistration_Designation"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-1">
+                                <general-page-title heading="Common.Add" [createButton]="true">
+                                </general-page-title>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-table #contactpersonTable [showActionColumn]="true" [showPagination]="false"
+                        [actionalign]="'right'" [actionColumnsList]="actionColumns">
+                        <gc-text-column column-title="Insurance.SurProcedure" bind="SurProcedure" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.Price" bind="Price" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.Quantity" bind="Quantity" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                        <gc-text-column column-title="Insurance.TotalPrice" bind="TotalPrice" isFilterAllowed="true"
+                            [isDefaultColumn]="false" [columnWidth]="'110px'" [filterFieldName]="">
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+                        <div class="form-row">
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-textbox
+                                    [fControl]="costEstimationFormGroup.controls['surgicalProcedureCharges']"
+                                    [fieldText]="'surgicalProcedureCharges'"
+                                    [lableinputmask]="'Insurance.SurgicalProcedure'" [inputType]="'text'"
+                                    name="Insurance_SurgicalProcedureCharges'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-select id="surgicalProcedureChargesId" #surgicalProcedureChargesId value="id"
+                                    title="name" cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['surgicalProcedureChargesId']"
+                                    [showError]="false" [lableinputmask]="'Common.Currency'"
+                                    name="Common_surgicalProcedureChargesId" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.MedicalProcedure
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 39%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.SurgicalPackage
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 42.4%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.InvestigationCharges
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 45%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.MedicineCharges
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 44%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Insurance.OtherCharges
+                                </mat-panel-title>
+                                <mat-panel-title style="margin-left : 47.54%;">
+                                    <label translate>Insurance.Charges</label>
+                                    <span style="margin-left : 30%;">0(INR)</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+                        <div class="form-row">
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-textbox [fControl]="costEstimationFormGroup.controls['estimationCharges']"
+                                    [fieldText]="'estimationCharges'" [lableinputmask]="'Insurance.TotalEstCharges'"
+                                    [inputType]="'text'" name="Insurance_TotalEstCharges'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-select id="estimationChargesId" #estimationChargesId value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['estimationChargesId']"
+                                    [showError]="false" [lableinputmask]="'Common.Currency'"
+                                    name="Common_estimationChargesId" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xl-6">
+                        <div class="form-row">
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-textbox [fControl]="costEstimationFormGroup.controls['ApprovedAmt']"
+                                    [fieldText]="'ApprovedAmt'" [lableinputmask]="'Insurance.ApprovedAmt'"
+                                    [inputType]="'text'" name="Insurance_ApprovedAmt'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-3">
+                                <gc-mat-select id="ApprovedAmtId" #ApprovedAmtId value="id" title="name"
+                                    cssClass="form-control"
+                                    [fControl]="costEstimationFormGroup.controls['ApprovedAmtId']" [showError]="false"
+                                    [lableinputmask]="'Common.Currency'" name="Common_ApprovedAmtId"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

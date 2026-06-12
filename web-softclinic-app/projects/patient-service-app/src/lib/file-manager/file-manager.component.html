@@ -1,0 +1,153 @@
+<div class="row">
+  <div class="col-md-12 psa-file-manager-section">
+    <mat-card class="main-card">
+      <!--  <div class="card-header">
+        <h5 class="card-title text-color mb-0">File Manager</h5>
+      </div> -->
+      <div class="card-body">
+        <form>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4" [style.visibility]="showCard ? 'visible' : 'hidden'"
+              [style.display]="showCard ? 'block' : 'none'">
+
+              <psa-patientinfo-search #patientInfoComponent [item]="patientInfo" [IsVisibilitySelectPatient]="true"
+                (CallBackPatientInfo)="CallBackPatientInfo($event)" [IsVisibilityCRVisit]="true"
+                (CallBackGetCrNo)="onselectpatient($event)" [HideVisibilityAddPatient]="true" [text]="text"
+                [IsDisabledVisitTypeId]="false" [IsDisabledvisitNumberId]="false" [canDisable]="false"
+                (ClearData)="clearSelection('clearCard')" [IsVisibilityVisit]="false" [IsLoadAppointmentList]="true"
+                [isAppointment]="isAppointment">
+              </psa-patientinfo-search>
+
+
+              <!-- <psa-patientinfo-search #patientInfoComponent [item]="patientInfo" [text]="text"
+                (CallBackPatientInfo)="CallBackPatientInfo($event)" (CallBackGetCrNo)="onselectpatient($event)"
+                [IsVisibilityVisit]="false" [IsLoadAppointmentList]="true" [canDisable]="disbled"
+                (ClearData)="clearSelection('clearCard')" [isAppointment]="isAppointment">
+              </psa-patientinfo-search> -->
+            </div>
+          </div>
+          <gc-patient-info [style.visibility]="showCard ? 'visible' : 'hidden'"
+            [style.display]="showCard ? 'block' : 'none'" *ngIf="patientInfo" [item]="patientInfo">
+          </gc-patient-info>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12 mt-2">
+              <ngx-dropzone class="form-group file-dropzone" (change)="picked($event)">
+                <ngx-dropzone-label class="text-color" translate>Common.ClickDragFiles
+                </ngx-dropzone-label>
+                <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
+                  <ngx-dropzone-label class="word-break text-color">{{ f.name }} ({{ f.type }})
+                  </ngx-dropzone-label>
+                </ngx-dropzone-preview>
+              </ngx-dropzone>
+            </div>
+          </div>
+          <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <label for="group" class="text-color" translate>Common.Group</label>
+              <div class="position-relative form-group">
+                <ng-select [ngModelOptions]="{ standalone: true }" [items]="folderGroup" [addTag]="addNgSelectFn"
+                  class="mb-0 custom-ng-select" bindLabel="name" [(ngModel)]="item.group" name="item_group"
+                  bindValue="name">
+                </ng-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4 upload-document">
+              <div class="position-relative form-group">
+                <button type="button" (click)="fileUpload($event, false)" [disabled]="isUploading"
+                  class="btn btn-add professional-btn d-inline-flex align-items-center">
+                  <i class="material-icons btn-icon">cloud_upload</i>
+                  <span translate>Common.UploadDocument</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+        <perfect-scrollbar class="h-328 h-55vh">
+          <div [style.visibility]="showGrid ? 'visible' : 'hidden'" [style.display]="showGrid ? 'block' : 'none'">
+            <gc-mat-inline-editable-table #stateTable [downloadButton]="false" (onRowEditClick)="onRowEdit($event)"
+              (onRowDeleteClick)="onRowDelete($event)" (onDownloadClick)="onDownloadClick($event)" [viewButton]="false"
+              (onViewClick)="onViewClick($event)" [showActionColumn]="true" [actionColumnsList]="actionColumns"
+              [editButton]="false" [deleteButton]="false">
+              <gc-mat-inline-editable-table-text-column column-title="Common.Date" bind="displayDate"
+                [isEditable]="false" [columnWidth]="'100px'">
+              </gc-mat-inline-editable-table-text-column>
+              <gc-mat-inline-editable-table-text-column column-title="Common.FileName" bind="name" [isEditable]="false">
+              </gc-mat-inline-editable-table-text-column>
+
+              <gc-mat-inline-editable-table-text-column column-title="Common.Type" bind="fileType" [isEditable]="false"
+                [columnWidth]="'100px'">
+              </gc-mat-inline-editable-table-text-column>
+              <gc-mat-inline-editable-table-text-column column-title="Common.FileSize" bind="fileSize"
+                [isEditable]="false" [columnWidth]="'100px'">
+              </gc-mat-inline-editable-table-text-column>
+              <gc-mat-inline-editable-table-custom-column column-title="Common.Description" bind="description">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                  <span *ngIf="!editMode">{{ row.description }} </span>
+                  <mat-form-field [formGroup]="editFormGroup" class="needs-validation" novalidate appearance="outline"
+                    *ngIf="editMode">
+                    <textarea matInput formControlName="Description" name="description" [(ngModel)]="row.description"
+                      maxlength="300" name="row_description" [ngClass]="{
+                        'is-invalid': submitted && ef.Description.errors
+                      }">
+                    </textarea>
+                  </mat-form-field>
+                  <span>{{ geterror(rowNumber, "description") }}</span>
+                  <!-- <mat-error *ngIf="editFormGroup.get('Description').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Description").errors?.serverError)}}</label>
+                                </mat-error> -->
+                </ng-template>
+              </gc-mat-inline-editable-table-custom-column>
+              <gc-mat-inline-editable-table-custom-column column-title="Common.Group" bind="group"
+                [fControl]="editFormGroup.controls['Group']" [columnWidth]="common.nameWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                  <span *ngIf="!editMode">{{ getGroup(row.group) }} </span>
+                  <div *ngIf="editMode">
+                    <mat-form-field appearance="outline">
+                      <mat-select [(ngModel)]="row.group" [formControl]="fControl" name="row_group"
+                        [formControl]="fControl">
+                        <mat-option *ngFor="let data of folderGroup" [value]="data.name">
+                          {{ data.name }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </ng-template>
+              </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+          </div>
+        </perfect-scrollbar>
+        <mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20, 25, 30, 35, 40]">
+        </mat-paginator>
+      </div>
+    </mat-card>
+  </div>
+  <div [style.visibility]="showFooter ? 'visible' : 'hidden'" *ngIf="isViewEnable === false">
+    <gc-footer-button *ngIf="!showCard" [saveCloseButton]="false" [saveAddButton]="false" [saveAndNextButton]="true"
+      (saveAndNextClick)="fileUpload($event, true)" (cancelClick)="onBackClick()">
+    </gc-footer-button>
+  </div>
+  <div class="col-md-12" *ngIf="isViewEnable === true">
+    <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false" [saveCloseLbl]="false"
+      (cancelClick)="onBackClick()" [formGroup]="formGroup" [cancelBtnCss]="'btn btn-secondary'"
+      [saveAndNextButton]="false">
+    </gc-footer-button>
+  </div>
+</div>
+
+<div class="card-body">
+  <!-- <ng-template #content>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <ngx-doc-viewer [url]="filebase64" [viewer]="viewer" style="width:100%; height:50vh;">
+                </ngx-doc-viewer>
+            </perfect-scrollbar>
+        </div>
+    </ng-template> -->
+  <ng-template #content>
+    <div class="modal-body">
+      <perfect-scrollbar>
+        <psa-file-viewer [base64String]="filebase64" [fileType]="viewer"></psa-file-viewer>
+      </perfect-scrollbar>
+    </div>
+  </ng-template>
+</div>

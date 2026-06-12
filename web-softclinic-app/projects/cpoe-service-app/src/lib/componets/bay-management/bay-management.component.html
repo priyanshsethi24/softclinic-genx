@@ -1,0 +1,93 @@
+<general-page-title class="mobile-title-head" heading="!isDashboard?AppointmentList.Title:AppointmentList.Today">
+</general-page-title>
+<mat-card class="mb-3">
+  <mat-card-content>
+    <div class="form-row">
+
+      <div class="col-md-12 col-sm-12 col-xl-3">
+        <button class="btn mr-2" [ngClass]="CheckedInbtn ? 'btn-add professional-btn' : 'btn-secondary'" type="button"
+          (click)="CheckedInfilterClick()">
+          <label translate> AppointmentList.CheckedIn</label> &nbsp; <b>( {{this.countChecked}} )</b>
+        </button>
+        <button class="btn" [ngClass]="NotCheckedInbtn ? 'btn-add professional-btn' : 'btn-secondary'" type="button"
+          (click)="NotCheckedInfilterClick()">
+          <label translate> AppointmentList.NotCheckedIn</label> &nbsp; <b *ngIf="countNotChecked">(
+            {{this.countNotChecked}} )</b>
+        </button>
+      </div>
+      <div class="col-md-2">
+        <div class="period-filter dropdowndiv">
+          <div class="btn-group" ngbDropdown placement="bottom">
+            <span id="span_2" translate>Common.Today </span><span class="ddTitle" translate>
+              Common.TodayAppointment</span>
+            <button type="button" class="btn btn-link p-0 mr-2" ngbDropdownToggle>
+            </button>
+            <div class="dropdown-menu" ngbDropdownMenu>
+              <ng-container *ngFor="let objperiod of periodData">
+                <button type="button" [ngClass]="(objperiod.id===period)?'dropdown-item active':'dropdown-item'"
+                  (click)="onPeriodSelectedChange(objperiod.id)">
+                  <span>{{objperiod.displayName}}</span>
+                </button>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="period-filter form-row dropdowndiv">
+      <div class="btn-group" ngbDropdown placement="bottom">
+        <span id="span_2">Today </span><span class="ddTitle"> Appointments</span>
+        <button type="button" class="btn btn-link p-0 mr-2" ngbDropdownToggle>
+        </button>
+        <div class="dropdown-menu" ngbDropdownMenu>
+          <ng-container *ngFor="let objperiod of periodData">
+            <button type="button" [ngClass]="(objperiod.id===period)?'dropdown-item active':'dropdown-item'"
+              (click)="onPeriodSelectedChange(objperiod.id)">
+              <span>{{objperiod.displayName}}</span>
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </div> -->
+
+      </div>
+      <div class="col-md-7" style="text-align: right;">
+        <button class="btn btn-add professional-btn" type="button" (click)="create()">
+          <mat-icon class="btn-icon">add</mat-icon>
+          <span translate> Common.AddNew</span>
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+<gc-mat-table #listTable id="generalcontent" (onFilterSelected)="onFilterSelect($event)"
+  [actionColumnsList]="CheckedInbtn && NotCheckedInbtn ? actionColumnsCommon : (CheckedInbtn ? actionColumnsChecked : actionColumnsNotCheckedIn)"
+  [showActionFilter]="!isDashboard" [showActionColumn]="true" [showPagination]=" isPagination" [actionalign]="'right'"
+  [showSrNoColumn]="false" [listName]="tableListName">
+  <gc-text-column column-title="AppointmentList.PatientDetails" bind="name" orderBy="patientId" isFilterAllowed="true"
+    serviceName="patientserviceurl" filterFieldName="name" columnWidth="commonmethod.largeWidth"
+    controllerRoute="/patientregistration/getpatientcodename">
+  </gc-text-column>
+  <gc-text-column column-title="AppointmentList.doctorName" bind="doctorId" orderBy="doctorId" isFilterAllowed="true"
+    [isDefaultColumn]="true" [visible]="true" serviceName="patientserviceurl" filterFieldName="displayName"
+    controllerRoute="/patientregistration/getencpatientlist" [columnWidth]="common.largeWidth">
+  </gc-text-column>
+  <gc-text-column column-title="Common.Status" bind="appointmentStatus" orderBy="appointmentStatus"
+    isFilterAllowed="true" [columnWidth]="commonmethod.largeWidth">
+  </gc-text-column>
+  <gc-text-column column-title="AppointmentList.AppointmentDateTime" bind="appoitmentFullDate" orderBy="appointmentDate"
+    isFilterAllowed="false" [columnWidth]="commonmethod.largeWidth">
+  </gc-text-column>
+  <!-- <gc-text-column column-title="AppointmentList.QueeNo" bind="queeNo" isFilterAllowed="false"
+            [columnWidth]="commonmethod.lowWidth">
+          </gc-text-column> -->
+</gc-mat-table>
+<psa-appointment-calendar #appointmentCalendar [calendarVisibility]="false" [callBackRequired]="true"
+  (childComponentRefresh)="ChildComponentRefresh()">
+</psa-appointment-calendar>
+<div class="hide">
+  <cpoe-patient-order-print #patientorderPrint [medicationDataVisibility]="true" [consumableDataVisibility]="false"
+    [laboratoryDataVisibility]="false">
+  </cpoe-patient-order-print>
+</div>
+<gc-printpreview id="printviewdatacontent" #printviewdatacontent *ngIf="contentdata" [ToUserMail]="ToUserMail"
+  [fileNameOfPdf]="fileNameOfPdf" [content]="contentdata" [header]="htmlHeaderData">
+</gc-printpreview>

@@ -1,0 +1,261 @@
+<div class="main-card mb-3 card">
+<div class="card-body">
+
+<!-- KPI Cards -->
+<div class="fum-kpi-row">
+  <div class="fum-kpi-card">
+    <div class="fum-kpi-icon fum-kpi-icon--total">
+      <mat-icon>notifications_active</mat-icon>
+    </div>
+    <div class="fum-kpi-content">
+      <span class="fum-kpi-value">{{ totalReminders }}</span>
+      <span class="fum-kpi-label">Total Reminders</span>
+    </div>
+  </div>
+  <div class="fum-kpi-card">
+    <div class="fum-kpi-icon fum-kpi-icon--sent">
+      <mat-icon>send</mat-icon>
+    </div>
+    <div class="fum-kpi-content">
+      <span class="fum-kpi-value">{{ sentCount }}</span>
+      <span class="fum-kpi-label">Sent</span>
+    </div>
+  </div>
+  <div class="fum-kpi-card">
+    <div class="fum-kpi-icon fum-kpi-icon--pending">
+      <mat-icon>schedule</mat-icon>
+    </div>
+    <div class="fum-kpi-content">
+      <span class="fum-kpi-value">{{ pendingCount }}</span>
+      <span class="fum-kpi-label">Pending</span>
+    </div>
+  </div>
+  <div class="fum-kpi-card">
+    <div class="fum-kpi-icon fum-kpi-icon--responded">
+      <mat-icon>reply</mat-icon>
+    </div>
+    <div class="fum-kpi-content">
+      <span class="fum-kpi-value">{{ respondedCount }}</span>
+      <span class="fum-kpi-label">Responded</span>
+    </div>
+  </div>
+</div>
+
+<!-- Reminder configuration (when and how: SMS, Email, Push) -->
+<div class="fum-config-wrap">
+  <button type="button" class="fum-config-toggle" (click)="toggleConfigPanel()" [attr.aria-expanded]="showConfigPanel">
+    <mat-icon>settings</mat-icon>
+    Reminder settings (when and how to send)
+  </button>
+  <div class="fum-config-panel" *ngIf="showConfigPanel">
+    <div class="fum-config-row">
+      <span class="fum-config-label">Channels</span>
+      <label class="fum-config-check"><input type="checkbox" [(ngModel)]="configChannelSms" /> SMS</label>
+      <label class="fum-config-check"><input type="checkbox" [(ngModel)]="configChannelEmail" /> Email</label>
+      <label class="fum-config-check"><input type="checkbox" [(ngModel)]="configChannelPush" /> Push</label>
+    </div>
+    <div class="fum-config-row">
+      <label class="fum-config-label" for="fum-days">Send reminder (days before)</label>
+      <input type="number" id="fum-days" class="form-control fum-config-input" min="0" max="30" [(ngModel)]="configDaysBefore" />
+    </div>
+    <div class="fum-config-row">
+      <label class="fum-config-label">Default message</label>
+      <textarea class="form-control fum-config-msg" rows="2" [(ngModel)]="configMessageTemplate" placeholder="Optional default message"></textarea>
+    </div>
+    <button type="button" class="btn-fum-save-config" (click)="saveReminderConfig()">Save settings</button>
+  </div>
+</div>
+
+<!-- Filters (same components as Feedback Sent List / Nursing Dashboard) -->
+<div class="fum-filters">
+  <div class="row">
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="viewOptions"
+          value="id"
+          title="displayName"
+          [fControl]="filtersForm.controls['View']"
+          [selected]="filtersForm.controls['View'].value"
+          [canSelectFirstOne]="true"
+          [showSelectOption]="false"
+          [lableinputmask]="'FUM_ViewLabel'"
+          [isRequired]="false"
+          (selectionChange)="onViewSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mask-date-input
+          [inputvalue]="toMaskDateInput(filtersForm.controls['FromDate'].value)"
+          [fControl]="filtersForm.controls['FromDate']"
+          [showError]="false"
+          [lableinputmask]="'FUM_FromDateLabel'"
+          [isRequired]="false"
+          (onDateValueChange)="onFromDateValueChange()">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mask-date-input
+          [inputvalue]="toMaskDateInput(filtersForm.controls['ToDate'].value)"
+          [fControl]="filtersForm.controls['ToDate']"
+          [showError]="false"
+          [lableinputmask]="'FUM_ToDateLabel'"
+          [isRequired]="false"
+          (onDateValueChange)="onToDateValueChange()">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="statusOptionsForSelect"
+          value="id"
+          title="displayName"
+          [fControl]="filtersForm.controls['Status']"
+          [selected]="filtersForm.controls['Status'].value"
+          [canSelectFirstOne]="true"
+          [showSelectOption]="false"
+          [lableinputmask]="'FUM_StatusLabel'"
+          [isRequired]="false"
+          (selectionChange)="onStatusSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="channelOptionsForSelect"
+          value="id"
+          title="displayName"
+          [fControl]="filtersForm.controls['Channel']"
+          [selected]="filtersForm.controls['Channel'].value"
+          [canSelectFirstOne]="true"
+          [showSelectOption]="false"
+          [lableinputmask]="'FUM_ChannelLabel'"
+          [isRequired]="false"
+          (selectionChange)="onChannelSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-12 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-textbox
+          [fControl]="filtersForm.controls['SearchPatientName']"
+          [fieldText]="'patientName'"
+          [lableinputmask]="'FUM_SearchPatientNameLabel'"
+          [isRequired]="false"
+          [showError]="false"
+          (onTextValueChange)="onSearchPatientNameChange($event)">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-12 col-md-auto mb-2 d-flex align-items-end justify-content-end fum-btn-row ml-md-auto">
+      <button class="btn btn-add professional-btn" type="button" (click)="clearFilters()">
+        <mat-icon class="btn-icon">clear</mat-icon>
+        <span>Clear</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- View Toggle: List | Calendar -->
+<div class="fum-view-toggle">
+  <button type="button" class="fum-view-btn" [class.fum-view-btn--active]="listView" (click)="setListView(true)">
+    <mat-icon>list</mat-icon>
+    List
+  </button>
+  <button type="button" class="fum-view-btn" [class.fum-view-btn--active]="!listView" (click)="setListView(false)">
+    <mat-icon>calendar_month</mat-icon>
+    Calendar
+  </button>
+</div>
+
+<!-- List View -->
+<div *ngIf="listView" class="fum-card" [class.fum-card--loading]="isLoading">
+  <div class="fum-loading-overlay" *ngIf="isLoading" aria-live="polite" aria-busy="true">
+    <div class="fum-loading-spinner"></div>
+    <span class="fum-loading-text">Loading…</span>
+  </div>
+  <table class="fum-table" role="grid" aria-label="Follow-up reminders">
+    <thead>
+      <tr>
+        <th class="col-no" scope="col">No.</th>
+        <th class="col-patient" scope="col">Patient</th>
+        <th class="col-form" scope="col">Form</th>
+        <th class="col-date" scope="col">Reminder Date</th>
+        <th class="col-channel" scope="col">Channel</th>
+        <th class="col-status" scope="col">Status</th>
+        <th class="col-last" scope="col">Last Sent</th>
+        <th class="col-notes" scope="col">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of paginatedList; let i = index" class="fum-data-row">
+        <td class="text-center">{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+        <td class="fum-patient-cell">{{ getPatientName(item) }}</td>
+        <td class="fum-form-cell">{{ getFormName(item) }}</td>
+        <td class="text-center fum-date-cell">{{ getDateDisplay(item.reminderDate) }}</td>
+        <td class="text-center">{{ getChannelDisplay(item) }}</td>
+        <td class="text-center">
+          <span class="fum-status-badge" [ngClass]="getStatusClass(getStatusDisplay(item))">{{ getStatusDisplay(item) }}</span>
+        </td>
+        <td class="text-center fum-date-cell">{{ getDateDisplay(item.lastSentOn) }}</td>
+        <td class="fum-notes-cell">{{ item.notes != null ? item.notes : '—' }}</td>
+      </tr>
+      <tr *ngIf="totalCount === 0 && !isLoading" class="fum-empty-row">
+        <td colspan="8">No reminders found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="fum-pagination" aria-label="Pagination">
+    <span class="fum-pagination-summary">{{ totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1 }} to {{ (currentPage - 1) * pageSize + paginatedList.length }} of {{ totalCount }}</span>
+    <div class="fum-page-nav">
+      <span class="fum-page-current">Page {{ currentPage }} of {{ totalPages }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Calendar View (uses existing getCalendarReminders API) -->
+<div *ngIf="!listView" class="fum-calendar-wrap">
+  <div class="fum-calendar-header">
+    <button type="button" class="fum-calendar-nav" (click)="prevMonth()" aria-label="Previous month">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <h2 class="fum-calendar-title">{{ calendarMonthLabel }}</h2>
+    <button type="button" class="fum-calendar-nav" (click)="nextMonth()" aria-label="Next month">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+  <div class="fum-calendar-loading" *ngIf="calendarLoading">Loading…</div>
+  <div *ngIf="!calendarLoading" class="fum-calendar-grid" role="grid" aria-label="Reminders calendar">
+    <div class="fum-calendar-weekdays">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div class="fum-calendar-body">
+      <div *ngFor="let week of calendarWeeks" class="fum-calendar-row">
+        <div *ngFor="let cell of week" class="fum-calendar-cell" [class.fum-calendar-cell--empty]="cell.day == null">
+          <ng-container *ngIf="cell.day != null">
+            <div class="fum-calendar-day-num">{{ cell.day }}</div>
+            <div class="fum-calendar-day-reminders">
+              <div *ngFor="let r of getRemindersForDay(cell.day)" class="fum-calendar-reminder">
+                <span class="fum-calendar-reminder-patient">{{ getPatientName(r) }}</span>
+                <span class="fum-calendar-reminder-meta">{{ getChannelDisplay(r) }} · {{ getStatusDisplay(r) }}</span>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>

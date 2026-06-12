@@ -1,0 +1,110 @@
+<ng-container *ngIf="display">
+  <div class="display-board-container qm-gov-waiting-display qm-led-page">
+
+    <!-- Voice announcement banner -->
+    <div class="qm-voice-banner alert alert-info py-2 mb-3 d-flex align-items-center" *ngIf="lastAnnouncementText" role="alert" aria-live="assertive">
+      <span class="pe-7s-volume mr-2" aria-hidden="true"></span>
+      <strong>{{ lastAnnouncementText }}</strong>
+    </div>
+
+    <!-- Error banner -->
+    <div class="alert qm-led-error-banner py-2 mb-3" *ngIf="loadError">
+      <span class="pe-7s-close-circle mr-1" aria-hidden="true"></span>
+      Queue service unreachable — showing last data. Check proxy and login token.
+    </div>
+
+    <main class="qm-led-body">
+      <div class="qm-led-card">
+
+        <!-- Card Header -->
+        <div class="qm-led-card-header">
+          <div class="qm-led-card-header-left">
+            <span class="pe-7s-display2 qm-led-header-icon" aria-hidden="true"></span>
+            <div>
+              <div class="qm-led-card-title" translate>SubMenu.LedDisplay</div>
+              <div class="qm-led-card-subtitle">PLEASE WAIT FOR YOUR TOKEN NUMBER TO BE CALLED</div>
+            </div>
+          </div>
+          <div class="qm-led-card-header-right">
+            <div class="qm-led-live-badge">
+              <span class="qm-led-live-dot"></span>
+              <span class="qm-led-live-text">LIVE</span>
+            </div>
+            <div class="qm-led-active-count" *ngIf="activeCount() > 0">
+              {{ activeCount() }} ACTIVE
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive" #ledScroll>
+          <table class="qm-led-table">
+            <colgroup>
+              <col style="width: 20%">
+              <col style="width: 80%">
+            </colgroup>
+            <thead>
+              <tr class="qm-led-thead-row">
+                <th class="qm-led-th">TOKEN</th>
+                <th class="qm-led-th">COUNTER / ROOM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let item of (display.items || [])"
+                class="qm-led-row"
+                [class.qm-led-row--active]="item.nowServing"
+              >
+                <td class="qm-led-td qm-led-td--token">
+                  <ng-container *ngIf="item.nowServing; else noToken">
+                    <div class="qm-led-token-box">
+                      <span class="qm-led-token-number qm-hms-token-pulse">{{ item.nowServing }}</span>
+                    </div>
+                  </ng-container>
+                  <ng-template #noToken>
+                    <span class="qm-led-no-token">—</span>
+                  </ng-template>
+                </td>
+                <td class="qm-led-td">
+                  <span class="qm-led-room-name">{{ item.counterNo || item.roomName }}</span>
+                </td>
+              </tr>
+              <tr *ngIf="!(display.items && display.items.length)" class="qm-led-empty-row">
+                <td colspan="2" class="qm-led-empty-td">
+                  NO ACTIVE COUNTERS OR NO QUEUE DATA FOR TODAY
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="qm-led-card-footer">
+          <span class="qm-led-footer-badge" *ngIf="activeCount() > 0">
+            {{ activeCount() }} ACTIVE {{ activeCount() === 1 ? 'COUNTER' : 'COUNTERS' }}
+          </span>
+          <span class="qm-led-brand-text">SMART QUEUE MANAGEMENT <span class="qm-led-brand-by">by</span> SoftClinic GenX</span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- <div class="qm-led-footer-wrap"> -->
+      <!-- <qm-queue-display-powered-by></qm-queue-display-powered-by> -->
+    <!-- </div> -->
+  </div>
+</ng-container>
+
+<!-- Loading state -->
+<ng-container *ngIf="!display">
+  <div class="display-board-container qm-gov-waiting-display qm-led-page">
+    <main class="qm-led-body qm-led-body--loading">
+      <div class="qm-led-card qm-led-card--loading">
+        <p class="mb-0 text-muted">LOADING…</p>
+      </div>
+    </main>
+    <!-- <div class="qm-led-footer-wrap"> -->
+      <!-- <qm-queue-display-powered-by></qm-queue-display-powered-by> -->
+    <!-- </div> -->
+  </div>
+</ng-container>

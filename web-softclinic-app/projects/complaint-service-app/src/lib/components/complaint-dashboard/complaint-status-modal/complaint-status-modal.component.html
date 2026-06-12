@@ -1,0 +1,21 @@
+<div class="modal-header">
+  <span class="modal-title">{{title}}</span>
+  <button type="button" class="close" (click)="closeModal()" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <perfect-scrollbar>
+    <gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+      
+      <gc-text-column column-title="complaint.complaintNo" bind="complaintNumber"></gc-text-column>
+      <gc-text-column column-title="complaint.complaintcategory" bind="category"></gc-text-column>
+      <gc-text-column column-title="complaint.priority" bind="priority"></gc-text-column>
+      <gc-text-column column-title="complaint.status" bind="status"></gc-text-column>
+      <gc-text-column column-title="complaint.complaintDate" bind="createdDate"></gc-text-column>
+      <gc-text-column column-title="complaint.assignedTo" bind="assignedTo"></gc-text-column>
+      
+    </gc-mat-table>
+  </perfect-scrollbar>
+</div>

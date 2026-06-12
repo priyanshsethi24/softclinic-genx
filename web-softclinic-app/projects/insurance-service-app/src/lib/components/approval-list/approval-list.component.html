@@ -1,0 +1,66 @@
+<general-page-title class="mobile-title-head" heading="InsuranceApplication.Title">
+</general-page-title>
+
+<form class="needs-validation" novalidate>
+    <div class="form-row">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mask-date-input [inputvalue]="itemSearch.fromDate" [fControl]="formGroup.controls['fromDate']"
+                        (onDateValueChange)="onDateChange($event,'FromDate')"
+                        [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <gc-mask-date-input [inputvalue]="itemSearch.toDate" [fControl]="formGroup.controls['toDate']"
+                        (onDateValueChange)="onDateChange($event,'ToDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                        name="ResourceCalendar_toDate">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="left-btn">
+                        <button class="btn btn-add professional-btn mr-1 mt-2" (click)="searchRegistration(itemSearch)">
+                            <mat-icon>search</mat-icon>
+                            <span translate> Common.Search</span>
+                        </button>
+                        <button class="btn btn-add professional-btn mt-2" (click)="clearAll()">
+                            <mat-icon>clear</mat-icon>
+                            <span translate> Common.Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)"
+    noDataFoundString="No Insurance Approval Registered for selected period" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'">
+    <gc-text-column column-title="Common.PatientName" bind="patientName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.CRNO" bind="crNo" orderBy="crNo"
+        serviceName="insuranceserviceodataurl" controllerRoute="/insuranceRegistrations" filterFieldName="crNo"
+        [isDefaultColumn]=true [visible]=true isFilterAllowed="true" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.AdmissionNo" bind="code" orderBy="code"
+        serviceName="insuranceserviceodataurl" controllerRoute="/insuranceRegistrations" filterFieldName="code"
+        [isDefaultColumn]=true [visible]=true isFilterAllowed="true" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.AdmissionDate" bind="admissionDate" [isDefaultColumn]=true
+        orderBy="admissionDate" [visible]=true isFilterAllowed="true">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.AdmissionStatus" bind="admissionStatus" orderBy="admissionStatus"
+        [isDefaultColumn]=true serviceName="ipdServiceUrl" controllerRoute="/general/enumsbytype/AdmissionStatus"
+        isFilterAllowed="true" [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.OrganizationName" isFilterAllowed="true" bind="organizationName"
+        [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.Ward" bind="wardName" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceApplication.Bed" bind="bedName" [visible]=true isFilterAllowed="true"
+        filterFieldName="displayName" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+</gc-mat-table>

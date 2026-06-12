@@ -1,0 +1,122 @@
+<general-page-title class="mobile-title-head" heading="CertificateMaster.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Receiptlist.PatientName" bind="name" orderBy="name" [isDefaultColumn]=true
+        serviceName="accountingserviceodataurl" filterAutoStartAfter="1" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="CertificateMaster.CertificateDate" bind="createdAt"
+        serviceName="accountingserviceodataurl" orderBy="createdAt" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="CertificateMaster.CertificateType" bind="certificateType" orderBy="certificateType"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="CertificateMaster.CertificateName" bind="certificateName" orderBy="certificateName"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>
+
+
+<div *ngIf="showModal" class="modal-backdrop" (click)="closeModal()">
+    <div class="pmodal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">Preview Template</h5>
+            <button type="button" class="close" aria-label="Close" (click)="closeModal()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <angular-editor name="htmlBody" [ngModelOptions]="{ standalone: true }" [(ngModel)]="item.templateEditor"
+                [config]="config">
+            </angular-editor>
+
+            <div class="text-right mt-3">
+                <button class="btn btn-primary" (click)="printTemplate()">
+                    <i class="fa fa-print"></i> Print
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div *ngIf="showPreview" class="modal d-block print-preview-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content" style="min-height: 90vh; display: flex; flex-direction: row;">
+
+            <!-- Left: Print Content -->
+            <div id="printContent" class="flex-grow-1 p-4 border-end overflow-auto">
+                <!-- Letterhead Layout Optional -->
+                <!-- Optional Header: Only for Plain Paper -->
+                <div *ngIf="letterType === 'plain'" class="print-header mb-3">
+
+                    <!-- Logo Section -->
+                    <div *ngIf="facilityImage" class="print-logo mb-2">
+                        <img [src]="facilityImage" alt="Facility Logo" />
+                    </div>
+
+                    <!-- Text Info Fallback -->
+                    <div *ngIf="!facilityImage" class="facility-details-text">
+                        <div class="facility-name">{{ facilityPrintRecord.displayName }}</div>
+                        <div class="facility-address">
+                            <span *ngIf="facilityPrintRecord.facilityAddress['addressLine1']">
+                                {{ facilityPrintRecord.facilityAddress['addressLine1'] }}
+                                {{ facilityPrintRecord.facilityAddress['addressLine2'] }}
+                                {{ facilityPrintRecord.city | titlecase }}, {{ facilityPrintRecord.state }},
+                                {{ facilityPrintRecord.country }}
+                            </span><br />
+                            <span>
+                                Phone: {{ facilityPrintRecord.facilityAddress['phoneNumber1'] }},
+                                Email: {{ facilityPrintRecord.facilityAddress['emailId'] }}
+                            </span>
+                        </div>
+                    </div>
+                    <hr />
+                </div>
+
+                <!-- Certificate Content -->
+                <div class="print-content" [innerHTML]="item.templateEditor"></div>
+                <hr />
+                <div class="text-center text-muted small">---------- End Of Report ----------</div>
+            </div>
+
+            <!-- Right: Control Panel -->
+            <div class="p-3" style="width: 300px; background: #f9f9f9;">
+                <h5><b>Print</b></h5>
+                <mat-radio-group [(ngModel)]="printType">
+                    <mat-radio-button value="print"><label class="form-details button-margin" translate>
+                            DWB.Print
+                        </label>
+                    </mat-radio-button><br />
+                    <mat-radio-button value="download">
+                        <label class="form-details button-margin" translate>
+                            Common.Download
+                        </label>
+                    </mat-radio-button><br />
+                </mat-radio-group>
+
+                <hr />
+
+                <h5><b>Letter Type</b></h5>
+                <mat-radio-group [(ngModel)]="letterType">
+                    <mat-radio-button value="letterhead">
+                        <label class="form-details button-margin" translate>
+                            Common.Latterhead
+                        </label> </mat-radio-button><br />
+                    <mat-radio-button value="plain">
+                        <label class="form-details button-margin" translate>
+                            Common.Plainpaper
+                        </label>
+                    </mat-radio-button>
+                </mat-radio-group>
+
+                <div class="button-actions">
+                    <button mat-raised-button color="primary" (click)="handlePrint()" translate>DWB.Print</button>
+                    <button mat-stroked-button color="primary" (click)="closePreview()" translate>Common.Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

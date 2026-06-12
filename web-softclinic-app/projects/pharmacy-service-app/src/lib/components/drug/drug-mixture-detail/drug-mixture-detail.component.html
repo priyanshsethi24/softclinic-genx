@@ -1,0 +1,59 @@
+<div class="form-row drug-mixture-section">
+    <div class="col-md-12 col-sm-12 col-xl-8">
+        <gc-mat-inline-editable-table #drugMixtureList (onRowEditClick)="EditItem($event)" [createButton]="true"
+            (onRowEditBind)="editDataBind($event)" (onCreateClick)="Additem()">
+            <gc-mat-inline-editable-table-custom-column column-title="Drug.Title" bind="drugCode"
+                [fControl]="DrugInlineForm.controls['DrugId']">
+                <!-- <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{getDrugName(row.drugCode)}} </span>
+                    <div *ngIf="editMode">
+                        <mat-form-field class="drug-matfield" appearance="outline" *ngIf="editMode">
+                            <mat-select [(ngModel)]="row.drugCode" [formControl]="fControl" name="row_drugCode">
+                                <mat-option *ngFor="let drugItem of DrugData" [value]="drugItem.id">
+                                    {{drugItem.displayName}} </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <div *ngIf="DrugInlineForm.controls['DrugId'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+                </ng-template> -->
+
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.drugCodeDisplay}} </span>
+                    <div *ngIf="editMode">
+
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <input #instance="ngbTypeahead" placeholder="{{
+                            translationService.translate('Drug.Title')
+                          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            type="text" class="form-control" id="DrugCode" [ngbTypeahead]="search"
+                            [formControl]="fControl" [inputFormatter]="formatter" [(ngModel)]="row.drugCode"
+                            [resultTemplate]="rt" maxlength="500" (selectItem)="onDrugCodeSelection($event,row)" />
+                        <div *ngIf="DrugInlineForm.controls['DrugId'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column [fControl]="DrugInlineForm.controls['Quantity']"
+                column-title="Drug.Quantity" bind="drugQuantity">
+                <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                    <span *ngIf="!editMode">{{row.drugQuantity}} </span>
+                    <div *ngIf="editMode">
+                        <input *ngIf="editMode" class="form-control" type="number" [(ngModel)]="row.drugQuantity"
+                            name="row_drugQuantity" [formControl]="fControl">
+                        <div *ngIf="DrugInlineForm.controls['Quantity'].errors?.required"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+</div>

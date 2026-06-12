@@ -1,0 +1,356 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="inventorySpinner" [fullScreen]="false"
+  bdColor="transparent"></ngx-spinner>
+
+<div *ngIf="!isLoading">
+  <div class="row">
+    <div class="col-md-6 col-xl-2">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Total Items</div>
+          <div class="widget-numbers">{{totalItems}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-2">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Low Stock</div>
+          <div class="widget-numbers text-warning">{{lowStockItems}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-2">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Out of Stock</div>
+          <div class="widget-numbers text-danger">{{outOfStock}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-2">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Expiring Soon</div>
+          <div class="widget-numbers text-danger">{{expiringSoonItems}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-2">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Stock Value</div>
+          <div class="widget-numbers text-success">₹{{totalStockValue | number:'1.0-0'}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-2">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Suppliers</div>
+          <div class="widget-numbers text-info">{{totalSuppliers}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Purchase Orders</div>
+          <div class="widget-numbers">{{totalPurchaseOrders}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Pending GRN</div>
+          <div class="widget-numbers text-warning">{{pendingGRN}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Pending Requisitions</div>
+          <div class="widget-numbers text-warning">{{pendingRequisitions}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="card mb-3 widget-chart widget-chart2 text-left w-100">
+        <div class="widget-chart-wrapper widget-chart-wrapper-lg opacity-10 m-0">
+          <div style="height: 100px"></div>
+        </div>
+        <div class="widget-chart-content">
+          <div class="widget-subheading">Avg Turnover Rate</div>
+          <div class="widget-numbers text-success">{{avgStockTurnover}}x</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" cdkDropList [cdkDropListData]="row1Widgets" (cdkDropListDropped)="onDropRow1($event)" cdkDropListOrientation="horizontal">
+    <div class="col-md-12 col-lg-4" *ngFor="let widget of row1Widgets" cdkDrag [cdkDragData]="widget">
+      <div *ngIf="widget === 'stock'" class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-chart-bars icon-gradient bg-happy-itmeo"></i>
+            Top Stock Items
+          </div>
+          <div class="btn-actions-pane-right">
+            <button class="btn btn-link" (click)="toggleStockView()">
+              <i class="pe-7s-note"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <ngx-charts-bar-vertical *ngIf="!showStockTable" [view]="[300, 250]" [scheme]="colorScheme" [results]="stockChartData"
+            [xAxis]="true" [yAxis]="true" [legend]="false">
+          </ngx-charts-bar-vertical>
+          <div class="table-wrapper" *ngIf="showStockTable">
+            <div *ngIf="stockChartData.length === 0" class="no-data-message">
+              <p>No records found</p>
+            </div>
+            <table class="table table-striped" *ngIf="stockChartData.length > 0">
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th>Stock Quantity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of stockChartData">
+                  <td>{{item.name}}</td>
+                  <td>{{item.value}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="widget === 'category'" class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-pie-chart icon-gradient bg-sunny-morning"></i>
+            Category Distribution
+          </div>
+          <div class="btn-actions-pane-right">
+            <button class="btn btn-link" (click)="toggleCategoryView()">
+              <i class="pe-7s-note"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <ngx-charts-pie-chart *ngIf="!showCategoryTable" [view]="[300, 250]" [scheme]="colorScheme" [results]="categoryChartData"
+            [legend]="false" [doughnut]="true">
+          </ngx-charts-pie-chart>
+          <div class="table-wrapper" *ngIf="showCategoryTable">
+            <div *ngIf="categoryChartData.length === 0" class="no-data-message">
+              <p>No records found</p>
+            </div>
+            <table class="table table-striped" *ngIf="categoryChartData.length > 0">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of categoryChartData">
+                  <td>{{item.name}}</td>
+                  <td>{{item.value}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="widget === 'expiry'" class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-calendar-full icon-gradient bg-plum-plate"></i>
+            Expiry Status
+          </div>
+          <div class="btn-actions-pane-right">
+            <button class="btn btn-link" (click)="toggleExpiryView()">
+              <i class="pe-7s-note"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <ngx-charts-bar-horizontal *ngIf="!showExpiryTable" [view]="[300, 250]" [scheme]="colorScheme" [results]="expiryChartData"
+            [xAxis]="true" [yAxis]="true" [legend]="false">
+          </ngx-charts-bar-horizontal>
+          <div class="table-wrapper" *ngIf="showExpiryTable">
+            <div *ngIf="expiryChartData.length === 0" class="no-data-message">
+              <p>No records found</p>
+            </div>
+            <table class="table table-striped" *ngIf="expiryChartData.length > 0">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of expiryChartData">
+                  <td>{{item.name}}</td>
+                  <td>{{item.value}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" cdkDropList [cdkDropListData]="row2Widgets" (cdkDropListDropped)="onDropRow2($event)" cdkDropListOrientation="horizontal">
+    <div class="col-md-12 col-lg-4" *ngFor="let widget of row2Widgets" cdkDrag [cdkDragData]="widget">
+      <div *ngIf="widget === 'monthly'" class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-chart-bars icon-gradient bg-happy-itmeo"></i>
+            Monthly Purchase Trend
+          </div>
+          <div class="btn-actions-pane-right">
+            <button class="btn btn-link" (click)="toggleMonthlyView()">
+              <i class="pe-7s-note"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <ngx-charts-line-chart *ngIf="!showMonthlyTable" [view]="[300, 250]" [scheme]="colorScheme" [results]="[{name: 'Purchase', series: monthlyPurchaseData}]"
+            [xAxis]="true" [yAxis]="true" [legend]="false">
+          </ngx-charts-line-chart>
+          <div class="table-wrapper" *ngIf="showMonthlyTable">
+            <div *ngIf="monthlyPurchaseData.length === 0" class="no-data-message">
+              <p>No records found</p>
+            </div>
+            <table class="table table-striped" *ngIf="monthlyPurchaseData.length > 0">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of monthlyPurchaseData">
+                  <td>{{item.name}}</td>
+                  <td>₹{{item.value | number:'1.0-0'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="widget === 'supplier'" class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-users icon-gradient bg-sunny-morning"></i>
+            Top Suppliers
+          </div>
+          <div class="btn-actions-pane-right">
+            <button class="btn btn-link" (click)="toggleSupplierView()">
+              <i class="pe-7s-note"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <ngx-charts-bar-horizontal *ngIf="!showSupplierTable" [view]="[300, 250]" [scheme]="colorScheme" [results]="topSuppliersData"
+            [xAxis]="true" [yAxis]="true" [legend]="false">
+          </ngx-charts-bar-horizontal>
+          <div class="table-wrapper" *ngIf="showSupplierTable">
+            <div *ngIf="topSuppliersData.length === 0" class="no-data-message">
+              <p>No records found</p>
+            </div>
+            <table class="table table-striped" *ngIf="topSuppliersData.length > 0">
+              <thead>
+                <tr>
+                  <th>Supplier</th>
+                  <th>Orders</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of topSuppliersData">
+                  <td>{{item.name}}</td>
+                  <td>{{item.value}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="widget === 'movement'" class="mb-3 card">
+        <div class="card-header-tab card-header">
+          <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-sync icon-gradient bg-plum-plate"></i>
+            Stock Movement
+          </div>
+          <div class="btn-actions-pane-right">
+            <button class="btn btn-link" (click)="toggleMovementView()">
+              <i class="pe-7s-note"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <ngx-charts-pie-chart *ngIf="!showMovementTable" [view]="[300, 250]" [scheme]="colorScheme" [results]="stockMovementData"
+            [legend]="false" [doughnut]="false">
+          </ngx-charts-pie-chart>
+          <div class="table-wrapper" *ngIf="showMovementTable">
+            <div *ngIf="stockMovementData.length === 0" class="no-data-message">
+              <p>No records found</p>
+            </div>
+            <table class="table table-striped" *ngIf="stockMovementData.length > 0">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of stockMovementData">
+                  <td>{{item.name}}</td>
+                  <td>{{item.value}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

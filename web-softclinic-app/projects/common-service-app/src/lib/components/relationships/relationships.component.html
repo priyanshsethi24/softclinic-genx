@@ -1,0 +1,17 @@
+<general-page-title class="mobile-title-head" heading="Relationship.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=true [visible]=true
+        serviceName="commonserviceodataurl" controllerRoute="/relationships"></gc-text-column>
+    <gc-text-column column-title="Relationship.Relation" bind="relation" serviceName="commonserviceodataurl"
+        controllerRoute="/relationships" orderBy="displayName" filterFieldName="displayName" [isDefaultColumn]=true
+        [visible]=true> </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <cmn-relationships-detail [item]="item" (closeModal)="OnModalContentClose()"></cmn-relationships-detail>
+</ng-template>

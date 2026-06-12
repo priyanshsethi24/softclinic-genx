@@ -1,0 +1,121 @@
+<div *ngFor="let rows of page">
+    <div class="row">
+        <div *ngFor='let in of rows.Widget;let i = index' class="{{in.style.style}}" [ngClass]="{
+            'appointmentdashboard': in.widgetType==enumType.Calendar}">
+
+            <div *ngIf="in.widgetType==enumType.Sales">
+                <gc-widget-sales [widgets]="rows.Widget[i]" [dashboardAppointmentChanges]="dashboardAppointmentChanges"
+                    [IsDashboard]="true">
+                </gc-widget-sales>
+            </div>
+
+            <!-- <div *ngIf="in.widgetType==enumType.FormsName">
+                <sc-form-widget [widgets]="rows.column[i]"></sc-form-widget>
+            </div>
+            <sc-card-four-square [widgets]="rows.column[i].widgetChild" *ngIf="in.widgetType==enumType.CardFourSquare"
+                class="{{in.style.style}}">
+            </sc-card-four-square> -->
+
+            <!-- <widget-line-graph [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.line">
+                                    </widget-line-graph> -->
+
+            <!-- <widget-pie-graph [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.Pie" class="{{in.style.style}}">
+                        </widget-pie-graph> -->
+
+            <widget-column-graph [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.Column"
+                class="{{in.style.style}}">
+            </widget-column-graph>
+
+            <!-- <widget-mixed-graph [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.Mixed"
+                class="{{in.style.style}}">
+            </widget-mixed-graph> -->
+
+            <widget-task-list [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.TaskList"
+                class="{{in.style.style}}">
+            </widget-task-list>
+
+            <widget-time-line [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.TimeLine"
+                class="{{in.style.style}}">
+            </widget-time-line>
+
+            <widget-polar-graph [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.PolarArea"
+                class="{{in.style.style}}">
+            </widget-polar-graph>
+
+            <widget-chat-box [widgets]="rows.Widget[i]" *ngIf="in.widgetType==enumType.ChatBox"
+                class="{{in.style.style}}">
+            </widget-chat-box>
+
+            <div class="card-dashboard" *ngIf="in.widgetType==enumType.Calendar">
+                <div class="mb-3 card">
+                    <div class="card-header-tab card-header">
+                        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                            <i class="header-icon lnr-calendar-full icon-gradient bg-happy-itmeo"> </i>
+                            <label class="font-weight-bold" translate>Appointmentdetail.AppointmentCalendar</label>
+                        </div>
+                    </div>
+                    <div class=" pt-0 pb-0 card-body ">
+                        <psa-appointment-out-patient-detail [dashboardAppointmentChanges]="dashboardAppointmentChanges"
+                            (childComponentRefresh)="childComponentRefresh($event)" [dashboard]="true">
+                        </psa-appointment-out-patient-detail>
+                    </div>
+                </div>
+            </div>
+            <div class="card-dashboard" *ngIf="in.widgetType==enumType.Appointment">
+                <div class="mb-3 card">
+                    <div class="card-header-tab card-header">
+                        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                            <i class="header-icon lnr-list icon-gradient bg-happy-itmeo"> </i>
+                            <label class="font-weight-bold" translate>Appointmentdetail.TodaysAppointmentList</label>
+                        </div>
+                        <!-- <div class="btn-actions-pane-right text-capitalize actions-icon-btn">
+                            <button class="btn btn-icon btn-icon-only btn-link" (click)="addAppointmentOnClick()">
+                                <i class="pe-7s-plus btn-icon-wrapper blu-color weight-bolder"></i>
+                            </button>
+                        </div> -->
+                        <!-- <div class="pull-right wd-70">
+                            <button type="button"
+                                class="AddNew-button d-inline-flex align-items-center btn btn-primary ml-5"
+                                (click)="addAppointmentOnClick()">
+                                <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                <label class="font-weight-bold" class="mt-0 margin-bottom"
+                                    translate>Common.AddNew</label>
+                            </button>
+                        </div> -->
+                    </div>
+                    <div class="p-0 card-body">
+                        <psa-appointment-list class="dashboard-patient-list" [isDashboard]="true"
+                            [dashboardAppointmentChanges]="dashboardAppointmentChanges">
+                        </psa-appointment-list>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <psa-appointment-calendar #appointmentCalendar [calendarVisibility]="false" [callBackRequired]="true"
+    (childComponentRefresh)="childComponentRefresh($event)">
+</psa-appointment-calendar> -->
+<ng-template #modalContent let-close="close">
+    <div class="modal-header">
+        <label class="font-weight-bold" translate>Appointmentdetail.AddNewPatient</label>
+        <button type="button" class="close" (click)="modalClose('appointmentsection','cancel')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-60">
+            <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <psa-patientregistrations-detail [IsModal]=true (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                        (CallBackOnCancel)="CallBackOnCancel($event)"></psa-patientregistrations-detail>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+    </div>
+</ng-template>

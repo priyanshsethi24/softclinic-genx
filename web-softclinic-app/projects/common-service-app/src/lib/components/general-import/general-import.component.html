@@ -1,0 +1,55 @@
+<ng-template #importview let-c="close" class="container" let-d="dismiss">
+    <div class="modal-header">
+        <div class="col-md-6"></div>
+        <div class="col-md-6">
+            <input type="file" name="files" #csvFileReader (change)="changeListener($event)" />
+            <button class="btn btn-secondary" (click)="ImportFile()">
+                <label translate> Common.Import</label>
+            </button>
+            <button class="btn btn-secondary" (click)="SampleDataDownload()">
+                <label translate> Common.SampleData</label>
+            </button>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+
+        </div>
+    </div>
+    <div class="modal-body h-100">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="minimalistBlack" *ngIf="samplerecords && samplerecords.length > 0">
+                    <thead>
+                        <tr>
+                            <th>code </th>
+                            <th>name </th>
+                            <th>shortName </th>
+                            <th>telephoneCode </th>
+                            <th>status </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of samplerecords;let i = index;">
+                            <td> <span>{{record.code}}</span> </td>
+                            <td> <span>{{record.name}}</span> </td>
+                            <td> <span>{{record.shortName}}</span> </td>
+                            <td> <span>{{record.telephoneCode}}</span> </td>
+                            <td> <span>{{record.status}}</span> </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row" *ngIf="samplerecords && samplerecords.length > 0">
+            <div class="col-md-12">
+                <button class="btn btn-primary" (click)="DownloadSampleData()">
+                    <label translate> Common.Download</label>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</ng-template>
+<button type="submit" class="btn btn-primary mr-1" (click)="OenImportDialog()">
+    <label translate> Common.Import</label>
+</button>

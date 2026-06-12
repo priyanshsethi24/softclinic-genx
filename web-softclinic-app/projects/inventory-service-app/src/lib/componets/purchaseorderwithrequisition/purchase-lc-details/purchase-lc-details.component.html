@@ -1,0 +1,83 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['letterCreditNumber']"
+                                    [fieldText]="'letterCreditNumber'" [fieldValue]="item.letterCreditNumber"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.CreditNumber'" [isRequired]="false"
+                                    name="PurcahseOrder_CreditNumber">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input [inputvalue]="item.startDate"
+                                    [fControl]="formGroup.controls['startDate']"
+                                    (onDateValueChange)="onDateChange($event,'StartDate')"
+                                    [lableinputmask]="'EmployeeEducation.StartDate'" name="EmployeeEducation_StartDate"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input #startDateControl [inputvalue]="item.endDate"
+                                    [fControl]="formGroup.controls['endDate']"
+                                    (onDateValueChange)="onDateChange($event,'EndDate')"
+                                    [lableinputmask]="'EmployeeEducation.EndDate'" name="EmployeeEducation_EndDate"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item.agentId" [dataSource]="agemtData" value="id"
+                                    title="name" (selectionChange)="onagentSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['agentId']" [lableinputmask]="'PurchaseOrder.Agent'"
+                                    name="PurchaseOrder_Agent" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['bankAddress']"
+                                    [fieldText]="'bankAddress'" [fieldValue]="item.bankAddress"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.BankAddress'" name="PurchaseOrder_TermRemarks"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['termRemarks']"
+                                    [fieldText]="'termRemarks'" [fieldValue]="item.termRemarks"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'PurchaseOrder.TermRemarks'" name="PurchaseOrder_TermRemarks"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

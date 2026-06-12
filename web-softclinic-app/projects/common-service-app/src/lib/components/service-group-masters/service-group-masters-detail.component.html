@@ -1,0 +1,110 @@
+<div class="modal-header">
+	<!-- <general-page-title heading="ServiceGroupMaster.Title" [formGroup]="formGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title> -->
+
+	<div class="modal-title">
+		<label>{{translationService.translate("ServiceGroupMaster.Title")}}</label>
+		<div class="float-right popup-patientregistration">
+			<button type="button" class="close close-ap-cross" (click)="onBackClick()">
+				<label class="modal-title">&times;</label>
+			</button>
+		</div>
+	</div>
+</div>
+<div class="modal-body pb-0">
+	<perfect-scrollbar class="h-78">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="main-card mb-3 card">
+					<div class="card-body">
+						<form [formGroup]="formGroup" class="needs-validation" novalidate>
+							<div class="form-row">
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group">
+										<!-- <label class="asterisk_input" for="code" translate>Service.ServiceGroupCode</label> -->
+										<gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+											[submitted]="submitted" serviceName="commonserviceurl"
+											(onCodeValueChange)="onCodeChange($event)"
+											[lableinputmask]="'Service.ServiceGroupCode'"
+											name="Service_ServiceGroupCode" controllerRoute="/tenantcodeconfiguraton">
+										</gc-maskinput>
+									</div>
+								</div>
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group">
+
+										<gc-status name="status" *ngIf="item.status" [selected]="item.status"
+											[formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+											[disbleForm]="false">
+										</gc-status>
+									</div>
+								</div>
+							</div>
+							<div class="form-row">
+								<!-- <div class="col-md-12 col-sm-12 col-xl-4">
+								  <div class="position-relative form-group">
+									<gc-mat-select #ServiceGroupIdList [selected]="item.serviceGroupRelation.serviceGroupId" value="id"
+									  title="name" (selectionChange)="onServiceGroupIdSelection($event)" cssClass="form-control"
+									  [fControl]="formGroup.controls['ServiceGroupId']" [showError]="submitted"
+									  [lableinputmask]="'Service.ServiceGroup'" name="Service_ServiceGroup" [isRequired]="false">
+									</gc-mat-select>
+								  </div>
+								</div> -->
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<!-- <div class="position-relative form-group">
+						<label for="status" translate>Common.Status</label> -->
+									<gc-mat-textbox [fControl]="formGroup.controls['ServiceName']"
+										[fieldText]="'serviceName'" [fieldValue]="item.serviceName"
+										(onTextValueChange)="onTextValueChange($event)"
+										[lableinputmask]="'Service.ServiceGroupName'" name="Service_ServiceGroupName"
+										[maxLength]="50" [inputType]="'text'">
+									</gc-mat-textbox>
+									<!-- </div> -->
+								</div>
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<mat-radio-group #radioGroup="matRadioGroup" (change)="radioChange($event)"
+										[(ngModel)]="item.sectionApplicable" name="item_entryType"
+										formControlName="entryType">
+										<label translate>SectionMaster.SectionApplicable</label>
+										&nbsp;
+										<mat-radio-button value="true" [checked]="item.sectionApplicable==true">
+											<label translate>Common.Yes</label>
+										</mat-radio-button>&nbsp;
+										<mat-radio-button value="false" [checked]="item.sectionApplicable==false">
+											<label translate>Common.No</label>
+										</mat-radio-button>
+									</mat-radio-group>
+								</div>
+							</div>
+							<!-- <div class="card-footer">
+					<div class="form-row">
+					  <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+						<button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+						  <label translate> Common.Save</label>
+						</button>
+						<gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+						</gc-general-cancel-button>
+					  </div>
+					</div>
+				  </div>-->
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+	<div class="form-row">
+		<div class="col-md-12 align-right">
+			<button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+				<label translate> Common.Save</label>
+			</button>
+			<button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+				<label translate> Common.Cancel</label>
+			</button>
+		</div>
+	</div>
+</div>

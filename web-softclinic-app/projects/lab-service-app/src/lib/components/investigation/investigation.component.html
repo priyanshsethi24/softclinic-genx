@@ -1,0 +1,66 @@
+<div class="container-fluid d-flex flex-column">
+    <div class="form-row justify-content-end">
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <gc-mat-select #sectionDDL [dataSource]="serviceTypeFilterData" value="id" title="name"
+                cssClass="form-control" [selected]="serviceTypeFilter" [fControl]="formGroup.controls['Filter']"
+                [lableinputmask]="'ParameterMaster.ServiceType'" name="Investigation_Section" [isRequired]="false"
+                [showError]="submitted" (selectionChange)="onServiceTypeFilterChange($event)">
+            </gc-mat-select>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4 d-flex justify-content-end">
+            <button type="button" class="btn btn btn-add professional-btn h-fit" (click)="search()">
+                <mat-icon class="btn-icon">search</mat-icon>
+                <span class="font-weight-bold" class="mt-0 margin-bottom" translate>ParameterMaster.Search</span>
+            </button>
+            <button type="button" class="btn btn btn-add professional-btn h-fit" (click)="createParameter()">
+                <mat-icon class="btn-icon">add</mat-icon>
+                <span class="font-weight-bold" class="mt-0 margin-bottom" translate>ParameterMaster.AddParameter</span>
+            </button>
+            <button type="button" class="btn btn btn-add professional-btn h-fit" (click)="create()">
+                <mat-icon class="btn-icon">add</mat-icon>
+                <span class="font-weight-bold" class="mt-0 margin-bottom"
+                    translate>ParameterMaster.AddInvestigation</span>
+            </button>
+        </div>
+        <general-page-title class="mobile-title-head" heading="Investigation.Title" [createButton]="false"
+        (onCreateClick)="create()" [exportButton]="false" [ImportHeading]="'InvestigationMaster'" [importButton]="true">
+    </general-page-title>
+    </div>
+
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+        [actionColumnsList]="actionColumns" [listName]="tableListName">
+        <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=true
+            serviceName="labserviceodataurl" controllerRoute="/investigations" filterAutoStartAfter="1" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Common.Name" bind="displayName" serviceName="labserviceodataurl"
+            controllerRoute="/investigations" orderBy="name" [isDefaultColumn]=true [visible]=true
+            [tenantWiseFilter]=isTenantWiseFilter>
+        </gc-text-column>
+        <gc-text-column column-title="Common.ShortName" bind="shortName" serviceName="labserviceodataurl"
+            controllerRoute="/investigations" orderBy="shortName" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <!-- <gc-text-column column-title="Investigation.Speciality" bind="specialtyName" orderBy="specialtyCode"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column> -->
+        <gc-text-column column-title="Investigation.SectionType" bind="sectionMasterName" orderBy="sectionMasterId"
+            [isDefaultColumn]=false [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Investigation.ServiceType" bind="serviceTypeName"
+            orderBy="investigationServiceTypeCode" [isDefaultColumn]=false [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Investigation.InvestigationType" bind="investigationType"
+            orderBy="investigationType" [isDefaultColumn]=false [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true
+            [visible]=true></gc-text-column>
+    </gc-mat-table>
+
+    <ng-template #modalContent let-close="close">
+        <lab-investigation-detail [item]="item" (closeModal)="OnModalContentClose()"></lab-investigation-detail>
+    </ng-template>
+
+    <ng-template #parameterModalContent let-close="close">
+        <lab-parameter-master [item]="item" (closeModal)="OnModalContentClose()"></lab-parameter-master>
+    </ng-template>
+
+</div>

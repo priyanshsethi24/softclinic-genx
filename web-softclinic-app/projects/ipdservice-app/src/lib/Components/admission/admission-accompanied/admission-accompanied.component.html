@@ -1,0 +1,154 @@
+<span class="mtextbox">{{translationService.translate("AdmissionList.AccompaniedDetails")}}</span>
+<div class="col-md-12">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf="item">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #employeeprefixDDL cssClass="form-control" [selected]="itemAccom.prefixId"
+                        [fControl]="formGroup.controls['prefixId']" (selectionChange)="onprefixSelection($event)"
+                        [dataSource]="prefixData" value="id" title="name" [showSelectOption]=true
+                        [lableinputmask]="'Employee.prefix'" name="Employee_prefix" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['personName']" [fieldText]="'personName'"
+                        [fieldValue]="itemAccom.personName" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'AdmissionList.AccompaniedPersonName'" [isRequired]="false"
+                        name="AdmissionList_AccompaniedPersonName" [maxLength]="50">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['age']" [fieldText]="'age'"
+                        [fieldValue]="itemAccom.age" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'AdmissionList.AgeYears'" [isRequired]="personNamevalidation"
+                        name="AdmissionList_AgeYears" [maxLength]="3" [patternValidationMsg]="'Common.OnlyNumeric'"
+                        [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="itemAccom.gender" [dataSource]="genderData" value="id" title="name"
+                        [fControl]="formGroup.controls['gender']" (selectionChange)="ongenderSelection($event)"
+                        cssClass="form-control" [isRequired]="personNamevalidation" [lableinputmask]="'Common.Gender'"
+                        name="Common_Gender">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select #relationship [selected]="itemAccom.relationship" [dataSource]="relationshipData"
+                        value="id" title="name" [fControl]="formGroup.controls['relationship']"
+                        (selectionChange)="onRelationChange($event)" cssClass="form-control"
+                        [isRequired]="personNamevalidation" [lableinputmask]="'SubMenu.Relationship'"
+                        name="SubMenu_Relationship">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['address']" [fieldText]="'address'"
+                        [fieldValue]="itemAccom.address" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Address'" [isRequired]="personNamevalidation" name="Common_Address">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['mobilePhone']" [fieldText]="'mobilePhone'"
+                        [fieldValue]="itemAccom.mobilePhone" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'AdmissionList.MobileNo'" name="AdmissionList_MobileNo" [maxLength]="10"
+                        [MinLengthValidationMsg]="'Common.InvalidMinMobileNo'"
+                        [MaxLengthValidationMsg]="'Common.MaxLengthValidation10'"
+                        [patternValidationMsg]="'Common.OnlyNumeric'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['officePhone']" [fieldText]="'officePhone'"
+                        [fieldValue]="itemAccom.officePhone" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'AdmissionList.OfficePhone'" [isRequired]="false"
+                        name="AdmissionList_OfficePhone" [maxLength]="50">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['homePhone']" [fieldText]="'homePhone'"
+                        [fieldValue]="itemAccom.homePhone" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'AdmissionList.HomePhone'" [isRequired]="false" name="AdmissionList_HomePhone"
+                        [maxLength]="50">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['emailId']" [fieldText]="'emailId'"
+                        [fieldValue]="itemAccom.emailId" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.EmailId'" [isRequired]="false" name="Common_EmailId">
+                    </gc-mat-textbox>
+
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="col-md-12" style="text-align: right;">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" (click)="save($event)">
+                <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                <label translate> Common.Add</label>
+            </button>
+            <button class="btn btn-add professional-btn" (click)="onClearClick()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <label translate> Common.Clear</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="false" [listName]="tableListName">
+    <gc-text-column column-title="AdmissionList.AccompaniedPersonDetails" bind="personName" orderBy="personName"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Employee.EmpAge" bind="age" orderBy="age" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Gender" bind="gender" orderBy="gender" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.Relationship" bind="relationshipName" orderBy="relationship" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.MobileNo" bind="mobilePhone" orderBy="mobilePhone" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.Address" bind="address" orderBy="address" [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

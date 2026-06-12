@@ -1,0 +1,262 @@
+<general-page-title class="mobile-title-head" heading="SentenceBuilder.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #TemplateTitleDDL [selected]="item.templateTitle"
+                                    [dataSource]="templateTitleData" value="id" title="name"
+                                    (selectionChange)="onTemplateTitleSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['TemplateTitle']" [showError]="submitted"
+                                    [lableinputmask]="'SentenceBuilder.TemplateTitle'"
+                                    name="SentenceBuilder_TemplateTitle" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="TemplateTitle"
+                                    translate>SentenceBuilder.TemplateTitle</label>
+                                <gc-mat-select #TemplateTitleDDL [selected]="item.templateTitle"
+                                    [dataSource]="templateTitleData" value="id" title="name"
+                                    (selectionChange)="onTemplateTitleSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['TemplateTitle']" [showError]="submitted">
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && formGroup.controls['TemplateTitle'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> SentenceBuilder.TemplateTitleRequired </label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['TemplateTitle'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["TemplateTitle"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>SentenceBuilder.Active</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group  mt-1">
+                                <gc-mat-select #sectionOrBlockData [selected]="item.sectionOrBlock"
+                                    value="sectionblockPortletname" title="customizedSectionname"
+                                    (selectionChange)="onSectionOrBlockSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['SectionOrBlock']" [showError]="submitted"
+                                    [lableinputmask]="'SentenceBuilder.SectionBlock'"
+                                    name="SentenceBuilder_SectionBlock" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="SectionOrBlock"
+                                    translate>SentenceBuilder.SectionBlock</label>
+                                <gc-mat-select #SectionBlockDDL [selected]="item.sectionOrBlock"
+                                    [dataSource]="sectionOrBlockData" value="id" title="name"
+                                    (selectionChange)="onSectionOrBlockSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['SectionOrBlock']" [showError]="submitted">
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && formGroup.controls['SectionOrBlock'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> SentenceBuilder.SectionBlockRequried </label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['SectionOrBlock'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["SectionOrBlock"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group VitalSignChartConfigurationMaster">
+                                <gc-mat-select #FromAgeUoMDDL [selected]="item.bodySystem" value="id" title="name"
+                                    (selectionChange)="onBodySystemSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['BodySystem']" [showError]="submitted"
+                                    [lableinputmask]="'SentenceBuilder.BodySystem'" name="SentenceBuilder_BodySystem"
+                                    [isRequired]="false" [canDisable]="!item.sectionOrBlock">
+                                </gc-mat-select>
+                                <!-- <label for="BodySystem" translate>SentenceBuilder.BodySystem</label>
+                                <gc-mat-select #FromAgeUoMDDL [selected]="item.bodySystem" [dataSource]="bodySystemData"
+                                    value="id" title="name" (selectionChange)="onBodySystemSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['BodySystem']"
+                                    [showError]="submitted">
+                                </gc-mat-select>
+                                <div *ngIf="submitted && formGroup.controls['BodySystem'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["BodySystem"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #QuestionDDL [selected]="item.question" [dataSource]="questionData"
+                                    value="id" title="name" (selectionChange)="onQuestionDataSelection($event,true)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Question']"
+                                    [showError]="submitted" [lableinputmask]="'SentenceBuilder.Question'"
+                                    name="SentenceBuilder_Question" [isRequired]="true">
+                                </gc-mat-select>
+                                <!-- <label class="asterisk_input" for="Question" translate>SentenceBuilder.Question</label>
+                                <gc-mat-select #QuestionDDL [selected]="item.question" [dataSource]="questionData"
+                                    value="id" title="name" (selectionChange)="onQuestionDataSelection($event,true)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['Question']"
+                                    [showError]="submitted">
+                                </gc-mat-select>
+
+                                <div *ngIf="submitted && formGroup.controls['Question'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate> SentenceBuilder.QuestionRequired </label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['Question'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["Question"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <div class="d-flex align-items-end">
+                                    <div class="flex-grow-1 mr-2">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['SequenceNo']"
+                                            [fieldText]="'textBeforeAnswer'" [fieldValue]="item.sequenceNo || 0"
+                                            (onTextValueChange)="onSentenceNoChange($event)"
+                                            (click)="openSequencePopup()"
+                                            [lableinputmask]="'SentenceBuilder.SequenceNo'" name="SentenceBuilder_SequenceNo"
+                                            [maxLength]="50" [inputType]="'text'" [isRequired]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                    <button type="button" class="btn btn-primary btn-sm" 
+                                            (click)="setNextSequenceNo()" 
+                                            title="Generate Next Sequence Number">
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <label translate> SentenceBuilder.SentenceToAppear</label>
+                    <br>
+                    <div class="main-card mb-3 card">
+                        <br>
+                        <div>
+                            <div class="col-md-12">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['TextBeforeAnswer']"
+                                        [fieldText]="'textBeforeAnswer'" [fieldValue]="item.textBeforeAnswer"
+                                        (onTextValueChange)="onBlurGenerateSentence()"
+                                        [lableinputmask]="'SentenceBuilder.TextBeforeAnswer'"
+                                        name="SentenceBuilder_TextBeforeAnswer" [maxLength]="50" [inputType]="'text'"
+                                        [isRequired]="false" [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                    </gc-mat-textbox>
+                                    <!-- <label for="TextBeforeAnswer" translate>SentenceBuilder.TextBeforeAnswer</label>
+                                    <input formControlName="TextBeforeAnswer" type="text" class="form-control"
+                                        id="TextBeforeAnswer" [ngClass]="{
+                        'is-invalid': submitted && f.TextBeforeAnswer.errors
+                      }" [(ngModel)]="item.textBeforeAnswer"name="item_textBeforeAnswer"
+                                        placeholder="{{translationService.translate('Item.textBeforeAnswer')}}"
+                                        maxlength="50" (blur)="onBlurGenerateSentence()" />
+                                    <div *ngIf="formGroup.get('TextBeforeAnswer').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("TextBeforeAnswer").errors?.serverError)}}</label>
+                                    </div>
+                                    <div *ngIf="submitted && f.TextBeforeAnswer.errors" class="invalid-feedback">
+                                        <div *ngIf="f.TextBeforeAnswer.errors">
+                                            <label translate> Common.OnlyAlpha</label>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="col-md-12">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['TextAfterAnswer']"
+                                        [fieldText]="'textAfterAnswer'" [fieldValue]="item.textAfterAnswer"
+                                        (onTextValueChange)="onBlurGenerateSentence()"
+                                        [lableinputmask]="'SentenceBuilder.TextAfterAnswer'"
+                                        name="SentenceBuilder_TextAfterAnswer" [maxLength]="50" [inputType]="'text'"
+                                        [isRequired]="false" [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                    </gc-mat-textbox>
+                                    <!-- <label for="TextAfterAnswer" translate>SentenceBuilder.TextAfterAnswer</label>
+                                    <input formControlName="TextAfterAnswer" type="text" class="form-control"
+                                        id="TextAfterAnswer" [ngClass]="{
+                        'is-invalid': submitted && f.TextAfterAnswer.errors
+                      }" [(ngModel)]="item.textAfterAnswer"name="item_textAfterAnswer"
+                                        placeholder="{{translationService.translate('Item.textAfterAnswer')}}"
+                                        maxlength="50" (blur)="onBlurGenerateSentence()" />
+                                    <div *ngIf="formGroup.get('TextAfterAnswer').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("TextAfterAnswer").errors?.serverError)}}</label>
+                                    </div>
+                                    <div *ngIf="submitted && f.TextAfterAnswer.errors" class="invalid-feedback">
+                                        <div *ngIf="f.TextAfterAnswer.errors">
+                                            <label translate> Common.OnlyAlpha</label>
+                                        </div>
+                                    </div> -->
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card-body" #SentenseToAppear>
+                            <cpoe-sentense-to-appear #SentenseToAppearComponent
+                                (onSpecimenEdit)="onSpecimenDetailEdit($event)" [item]="item"
+                                [data]="item.sentenceToAppears" [textBefore]="item.textBeforeAnswer"
+                                [textAfter]="item.textAfterAnswer" [submitted]=" submitted">
+                            </cpoe-sentense-to-appear>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <div class="form-row mb-3">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Sequence Popup Modal Template -->
+<ng-template #sequencePopupModal let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Existing Sequence Numbers</h4>
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Sequence No</th>
+                        <th>Display Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of getSequenceData()">
+                        <td>{{ item.sequenceNo }}</td>
+                        <td>{{ item.displayName }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.close()">Close</button>
+    </div>
+</ng-template>

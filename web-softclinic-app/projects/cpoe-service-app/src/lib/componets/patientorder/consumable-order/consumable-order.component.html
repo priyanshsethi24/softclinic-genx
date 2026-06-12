@@ -1,0 +1,193 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 main-card-new" [style.height]="inputModuleName === 'cpoe' ? '450px' : '270px'">
+            <perfect-scrollbar [style.height]="inputModuleName === 'cpoe' ? '450px' : '270px'">
+                <div class="card-body">
+                    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                        <div>
+                            <div class="form-row">
+                                <label class="lable" for="" translate>ConsumableOrder.ORDERITEMSSERVICEDETAILS</label>
+                                <h4 class="title-tap">{{item.consumableDetails}}</h4>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['RequiredQuantity']"
+                                        [fieldText]="'requiredQuantity'" [fieldValue]="item.requiredQuantity"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ConsumableOrder.RequiredQuantity'" [inputType]="'number'"
+                                        name="'ConsumableOrder_RequiredQuantity'">
+                                    </gc-mat-textbox>
+
+
+                                    <!-- <label for="requiredQuantity" class="asterisk_input"
+                                    translate>ConsumableOrder.RequiredQuantity</label>
+                                <input formControlName="RequiredQuantity" type="number" class="form-control"
+                                    id="requiredQuantity" [ngClass]="{
+                    'is-invalid': submitted && f.RequiredQuantity.errors
+                  }" [(ngModel)]="item.requiredQuantity" (change)="calcamt()"name="item_requiredQuantity" (change)="calcamt()"
+                                    placeholder="{{translationService.translate('ConsumableOrder.RequiredQuantity')}}"
+                                    required />
+                                <div *ngIf="submitted && f.RequiredQuantity.errors" class="invalid-feedback">
+                                    <div *ngIf="f.RequiredQuantity.errors.required">
+                                        <label translate> ConsumableOrder.RequiredQuantityReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('RequiredQuantity').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label
+                                        >{{translationService.translate(formGroup.get("RequiredQuantity").errors?.serverError)}}</label>
+                                </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['UnitPrice']"
+                                        [fieldText]="'unitPrice'" [fieldValue]="item.unitPrice"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ConsumableOrder.UnitPrice'" [inputType]="'number'"
+                                        name="ConsumableOrder_UnitPrice'" [isRequired]="false">
+                                    </gc-mat-textbox>
+
+                                    <!-- <label for="unitPrice" translate>ConsumableOrder.UnitPrice</label>
+                                <input formControlName="UnitPrice" type="number" class="form-control" id="unitPrice"
+                                    [ngClass]="{
+                    'is-invalid': submitted && f.UnitPrice.errors
+                  }" [(ngModel)]="item.unitPrice" (change)="calcamt()"name="item_unitPrice" (change)="calcamt()"
+                                    placeholder="{{translationService.translate('ConsumableOrder.UnitPrice')}}" />
+                                <div *ngIf="formGroup.get('UnitPrice').errors?.serverError" class="invalid-feedback">
+                                    <label
+                                        >{{translationService.translate(formGroup.get("UnitPrice").errors?.serverError)}}</label>
+                                </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['AmountPrice']"
+                                        [fieldText]="'amountPrice'" [fieldValue]="item.amountPrice"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ConsumableOrder.AmountPrice'" [inputType]="'number'"
+                                        name="ConsumableOrder_AmountPrice'" [isRequired]="false">
+                                    </gc-mat-textbox>
+
+                                    <!-- <label for="amountPrice" translate>ConsumableOrder.AmountPrice</label>
+                                <input formControlName="AmountPrice" type="number" class="form-control" id="amountPrice"
+                                    [attr.disabled]="true" (change)="onTotalPriceChange(item)" [ngClass]="{
+                    'is-invalid': submitted && f.AmountPrice.errors
+                  }" [(ngModel)]="item.amountPrice"name="item_amountPrice"
+                                    placeholder="{{translationService.translate('ConsumableOrder.AmountPrice')}}" />
+                                <div *ngIf="formGroup.get('AmountPrice').errors?.serverError" class="invalid-feedback">
+                                    <label
+                                        >{{translationService.translate(formGroup.get("AmountPrice").errors?.serverError)}}</label>
+                                </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="store" class="asterisk_input" translate>ConsumableOrder.Store</label> -->
+                                    <gc-mat-select #storelist cssClass="form-control" id="store"
+                                        [fControl]="formGroup.controls['Store']" #store [showError]="submitted"
+                                        [selected]="item.store" (selectionChange)="selectstore($event)" value="id"
+                                        title="name" name="store" [showSelectOption]=true
+                                        [lableinputmask]="'ConsumableOrder.Store'" name="ConsumableOrder_Store">
+                                    </gc-mat-select>
+                                    <!-- <div *ngIf="submitted && formGroup.controls['Store'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>ConsumableOrder.StoreReq</label>
+                                </div>
+                                <div *ngIf="formGroup.get('Store').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Store").errors?.serverError)}}</label>
+                                </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['AvailableStockQuantity']"
+                                        [fieldText]="'availableStockQuantity'"
+                                        [fieldValue]="item.availableStockQuantity"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ConsumableOrder.AvailableStockQuantity'"
+                                        name="ConsumableOrder_AvailableStockQuantity" [inputType]="'number'"
+                                        [isRequired]="false">
+                                    </gc-mat-textbox>
+
+                                    <!-- <label for="availableStockQuantity"
+                                    translate>ConsumableOrder.AvailableStockQuantity</label>
+                                <input formControlName="AvailableStockQuantity" type="number" class="form-control"
+                                    id="availableStockQuantity" [ngClass]="{
+                    'is-invalid': submitted && f.AvailableStockQuantity.errors
+                  }" [(ngModel)]="item.availableStockQuantity"name="item_availableStockQuantity"
+                                    placeholder="{{translationService.translate('ConsumableOrder.AvailableStockQuantity')}}" />
+                                <div *ngIf="formGroup.get('AvailableStockQuantity').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label
+                                        >{{translationService.translate(formGroup.get("AvailableStockQuantity").errors?.serverError)}}</label>
+                                </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div class="row mb-20">
+                                            <div class="col-md-12">
+                                                <div class="form-row">
+                                                    <div class="col-md-10">
+                                                        <div class="position-relative form-group">
+                                                            <div
+                                                                class="custom-checkbox custom-control form-group form-check">
+                                                                <input type="checkbox" id="insuranceCoverage"
+                                                                    class="custom-control-input"
+                                                                    (change)="oninsuranceCoverageChange(item)"
+                                                                    [checked]="item.insuranceCoverage" /><label
+                                                                    for="insuranceCoverage"
+                                                                    class="custom-control-label form-check-label"
+                                                                    translate>ConsumableOrder.InsuranceCoverage</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 col-sm-12 col-xl-6">
+                                                        <div class="position-relative form-group">
+                                                            <div
+                                                                class="custom-checkbox custom-control form-group form-check">
+                                                                <input type="checkbox" id="preAuthorizationRequired"
+                                                                    class="custom-control-input"
+                                                                    (change)="onpreAuthorizationRequiredChange(item)"
+                                                                    [checked]="item.preAuthorizationRequired" /><label
+                                                                    for="preAuthorizationRequired"
+                                                                    class="custom-control-label form-check-label"
+                                                                    translate>ConsumableOrder.PreAuthorization</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row" *ngIf="inputModuleName == 'cpoe'">
+                            <div class="col-md-12">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate>Common.Add</label>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </perfect-scrollbar>
+            <div class="col-md-12" *ngIf="inputModuleName == 'medication order' ||inputModuleName == 'other order' ">
+                <div class="col-md-12">
+                    <gc-footer-button (saveCloseClick)="save(true)" [saveAndNextButton]=false (saveAddClick)="save()"
+                        (cancelClick)="onCancel()">
+                    </gc-footer-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

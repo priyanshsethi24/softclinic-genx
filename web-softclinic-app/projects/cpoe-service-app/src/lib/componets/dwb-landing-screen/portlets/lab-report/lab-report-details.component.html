@@ -1,0 +1,166 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 mt-3 card lab-report-section">
+      <button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'"
+        ngbDropdown>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <div mat-menu-item *ngFor="let item of sections">
+          <button (click)="onSelectItemClick(item)" id="dropbtn" style="width: inline-block; border: none">
+            {{ item.displayName }}
+          </button>
+        </div>
+      </mat-menu>
+
+      <perfect-scrollbar class="h-326 h-55vh">
+        <div class="card-body">
+          <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group mb-0">
+                  <gc-mask-date-input *ngIf="item.labDate" [inputvalue]="item.labDate"
+                    [fControl]="formGroup.controls['Date']" [showError]="submitted"
+                    (onDateValueChange)="onDateChange($event, 'Date')" [lableinputmask]="'LabReport.Date'"
+                    name="LabReport_Date" [isRequired]="true">
+                  </gc-mask-date-input>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-6">
+                <a href="javascript:void(0)" (click)="resultViewer()"
+                  style="text-decoration: underline; float: right">Result Viewer</a>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form">
+                  <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    <small *ngIf="r.serviceGroupName != null">&nbsp;- {{ r.serviceGroupName }}</small>
+                    <small *ngIf="r.serviceTypeName != null">&nbsp;- {{ r.serviceTypeName }}</small>
+                  </ng-template>
+                  <!-- <label class="asterisk_input " for="investigation"
+                                        translate>LabReport.Investigation</label> -->
+                  <input autofocus #instance="ngbTypeahead" formControlName="Investigation" [ngClass]="{
+                      'is-invalid': submitted && f.Investigation.errors
+                    }" placeholder="{{
+                      translationService.translate(
+                        'Common.SearchLaboratoryServices'
+                      )
+                    }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                    type="text" class="form-control" id="investigation" [ngbTypeahead]="search"
+                    [(ngModel)]="item.investigationDisplay" name="LabReport_Investigation" [inputFormatter]="formatter"
+                    [resultTemplate]="rt" (selectItem)="onInvestigationSelectedChange($event)" />
+                  <div *ngIf="submitted && f.Investigation.errors" class="invalid-feedback">
+                    <div *ngIf="f.Investigation.errors.required">
+                      <label translate>Common.NameReq</label>
+                    </div>
+                  </div>
+                  <!-- <div *ngIf="formGroup.get('Investigation').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("Investigation").errors?.serverError)}}</label>
+                                    </div> -->
+                </div>
+              </div>
+
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group mb-0" *ngIf="isShow">
+                  <gc-mat-textbox [inputType]="'inputType'" [fControl]="formGroup.controls['Result']"
+                    [fieldText]="'labResult'" [fieldValue]="item.labResult"
+                    (onTextValueChange)="onTextValueChange($event)" [showError]="submitted"
+                    [lableinputmask]="'LabReport.Result'" name="LabReport_Result" [maxLength]="50" [isRequired]="true">
+                  </gc-mat-textbox>
+                </div>
+                <div class="position-relative form-group mb-0" *ngIf="!isShow">
+                  <gc-mat-select [selected]="item.codeElement" value="id" title="name"
+                    (selectionChange)="onCodeSelectChange($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['CodeElement']" [showError]="submitted"
+                    [lableinputmask]="'LabReport.Result'" name="LabReport_Result" [isRequired]="true"
+                    [dataSource]="CodedDataList">
+                  </gc-mat-select>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group mb-0">
+                  <gc-mat-select #UomDDL [selected]="item.uom" value="id" title="name"
+                    (selectionChange)="onUomSelectChange($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['uom']" [showError]="submitted" [lableinputmask]="'LabReport.UOM'"
+                    name="LabReport_UOM" [isRequired]="uomRequire">
+                  </gc-mat-select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <gc-mat-textarea [fControl]="formGroup.controls['Remark']" [fieldText]="'remarks'"
+                  [fieldValue]="item.remarks" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'LabReport.Remark'" name="LabReport_Remark" [maxLength]="2500" [isRequired]="false">
+                </gc-mat-textarea>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xl-4">
+                <button class="btn btn-secondary" (click)="save($event)">
+                  <label translate> Common.Add</label>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="offset-md-8 col-md-12 col-sm-12 col-xl-4" float="right">
+                <gc-mat-select #DisplayDataList [fControl]="formGroup.controls['display']" [selected]="item.display"
+                  [dataSource]="displayData" [showError]="submitted" value="id" title="name"
+                  (selectionChange)="gridDataRefresh($event)" cssClass="form-control"
+                  [lableinputmask]="'LabReport.Display'" name="LabReport_Display" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-md-12">
+                <cpoe-lab-report #labReportList (onLabReportEdit)="onLabReportEdit($event)">
+                </cpoe-lab-report>
+              </div>
+            </div>
+          </form>
+        </div>
+      </perfect-scrollbar>
+      <div class="card-footer">
+        <div class="col-md-12" *ngIf="isViewEnable === false">
+          <gc-footer-button [saveButtonLbl]="false" [saveCloseLbl]="false" [saveCloseButton]="false"
+            [saveAddButton]="false" (cancelClick)="onBackClick()" [cancelBtnCss]="'btn btn-secondary'"
+            [formGroup]="formGroup" [saveAndNextButton]="true" (saveAndNextClick)="save($event, true)">
+          </gc-footer-button>
+          <!-- <div class="float-right">
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div> -->
+        </div>
+      </div>
+      <div class="col-md-12" *ngIf="isViewEnable === true">
+        <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+          [saveCloseLbl]="false" (cancelClick)="onBackClick($event)" [formGroup]="formGroup"
+          [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]="false">
+        </gc-footer-button>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template class="modal-content" #ModelOpen let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <label class="modal-title" translate>Requisitions.LabResultViewer</label>
+    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <!--<div class="modal-header">
+        <h3>Lab Result Viewer</h3>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>-->
+  <div class="modal-body">
+    <perfect-scrollbar class="h-530">
+      <cpoe-lab-result-viewer-investigation [patientId]="patientId"></cpoe-lab-result-viewer-investigation>
+    </perfect-scrollbar>
+  </div>
+</ng-template>

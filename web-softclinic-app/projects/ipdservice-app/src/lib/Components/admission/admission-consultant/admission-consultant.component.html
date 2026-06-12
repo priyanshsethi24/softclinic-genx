@@ -1,0 +1,43 @@
+<gc-mat-inline-editable-table #consultantList class="col-md-12" [createButton]="true" (onCreateClick)="additem()"
+    (onRowEditClick)="onDetailRowAdd($event)">
+    <gc-mat-inline-editable-table-custom-column column-title="AdmissionList.ConsultantName" bind="consultantId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getConsultantName(row.consultantId)}}</span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select #Doctor [(ngModel)]="row.consultantId" (selectionChange)="bindDoctorData(row)"
+                    name="row.consultandId">
+                    <mat-option *ngFor="let data of doctorData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="UserRole.RoleName" bind="consultantRole"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getRoleName(row.consultantRole)}}</span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.consultantRole" (selectionChange)="getRole(row.consultantRole)"
+                    name="row.consultantRole">
+                    <mat-option *ngFor="let data of roleData" [value]="data.id">
+                        {{data.displayName}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="SubMenu.Department" bind="departmentName"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.departmentName}}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="SubMenu.Specialty" bind="speciality"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.speciality}}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

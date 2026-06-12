@@ -1,0 +1,324 @@
+<div class="row">
+    <div class="col-md-12">
+        <button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns" [matTooltip]="'Drop-Down'"
+            ngbDropdown>
+            <mat-icon>arrow_drop_down</mat-icon></button>
+        <mat-menu #menu="matMenu">
+            <div mat-menu-item *ngFor="let item of sections">
+                <button (click)="onSelectItemClick(item)" id="dropbtn"
+                    style="width: inline-block;border:none">{{item.displayName}}</button>
+            </div>
+        </mat-menu>
+        <div class="main-card mb-3 mt-3 card diagnosis-detai-section">
+            <div class='h-328 h-55vh scroll_content'>
+                <div class="card-body">
+                    <form [formGroup]="formGroup" class="needs-validation">
+                        <div class="form-row">
+                            <div class="col-md-10 order-detail-section">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="position-relative form-group">
+                                    <label for="diagnosis" class="asterisk_input"
+                                        translate>DiagnosisDetail.Diagnosis</label>
+                                    <input [attr.disabled]="disableAll ? '' : null" #instance="ngbTypeahead"
+                                        formControlName="Diagnosis" placeholder="{{
+                                    translationService.translate('DiagnosisDetail.Diagnosis')
+                                  }}" [ngClass]="{'is-invalid': submitted && f.Diagnosis.errors }"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="diagnosisName" [ngbTypeahead]="search" [ngModel]="selectedDiagnosisName"
+                                        [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="400"
+                                        (blur)="onDiagnosisBlur($event)" (selectItem)="onDiagnosischange($event)"
+                                        (dblclick)="openDiagnosis(content)" />
+
+                                    <div *ngIf="submitted && f.Diagnosis.errors" class="invalid-feedback showerror">
+                                        <div *ngIf="f.Diagnosis.errors.required">
+                                            <label translate>DiagnosisDetail.DiagnosisRequired</label>
+                                        </div>
+                                        <div *ngIf="f.Diagnosis.errors.mustMatch">
+                                            <label translate> Common.NameExist</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="formGroup.get('Diagnosis').errors?.serverError"
+                                        class="invalid-feedback showerror">
+                                        <label>{{translationService.translate(formGroup.get("Diagnosis").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 mt-4" align="center">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" [disabled]="disableAll" id="freetext"
+                                            class="custom-control-input" (change)="onFreeTextChange(itemDiaDetail)"
+                                            [checked]="itemDiaDetail.freeText">
+                                        <label for="freetext" class="custom-control-label form-check-label"
+                                            translate>DiagnosisDetail.FreeText</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="itemDiaDetail.diagnosisStage"
+                                        [fControl]="formGroup.controls['DiagnosisStage']" [dataSource]="stageTypeData"
+                                        value="id" title="name"
+                                        (selectionChange)="onDiagnosisStageTypeSelection($event)"
+                                        cssClass="form-control" [showError]="submitted" [canDisable]="disableAll"
+                                        [lableinputmask]="'DiagnosisDetail.Stage'" name="DiagnosisDetail_Stage">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="itemDiaDetail.classification"
+                                        [dataSource]="classificationData" value="id" title="name"
+                                        (selectionChange)="onclassificationSelection($event)" cssClass="form-control"
+                                        [fControl]="formGroup.controls['Classification']" [showError]="submitted"
+                                        [canDisable]="disableAll" [lableinputmask]="'DiagnosisDetail.Classification'"
+                                        name="DiagnosisDetail_Classification">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="itemDiaDetail.problemStatus" [dataSource]="statusData"
+                                        value="id" title="name" (selectionChange)="onstatusSelection($event)"
+                                        cssClass="form-control" [fControl]="formGroup.controls['ProblemStatus']"
+                                        [showError]="submitted" [canDisable]="disableAll"
+                                        [lableinputmask]="'Common.Status'" name="Common_Status">
+                                    </gc-mat-select>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div [@animationOption1]="isOpen ? 'open': 'close'">
+
+                            <div class="form-row">
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [canDisable]="disableAll" [inputType]="'text'"
+                                            [fControl]="formGroup.controls['Display']" [fieldText]="'displayAs'"
+                                            [fieldValue]="itemDiaDetail.displayAs"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'DiagnosisDetail.DisplayAs'"
+                                            name="DiagnosisDetail_DisplayAs" [canDisable]="disableAll"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mat-select [selected]="itemDiaDetail.diagnosisType"
+                                            [fControl]="formGroup.controls['DiagnosisType']"
+                                            [dataSource]="diagnosisTypeData" value="id" title="name"
+                                            (selectionChange)="onDiagnosisTypeSelection($event)" cssClass="form-control"
+                                            [showError]="submitted" [canDisable]="disableAll"
+                                            [lableinputmask]="'DiagnosisDetail.DiagnosisType'"
+                                            name="DiagnosisDetail_DiagnosisType" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [canDisable]="disableAll" [inputType]="'text'"
+                                            [fControl]="formGroup.controls['Ranking']" [fieldText]="'ranking'"
+                                            [fieldValue]="itemDiaDetail.ranking"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'DiagnosisDetail.Ranking'" name="DiagnosisDetail_Ranking"
+                                            [canDisable]="disableAll" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [canDisable]="disableAll"
+                                            [selected]="itemDiaDetail.onsetDateType"
+                                            [fControl]="formGroup.controls['OnsetType']" [dataSource]="onsetTypeData"
+                                            value="id" title="name" (selectionChange)="onOnsetTypeSelection($event)"
+                                            cssClass="form-control" [isRequired]="false"
+                                            [lableinputmask]="'DiagnosisDetail.OnsetType'"
+                                            name="DiagnosisDetail_OnsetType">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mask-date-input #dateonset [inputvalue]="itemDiaDetail.onsetDate"
+                                            [fControl]="formGroup.controls['Onsetdate']" [showError]="submitted"
+                                            (onDateValueChange)="onDateChange($event,'Onsetdate')"
+                                            [disabled]="showonsetnumber" [lableinputmask]="'DiagnosisDetail.Onset'"
+                                            name="DiagnosisDetail_Onset" [isRequired]="showDate"
+                                            [CustomErrorValidationMsg]="'Common.CurrentDateValidation'">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [inputType]="'number'"
+                                            [fControl]="formGroup.controls['OnsetNumber']" [fieldText]="'onsetNumber'"
+                                            [fieldValue]="itemDiaDetail.onsetNumber"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'DiagnosisDetail.OnsetNumber'"
+                                            name="DiagnosisDetail_OnsetNumber" [isRequired]="showonsetnumber"
+                                            [canDisable]="showDate">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [selected]="itemDiaDetail.onsetDuration"
+                                            [dataSource]="durationData" value="id" title="name"
+                                            (selectionChange)="onDurationSelection($event)" cssClass="form-control"
+                                            [fControl]="formGroup.controls['Duration']" [isRequired]="disabled"
+                                            [lableinputmask]="'DiagnosisDetail.Duration'"
+                                            name="DiagnosisDetail_Duration">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [canDisable]="disableAll" [selected]="itemDiaDetail.provider"
+                                            [fControl]="formGroup.controls['Provider']" [dataSource]="providerData"
+                                            value="id" title="name" (selectionChange)="onProviderSelection($event)"
+                                            cssClass="form-control" [showError]="submitted"
+                                            [lableinputmask]="'DiagnosisDetail.Provider'"
+                                            name="DiagnosisDetail_Provider" [isRequired]="true">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input #dateControldob [inputvalue]="itemDiaDetail.resolvedDate"
+                                            [fControl]="formGroup.controls['Resolveddate']"
+                                            (onDateValueChange)="onDateChange($event,'Resolveddate');"
+                                            (blur)="onResolve($event);" [isRequired]="showresolvedDate"
+                                            [lableinputmask]="'DiagnosisDetail.ResolvedDate'"
+                                            name="DiagnosisDetail_ResolvedDate" [disabled]="disableresolvedate"
+                                            [CustomErrorValidationMsg]="'Common.CurrentDateValidation'">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [inputType]="'number'"
+                                            [fControl]="formGroup.controls['ResolvedNumber']"
+                                            [fieldText]="'resolvednumber'" [fieldValue]="itemDiaDetail.resolvedNumber"
+                                            (onTextValueChange)="onTextValueChange2($event)"
+                                            [lableinputmask]="'ProblemDetail.ResolvedOn'"
+                                            name="ProblemDetail_ResolvedOn" [isRequired]="showresolvedDate">
+                                        </gc-mat-textbox>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [canDisable]="!disableResolve"
+                                            [selected]="itemDiaDetail.resolvedDuration" [dataSource]="durationData"
+                                            value="id" title="name"
+                                            (selectionChange)="onResolvedDurationSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['ResolvedDuration']"
+                                            [isRequired]="disabled2" [lableinputmask]="'ProblemDetail.ResolvedDuration'"
+                                            name="ProblemDetail_ResolvedDuration">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mat-textarea [fControl]="formGroup.controls['Comments']"
+                                            [fieldText]="'comments'" [fieldValue]="itemDiaDetail.comments"
+                                            (onTextValueChange)="onTextAreaValueChange($event)"
+                                            [lableinputmask]="'Common.Comments'" name="Common_Comments"
+                                            [maxLength]="1000" [isRequired]="false">
+                                        </gc-mat-textarea>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-4 mt-4"> -->
+                        <!-- </div> -->
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-10 m-2">
+                                <a href="javascript: void(0);" (click)="changeState()">
+                                    <p align="right">{{translationService.translate(moreField)}}</p>
+                                </a>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-1">
+                                <button type="button"
+                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary pull-right mb-2"
+                                    (click)="save($event)">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="form-row" *ngIf="isVisible">
+                        <div class="offset-md-8 col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="itemDiaDetail.display" [dataSource]="displayData" value="id"
+                                    title="name" (selectionChange)="ondisplaySelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Display2']" [showError]="submitted"
+                                    [isRequired]="false" [lableinputmask]="'DiagnosisRecording.Display'"
+                                    name="DiagnosisRecording_Display" [canDisable]="false">
+                                </gc-mat-select>
+                            </div>
+
+                        </div>
+                        <div class="col-md-12">
+                            <cpoe-diagnosis-detail-recording-table *ngIf="latestItem" #diagnosisDetailTableComponent
+                                [latestItem]="latestItem" (onDiagnosisEdit)="onDiagnosisDetailEdit($event)">
+                            </cpoe-diagnosis-detail-recording-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable===false">
+                <gc-footer-button [saveAddButton]="false" [formGroup]="formGroup" [saveCloseButton]="false"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=true
+                    (saveAndNextClick)="save($event,false,true)" (cancelClick)="onBackClick($event,true,false)">
+                </gc-footer-button>
+            </div>
+            <div class="col-md-12" *ngIf="isViewEnable === true">
+                <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                    [saveCloseLbl]="false" (cancelClick)="onBackClick($event,true,false)" [formGroup]="formGroup"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false>
+                </gc-footer-button>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #content let-c=" close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>Diagnosissearch.Title</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class='h-60'>
+                <cpoe-diagnosissearch (onDiagnosisSelect)="onDiagnosisSelect($event)" (onCancle)="onCancel()"
+                    [isChiefComplainVisible]="false">
+                </cpoe-diagnosissearch>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>

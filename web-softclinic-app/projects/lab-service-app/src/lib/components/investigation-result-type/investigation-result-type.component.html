@@ -1,0 +1,39 @@
+<general-page-title class="mobile-title-head" heading="InvestigationResult.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [actionalign]="'center'" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" isFilterAllowed="true" bind="code" orderBy="code" [isDefaultColumn]=true
+        serviceName="labserviceodataurl" controllerRoute="/investigationresulttypevalues" filterAutoStartAfter="1"
+        [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="name" isFilterAllowed="true" serviceName="labserviceodataurl"
+        controllerRoute="/investigationresulttypevalues" orderBy="name" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InvestigationResult.InvestigationResult" isFilterAllowed="true"
+        bind="investigationResultType" orderBy="investigationResultType" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InvestigationResult.CannedFile" isFilterAllowed="true" bind="cannedFile"
+        orderBy="cannedFile" [isDefaultColumn]=false [visible]=true [columnWidth]="common.width">
+    </gc-text-column>
+    <gc-text-column column-title="InvestigationResult.UploadTemplate" isFilterAllowed="true" bind="uploadTemplate"
+        orderBy="uploadTemplate" [isDefaultColumn]=false [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" isFilterAllowed="true" orderBy="status"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+    <lab-investigation-result-type-detail [id]="resulttypeId" (closeModal)="OnModalContentClose()">
+    </lab-investigation-result-type-detail>
+</ng-template>

@@ -1,0 +1,136 @@
+<general-page-title class="mobile-title-head" heading="CertificateMaster.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<!-- <input #instance="ngbTypeahead" placeholder="{{
+               translationService.translate('ServiceInformation.Service')
+             }}" (focus)="focus$.next($event.target.value)" [formControl]="fControl"
+    (click)="click$.next($event.target.value)" type="text" class="form-control" id="InvestigationId"
+    [ngbTypeahead]="search" (selectItem)="getServiceData($event)" [inputFormatter]="formatter" [resultTemplate]="rt"
+    maxlength="500" [formControl]="fControl" /> -->
+
+
+<div class="container-fluid">
+    <form [formGroup]="formGroup" novalidate>
+        <div class="main-card mb-3 card certificate-section mb-4">
+            <div class="card-body">
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group" style="margin-top:15px;">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <div class="position-relative form-group facilitylable-box">
+                                <input #instance="ngbTypeahead" formControlName="serviceId" placeholder="Service Name"
+                                    (focus)="focus$.next($event.target.value)" (blur)="onServiceBlur()"
+                                    [(ngModel)]="item.serviceName" (click)="click$.next($event.target.value)"
+                                    type="text" class="form-control" [ngbTypeahead]="search"
+                                    [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                                    (selectItem)="onServiceSelect($event)" id="name" name="item_name" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group" style="margin-top:15px;">
+                            <ng-template #ra let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.templateName" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <div class="position-relative form-group facilitylable-box">
+                                <input #instance="ngbTypeahead" formControlName="templateId" placeholder="{{
+                                  translationService.translate('Common.RADIOLOGYTEMPLATENAME')
+                                }}" (focus)="focus$.next($event.target.value)"
+                                    [(ngModel)]="templateDetails.templateName"
+                                    (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                    [ngbTypeahead]="searchTemplateData" [inputFormatter]="formatterTemplateData"
+                                    [resultTemplate]="ra" maxlength="50" (selectItem)="onTemplateSelect($event)"
+                                    id="isDefaultColumn" name="item_name" />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-2">
+                        <div class="position-relative form-group" style="margin-top:15px;">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="isdefault" formControlName="isDefault"
+                                    class="custom-control-input" (change)="onIsDefaultStatus($event)"
+                                    [checked]="templateDetails.isDefault" /><label for="isdefault"
+                                    class="custom-control-label form-check-label" translate>UOMMaster.IsDefault</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-status name="status" *ngIf="item?.status" [selected]="item.status" [formGroup]="formGroup"
+                            (statusChange)="onStatusChange($event)" [disbleForm]="false" tabindex="3">
+                        </gc-status>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group" style="margin-top:15px;">
+                            <button class="btn btn-secondary" (click)="addData($event)"
+                                [disabled]="!formGroup.controls['serviceId'].value">
+                                <label translate> Common.Add</label>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true"
+                    [listName]="tableListName">
+
+                    <gc-text-column column-title="Common.RADIOLOGYTEMPLATENAME" bind="templateName"
+                        orderBy="templateName" [isDefaultColumn]="true" [visible]="true">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="Investigation.IsDefault" bind="isDefault" orderBy="isDefault"
+                        isFilterAllowed="true" [isDefaultColumn]="true" [visible]="true">
+                    </gc-text-column>
+
+                    <!--  <gc-text-column column-title="Common.status" bind="isDefault" orderBy="isDefault" isFilterAllowed="true"
+                        [isDefaultColumn]="true" [visible]="true">
+                    </gc-text-column> -->
+
+                </gc-mat-table>
+
+            </div>
+        </div>
+    </form>
+
+    <div class="modal-footer modal-footer-fixed singlepage_footer" *ngIf="!isPreviewPage">
+        <div class="form-row">
+            <div class="col-md-12 align-right">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div *ngIf="showModal" class="modal-backdrop" (click)="closeModal()">
+    <div class="pmodal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h5 class="modal-title">Preview Template</h5>
+            <button type="button" class="close" aria-label="Close" (click)="closeModal()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <angular-editor name="htmlBody" [ngModelOptions]="{ standalone: true }" [(ngModel)]="response.content"
+                [config]="config">
+            </angular-editor>
+
+            <div class="text-right mt-3">
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,365 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BedMaster.Definition")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <div class="col-sm-12 col-xl-12" style="margin-top:10px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="position-relative form-group">
+                        <label for="name" translate>BedMaster.BedNumber</label>
+                        <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                            formControlName="Name"
+                            placeholder="{{translationService.translate('BedMaster.BedNumber') + ' / ' + translationService.translate('BedMaster.BedCode')}}"
+                            [ngClass]="{'is-invalid': submitted && f.Name.errors }"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            type="text" class=" form-control" id="bedName" [ngbTypeahead]="search" [ngModel]="item.name"
+                            [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                            (selectItem)="onBedNumberchange($event)" />
+                        <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                            <div *ngIf="f.Name.errors.required">
+                                <label translate> BedMaster.bedNumberRequired </label>
+                            </div>
+                            <div *ngIf="f.Name.errors.mustMatch">
+                                <label translate> BedMaster.ValidBedNumber </label>
+                            </div>
+                        </div>
+                        <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                            <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6 mt-15">
+                    <div class="form-row">
+                        <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                            (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                        </gc-status>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12 mt-4">
+                    <div class="position-relative form-group">
+                        <label for="BedLocation" class=" form-check-label"
+                            translate>BedMaster.BedLocation</label>:<br />
+                        <span id="locationId">{{item.bedLocationHierarcy}}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-row mt-4">
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #bedclassList [selected]="item.bedClassId" value="id" title="name"
+                            (selectionChange)="selectChangeHandler($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['bedClassId']" [showError]="submitted"
+                            [lableinputmask]="'BedMaster.BedClass'" name="bedmaster_ApplicableGender">
+                        </gc-mat-select>
+                        <!--<div *ngFor="let data of bedclassList"> Test -{{data.Name}}</div>-->
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+
+                        <gc-mat-select [selected]="item.bedType" cssClass="form-control"
+                            [lableinputmask]="'BedMaster.BedType'" [isRequired]="true" [dataSource]="bedTypeList"
+                            [fControl]="formGroup.controls['bedType']" [showError]="submitted"
+                            (selectionChange)="onbedTypeSelection($event)" value="id" title="name">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="bedStatusId" [selected]="item.bedMasterStatusModel.bedStatus"
+                            title="bedStatus" cssClass="form-control" [lableinputmask]="'BedMaster.BedStatus'"
+                            [isRequired]="true" [dataSource]="bedStatusList"
+                            [fControl]="formGroup.controls['bedStatus']" [showError]="submitted"
+                            (selectionChange)="onbedstatusSelection($event)" value="id" title="name">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #ApplicableList [selected]="item.bedGender" [dataSource]="ApplicableGenderData"
+                            value="id" title="name" (selectionChange)="onapplicableGenderSelection($event)"
+                            cssClass="form-control" [fControl]="formGroup.controls['bedGender']" [showError]="submitted"
+                            [lableinputmask]="'BedMaster.BedGender'" name="bedmaster_ApplicableGender">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select cssClass="form-control" [fControl]="formGroup.controls['bedConsultant']"
+                            [showError]="submitted" [selected]="item.bedConsultant"
+                            (selectionChange)="onConsultantSelection($event)" [dataSource]="consultantList" value="id"
+                            title="name" [lableinputmask]="'BedMaster.BedConsultant'" name="bedmaster_ApplicableGender">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #sideBedList value="id" [selected]="item.sideBedId" title="bedStatus"
+                            cssClass="form-control" [lableinputmask]="'BedMaster.SideBed'" [isRequired]="false"
+                            [fControl]="formGroup.controls['sideBedId']" (selectionChange)="onbedListSelection($event)"
+                            value="id" title="name">
+                        </gc-mat-select>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-6 col-sm-6 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['telephoneNo']" [fieldText]="'telephoneNo'"
+                            (onTextValueChange)="onTelephone($event)" [fieldValue]="item.telephoneNo"
+                            [lableinputmask]="'BedMaster.BedPhone'" [isRequired]='false'>
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6  col-xl-4">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onChargeSelection(item)" [checked]="item.chargeable">
+                            <label for="chargeable" translate>BedMaster.IsChargeable</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="position-relative form-group">
+                        <label for="name" translate>BedMaster.BedChargeService</label>
+                        <input #instance="ngbTypeahead" formControlName="bedChargeService"
+                            placeholder="{{translationService.translate('BedMaster.BedChargeService')}}"
+                            [ngClass]="{'is-invalid': submitted && f.bedChargeService.errors }"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            type="text" class=" form-control" id="bedbedChargeService" [ngbTypeahead]="searchServices"
+                            [ngModel]="item.bedChargeServiceName" [inputFormatter]="formatter" [resultTemplate]="rt"
+                            maxlength="50" (selectItem)="onServiceSelectChange($event)" />
+                        <div *ngIf="submitted && f.bedChargeService.errors" class="invalid-feedback">
+                            <div *ngIf="f.bedChargeService.errors.required">
+                                <label translate> BedMaster.BedChargeServiceRequired </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-6 col-sm-6  col-xl-4">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onCompulsoryPosting(item)" [checked]="item.compulsoryPosting">
+                            <label for="compulsoryPosting" translate>BedMaster.IsCompulsary</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-8 ">
+                    <div class="position-relative form-group">
+                        <mat-radio-group [(ngModel)]="item.chargeType" #radioGroup="matRadioGroup"
+                            name="item_chargeType" [ngModelOptions]="{ standalone: true }">
+                            <mat-radio-button value="Class" [checked]="true" (change)="radioChange('Class')">
+                                <label translate>BedMaster.ClassCharge</label>
+                            </mat-radio-button>
+                            &nbsp; &nbsp;<mat-radio-button value="Hourly" (change)="radioChange('Hourly')">
+                                <label translate>BedMaster.HourlyCharge</label>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="DailyCharge" class="greybox" translate>BedMaster.HourlyChargedParameters</label>
+                <div class="mt-border col-md-12 col-sm-12 col-xl-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-16 col-xl-6">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-textbox [fControl]="formGroup.controls['minHoursforBedchargeCal']"
+                                    [fieldText]="'name'" [fieldValue]="item.minHoursforBedchargeCal"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'BedMaster.minHours'" [canDisable]="hourlyChargedisabled"
+                                    [patternValidationMsg]="'Common.OnlyNumeric'"
+                                    [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                                </gc-mat-textbox>
+                                <!--<gc-mat-textbox [fControl]="formGroup.controls['minHoursforBedchargeCal']"
+                                    [fieldText]="'minHoursforBedchargeCal'" [lableinputmask]="'BedMaster.minHours'"
+                                    [canDisable]="hourlyChargedisabled">
+                                </gc-mat-textbox>-->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-16 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['gracePeriod']"
+                                    [fieldText]="'gracePeriod'" (onTextValueChange)="onGraceValue($event)"
+                                    [fieldValue]="item.gracePeriod" [lableinputmask]="'BedMaster.GracePeriod'"
+                                    [canDisable]="hourlyChargedisabled" [patternValidationMsg]="'Common.OnlyNumeric'"
+                                    [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="form-row">
+                <div class="col-md-12 col-sm-16 col-xl-16 ">
+                    <table class="serviceDiv">
+                        <tr class="tablerow">
+                            <td><label for="DailyCharge" class="heading"
+                                    translate>BedMaster.HourlyChargedParameters</label></td>
+                        </tr>
+                        <tr>
+                            <td>
+
+                                <div class="form-row">
+                                    <div class="col-md-6 col-sm-6 col-xl-6">
+                                        <div class="position-relative form-group">
+
+
+                                            <gc-mat-textbox [fControl]="formGroup.controls['minHoursforBedchargeCal']"
+                                                [fieldText]="'minHoursforBedchargeCal'"
+                                                [lableinputmask]="'BedMaster.minHours'"
+                                                [canDisable]="hourlyChargedisabled">
+                                            </gc-mat-textbox>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xl-6">
+                                        <div class="position-relative form-group">
+
+                                            <gc-mat-textbox [fControl]="formGroup.controls['gracePeriod']"
+                                                [fieldText]="'gracePeriod'" [lableinputmask]="'BedMaster.GracePeriod'"
+                                                [canDisable]="hourlyChargedisabled">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>-->
+
+            <div class="form-row mt-4">
+                <div class="col-md-12 col-sm-16 col-xl-16 mt-16">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onBedAllocation(item)" [checked]="item.bedAllocation">
+                            <label for="bedAllocation" translate>BedMaster.BedAllocation</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onStatistics(item)" [checked]="item.includeInBedStatistics">
+                            <label for="includeInBedStatistics" translate>BedMaster.BedStatistics</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4 ">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="id" [selected]="item.ageLimitAllocation" title="ageLimitAllocation"
+                            cssClass="form-control" [lableinputmask]="'BedMaster.AgeLimitAllocation'"
+                            [isRequired]="false" [fControl]="formGroup.controls['ageLimitAllocation']"
+                            [showError]="submitted" [canDisable]='true'>
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onDailyComsumption(item)" [checked]="item.dailyConsumableChargePosting">
+                            <label for="dailyConsumableCharge" translate>BedMaster.DailyConsumableCharge</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4 ">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="item.consumableChargeType" cssClass="form-control"
+                            [lableinputmask]="'BedMaster.ConsumableChargeType'" [dataSource]="consumableChargeList"
+                            [fControl]="formGroup.controls['consumableChargeType']" [isRequired]="takeCharge"
+                            (selectionChange)="onConsumableChargeSelection($event)" value="id" title="name"
+                            [canDisable]="consumableChargeTypedisabled">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-16 col-xl-16 mt-16 ">
+                    <table class="serviceDiv">
+                        <tr class="tablerow">
+                            <td><label for="DailyCharge" class="greybox"
+                                    translate>BedMaster.BedSpecificationOrAccessoriesDetails</label></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <gc-mat-inline-editable-table #specificationTable class="col-md-12"
+                                    [createButton]="showCreateButton" (onCreateClick)="additem()">
+                                    <gc-mat-inline-editable-table-custom-column column-title="BedMaster.specificationId"
+                                        bind="specificationId" [columnWidth]="common.inlineMaxWidth">
+                                        <ng-template let-row="row" let-editMode="editMode">
+                                            <span *ngIf="!editMode">{{getSpecifyName(row.specificationId)}}</span>
+                                            <mat-form-field appearance="outline" *ngIf="editMode">
+                                                <mat-select [ngModelOptions]="{standalone: true}"
+                                                    [(ngModel)]="row.specificationId"
+                                                    (selectionChange)="getSpecificationData(row)"
+                                                    name="row.specificationId">
+                                                    <mat-option *ngFor="let data of SpecificationTypeData"
+                                                        [value]="data.id">
+                                                        {{data.displayName}} </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                    <gc-mat-inline-editable-table-custom-column
+                                        column-title="BedMaster.specificationType" bind="specificationType"
+                                        [columnWidth]="common.inlineMaxWidth">
+                                        <ng-template let-row="row" let-editMode="editMode">
+                                            <span *ngIf="!editMode">{{row.specificationType}}</span>
+                                        </ng-template>
+                                    </gc-mat-inline-editable-table-custom-column>
+                                </gc-mat-inline-editable-table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)"
+                [disabled]="formGroup.invalid">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

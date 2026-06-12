@@ -1,0 +1,33 @@
+<div>
+    <general-page-title heading="StockConsumption.Title" [createButton]="false" (onCreateClick)="create()">
+    </general-page-title>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-add professional-btn" (click)="create()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+    </div>
+
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+        <gc-text-column column-title="OpeningStock.DocumentNumber" bind="code" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentDate" bind="documentDateShow" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="GstReports.Store" bind="storeName" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockConsumption.ConsumptionDept" bind="departmentName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatusName" [isDefaultColumn]=true
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockConsumption.ConsumptionEntryBy" bind="consumptionByName"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockConsumption.StockConsumptionType" bind="consumptionType"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>

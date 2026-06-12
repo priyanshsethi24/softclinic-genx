@@ -1,0 +1,108 @@
+<form class="form-row" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mat-textbox class="form-details" [fControl]="formGroup.controls['ContractCode']"
+                        [lableinputmask]="'ContractOrganisation.ContractCode'" name="ContractOrganisation_ContractCode"
+                        [isRequired]="false">
+                    </gc-mat-textbox>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <label class="form-radio" translate>ContractOrganisation.ContractType
+                    </label>
+                    <mat-radio-group #radioGroup="matRadioGroup" name="item_type">
+                        <mat-radio-button value="ISCASH" [checked]="true" class="form-details">
+                            <label translate> BillingMain.Cash </label>
+                        </mat-radio-button>
+                        <mat-radio-button value="ISCREDIT" class="form-details">
+                            <label translate> Common.Credit </label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-7">
+                    <gc-mat-textbox class="form-text" [fControl]="formGroup.controls['ContractName']"
+                        [lableinputmask]="'ContractOrganisation.ContractName'" name="ContractOrganisation_ContractName"
+                        [isRequired]="false">
+                    </gc-mat-textbox>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <gc-mat-select class="dropdown" #sponser value="id2" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['SponsorName']"
+                        [lableinputmask]="'ContractOrganisation.SponsorName'" name="contractOrganisation_SponsorName"
+                        [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-7">
+                    <gc-mat-select class="dropdown" #sponser value="id3" title="displayName" cssClass="form-control"
+                        [fControl]="formGroup.controls['DebtorName']"
+                        [lableinputmask]="'ContractOrganisation.DebtorName'" name="contractOrganisation_DebtorName"
+                        [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4" style="margin-top: 2%;">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="checkfacility" checked="true" />
+                            <label class="form-details" translate>Common.Active</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-8" style="margin-top: 5%;">
+                    <div class="position-relative form-group">
+                        <label class="form-details" translate for="ContractOrganisation.ContractClasses">
+                            ContractOrganisation.ContractClasses</label>
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <ng-multiselect-dropdown name="services" id="id" [data]="weekdayslist"
+                                    [settings]="dropdownSettings">
+                                </ng-multiselect-dropdown>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-row">
+            <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex">
+                <mat-tab label="General Details">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <ins-general-details></ins-general-details>
+                    </div>
+                </mat-tab>
+                <mat-tab label="Authorization Limit Amounts & Pre-authorization Details">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <ins-limit-amounts></ins-limit-amounts>
+                    </div>
+                </mat-tab>
+                <mat-tab label="Diagnosis Exclusion & Contract Inactivation Detalis">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <ins-exclusion-contracts></ins-exclusion-contracts>
+                    </div>
+                </mat-tab>
+                <mat-tab label="Contract Audit Information">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <ins-contract-audit-information></ins-contract-audit-information>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row" style="margin-left: 80%;">
+            <button class="btn btn-primary  mr-2">
+                <label translate> Common.Save</label>
+            </button> &nbsp;
+            <button class="btn btn-add  professional-btn mr-2">
+                <label translate> Common.Cancel</label>
+            </button> &nbsp;
+            <button class="btn btn-secondary mr-2" (click)="close()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div>
+</form>

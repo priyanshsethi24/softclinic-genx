@@ -1,0 +1,94 @@
+<form class="form-inline ">
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.confirmedCode ?item.confirmedCode : '#ffb31a' "
+            [(colorPicker)]="item.confirmedCode" class="Confirmed mr-2"
+            (colorPickerClose)="onEventLog($event,'confirmedCode')" [disabled]="!isEdit" />
+        <label for="favcolor">Confirmed</label>
+    </div>
+
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.showCode ? item.showCode : '#7e3a85af'" [(colorPicker)]="item.showCode"
+            class="Show mr-2" (colorPickerClose)="onEventLog($event,'showCode')" [disabled]="!isEdit" />
+        <label for="favcolor">Show</label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.cancelledCode ? item.cancelledCode : 'cf1019f8'"
+            [(colorPicker)]="item.cancelledCode" class="Cancelled mr-2"
+            (colorPickerClose)="onEventLog($event,'cancelledCode')" [disabled]="!isEdit" />
+
+        <label for="favcolor">Cancelled</label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.bookedCode ? item.bookedCode : '7308ff'" [(colorPicker)]="item.bookedCode"
+            class="Booked mr-2" (colorPickerClose)="onEventLog($event,'bookedCode')" [disabled]="!isEdit" />
+        <label for="favcolor"> Booked </label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.noShowCode ? item.noShowCode : '#8B4513'" [(colorPicker)]="item.noShowCode"
+            class="No-Show mr-2" (colorPickerClose)="onEventLog($event,'noShowCode')" [disabled]="!isEdit" />
+        <label for="favcolor"> No - Show </label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.startedCode ? item.startedCode : '#61253d'" [(colorPicker)]="item.startedCode"
+            class="Started mr-2" (colorPickerClose)="onEventLog($event,'startedCode')" [disabled]="!isEdit" />
+        <label for="favcolor"> Consultation In Progress </label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.markCancellationCode ? item.markCancellationCode : '#800000'"
+            [(colorPicker)]="item.markCancellationCode" class="Cancellation mr-2"
+            (colorPickerClose)="onEventLog($event,'markCancellationCode')" [disabled]="!isEdit" />
+        <label for="favcolor"> Mark for Cancellation </label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.completedCode ? item.completedCode : '#FF10F0'"
+            [(colorPicker)]="item.completedCode" class="Completed mr-2"
+            (colorPickerClose)="onEventLog($event,'completedCode')" [disabled]="!isEdit" />
+        <label for="favcolor"> Completed </label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.visitClosedCode ? item.visitClosedCode : '#056969'"
+            [(colorPicker)]="item.visitClosedCode" class="Visit-Closed mr-2"
+            (colorPickerClose)="onEventLog($event,'visitClosedCode')" [disabled]="!isEdit" />
+        <label for="favcolor">Visit Closed </label>
+    </div>
+    <div class="form-inline col-md-4 mb-2 col md-3">
+        <input [style.background]="item.requestedCode ? item.requestedCode : '#261141'"
+            [(colorPicker)]="item.requestedCode" class="Cancellation mr-2"
+            (colorPickerClose)="onEventLog($event,'requestedCode')" [disabled]="!isEdit" />
+        <label for="favcolor"> Requested </label>
+    </div>
+</form>
+<div class="insurance-config-block">
+    <div class="form-row checkbox-row">
+        <input type="checkbox" [(ngModel)]="item.isAppointmentBasedOnInsurance" (change)="Ischeck()"
+            [disabled]="!isEdit" name="isAppointmentBasedOnInsurance" id="chkInsuranceBased" />
+        <label for="chkInsuranceBased">Appointment Status Color Based On Insurance/Organization</label>
+    </div>
+
+    <div class="insurance-dropdown-block" [hidden]="!item.isAppointmentBasedOnInsurance">
+        <div class="form-group">
+            <label for="insuranceMultiSelect">Insurance / Organization</label>
+            <div class="multiselect-wrapper">
+                <ng-multiselect-dropdown [settings]="dropdownSettings" [data]="insuranceDropdownData"
+                    [(ngModel)]="selectedInsuranceItems" [ngModelOptions]="{standalone: true}"
+                    name="insuranceMultiSelect" id="insuranceMultiSelect" placeholder="Select"
+                    (onSelect)="onInsuranceSelect($event, true)" (onDeSelect)="onInsuranceSelect($event, false)"
+                    (onSelectAll)="onInsuranceSelectAll($event)" (onDeSelectAll)="onInsuranceDeSelectAll()"
+                    [disabled]="!isEdit">
+                </ng-multiselect-dropdown>
+            </div>
+        </div>
+
+        <div class="selected-organizations" *ngIf="selectedInsuranceWithColors.length > 0">
+            <span class="selected-label">Set color for selected:</span>
+            <div class="organization-color-list">
+                <div class="organization-color-item" *ngFor="let ins of selectedInsuranceWithColors">
+                    <label class="insurance-name">{{ ins.InsuranceName }}</label>
+                    <input [style.background]="ins.ColorCode || '#ffffff'" [(colorPicker)]="ins.ColorCode"
+                        (colorPickerClose)="onInsuranceColorChange(ins, $event)" [disabled]="!isEdit"
+                        class="color-picker-small" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

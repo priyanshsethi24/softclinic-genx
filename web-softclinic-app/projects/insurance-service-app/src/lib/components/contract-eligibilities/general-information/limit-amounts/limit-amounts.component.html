@@ -1,0 +1,304 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="modal-title">
+        <label class="title" translate>Insurance.MaximumAuthorizationLimit</label>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-md-12 col-xl-6">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox">
+                    <input type="checkbox" id="AuthorizationLimitsId" style="margin-right: 10px;" />
+                    <label class="form-details" translate>Insurance.ApplyMaximumAuthorizationLimit</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <perfect-scrollbar class="h-150">
+        <div class="row">
+            <gc-mat-inline-editable-table id="MaximumAuthorizationLimit" #AuthorizationLimit class="col-md-12"
+                [deleteButton]="false" [showActionColumn]="false" [editButton]="false" [downloadButton]="false"
+                rowHeight="24px" headerFontColor="#6666a7" headerBgColor="#eaf3f1" footerFontColor="#46990F"
+                footerBgColor="#EEFAE6" HeaderText="" [showFooterRow]="true" headerFontSize="12px">
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="isActive"
+                    [isEditable]=false [columnWidth]="customSmallWidth">
+                    <ng-template let-row="row">
+                        <mat-checkbox [checked]="false">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Visit.VisitType"
+                    bind="VisitType" orderBy="VisitType" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                    bind="VisitAmount" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.LimitQualifiers"
+                    bind="LimitQualifiers" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                        <a href="javascript:void(0)" (click)="qualifiers()"
+                            style="text-decoration: underline;float: right;">...</a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                    bind="AnnualAmount" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.LimitQualifiers"
+                    bind="AnnualLimitQualifiers" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                        <a href="javascript:void(0)" (click)="qualifiers()"
+                            style="text-decoration: underline;float: right;">...</a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.TermYears"
+                    bind="TermYears" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                    bind="TermAmount" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.LimitQualifiers"
+                    bind="TermLimitQualifiers" [columnWidth]="customMediumWidth" [isEditable]=true>
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                        <a href="javascript:void(0)" (click)="qualifiers()"
+                            style="text-decoration: underline;float: right;">...</a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </perfect-scrollbar>
+    <div class="modal-title">
+        <label class="title" translate>Insurance.AuthorizationLimits</label>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-md-12 col-xl-6">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox">
+                    <input type="checkbox" id="AuthorizationLimitsId" style="margin-right: 10px;" />
+                    <label class="form-details" translate>Insurance.ApplyAuthorizationLimit</label>
+                </div>
+            </div>
+        </div>
+        <button id="add" class="btn btn-add professional-btn mr-2" style="margin-left: 22%;" type="submit" disabled>
+            <label translate> Insurance.AddAuthorizedList</label>
+        </button>
+        <button id="remove" class="btn btn-add professional-btn mr-2" type="submit" disabled>
+            <label translate> Insurance.RemoveAuthorizedList</label>
+        </button>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #speciality id="contractOrganisationId" value="id" title="name" cssClass="form-control"
+                    [fControl]="formGroup.controls['speciality']" name="Service_speciality" [isRequired]="false"
+                    [showError]="false" [lableinputmask]="'Common.Speciality'">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <perfect-scrollbar class="h-150">
+        <div class="row">
+            <gc-mat-inline-editable-table id="AuthorizationLimit" #listTable class="col-md-12" [deleteButton]="false"
+                [showActionColumn]="false" [editButton]="false" [downloadButton]="false" rowHeight="24px"
+                headerFontColor="#6666a7" headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                HeaderText="" [showFooterRow]="false" headerFontSize="12px">
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="isActive"
+                    [isEditable]=false [columnWidth]="customSmallWidth">
+                    <ng-template let-row="row">
+                        <mat-checkbox [checked]="false">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Visit.VisitType"
+                    bind="VisitType" orderBy="VisitType" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                    bind="VisitAmount" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.LimitQualifiers"
+                    bind="LimitQualifiers" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                        <a href="javascript:void(0)" (click)="qualifiers()"
+                            style="text-decoration: underline;float: right;">...</a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                    bind="AnnualAmount" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.LimitQualifiers"
+                    bind="AnnualLimitQualifiers" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                        <a href="javascript:void(0)" (click)="qualifiers()"
+                            style="text-decoration: underline;float: right;">...</a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.TermYears"
+                    bind="TermYears" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                    bind="TermAmount" [isEditable]=false [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.LimitQualifiers"
+                    bind="TermLimitQualifiers" [columnWidth]="customMediumWidth" [isEditable]=true>
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="text" style="text-align: right !important;" matInput
+                                name="row_contractservicecode" maxlength="2">
+                        </mat-form-field>
+                        <a href="javascript:void(0)" (click)="qualifiers()"
+                            style="text-decoration: underline;float: right;">...</a>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </perfect-scrollbar>
+    <div class="modal-title">
+        <label class="title" translate>Insurance.AuthorizationLimits</label>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-md-12 col-xl-5">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox">
+                    <input type="checkbox" id="preAuthorizationId" style="margin-right: 10px;" />
+                    <label class="form-details" translate>Insurance.PreAuthorization</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-6">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox">
+                    <input type="checkbox" id="requiredAuthorizationId" style="margin-right: 10px;" />
+                    <label class="form-details" translate>Insurance.ApprovalRequired</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-md-12 col-xl-8">
+        <perfect-scrollbar class="h-150">
+            <div class="row">
+                <gc-mat-inline-editable-table id="invoice" #invoiceTable class="col-md-12" [deleteButton]="false"
+                    [showActionColumn]="false" [editButton]="false" [downloadButton]="false" rowHeight="24px"
+                    headerFontColor="#6666a7" headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                    HeaderText="" [showFooterRow]="true" headerFontSize="12px">
+                    <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="isActive"
+                        [isEditable]=false [columnWidth]="customSmallWidth">
+                        <ng-template let-row="row">
+                            <mat-checkbox [checked]="false">
+                            </mat-checkbox>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Visit.VisitType"
+                        bind="VisitType" orderBy="VisitType" [isEditable]=false [columnWidth]="customLargeWidth">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.AmountPattern"
+                        bind="AnnualAmount" [isEditable]=true [columnWidth]="customLargeWidth">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <gc-mat-select #AnnualAmount id="AmountPatternId" value="id" title="name"
+                                cssClass="form-control ng-template" [fControl]="formGroup.controls['AmountPattern']"
+                                name="Service_AmountPattern" [isRequired]="false" [showError]="false">
+                            </gc-mat-select>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                    <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="CommissionDetail.Amount"
+                        bind="VisitAmount" [isEditable]=false [columnWidth]="customLargeWidth">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:150px !important;">
+                                <input type="text" style="text-align: right !important;" matInput
+                                    name="row_contractservicecode" maxlength="2">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </perfect-scrollbar>
+    </div>
+</form>
+<ng-template class="modal-content" #ModelOpen let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Insurance.Qualifiers</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <ins-qualifiers-popup></ins-qualifiers-popup>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</ng-template>

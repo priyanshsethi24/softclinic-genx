@@ -1,0 +1,96 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BillAdjustment.PackageReconciliation")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-85">
+        <form [formGroup]="formGroup" class="needs-validation">
+            <div class="top-section">
+                <div class="dropdown-container">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="id" title="displayName" cssClass="form-control"
+                            [fControl]="formGroup.controls['Package']" [lableinputmask]="'Package.PackageDetails'"
+                            name="package_details" [isRequired]="false" [selected]="selectedPackageId"
+                            [dataSource]="filteredPackageDetails" (selectionChange)="onPackageChange($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="dashboard-summary">
+                    <div class="summary-box">
+                        <div class="summary-content">
+                            <div class="summary-title">{{ translationService.translate("Package.PackagePrice") }}</div>
+                            <div class="summary-value">{{ packagePrice }}</div>
+                        </div>
+                    </div>
+                    <div class="summary-box">
+                        <div class="summary-content">
+                            <div class="summary-title">{{ translationService.translate("Package.AmountUtilized") }}
+                            </div>
+                            <div class="summary-value">{{ amountUtilized }}</div>
+                        </div>
+                    </div>
+                    <div class="summary-box">
+                        <div class="summary-content">
+                            <div class="summary-title">{{ translationService.translate("Package.ProfitLoss") }}</div>
+                            <div class="summary-value" [style.color]="profitLoss >= 0 ? '#28a745' : '#dc3545'">
+                                {{ profitLoss >= 0 ? '+' : '' }}{{ profitLoss }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <gc-mat-inline-editable-table #serviceTable [showActionColumn]=false [editButton]=false
+                    [deleteButton]="false">
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.RequisitionNumber"
+                        bind="code">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Date" bind="displayDate">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.ServiceGroup"
+                        bind="serviceGroupName">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.ServiceITemName"
+                        bind="serviceName">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="Package.PackageName" bind="packageName">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Qty" bind="serviceItemQty">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Price" bind="serviceItemMrp">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="BillAdjustment.Amount"
+                        bind="serviceItemAmt">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-custom-column bind="packageId">
+                        <ng-template let-row="row">
+                            <input type="checkbox" [checked]="row.isChecked" [disabled]="!row.isEnabled"
+                                (change)="onPackageSelection($event,row)" />
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </form>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed-90percent ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

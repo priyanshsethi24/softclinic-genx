@@ -1,0 +1,173 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BillAdjustment.BillAdjustmentAddServices")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-85">
+        <form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+            <div class="form-row pt-2">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <div class="form-serch form-serch-tap">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                <small *ngIf="r.serviceGroupName != null">&nbsp;- {{r.serviceGroupName}}</small>
+                                <small *ngIf="r.serviceTypeName != null">&nbsp;- {{r.serviceTypeName}}</small>
+                            </ng-template>
+                            <input type="text" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('Requisitions.ServiceName')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="investigationSearch" [ngbTypeahead]="search"
+                                [inputFormatter]="formatter" maxlength="50" [resultTemplate]="rt"
+                                [(ngModel)]="serviceName" (selectItem)="onServiceSelectChange($event)"
+                                [ngModelOptions]="{standalone: true}" />
+                            <button type="submit">
+                                <i class="fa fa-search pt-8"></i></button>
+                        </div>
+                        <span *ngIf="searching">searching...</span>
+                        <div class="invalid-feedback" *ngIf="searchFailed">
+                            Sorry, suggestions could not be loaded.</div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input #dateControlDate [inputvalue]="additem.date"
+                            [fControl]="formGroup.controls['Date']" (onDateValueChange)="onDateChange($event,'Date')"
+                            [lableinputmask]="'AddServices.Date'" name="AddServices_Date" [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-1">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox id="quantity" [fControl]="formGroup.controls['Quantity']"
+                            [fieldText]="'quantity'" (onTextValueChange)="onTextValueChange($event)"
+                            [fieldValue]="additem.quantity" name="Quantity" [lableinputmask]="'AddServices.Quantity'"
+                            [maxLength]="50" [isRequired]="true" [canDisable]="!allowMultipleQuentity">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-1">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox id="discountMethodValue" [fControl]="formGroup.controls['Amount']"
+                            [fieldText]="'amount'" (onTextValueChange)="onTextValueChange($event)"
+                            [fieldValue]="additem.amount" name="Amount" [lableinputmask]="'AddServices.Amount'"
+                            [maxLength]="50" [isRequired]="true" [inputType]="'number'"
+                            [canDisable]="!allowChangeTarrif">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-1">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox id="discountMethodValue" [fControl]="formGroup.controls['TotalAmount']"
+                            [fieldText]="'totalAmount'" (onTextValueChange)="onTextValueChange($event)"
+                            [fieldValue]="additem.totalAmount" name="TotalAmount"
+                            [lableinputmask]="'AddServices.TotalAmount'" [maxLength]="50" [isRequired]="true"
+                            [inputType]="'number'" [canDisable]=true>
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName</label>
+                        <ng-select formControlName="DoctorId" [items]="doctorData" bindLabel="displayName"
+                            placeholder="Select Doctor" name="name" bindValue="id" cssClass="form-control"
+                            (change)="onDoctorOnChange($event)" [required]="isDoctorRequired">
+                        </ng-select>
+                        <!--   <gc-mat-select [dataSource]="doctorData" [selected]="additem.doctorId" value="id" title="name"
+                            [lableinputmask]="'AddServices.DoctorName'" name="AddServices_Doctor"
+                            (selectionChange)="onDoctorOnChange($event)" cssClass="form-control"
+                            [isRequired]="isDoctorRequired" [fControl]="formGroup.controls['DoctorId']">
+                        </gc-mat-select> -->
+
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-1">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox id="docShrAmt" [fControl]="formGroup.controls['DocShrAmt']"
+                            [fieldText]="'docShrAmt'" (onTextValueChange)="onTextValueChange($event)"
+                            [fieldValue]="additem.docShrAmt" name="docShrAmt"
+                            [lableinputmask]="'AddServices.DoctorShareAmount'" [maxLength]="50" [isRequired]="false"
+                            [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-1" style="margin-top:10px;">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-add professional-btn mr-2" (click)="AddService()">
+                            <label translate> Common.Add</label>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-add professional-btn mr-2" (click)="fetchAutoChargeService()"
+                            [disabled]="disableAutoChargeButton">
+                            <label translate> AddServices.AutoCharges</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:15px"
+                *ngIf="rateNotDefinedForAutoFetchServices && rateNotDefinedForAutoFetchServices.length > 0">
+                <label style="font-weight: bold;">You didn't add rate tarrif for below services </label><br />
+                <span *ngFor="let item of rateNotDefinedForAutoFetchServices; let i = index">
+                    {{ item.serviceName }}<span *ngIf="i < rateNotDefinedForAutoFetchServices.length - 1">, </span>
+                </span>
+            </div>
+            <div class="form-row" style="margin-top:15px">
+                <div id="generalcontent" class="col-md-12 col-sm-12 col-xl-12">
+                    <gc-mat-table #listTable class="billAdjustment-action-table"
+                        (onFilterSelected)="onFilterSelect($event)" [showPagination]="false" [showFooterRow]="true"
+                        [actionColumnsList]="actionColumns" [showActionFilter]="false" [listName]="tableListName">
+                        <gc-text-column column-title="AddServices.ServiceName" bind="serviceName"
+                            [columnWidth]="common.maxWidth" [visible]=true orderBy="serviceName">
+                        </gc-text-column>
+                        <gc-text-column column-title="AddServices.DoctorName" bind="doctorName"
+                            [columnWidth]="common.maxWidth" [visible]=true orderBy="doctorName">
+                        </gc-text-column>
+                        <gc-text-column column-title="AddServices.Date" bind="dateDisplay"
+                            [columnWidth]="common.mediumWidth" [visible]=true orderBy="date">
+                        </gc-text-column>
+                        <gc-text-column column-title="AddServices.Quantity" bind="quantity"
+                            [columnWidth]="common.lowWidth" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="AddServices.Amount" [columnWidth]="common.lowWidth" bind="amount"
+                            [visible]=true>
+                        </gc-text-column>
+
+                        <gc-text-column column-title="AddServices.TotalAmount" [columnWidth]="common.mediumWidth"
+                            bind="totalAmount" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="AddServices.DoctorShareAmount" [columnWidth]="common.lowWidth"
+                            bind="docShrAmt" [visible]=true>
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+        </form>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed-90percent">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" [disabled]="disableSaveButton" type="submit"
+                (click)="saveAllServices()">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

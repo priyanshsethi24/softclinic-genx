@@ -1,0 +1,250 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row order-detail-box">
+                <div class="col-sm-12 col-md-12 col-xl-6">
+                    <div class="main-card mb-3 pt-20 border-top-1 order-detail-section h-50vh">
+                        <div class="app-main__inner panal-select ptl-0"
+                            [style.height]="inputModuleName === 'cpoe' ? '450px' : '270px'">
+                            <mat-tab-group [selectedIndex]="step">
+                                <mat-tab label={{patientorder}}>
+                                    <div class="row mx-auto ">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12"
+                                                    [ngClass]="inputModuleName=='medication order'?'col-md-12':'col-md-12'">
+                                                    <div class="app-inner-layout__sidebar-header">
+                                                        <div>
+                                                            <div class="form-serch form-serch-tap">
+                                                                <ng-template #rt1 let-r="result" let-t="term">
+                                                                    <ngb-highlight [result]="r.name" [term]="t"
+                                                                        [ngClass]="{
+                                                                            'mycolor': r.isColor && r.isDrug,
+                                                                            'myfavcolor': r.isColor && r.isFav
+                                                                          }">
+                                                                    </ngb-highlight>
+                                                                    <small *ngIf="r.serviceGroupName != null">&nbsp;-
+                                                                        {{r.serviceGroupName}}</small>
+                                                                    <small *ngIf="r.serviceTypeName != null">&nbsp;-
+                                                                        {{r.serviceTypeName}}</small>
+                                                                </ng-template>
+                                                                <input (keyup)="keyupFunc($event)"
+                                                                    #searchinstance="ngbTypeahead"
+                                                                    [class.is-invalid]="searchFailed"
+                                                                    formControlName="SearchFilter"
+                                                                    placeholder="Search..."
+                                                                    (click)="click$.next($event.target.value)"
+                                                                    type="text" class=" form-control" id="search"
+                                                                    [ngbTypeahead]="filtersearch"
+                                                                    [(ngModel)]="item.filterSearchData"
+                                                                    (ngModelChange)="onInputChange($event)"
+                                                                    name="item_filterSearchData"
+                                                                    (focus)="onfocus($event)"
+                                                                    (selectionChange)="ChangeNumber()"
+                                                                    [inputFormatter]="formatter" [resultTemplate]="rt1"
+                                                                    maxlength="50"
+                                                                    (selectItem)="onSearchSelection($event)" />
+
+                                                                <button type="submit">
+                                                                    <i class="fa fa-search pt-8"></i></button>
+                                                            </div>
+                                                            <span *ngIf="searching">searching...</span>
+                                                            <div class="invalid-feedback" *ngIf="searchFailed">
+                                                                Sorry, suggestions could not be loaded.</div>
+                                                            <div id="myDropdown_"
+                                                                class="dropdown-content sig underline">
+                                                                <gc-auto-suggestion id="suggestion_"
+                                                                    (selectedValue)="onselectvalue($event)"
+                                                                    [autoSuggestionData]="autoSuggestionData">
+                                                                </gc-auto-suggestion>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12 col-sm-12 col-xl-4 hide">
+                                                    <button class="btn btn-add  professional-btn mr-2"
+                                                        (click)="onSearchfilterSelect(content)">
+                                                        <label class="mr-2" translate>PatientOrder.Searchfilter</label>
+                                                        <fa-icon [icon]="faFilter"></fa-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-12">
+                                                    <cpoe-patientorderdetails *ngIf="isConfigLoaded" #patientorderdetail
+                                                        [patientOrderDetailsData]="patientOrderDetailsData"
+                                                        [item]="item" (onEditRow)="editRecord($event)"
+                                                        (onDeleteRow)="deleteRecord($event)"
+                                                        (onSetFavouriteRecord)="onSetFavouriteRecord()"
+                                                        [inputModuleName]="inputModuleName"
+                                                        [soapNoteData]="soapNoteData"
+                                                        [IsamountAppear]="IsamountAppear">
+                                                    </cpoe-patientorderdetails>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div class="Medication-footer">
+                                            <button class="btn btn-primary d-block" type="button"
+                                                (click)="openModel(ModelOpen)">
+                                                <label translate>addMediacations.add</label>
+                                            </button>
+                                        </div> -->
+                                    </div>
+
+                                </mat-tab>
+
+                                <mat-tab label={{QUICKORDERS}}>
+                                    <div class="row mx-auto">
+                                        <div class="col-md-12">
+                                            <cpoe-quickorder #patientquickorder [doctorId]="item.doctorId"
+                                                [moduleName]="inputModuleName" [medDisable]="medDisable"
+                                                [orderDisable]="orderDisable"
+                                                (onQuickSaveRecord)="onSaveRecordFromQuicOrder($event)">
+                                            </cpoe-quickorder>
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                                <mat-tab label={{patientorderhistorylab}}>
+                                    <div class="row mx-auto">
+                                        <div class="col-md-12">
+                                            <cpoe-patient-order-history #patientorderhistory [data]="item"
+                                                [inputModuleName]="inputModuleName" [soapNoteData]="soapNoteData">
+                                            </cpoe-patient-order-history>
+                                        </div>
+                                    </div>
+                                </mat-tab>
+                            </mat-tab-group>
+                        </div>
+
+                    </div>
+                    <div class="order-iteam-button-section">
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="pull-right">
+                                    <button *ngIf="isViewEnable === false" class="btn btn-secondary" type="button"
+                                        (click)="openContact(patientorderdetail)">
+                                        <label translate>Medicationdetails.SaveAsTemplate</label>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-xl-6" #rightPanelContainer>
+                    <div>
+                        <cpoe-medication-orders #patientmedicationorder [hidden]="!medicationorder" [data]="item"
+                            [item]="medicationModel" [mainFG]="formGroup" [IsEditRecord]="IsEditRecord"
+                            [categoryName]="categoryName" [mainsubmitted]="submitted"
+                            (mainFGValidate)="CheckMainFGValidation($event)"
+                            (onSaveRecord)="onSaveRecordByModule($event)" (onCancelRecord)="onCancelSelect($event)"
+                            [frequencyData]="frequencyData" [durationData]="durationData"
+                            [OrderModuleId]="OrderModuleId" [OrdermoduleName]="OrdermoduleName"
+                            [inputModuleName]="inputModuleName" [routeOfAdministrationData]="routeofadministrationData">
+                        </cpoe-medication-orders>
+
+                        <cpoe-lab-orders #patientlaborder [hidden]="!laborder" [data]="item" [item]="laboratoryModel"
+                            [mainFG]="formGroup" [IsEditRecord]="IsEditRecord" [mainsubmitted]="submitted"
+                            (mainFGValidate)="CheckMainFGValidation($event)" (onClearRecord)="clearModelRecord()"
+                            (onCancelRecord)="onCancelSelect($event)" (onSaveRecord)="onSaveRecordByModule($event)"
+                            [OrderModuleId]="OrderModuleId" [OrdermoduleName]="OrdermoduleName"
+                            [RoutineDisplayOnEdit]="RoutineDisplayOnEdit" [isQuanityDisable]="isLabQuanityDisable"
+                            [inputModuleName]="inputModuleName" [isDefaultRendered]="isDefaultRendered">
+                        </cpoe-lab-orders>
+
+                        <cpoe-consumable-order #patientConsumableorder [hidden]="!Consumableorder" [data]="item"
+                            [item]="consumableModel" [mainFG]="formGroup" [IsEditRecord]="IsEditRecord"
+                            [mainsubmitted]="submitted" (mainFGValidate)="CheckMainFGValidation($event)"
+                            (onSaveRecord)="onSaveRecordByModule($event)" (onCancelRecord)="onCancelSelect($event)"
+                            [OrderModuleId]="OrderModuleId" [OrdermoduleName]="OrdermoduleName"
+                            [inputModuleName]="inputModuleName">
+                        </cpoe-consumable-order>
+
+                        <cpoe-radiology-orders *ngIf="searchModule === 'Radiology'">
+                        </cpoe-radiology-orders>
+                    </div>
+                    <div class="form-row" [style.display]="'none'">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="orderAmount" translate>LabOrderdetails.CurrentOrderAmount</label>
+                                <input formControlName="OrderAmount" type="number" class="form-control" id="orderAmount"
+                                    [ngClass]="{
+        'is-invalid': submitted && f.OrderAmount.errors
+      }" [(ngModel)]="item.orderAmount" [attr.disabled]="OrderAmountDisabled ? '' : null" name="item.orderAmount" />
+
+                                <div *ngIf="formGroup.get('OrderAmount').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("OrderAmount").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+<ng-template #ModelOpen let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>SubMenu.Mediacations</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-60">
+            <cpoe-add-mediacations [itemNameDisplayData]="itemNameDisplayData" (onClose)="onClose($event)">
+            </cpoe-add-mediacations>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+
+
+<ng-template #ModelAdvice let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>SubMenu.AddLaboratoryService</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-60">
+            <cpoe-add-advice [itemNameDisplayData]="itemNameDisplayData" (onClose)="onCloseAdvicePopUp($event)">
+            </cpoe-add-advice>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+<ng-template #ModelContactOpen let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">{{lableInputModule}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
+    <div class="modal-body p-0">
+        <!-- <cpoe-patientorderdetails #pateintOderDetailsdata [patientOrderDetailsData]="patientOrderDetailsData"
+            [item]="item" [isPopup]="true" (onEditRow)="editRecord($event)" (onDeleteRow)="deleteRecord($event)"
+            (onSetFavouriteRecord)="onSetFavouriteRecord()" [inputModuleName]="inputModuleName"
+            (onCancelPopupClick)="onCloseContent()">
+        </cpoe-patientorderdetails> -->
+        <cpoe-order-template #pateintOderDetailsdata [inputModuleName]="inputModuleName" [item]="item"
+            (onCancelPopupClick)="onCloseContent()" (onEditRow)="editRecord($event)" [isPopup]="true">
+        </cpoe-order-template>
+    </div>
+    <!-- <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="savetemplate($event)">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div> -->
+</ng-template>

@@ -1,0 +1,25 @@
+<perfect-scrollbar class="h-78">
+    <div class="col-md-12 col-sm-12 col-xl-12 pb-2 d-flex justify-content-end">
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onAddNewClick()">
+            <mat-icon class="btn-icon">add</mat-icon>
+            <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+    </div>
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="false"
+        (onFilterSelected)="onFilterSelect($event)" tableMaxHeight="calc(100vh - 200px)" [listName]="tableListName">
+        <gc-text-column column-title="MaintenaneManagement.Code" bind="code" [visible]=true [isDefaultColumn]="true"
+            orderBy="code" isFilterAllowed="true" columnWidth="120px" serviceName="maintenanceManagementServiceODataUrl"
+            controllerRoute="/modelpreventivemaintenances">
+        </gc-text-column>
+        <!-- <gc-text-column column-title="MaintenaneManagement.Manufacturer" bind="manufacturerName" [visible]=true
+            [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="200px" serviceName="vehicleserviceurl"
+            controllerRoute="/StaticGeneralMaster/basicinfofilter">
+        </gc-text-column> -->
+        <gc-text-column column-title="MaintenaneManagement.Asset" bind="assetId" [visible]=true [isDefaultColumn]="true"
+            isFilterAllowed="false" columnWidth="200px" controllerRoute="/StaticGeneralMaster/basicinfofilter">
+        </gc-text-column>
+        <gc-text-column column-title="Common.Status" bind="status" [visible]=true [isDefaultColumn]="true"
+            orderBy="status" isFilterAllowed="false" columnWidth="100px">
+        </gc-text-column>
+    </gc-mat-table>
+</perfect-scrollbar>

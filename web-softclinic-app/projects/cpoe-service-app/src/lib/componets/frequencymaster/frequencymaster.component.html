@@ -1,0 +1,28 @@
+<general-page-title heading="Frequencymaster.Title" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/frequencymasters" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth"></gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/frequencymasters" orderBy="name" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Frequencymaster.Value" bind="value" serviceName="cpoeserviceodataurl" orderBy="value"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Frequencymaster.Qty" bind="qty" serviceName="cpoeserviceodataurl" orderBy="qty"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.nameWidth"></gc-text-column>
+</gc-mat-table>

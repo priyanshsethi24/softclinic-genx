@@ -1,0 +1,63 @@
+<div class="row">
+    <div class="form-inline">
+        <input [style.background]="'#ff8080'" class="Confirmed ml-3 mr-2" [disabled]="true" />
+        <label for="favcolor" translate>StockTransfer.OutOfStock</label>
+    </div>
+</div>
+<div class="form-row m-2">
+    <perfect-scrollbar class="h-60">
+        <div class="row">
+            <gc-mat-inline-editable-table #listTable rowHeight="24px" footerRowHeight="26px" headerRowHeight="26px"
+                headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                [editButton]=false [showFooterRow]="false" headerFontSize="10px" [showActionColumn]=false
+                [deleteButton]="false" (onSelectAllCheckBox)="onSelectAllCheckBox($event)">
+
+                <gc-mat-inline-editable-table-custom-column column-title="" bind="selectAll" [enableCheckBox]="true">
+                    <ng-template let-row="row" columnWidth="20px">
+                        <mat-checkbox [checked]="row.selectAll" (change)="onSelectFilterCheckbox($event,row)"
+                            [disabled]="row.batchDetails == null">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ItemCode" bind="itemCode"
+                    columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ItemName" bind="itemName"
+                    columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.RequestedQty"
+                    columnWidth="'200px'" bind="consumptionRequestQty" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ApprovedQty" columnWidth="'200px'"
+                    bind="consumptionApprovedQty" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.RequestByUser"
+                    columnWidth="'200px'" bind="requestByUserName" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+                <gc-mat-inline-editable-table-text-column column-title="PORequisition.ApprovedByUser"
+                    columnWidth="'200px'" bind="approvedByUserName" [isEditable]=false columnWidth="200px">
+                </gc-mat-inline-editable-table-text-column>
+
+            </gc-mat-inline-editable-table>
+        </div>
+        <!-- <mat-paginator #paginator [pageSize]="100" [length]="Count" [pageSizeOptions]="[10, 20, 30, 40, 50, 100, 200]"
+            (page)="onPageChange($event)">
+        </mat-paginator> -->
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2 addntn" type="submit" (click)="save()">
+                <label translate> Billing.Select</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (click)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

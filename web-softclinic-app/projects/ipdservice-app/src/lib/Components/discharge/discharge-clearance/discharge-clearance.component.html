@@ -1,0 +1,48 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf='item'>
+            <div class="form-row">
+                <div class="position-relative form-group">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <mat-checkbox (change)="onauthorizationclearenceChange(item)"
+                            [checked]="item.isClearanceWithAuthorization">
+                            <label for="isClearanceWithAuthorization"
+                                translate>PatientDischarge.ClearnaceAuthorization</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+
+                <div class="position-relative form-group">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <gc-mat-select [selected]="item.authoriserBy" (selectionChange)="onauthoriserselection($event)"
+                            cssClass="form-control" [fControl]="formGroup.controls['authoriserBy']"
+                            [lableinputmask]="'PatientDischarge.Authoriser'" [isRequired]='false'>
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <label for="lamaDama" class="greybox" translate>Cancellation.Remarks</label>
+                <div class="main-card mb-3 card">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="position-relative form-group">
+                                <div style="padding: 10px;">
+                                    <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                                        [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'Cancellation.Remarks'" name="Cancellation_Remarks"
+                                        [isRequired]="false">
+                                    </gc-mat-textarea>
+                                    <!--<textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3"
+                                        cdkAutosizeMaxRows="10" maxlength="500" type="text" [(ngModel)]="item.remarks"
+                                        class="form-control border-top-1 referral-border-top-1" id="remarks"></textarea>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

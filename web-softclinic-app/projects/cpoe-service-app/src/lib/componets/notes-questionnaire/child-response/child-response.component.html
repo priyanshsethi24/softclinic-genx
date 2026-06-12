@@ -1,0 +1,105 @@
+<perfect-scrollbar class="h-60">
+    <gc-mat-inline-editable-table #Child [createButton]="true" (onCreateClick)="addChild()">
+
+        <gc-mat-inline-editable-table-text-column column-title="Common.SRnum" bind="sno" orderBy="sno"
+            [isEditable]=false [columnWidth]="common.inlineLargeWidth">
+        </gc-mat-inline-editable-table-text-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="DefineChild.Response"
+            [fControl]="childResponseGrid.controls['answerResponse']" bind="responseAnswer"
+            [columnWidth]="common.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ row.responseAnswer }} </span>
+                <div *ngIf="editMode">
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <input matInput name="responseAnswer" [(ngModel)]="row.responseAnswer" maxlength="100"
+                            name="row_responseAnswer" maxlength="150" [formControl]="fControl">
+                    </mat-form-field>
+                    <div *ngIf="childResponseGrid.controls['answerResponse'].errors?.required"
+                        class="invalid-feedback showerror">
+                        <label translate> Common.Required </label>
+                    </div>
+                </div>
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'responseAnswer')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="DefineChild.Uom"
+            [fControl]="childResponseGrid.controls['uom']" bind="uom" [columnWidth]="common.lowWidth">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getUomdata(row.uom) }} </span>
+                <!-- <div *ngIf="editMode"> -->
+                <!-- <div appearance="outline" *ngIf="editMode"> -->
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [(ngModel)]="row.uom" [formControl]="fControl" name="row_uom" [formControl]="fControl">
+                        <mat-option *ngFor="let data of UOMData" [value]="data.id">{{data.displayName}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <!-- <select class="form-control"  [(ngModel)]="row.uom" [formControl]="fControl"name="row_uom" [formControl]="fControl">
+                    <option value="">--Select--</option>
+                    <option *ngFor="let data of UOMData" [ngValue]="data.id">
+                        {{ data.displayName }}</option>
+                </select> -->
+                <!-- </div> -->
+                <!-- <div *ngIf="childResponseGrid.controls['uom'].errors?.required" class="invalid-feedback showerror">
+                    <label translate> Common.Required </label>
+                </div> -->
+                <!-- </div> -->
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'uom')}}</span>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="DefineChild.ResponseType"
+            [fControl]="childResponseGrid.controls['responseType']" bind="responseType" [columnWidth]="'40vh'">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber" let-fControl="fControl">
+                <span *ngIf="!editMode">{{ getResponseTypeData(row.responseType) }} </span>
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [(ngModel)]="row.responseType" [formControl]="fControl" name="row_responseType"
+                        (selectionChange)="onResponseTypeChange(row)">
+                        <mat-option [value]="">--Select--</mat-option>
+                        <mat-option *ngFor="let data of responseTypeData" [value]="data.id">{{data.displayName}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <span class="invalid-feedback showerror" translate>{{geterror(rowNumber,'responseType')}}</span>
+
+                <!-- Multiple Answers Section -->
+                <div *ngIf="row.responseType === 'MULTIPLEANSWERS' && row.multipleAnswers" class="mt-2">
+                    <div class="mb-2" *ngIf="editMode">
+                        <mat-icon class="cursor-pointer text-primary"
+                            (click)="addMultipleAnswer(row)">add_circle</mat-icon>
+                        <span class="ml-1">Add Answer</span>
+                    </div>
+                    <div *ngFor="let answer of row.multipleAnswers" class="d-flex align-items-center mb-1">
+                        <mat-form-field appearance="outline" class="flex-grow-1 mr-2" *ngIf="answer.isEdit">
+                            <input matInput [(ngModel)]="answer.answer" placeholder="Enter answer">
+                        </mat-form-field>
+                        <span *ngIf="!answer.isEdit" class="flex-grow-1 mr-2">{{answer.answer}}</span>
+                        <div class="d-flex" *ngIf="editMode">
+                            <mat-icon *ngIf=" !answer.isEdit" class="cursor-pointer text-primary mr-1"
+                                (click)="editMultipleAnswer(answer)">edit</mat-icon>
+                            <mat-icon *ngIf="answer.isEdit" class="cursor-pointer text-success mr-1"
+                                (click)="saveMultipleAnswer(answer)">check_circle</mat-icon>
+                            <mat-icon *ngIf="answer.isEdit" class="cursor-pointer text-secondary mr-1"
+                                (click)="cancelMultipleAnswer(answer, row)">cancel</mat-icon>
+                            <mat-icon *ngIf="!answer.isEdit" class="cursor-pointer text-danger"
+                                (click)="deleteMultipleAnswer(answer, row)">delete</mat-icon>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+    </gc-mat-inline-editable-table>
+</perfect-scrollbar>
+<div class="card-footer mt-10">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> DefineChild.OK</label>
+            </button>
+        </div>
+    </div>
+</div>

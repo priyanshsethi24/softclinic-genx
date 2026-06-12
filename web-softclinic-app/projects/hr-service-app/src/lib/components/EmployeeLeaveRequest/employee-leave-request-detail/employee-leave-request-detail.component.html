@@ -1,0 +1,161 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("EmployeeLeaveRequest.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0 mt-10">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation">
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="hrserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'EmployeeLeaveRequest.EmployeeLeaveRequestCode'"
+                                    name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item?.status" [selected]="item?.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <ng-template #Staffrt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <label class="staffcode-css" for="staffCode" translate>User.EmployeeName</label>
+                                <input #staffinstance="ngbTypeahead" formControlName="employeeName"
+                                    placeholder="{{translationService.translate('User.EmployeeName')}}"
+                                    (focus)="focus$.next($event.target.value)" name="employeeName"
+                                    (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                    id="employeeName" [ngbTypeahead]="searchemployeename" (blur)="clearEmployeeName()"
+                                    [(ngModel)]="employeeName" [inputFormatter]="formatter" [resultTemplate]="Staffrt"
+                                    maxlength="50" (selectItem)="onEmployeeChange($event)"
+                                    [disabled]="isDisableEmployeeName" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input [inputvalue]="item.leaveStartDate"
+                                    [fControl]="formGroup.controls['leaveStartDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'StartDate')"
+                                    [lableinputmask]="'EmployeeLeaveRequest.LeaveStartDate'" name="leaveStartDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input [inputvalue]="item.leaveEndDate"
+                                    [fControl]="formGroup.controls['leaveEndDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'EndDate')"
+                                    [lableinputmask]="'EmployeeLeaveRequest.LeaveEndDate'" name="leaveEndDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['totalDays']" [fieldText]="'totalDays'"
+                                    [fieldValue]="item?.totalDays" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeLeaveRequest.TotalDays'" [inputType]="'text'"
+                                    name="totalDays'" [isRequired]="true" canDisable="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item?.leaveTypeId" value="id" title="displayName"
+                                    name="leaveType" cssClass="form-control"
+                                    (selectionChange)="onSelectionChange($event,'leaveType')"
+                                    [fControl]="formGroup.controls['leaveTypeId']"
+                                    [lableinputmask]="'EmployeeLeaveRequest.LeaveType'" [dataSource]="LeaveTypeData"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4 mt-2">
+                            <div class="position-relative form-group">
+                                <div *ngIf="showLeaveCountAndStatus">
+                                    <p class="shadow-sm p-2 bg-light rounded border"> {{ count_of_specific_leavetype }}
+                                        -- {{ is_unpaid_paid_leave }} </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item?.leaveReasonId" value="id" title="displayName"
+                                    name="leaveReason" cssClass="form-control"
+                                    (selectionChange)="onSelectionChange($event,'leaveReason')"
+                                    [fControl]="formGroup.controls['leaveReasonId']"
+                                    [lableinputmask]="'EmployeeLeaveRequest.LeaveReason'" [dataSource]="LeaveReasonData"
+                                    [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="item?.leaveStatus" value="id" title="displayName"
+                                    name="leaveStatus" cssClass="form-control"
+                                    (selectionChange)="onSelectionChange($event,'leaveStatus')"
+                                    [fControl]="formGroup.controls['leaveStatus']"
+                                    [lableinputmask]="'EmployeeLeaveRequest.LeaveStatus'"
+                                    [dataSource]="leaveStatusOptions" canDisable="true" [isRequired]="true">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                                    [fieldValue]="item?.remarks" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeLeaveRequest.Remarks'" name="remarks"
+                                    [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

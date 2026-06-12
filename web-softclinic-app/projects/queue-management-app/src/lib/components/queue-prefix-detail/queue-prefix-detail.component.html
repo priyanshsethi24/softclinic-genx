@@ -1,0 +1,73 @@
+<div class="row">
+  <div class="col-md-12">
+    <mat-card class="mb-3">
+      <mat-card-content>
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-8">
+              <label class="form-details">{{isEdit ? 'Edit' : 'Create'}} Queue Prefix</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <gc-mat-select #departmentDDL cssClass="form-control"
+                [selected]="selectedDepartmentId"
+                [fControl]="formGroup.controls['Department']"
+                (selectionChange)="onDepartmentChange($event)"
+                value="id" title="name"
+                [showSelectOption]="true"
+                [lableinputmask]="'AppointmentOutPatient.departmentId'"
+                name="QueuePrefix_department"
+                [isRequired]="false">
+              </gc-mat-select>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <gc-mat-select #locationDDL cssClass="form-control"
+                [selected]="selectedLocationId"
+                [fControl]="formGroup.controls['Location']"
+                (selectionChange)="onLocationChange($event)"
+                value="clinicId" title="name"
+                [showSelectOption]="true"
+                [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                name="QueuePrefix_location"
+                [isRequired]="false">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <div class="position-relative form-group">
+                <label class="form-details">Name</label>
+                <input type="text" class="form-control" [(ngModel)]="model.name" [ngModelOptions]="{standalone: true}">
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <div class="position-relative form-group">
+                <label class="form-details">Display Name</label>
+                <input type="text" class="form-control" [(ngModel)]="model.displayName" [ngModelOptions]="{standalone: true}">
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+              <div class="position-relative form-group">
+                <label class="form-details">Code</label>
+                <input type="text" class="form-control" [(ngModel)]="model.code" [ngModelOptions]="{standalone: true}" placeholder="e.g. OPD, LAB, RAD">
+              </div>
+            </div>
+          </div>
+          <div class="form-row mt-2">
+            <div class="col-12 d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-add professional-btn btn-sm mr-1" (click)="save()">
+                <mat-icon class="btn-icon">save</mat-icon>
+                <span>Save</span>
+              </button>
+              <button type="button" class="btn btn-add professional-btn btn-sm" (click)="cancel()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <span translate>Common.Close</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

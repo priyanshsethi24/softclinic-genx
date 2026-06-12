@@ -1,0 +1,204 @@
+<!-- <form [formGroup]="facilityAddressformGroup" class="needs-validation" novalidate *ngIf="item">
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="postBoxNumber" translate>Common.PostBoxNumber</label>
+        <input type="text" formControlName="PostBoxNumber" class="form-control" id="postBoxNumber"
+          [ngClass]="{ 'is-invalid': submitted && f.PostBoxNumber.errors }" placeholder="{{
+          translationService.translate('Common.AddressLine1PH')
+        }}" placeholder="{{
+            translationService.translate('Common.PostBoxNumberPH')
+          }}" [(ngModel)]="item.postBoxNumber" maxlength="25"name="item_postBoxNumber" maxlength="25" />
+        <div *ngIf="submitted && f.PostBoxNumber.errors" class="invalid-feedback">
+          <div *ngIf="f.PostBoxNumber.errors">
+            <label translate> Common.OnlyAlphaNumric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('PostBoxNumber').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("PostBoxNumber").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="addressLine1" class="asterisk_input" translate>Common.AddressLine1</label>
+        <input formControlName="AddressLine1" type="text" class="form-control" id="addressLine1"
+          [ngClass]="{ 'is-invalid': submitted && f.AddressLine1.errors }" placeholder="{{
+            translationService.translate('Common.AddressLine1PH')
+          }}" [(ngModel)]="item.addressLine1" maxlength="50"name="item_addressLine1" maxlength="50" />
+        <div *ngIf="submitted && f.AddressLine1.errors" class="invalid-feedback">
+          <div *ngIf="f.AddressLine1.errors.required">
+            <label translate>Facility.AddressLine1Req</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('AddressLine1').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("AddressLine1").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="country" class="asterisk_input" translate>Common.Country</label>
+    
+
+        <gc-mat-select cssClass="form-control" id="CountryId"
+          [fControl]="facilityAddressformGroup.controls['CountryId']" #CountryDDL [showError]="submitted"
+          [selected]="item.countryId" (selectionChange)="onCountrySelectedChange($event)" [dataSource]="CountryData"
+          value="id" title="name" name="countryId" [showSelectOption]=true>
+        </gc-mat-select>
+        <div *ngIf="submitted && facilityAddressformGroup.controls['CountryId'].errors?.required"
+          class="invalid-feedback showerror">
+
+          <div *ngIf="facilityAddressformGroup.controls['CountryId'].errors.required">
+            <label translate> Common.CountryReq</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('CountryId').errors?.serverError" class="invalid-feedback">
+          {{ facilityAddressformGroup.get("CountryId").errors?.serverError }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="addressLine2" translate>Common.AddressLine2</label>
+        <input formControlName="AddressLine2" type="text" class="form-control" id="addressLine2" placeholder="{{
+            translationService.translate('Facility.AddressLine2PH')
+          }}" [(ngModel)]="item.addressLine2" [ngClass]="{ 'is-invalid': submitted && f.AddressLine2.errors }"name="item.addressLine2" [ngClass]="{ 'is-invalid': submitted && f.AddressLine2_errors }"
+          maxlength="25" />
+        <div *ngIf="facilityAddressformGroup.get('AddressLine2').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("AddressLine2").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="state" class="asterisk_input" translate>Common.State</label>
+    
+        <gc-mat-select cssClass="form-control" id="stateId" [fControl]="facilityAddressformGroup.controls['StateId']"
+          #stateDDL [showError]="submitted" [selected]="item.stateId" (selectionChange)="onStateSelectedChange($event)"
+          [dataSource]="StateData" value="id" title="name" name="stateId" [showSelectOption]=true>
+        </gc-mat-select>
+        <div *ngIf="submitted && facilityAddressformGroup.controls['StateId'].errors?.required"
+          class="invalid-feedback showerror">
+          <label translate> Common.StateReq </label>
+        </div>
+        <div *ngIf="facilityAddressformGroup.controls['StateId'].errors?.serverError" class="invalid-feedback">
+          {{ facilityAddressformGroup.controls["StateId"].errors?.serverError }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="zip" class="asterisk_input" translate>Common.Zip</label>
+        <input formControlName="Zip" type="text" class="form-control" id="zip"
+          [ngClass]="{ 'is-invalid': submitted && f.Zip.errors }"
+          [ngClass]="{ 'is-invalid': submitted && f.Zip.errors }"
+          placeholder="{{ translationService.translate('Common.ZipPH') }}" [(ngModel)]="item.zip" maxlength="25"name="item_zip" maxlength="25" />
+        <div *ngIf="submitted && f.Zip.errors" class="invalid-feedback">
+          <div *ngIf="f.Zip.errors.required">
+            <label translate>Common.ZipReq</label>
+          </div>
+          <div *ngIf="f.Zip.errors">
+            <label translate> Common.OnlyAlphaNumeric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('Zip').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("Zip").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="city" class="asterisk_input" translate>Common.City</label>
+       
+        <gc-mat-select #CityDDL [selected]="item.cityId" [dataSource]="CityData" value="id" title="name"
+          (selectionChange)="onCitySelectedChange($event)" cssClass="form-control"
+          [fControl]="facilityAddressformGroup.controls['CityId']" [showError]="submitted">
+        </gc-mat-select>
+
+        <div *ngIf="submitted && facilityAddressformGroup.controls['CityId'].errors?.required"
+          class="invalid-feedback showerror">
+          <label translate> Common.CityReq </label>
+        </div>
+        <div *ngIf="submitted && facilityAddressformGroup.controls['CityId'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ facilityAddressformGroup.controls["CityId"].errors?.serverError }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="emailId" translate>Common.EmailId</label>
+        <input type="email" formControlName="EmailId" class="form-control" id="emailId"
+          [ngClass]="{ 'is-invalid': submitted && f.EmailId.errors }"
+          placeholder="{{ translationService.translate('Common.EmailIdPH') }}" [(ngModel)]="item.emailId"name="item_emailId"
+          maxlength="50" />
+        <div *ngIf="submitted && f.EmailId.errors" class="invalid-feedback">
+          <div *ngIf="f.EmailId.errors">
+            <label translate> Common.InvalidEmail</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('EmailId').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("EmailId").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="phoneNumber1" translate>Common.PhoneNumber1</label>
+        <input type="text" formControlName="PhoneNumber1" class="form-control" id="phoneNumber1"
+          [ngClass]="{ 'is-invalid': submitted && f.PhoneNumber1.errors }" placeholder="{{
+            translationService.translate('Common.PhoneNumber1PH')
+          }}" [(ngModel)]="item.phoneNumber1" maxlength="15"name="item_phoneNumber1" maxlength="15" />
+
+        <div *ngIf="facilityAddressformGroup.get('PhoneNumber1').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("PhoneNumber1").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="phoneNumber2" translate>Common.PhoneNumber2</label>
+        <input type="text" formControlName="PhoneNumber2" class="form-control" id="phoneNumber2"
+          [ngClass]="{ 'is-invalid': submitted && f.PhoneNumber2.errors }" placeholder="{{
+            translationService.translate('Common.PhoneNumber2PH')
+          }}" [(ngModel)]="item.phoneNumber2" maxlength="15"name="item_phoneNumber2" maxlength="15" />
+        <div *ngIf="submitted && f.PhoneNumber2.errors" class="invalid-feedback">
+          <div *ngIf="f.PhoneNumber2.errors">
+            <label translate> Common.OnlyNumric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('PhoneNumber2').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("PhoneNumber2").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="faxNumber" translate>Common.FaxNumber</label>
+        <input type="text" formControlName="FaxNumber" class="form-control" id="faxNumber"
+          [ngClass]="{ 'is-invalid': submitted && f.FaxNumber.errors }"
+          placeholder="{{ translationService.translate('Common.FaxNumberPH') }}" [(ngModel)]="item.faxNumber"name="item_faxNumber"
+          maxlength="25" />
+        <div *ngIf="submitted && f.FaxNumber.errors" class="invalid-feedback">
+          <div *ngIf="f.FaxNumber.errors">
+            <label translate> Common.OnlyNumric</label>
+          </div>
+        </div>
+        <div *ngIf="facilityAddressformGroup.get('FaxNumber').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(facilityAddressformGroup.get("FaxNumber").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</form> -->

@@ -1,0 +1,100 @@
+<!-- <gc-mat-inline-editable-table #previousAppointmentDetails class="col-md-12">
+
+    <gc-mat-inline-editable-table-custom-column column-title="PreviousAppointments.AppointmentDate"
+        bind="appointmentDate">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.appointmentDate }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput type="date" id="appointmentDate" [ngModel]="row.appointmentDate | date: 'yyyy-MM-dd'"
+                    [(ngModel)]="row.appointmentDate" [ngModelOptions]="{standalone: true}"name="row_appointmentDate" [ngModelOptions]="{standalone: true}" />
+
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+
+    <gc-mat-inline-editable-table-custom-column column-title="Common.VisitNumber" bind="visitNumber">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.visitNumber }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="visitNumber" [(ngModel)]="row.visitNumber" [ngModelOptions]="{standalone: true}"name="row_visitNumber" [ngModelOptions]="{standalone: true}"
+                    maxlength="50">
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PreviousAppointments.EpisodNumber" bind="episodNumber">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="episodNumber">
+
+            <span *ngIf="!editMode">{{ row.episodNumber }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="episodNumber" [(ngModel)]="row.episodNumber" [ngModelOptions]="{standalone: true}"name="row_episodNumber" [ngModelOptions]="{standalone: true}"
+                    maxlength="50">
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PreviousAppointments.OPVisitType" bind="opVisitType">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="opVisitType">
+
+            <span *ngIf="!editMode">{{ row.opVisitType }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="opVisitType" [(ngModel)]="row.opVisitType" [ngModelOptions]="{standalone: true}"name="row_opVisitType" [ngModelOptions]="{standalone: true}"
+                    maxlength="50">
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="Common.Doctor" bind="doctorId">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+            <span *ngIf="!editMode">{{ row.doctorId }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.doctorId" [ngModelOptions]="{standalone: true}"name="row_doctorId" [ngModelOptions]="{standalone: true}">
+                    <mat-option *ngFor="let data of DoctorData" [value]="data.name">{{data.displayName}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="Common.Status"
+        bind="appointmentStatus">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.appointmentStatus }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="appointmentStatus" [(ngModel)]="row.appointmentStatus"name="row_appointmentStatus"
+                    [ngModelOptions]="{standalone: true}" maxlength="50">
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table> -->
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="false"
+    [showActionColumn]="false" [listName]="tableListName">
+    <gc-text-column column-title="PreviousAppointments.AppointmentDate" bind="appointmentDate" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.VisitNumber" bind="visitNumber" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="PreviousAppointments.EpisodNumber" bind="episodNumber" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column> -->
+
+    <gc-text-column column-title="Common.Doctor" bind="doctorId" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Status" bind="appointmentStatus" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.lowWidth">
+    </gc-text-column>
+</gc-mat-table>

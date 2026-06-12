@@ -1,0 +1,169 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="patientledger" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<form [formGroup]="formGroup">
+    <div class="container-fluid p-0">
+        <div class="d-flex align-items-end mb-2" style="gap: 15px; flex-wrap: nowrap; overflow-x: auto;">
+            <div style="flex: 0 0 280px;">
+                <psa-patientinfo-search [item]="item2" [IsVisibilityCRVisit]="false" [HideVisibilityAddPatient]="false"
+                    (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                    (CallBackGetPatientId)="CallBackGetSelectPatientId($event)" [IsVisibilityVisit]="false"
+                    [IsLoadAppointmentList]="true" [text]="text" [IsLoadAppointmentList]="true">
+                </psa-patientinfo-search>
+            </div>
+
+            <div style="flex: 0 0 200px;">
+                <div class="form-group mb-0">
+                    <label class="form-label small mb-1" translate><b>BillingMain.fetchAccountStatus</b></label>
+                    <mat-radio-group #radiostyleGroup="matRadioGroup" name="modification-style"
+                        (change)="onRadioChange($event)" class="d-flex">
+                        <mat-radio-button value="Yes" [checked]="true" class="mr-2">
+                            <label translate>Common.Yes</label>
+                        </mat-radio-button>
+                        <mat-radio-button value="No" [disabled]="isNoDisabled" (change)="onRadioChange($event)">
+                            <label translate>Common.No</label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+
+            <div style="flex: 0 0 150px;">
+                <gc-mat-select #visitTypes [selected]="item.visitType" [dataSource]="VisitTypeData" value="id"
+                    title="displayName" cssClass="form-control" [fControl]="formGroup.controls['VisitType']"
+                    [selected]="formGroup.controls['VisitType'].value"
+                    (selectionChange)="visitTypeChangeHandler($event)" [lableinputmask]="'BillingMain.VisitType'"
+                    name="BillingMain_VisitType" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+
+            <div style="flex: 0 0 180px;">
+                <div class="form-group mb-0">
+                    <label class="form-label small mb-1" translate>{{ visitNumberLabel }}</label>
+                    <ng-select [items]="VisitTypeNumber" class="custom-ng-select" bindLabel="visitNumberFormatted"
+                        bindValue="VisitTypeNumber" placeholder="Select Visit Number" formControlName="VisitEntry"
+                        name="BillingMain_VisitType" [required]="false" (change)="visitNumberChangeHandler($event)"
+                        [disabled]="isDisabled">
+                    </ng-select>
+                </div>
+            </div>
+
+            <div style="flex: 0 0 auto;">
+                <button class="btn btn btn-add professional-btn mr-1" (click)="SearchButton(item)">
+                    <mat-icon>search</mat-icon>
+                    <span translate> Common.Search</span>
+                </button>
+                <button class="btn btn btn-add professional-btn" (click)="clearData()">
+                    <mat-icon>clear</mat-icon>
+                    <span translate> Common.Clear</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div *ngIf="showBillingStatus">
+                <mat-radio-group class="d-flex">
+                    <mat-radio-button value="Billed" [checked]="true" (change)="onRadioChangeButtton($event)"
+                        class="mr-3">
+                        <label translate>Common.Billed</label>
+                    </mat-radio-button>
+                    <mat-radio-button value="UnBilled" (change)="onRadioChangeButtton($event)">
+                        <label translate>Common.UnBilled</label>
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+            <div class="d-flex">
+                <span class="btn btn-link mr-2" (click)="advanceDepositModalOpen()">Advance/Deposit</span>
+                <span class="btn btn-link mr-2" (click)="invoiceModalOpen()">Invoices/Settlement</span>
+                <span class="btn btn-link" (click)="refundModalOpen()">Refund</span>
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <gc-patient-info [item]="item2" class="mt-2 mb-2"></gc-patient-info>
+
+
+
+
+
+    <gc-mat-table #listTable [showActionFilter]="false" [showActionColumn]="false" [actionColumnsList]="false"
+        class="mt-2" [listName]="tableListName">
+        <gc-text-column [column-title]="BilledType === 'Billed' ? 'BillingMain.BillNo' : 'BillingMain.TrnNo'"
+            [visible]="BilledType !== 'UnBilled'" bind="transactionNumber" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+        <gc-text-column [column-title]="BilledType === 'UnBilled' ? 'BillingMain.TrnNo' : 'BillingMain.BillNo'"
+            [visible]="BilledType === 'UnBilled'" bind="transactionNumber1" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+
+        <gc-text-column column-title="BillingMain.plDate" bind="invoiceDate" [columnWidth]="commonmethod.mediumWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="BillingMain.ServiceName" bind="transactionServiceName"
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="BillingMain.plUnit" bind="unitPrice"
+            [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+
+        <gc-text-column column-title="BillingMain.plQty" bind="quantity"
+            [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+
+        <gc-text-column column-title="BillingMain.plAmount" bind="amount"
+            [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+    </gc-mat-table>
+</form>
+
+
+
+<ng-template #refundModal let-close="close">
+    <div class="modal-header">
+        <div class="modal-title">
+            <label translate>Cancellation.RefundDetail</label>
+            <div class="float-right popup-patientregistration">
+                <button type="button" class="close close-ap-cross" (click)="OnRefundModalClose()">
+                    <label class="modal-title">&times;</label>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <acc-refunds-modal [visitType]="visitType" [patientId]="patientId" [visitNumber]="visitNumber"></acc-refunds-modal>
+
+</ng-template>
+
+
+
+<ng-template #advanceDepositModal let-close="close">
+
+    <div class="modal-header">
+        <div class="modal-title">
+            <label translate>Refund.PatientDepositDetails</label>
+            <div class="float-right popup-patientregistration">
+                <button type="button" class="close close-ap-cross" (click)="OnAdvanceDepositModalClose()">
+                    <label class="modal-title">&times;</label>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <acc-deposit-modal [visitType]="visitType" [patientId]="patientId" [visitNumber]="visitNumber"></acc-deposit-modal>
+</ng-template>
+
+
+<ng-template #invoiceModal let-close="close">
+
+    <div class="modal-header">
+        <div class="modal-title">
+            <label translate>Cancellation.InvoiceDetail</label>
+            <div class="float-right popup-patientregistration">
+                <button type="button" class="close close-ap-cross" (click)="OnInvoiceModalClose()">
+                    <label class="modal-title">&times;</label>
+                </button>
+            </div>
+        </div>
+    </div>
+    <acc-invoicesettlement-modal [visitType]="visitType" [patientId]="patientId"
+        [visitNumber]="visitNumber"></acc-invoicesettlement-modal>
+</ng-template>

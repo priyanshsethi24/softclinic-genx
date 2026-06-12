@@ -1,0 +1,90 @@
+<div class="mb-3 patient-soap-notes-medication">
+    <perfect-scrollbar class="h-80">
+
+        <div class="row">
+            <gc-mat-textbox class="col-md-12 col-sm-12 col-xl-8 mt-1 mb-1" [fControl]="formGroup.controls['Name']"
+                [fieldText]="'templateName'" [fieldValue]="items.templateName"
+                (onTextValueChange)="onTextValueChange($event)" [isRequired]="true"
+                [lableinputmask]="'Common.TemplateName'" name="Common_Name" [maxLength]="50" [inputType]="'text'"
+                [CustomErrorValidationMsg]="'Common.NameExist'">
+            </gc-mat-textbox>
+            <div class="col-md-12 col-sm-12 col-xl-4 mt-1 mb-1 text-right">
+                <button class="btn btn-add professional-btn" type="button" (click)="onAddClick()">
+                    <i class="fa fa-plus"></i> <label translate>Common.Add</label>
+                </button>
+            </div>
+        </div>
+
+        <div class="row" *ngIf="showSearchInput">
+            <div class="col-md-9">
+                <div class="form-serch">
+                    <ng-template #rt1 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <input #searchinput #searchinstance="ngbTypeahead" placeholder="Search..." type="text"
+                        class="form-control" [ngbTypeahead]="filtersearch" [(ngModel)]="searchText"
+                        [inputFormatter]="formatter" [resultTemplate]="rt1" (selectItem)="onSearchSelection($event)"
+                        [editable]="false" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="button" class="btn btn-primary" (click)="onConfigureClick()" *ngIf="selectedMedicineItem">
+                    <i class="fa fa-cog"></i> Configure
+                </button>
+            </div>
+        </div>
+
+        <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="false" [showPagination]="false"
+            [actionalign]="'right'" tableMaxHeight={{maxTableHeight}} [listName]="tableListName">
+            <gc-text-column column-title="LabOrderdetails.OrderItem" bind="moduleName" serviceName="cpoeserviceodataurl"
+                [isDefaultColumn]=true [visible]=true [columnWidth]="common.phonewidth">
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="orderStatus" [isDefaultColumn]=false [visible]="!isPopup"
+                [columnWidth]="common.lowWidth">
+            </gc-text-column>
+            <gc-text-column column-title="LabOrderdetails.OrderDetail" bind="detail" serviceName="cpoeserviceodataurl"
+                [isDefaultColumn]=true [visible]=true [columnWidth]="'130px'">
+            </gc-text-column>
+        </gc-mat-table>
+
+        <!--  -->
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="savetemplate()">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="popupclose()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>
+
+<ng-template #configureModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">Configure Medicine Details</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <cpoe-medication-orders *ngIf="inputModuleName.toLowerCase() === 'medication order'"
+            [item]="selectedMedicineForConfig" 
+            [data]="item" 
+            [mainFG]="formGroup" 
+            [IsEditRecord]="false"
+            [mainsubmitted]="false" 
+            [OrderModuleId]="OrderModuleId"
+            [OrdermoduleName]="OrdermoduleName"
+            [frequencyData]="frequencyData"
+            [durationData]="durationData"
+            [routeOfAdministrationData]="routeOfAdministrationData"
+            (onSaveRecord)="onConfigureSave($event)" 
+            (onCancelRecord)="onConfigureCancel()"
+            [inputModuleName]="'template'">
+        </cpoe-medication-orders>
+    </div>
+</ng-template>

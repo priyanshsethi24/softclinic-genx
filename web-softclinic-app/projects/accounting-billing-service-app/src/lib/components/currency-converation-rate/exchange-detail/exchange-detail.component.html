@@ -1,0 +1,162 @@
+<div class="col-md-12">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <form [formGroup]="exchangeDetailformGroup" class="needs-validation" novalidate>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+
+                                    <gc-mat-textbox [fControl]="exchangeDetailformGroup.controls['FromCurrency']"
+                                        [fieldText]="'fromCurrencyCode'" [fieldValue]="itemexchange.fromCurrencyCode"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ExchangeDetail.FromCurrency'"
+                                        name="ExchangeDetail_FromCurrency" [canDisable]="true" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                    <!-- <label for="fromCurrency" class="asterisk_input"
+                                        translate>ExchangeDetail.FromCurrency</label>
+                                    <input formControlName="FromCurrency" type="text" maxlength="50"
+                                        class="form-control" id="fromCurrency" [ngClass]="{
+                                        'is-invalid': submitted && f.FromCurrency.errors
+                                      }" [(ngModel)]="itemexchange.fromCurrencyCode"name="itemexchange_fromCurrencyCode"
+                                        placeholder="{{translationService.translate('ExchangeDetail.FromCurrency')}}"
+                                        required />
+                                    <div *ngIf="submitted && f.FromCurrency.errors" class="invalid-feedback">
+                                        <div *ngIf="f.FromCurrency.errors.required">
+                                            <label translate> ExchangeDetail.FromCurrencyReq</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="exchangeDetailformGroup.get('FromCurrency').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label
+                                            >{{translationService.translate(exchangeDetailformGroup.get("FromCurrency").errors?.serverError)}}</label>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #ToCurrency [selected]="itemexchange.toCurrencyCode" value="id"
+                                        title="name" (selectionChange)="onToCurrencySelection($event)"
+                                        cssClass="form-control"
+                                        [fControl]="exchangeDetailformGroup.controls['ToCurrency']"
+                                        [showError]="submitted" [lableinputmask]="'ExchangeDetail.ToCurrency'"
+                                        name="ExchangeDetail_ToCurrency">
+                                    </gc-mat-select>
+                                    <!-- <label for="toCurrency" translate>ExchangeDetail.ToCurrency</label>
+                                    <select formControlName="ToCurrency" class="form-control" id="toCurrency" [ngClass]="{
+                                  'is-invalid': submitted && f.ToCurrency.errors
+                                }" [(ngModel)]="itemexchange.toCurrencyCode"name="itemexchange_toCurrencyCode">
+                                        <option value="">--Select--</option>
+                                        <option *ngFor="let data of toCurrencyData" [ngValue]="data.id">
+                                            {{ data.displayName }}</option>
+                                    </select>
+                                    <div *ngIf="submitted && f.ToCurrency.errors" class="invalid-feedback">
+                                        <div *ngIf="f.ToCurrency.errors.required">
+                                            <label translate> ExchangeDetail.ToCurrencyReq</label>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="exchangeDetailformGroup.controls['FromCurrencyValue']"
+                                        [fieldText]="'fromCurrencyValue'" [fieldValue]="itemexchange.fromCurrencyValue"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ExchangeDetail.FromCurrencyValue'"
+                                        name="ExchangeDetail_FromCurrencyValue" [canDisable]="true">
+                                    </gc-mat-textbox>
+
+                                    <!-- <label for="fromCurrencyValue" class="asterisk_input"
+                                        translate>ExchangeDetail.FromCurrencyValue</label>
+                                    <input disabled formControlName="FromCurrencyValue" type="number" maxlength="1"
+                                        class="form-control" id="fromCurrencyValue" [ngClass]="{
+                                        'is-invalid': submitted && f.FromCurrencyValue.errors
+                                      }" [(ngModel)]="itemexchange.fromCurrencyValue"name="itemexchange_fromCurrencyValue"
+                                        placeholder="{{translationService.translate('ExchangeDetail.FromCurrencyValue')}}"
+                                        required />
+                                    <div *ngIf="submitted && f.FromCurrencyValue.errors" class="invalid-feedback">
+                                        <div *ngIf="f.FromCurrencyValue.errors.required">
+                                            <label translate> ExchangeDetail.FromCurrencyValueReq</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="exchangeDetailformGroup.get('FromCurrencyValue').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label
+                                            >{{translationService.translate(exchangeDetailformGroup.get("FromCurrencyValue").errors?.serverError)}}</label>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="toCurrencyValue" class="asterisk_input"
+                                        translate>ExchangeDetail.ToCurrencyValue</label> -->
+                                    <!-- <input formControlName="ToCurrencyValue" type="number" maxlength="999"
+                                        class="form-control" id="toCurrencyValue" [ngClass]="{
+                                        'is-invalid': submitted && f.ToCurrencyValue.errors
+                                      }" [(ngModel)]="itemexchange.toCurrencyValue"name="itemexchange_toCurrencyValue"
+                                        placeholder="{{translationService.translate('ExchangeDetail.ToCurrencyValue')}}"
+                                        required />
+                                    <div *ngIf="submitted && f.ToCurrencyValue.errors" class="invalid-feedback">
+                                        <div *ngIf="f.ToCurrencyValue.errors.required">
+                                            <label translate> ExchangeDetail.ToCurrencyValueReq</label>
+                                        </div>
+                                    </div> -->
+                                    <gc-mat-textbox [fControl]="exchangeDetailformGroup.controls['ToCurrencyValue']"
+                                        [fieldText]="'toCurrencyValue'" [fieldValue]="itemexchange.toCurrencyValue"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'ExchangeDetail.ToCurrencyValue'"
+                                        name="ExchangeDetail_ToCurrencyValue">
+                                    </gc-mat-textbox>
+                                    <div *ngIf="exchangeDetailformGroup.get('ToCurrencyValue').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(exchangeDetailformGroup.get("ToCurrencyValue").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="comment" translate>Common.Comments</label>
+                                    <textarea formControlName="Comments" maxlength="1000" type="text"
+                                        class="form-control" id="comment" [ngClass]="{
+                                      'is-invalid': submitted && f.Comments.errors
+                                    }" [(ngModel)]="itemexchange.comment"name="itemexchange_comment"
+                                        placeholder="{{translationService.translate('ExchangeDetail.CommentsPH')}}"></textarea>
+
+                                    <div *ngIf="exchangeDetailformGroup.get('Comments').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(exchangeDetailformGroup.get("Comments").errors?.serverError)}}</label>
+                                    </div> -->
+
+                                    <gc-mat-textarea [fControl]="exchangeDetailformGroup.controls['Comments']"
+                                        [fieldText]="'comment'" [fieldValue]="itemexchange.comment"
+                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'Common.Comments'" name="Common_Comments" [maxLength]="1000"
+                                        [isRequired]="false">
+                                    </gc-mat-textarea>
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add  professional-btn mr-2" (click)="save()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <button class="btn btn-secondary professional-btn" (click)="onBackClick()">
+                                <label translate> Common.Cancel</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

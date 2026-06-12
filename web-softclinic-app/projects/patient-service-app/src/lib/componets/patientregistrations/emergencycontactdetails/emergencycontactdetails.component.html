@@ -1,0 +1,75 @@
+<form [formGroup]="patientEmergencyContactDetailformGroup" class="needs-validation" *ngIf="item">
+  <div class="form-row mt-15">
+    <!--<div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #PatientprefixIdDDL cssClass="form-control" id="prefixId" [showError]="submitted"
+          [selected]="item.prefixId" (selectionChange)="onPatientPrefixSelectedChange($event)" value="id" title="name"
+          [fControl]="patientEmergencyContactDetailformGroup.controls['PatientprefixId']" name="prefixId"
+          [showSelectOption]=true [lableinputmask]="'PatientRegistration.PatientprefixId'" name="PatientRegistration_PatientprefixId" [isRequired]="false">
+        </gc-mat-select>
+
+      </div>
+    </div>-->
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #RelationPrefixDDL [selected]="item.relationshipId" value="id" title="name"
+          (selectionChange)="RelationPrefixDataSelection($event)" cssClass="form-control"
+          [fControl]="patientEmergencyContactDetailformGroup.controls['Relationship']" [showError]="submitted"
+          [lableinputmask]="'PatientRegistration.RelationshipId'" name="PatientRegistration_RelationshipId"
+          [isRequired]="requiredemergency">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="patientEmergencyContactDetailformGroup.controls['ContactPersonFirstName']"
+          [fieldText]="'contactPersonFirstName'" [fieldValue]="item.contactPersonFirstName"
+          (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'PatientRegistration.ContactPersonFirstname'"
+          name="PatientRegistration_ContactPersonFirstname" [maxLength]="50" [isRequired]="requiredemergency">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="patientEmergencyContactDetailformGroup.controls['ContactPersonMiddleName']"
+          [fieldText]="'contactPersonMiddleName'" [fieldValue]="item.contactPersonMiddleName"
+          (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'PatientRegistration.ContactPersonMiddlename'"
+          name="PatientRegistration_ContactPersonMiddlename" [maxLength]="50" [isRequired]="false">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="patientEmergencyContactDetailformGroup.controls['ContactPersonLastName']"
+          [fieldText]="'contactPersonLastName'" [fieldValue]="item.contactPersonLastName"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PatientRegistration.ContactPersonLastname'"
+          name="PatientRegistration_ContactPersonLastname" [maxLength]="50" [isRequired]="requiredemergency">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="patientEmergencyContactDetailformGroup.controls['MobileNo']"
+          [fieldText]="'mobileNo'" [fieldValue]="item.mobileNo" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'PatientRegistration.ContactPersonMobileNo'"
+          name="PatientRegistration_ContactPersonMobileNo" [maxLength]="15" [isRequired]="requiredemergency">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="patientEmergencyContactDetailformGroup.controls['EmailId']" [fieldText]="'emailId'"
+          [fieldValue]="item.emailId" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'PatientRegistration.ContactPersonEmail'" name="PatientRegistration_ContactPersonEmail"
+          [maxLength]="50" [isRequired]="false" [inputType]="'email'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+</form>

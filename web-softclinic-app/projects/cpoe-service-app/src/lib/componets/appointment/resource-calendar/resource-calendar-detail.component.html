@@ -1,0 +1,254 @@
+<general-page-title class="mobile-title-head" heading="ResourceCalendar.Title" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-10 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation mb-40 resource-calendar-detail" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="scheduleNo"
+                                    translate>ResourceCalendar.ScheduleNo</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'ResourceCalendar.ScheduleNo'" name="ResourceCalendar_ScheduleNo">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="calendarForId"
+                                    translate>ResourceCalendar.calendarForId</label> -->
+                                <gc-mat-select autofocus cssClass="form-control" id="calendarForId"
+                                    [fControl]="formGroup.controls['CalendarFor']" #calendarForId
+                                    [showError]="submitted" [selected]="item.calendarForId"
+                                    (selectionChange)="selectcalendarForId($event)" [dataSource]="CalendarForData"
+                                    value="id" title="name" name="calendarForId" [showSelectOption]=true
+                                    [lableinputmask]="'ResourceCalendar.calendarForId'"
+                                    name="ResourceCalendar_calendarForId">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && formGroup.controls['CalendarFor'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['CalendarFor'].errors.required">
+                                        <label translate>ResourceCalendar.ReqField</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.controls['CalendarFor'].errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.controls['CalendarFor'].errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="facilityId"
+                                    translate>ResourceCalendar.facilityId</label> -->
+                                <gc-mat-select #FacilityData cssClass="form-control" id="facilityId"
+                                    [fControl]="formGroup.controls['Facility']" #facilityId [showError]="submitted"
+                                    [selected]="item.facilityId" (selectionChange)="selectfacilityId($event)" value="id"
+                                    title="name" name="facilityId" [showSelectOption]=true
+                                    [lableinputmask]="'ResourceCalendar.facilityId'" name="ResourceCalendar_facilityId">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && f.Facility.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.Facility.errors.required">
+                                        <label translate>ResourceCalendar.ReqField</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Facility').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Facility").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="departmentId" translate>ResourceCalendar.departmentId</label> -->
+                                <gc-mat-select #DepartmentData cssClass="form-control" id="departmentId"
+                                    [fControl]="formGroup.controls['DepartmenId']" #departmentId [showError]="submitted"
+                                    [selected]="item.departmentId" (selectionChange)="selectdepartmentId($event)"
+                                    value="id" title="name" name="departmentId" [showSelectOption]=true
+                                    [lableinputmask]="'ResourceCalendar.departmentId'"
+                                    name="ResourceCalendar_departmentId" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="clinicId" translate>ResourceCalendar.clinicOTLabId</label> -->
+                                <gc-mat-select #ClinicOTLabData cssClass="form-control" id="clinicId"
+                                    [fControl]="formGroup.controls['ClinicId']" #clinicId [showError]="submitted"
+                                    [selected]="item.clinicId" (selectionChange)="selectclinicId($event)" value="id"
+                                    title="name" name="clinicId" [showSelectOption]=true
+                                    [lableinputmask]="'ResourceCalendar.clinicOTLabId'"
+                                    name="ResourceCalendar_clinicOTLabId"
+                                    [isRequired]="item.calendarForId === 'CONS_CONSULTANT_CLINIC' || item.calendarForId === 'OT_OPERATION_THEATER'">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group" style="line-height: 0.75;">
+                                <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName
+                                </label><span class="required-asterisk">*</span>
+
+                                <!-- <label for="consultantId"
+                                    [ngClass]="{'asterisk_input':item.calendarForId === 'CONS_CONSULTANT_CLINIC' || item.calendarForId==='TELCONS_CONSULTANT_TELEMEDICINE'}"
+                                    translate>ResourceCalendar.consultantId</label> -->
+                                <!--  <gc-mat-select cssClass="form-control" id="consultantId"
+                                    [fControl]="formGroup.controls['ConsultantId']" #consultantId
+                                    [showError]="submitted" [selected]="item.consultantId"
+                                    (selectionChange)="selectconsultantId($event)" [dataSource]="ConsultantData"
+                                    value="id" title="name" name="consultantId" [showSelectOption]=true
+                                    [canDisable]="item.calendarForId === 'CONS_CONSULTANT_CLINIC' || item.calendarForId==='TELCONS_CONSULTANT_TELEMEDICINE' || item.calendarForId==='OT_OPERATION_THEATER' ?'':'disabled'"
+                                    [canSelectFirstOne]=false [lableinputmask]="'ResourceCalendar.consultantId'"
+                                    name="ResourceCalendar_consultantId" [isRequired]="false">
+                                </gc-mat-select> -->
+
+                                <ng-select formControlName="ConsultantId" #primaryDDL [items]="ConsultantData"
+                                    bindLabel="displayName" placeholder="Select Doctor"
+                                    name="primary" bindValue="id" cssClass="form-control"
+                                    (change)="selectconsultantId($event)" [required]="true">
+                                </ng-select>
+
+                                <!-- <div *ngIf="submitted && f.ConsultantId.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.ConsultantId.errors.required">
+                                        <label translate>ResourceCalendar.ReqField</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ConsultantId').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ConsultantId").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [ngClass]="StoreShowAndRequired ? 'd-block' : 'd-none'">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #StoreData [selected]="item.storeId" id="storeId" value="id" title="name"
+                                    (selectionChange)="selectStoreChangeHandler($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Store']" [lableinputmask]="'StoreMaster.Name'"
+                                    name="StoreMaster_Name" [isRequired]="StoreShowAndRequired">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="fromDate" translate>ResourceCalendar.fromDate</label> -->
+                                <gc-mask-date-input #dateControlfromDate [inputvalue]="item.fromDate"
+                                    [fControl]="formGroup.controls['FromDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'fromDate')"
+                                    [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                                <!-- <div *ngIf="submitted && formGroup.controls['FromDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['FromDate'].errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                    <div *ngIf="formGroup.controls['FromDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('FromDate').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("FromDate").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label class="asterisk_input" for="toDate" translate>ResourceCalendar.toDate</label> -->
+                                <gc-mask-date-input #dateControltoDate [inputvalue]="item.toDate"
+                                    [fControl]="formGroup.controls['ToDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'toDate')"
+                                    [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate"
+                                    [isRequired]="true">
+                                </gc-mask-date-input>
+                                <!-- <div *ngIf="submitted && formGroup.controls['ToDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['ToDate'].errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                    <div *ngIf="formGroup.controls['ToDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ToDate').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ToDate").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <mat-accordion class="example-headers-align">
+                                <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title translate>
+                                            ResourceCalendar.AvailabilityDetails
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <div class="card-body">
+                                        <psa-availability-details *ngIf="slotTypesData"
+                                            [item]="item.rcAvailabilityDetails" [slotTypesData]="slotTypesData"
+                                            [availabilityDetailsformGroup]="availabilityDetailsformGroup">
+                                        </psa-availability-details>
+                                    </div>
+                                    <mat-action-row>
+                                        <button mat-button color="primary" (click)="nextStep()" translate>
+                                            Common.Next
+                                        </button>
+                                    </mat-action-row>
+                                </mat-expansion-panel>
+                                <mat-expansion-panel *ngIf="item.id" [expanded]="step === 2" (opened)="setStep(2)"
+                                    hideToggle="false">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title translate>
+                                            ResourceCalendar.NonAvailabilityDetails
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <psa-non-availability-details *ngIf="slotTypesData"
+                                        [item]="item.rcNonAvailabilityDetails" [slotTypesData]="slotTypesData"
+                                        [formGroup]="formGroup.get('nonavailabilityFG')">
+                                    </psa-non-availability-details>
+                                    <mat-action-row>
+                                        <button mat-button color="warn" (click)="prevStep()" translate>
+                                            Common.Previous
+                                        </button>
+                                        <button mat-button color="primary" (click)="nextStep()" translate>
+                                            Common.Next
+                                        </button>
+                                    </mat-action-row>
+                                </mat-expansion-panel>
+                            </mat-accordion>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="form-row mb-3">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <button class="btn btn-secondary professional-btn" type="reset" (click)="onBackClick()">
+                            <label translate> Common.Cancel</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

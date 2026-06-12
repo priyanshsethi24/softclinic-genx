@@ -1,0 +1,53 @@
+<!-- <form [formGroup]="BillingClassDetailsformGroup" class="needs-validation "> -->
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="serviceDetailSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+<perfect-scrollbar class="h-150">
+    <div class="row">
+        <gc-mat-inline-editable-table #InvoiceItem class="col-md-12" [deleteButton]="false" [showActionColumn]="false"
+            [editButton]="false" [downloadButton]="false" rowHeight="24px" headerFontColor="#6666a7"
+            headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6" [showActionColumn]=false
+            HeaderText="" [showFooterRow]="true" headerFontSize="15px">
+            <gc-mat-inline-editable-table-custom-column column-title="PharmacyReturn.SelectInvoice" bind="isChecked">
+                <ng-template let-row="row">
+                    <mat-radio-button [checked]="row.isChecked" (change)="selectcheck(row)"></mat-radio-button>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Payment.billId" bind="code"
+                orderBy="code" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="mainBilling.Date"
+                bind="displayinvoiceDatetime" orderBy="invoiceDatetime" [isEditable]=false [columnWidth]="'850px'">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="BillingMain.CRNO" bind="motherCrno"
+                orderBy="motherCrno" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Common.PatientName"
+                bind="patientName" orderBy="patientName" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Common.VisitNumber"
+                bind="visitNumberId" orderBy="visitNumberId" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="BillingMain.VisitType"
+                bind="visitTypeId" orderBy="visitTypeId" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="mainBilling.ConsultantName"
+                bind="doctorName" orderBy="doctorName" [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+        </gc-mat-inline-editable-table>
+    </div>
+    <mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 30, 40, 50]">
+    </mat-paginator>
+</perfect-scrollbar>
+<!-- </form> -->
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save()"
+                [disabled]="isSaveDisabled">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

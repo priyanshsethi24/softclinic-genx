@@ -1,0 +1,129 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="ExportTransferReportSpinner"
+    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+<div class="form-row">
+    <div div class="col-md-2">
+        <div class="position-relative form-group">
+            <gc-mat-select [dataSource]="facilityData" [selected]="facilityId" value="id" title="name"
+                [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_Hospital"
+                (selectionChange)="onFacilitySelection($event)" cssClass="form-control" [isRequired]="true"
+                [fControl]="formGroup.controls['FacilityName']" [showSelectOption]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+
+    <div div class="col-md-2">
+        <div class="position-relative form-group">
+            <gc-mat-select [dataSource]="transitStoreData" [selected]="transitStoreId" value="id" title="name"
+                id="transitStoreId" cssClass="form-control" [lableinputmask]="'StockTransfer.TransitStore'"
+                [isRequired]="true" [fControl]="formGroup.controls['transitStoreId']"
+                (selectionChange)="onTransitStoreSelection($event)">
+            </gc-mat-select>
+        </div>
+    </div>
+
+    <div div class="col-md-2">
+        <div class="position-relative form-group">
+            <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+                [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="fromDate"
+                (onDateValueChange)="onDateChange($event,'FromDate')" name="BillingMain_FromDate" [isRequired]="true">
+            </gc-mask-date-input>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="position-relative form-group">
+            <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+                [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="toDate" name="BillingMain_ToDate"
+                (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="true">
+            </gc-mask-date-input>
+        </div>
+    </div>
+</div>
+
+<div class="export-button-container">
+    <div class="form-row">
+        <div class="col-xm-1">
+            <div>
+                <button class="btn btn-add professional-btn" (click)="search()">
+                    <label translate> Common.Search</label>
+                </button>
+            </div>
+        </div>
+        <div class="col-xm-1">
+            <div>
+                <button class="btn btn-add professional-btn" (click)="clearData()">
+                    <label translate> Common.Clear</label>
+                </button>
+            </div>
+        </div>
+        <div style="margin-top: 3px;">
+            <general-page-title class="mobile-title-head export-button" heading="mainBilling.Title"
+                [exportButton]="true" (onExportClick)="ExportCSV($event)" [createButton]="false">
+            </general-page-title>
+        </div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<gc-mat-table #listTable [actionalign]="'right'" [showActionColumn]="false" [showActionFilter]="true"
+    [listName]="tableListName">
+
+    <gc-text-column column-title="Cancellation.DocumentDate" bind="documentDate" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Insurance.Facilities" bind="facilityName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="StoreMaster.Store" bind="sourceName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="StockTransfer.TransitStore" bind="transitStoreName" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="StockTransfer.TransferStore" bind="destinationStoreName" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="StockTransfer.StockTransferType" bind="stockTransferType" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="PharmacyReturn.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Code" bind="itemCode" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.ReceivedStatus" bind="receivedStatus" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="OpeningStock.DocumentStatus" bind="documentStatus" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Uom" bind="uomName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="StockTransfer.TransferQty" bind="transferQty" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Rate" bind="rate" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="Common.Amount" bind="totalAmount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+</gc-mat-table>

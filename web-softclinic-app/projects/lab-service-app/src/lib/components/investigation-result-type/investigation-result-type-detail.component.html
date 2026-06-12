@@ -1,0 +1,356 @@
+<div class="modal-header">
+    <!-- <general-page-title heading="InvestigationResult.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title> -->
+    <div class="modal-title">
+        <label>{{translationService.translate("InvestigationResult.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="investigationResultSpinner"
+    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                            [submitted]="submitted" serviceName="labserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            controllerRoute="/tenantcodeconfiguraton"
+                                            [lableinputmask]="'InvestigationResult.Code'"
+                                            name="InvestigationResult_Code">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false">
+                                    </gc-status>
+                                    <!-- </div> -->
+
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="resultValue" [ngClass]="{'asterisk_input': ResultValueDetail}"
+                                    translate>InvestigationResult.ResultValue</label>
+                                <textarea autofocus formControlName="ResultValue" maxlength="1000" type="text"
+                                    class="form-control" id="ResultValue" [ngClass]="{
+                                  'is-invalid': submitted && f.ResultValue.errors
+                                }" [(ngModel)]="item.displayName"name="item_displayName"
+                                    placeholder="{{translationService.translate('InvestigationResult.ResultValue')}}"></textarea>
+                                <div *ngIf="submitted && f.ResultValue.errors" class="invalid-feedback showerror">
+                                    <div *ngIf="f.ResultValue.errors.required">
+                                        <label translate> InvestigationResult.ResultValueReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('ResultValue').errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    <label>{{translationService.translate(formGroup.get("ResultValue").errors?.serverError)}}</label>
+                                </div> -->
+                                        <gc-mat-textarea [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                            [fieldValue]="item.name" (onTextValueChange)="onTextAreaValueChange($event)"
+                                            [lableinputmask]="'InvestigationResult.ResultValue'"
+                                            name="InvestigationResult_ResultValue" [maxLength]="200"
+                                            [isRequired]="ResultValueDetail">
+                                        </gc-mat-textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="investigationResult" class="asterisk_input"
+                                    translate>InvestigationResult.InvestigationResult</label> -->
+                                        <gc-mat-select cssClass="form-control" id="investigationResultType"
+                                            [fControl]="formGroup.controls['InvestigationResult']"
+                                            #InvestigationResultTypeDDL [showError]="submitted"
+                                            [selected]="item.investigationResultType"
+                                            (selectionChange)="oninvestigationResultTypeSelection($event)"
+                                            [dataSource]="InvestigationResultData" value="id" title="name"
+                                            [showSelectOption]=true
+                                            [lableinputmask]="'InvestigationResult.InvestigationResult'"
+                                            name="InvestigationResult_InvestigationResult">
+                                        </gc-mat-select>
+                                        <!-- <div *ngIf="submitted && formGroup.controls['InvestigationResult'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>Common.Required</label>
+                                </div>
+                                <div *ngIf="submitted && formGroup.controls['InvestigationResult'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["InvestigationResult"].errors?.serverError }}
+                                </div> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label>
+                                <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                    [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                    [disbleForm]="false">
+                                </gc-status>
+                            </div>
+                        </div>
+                    </div> -->
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-4">
+                                    <div class="position-relative form-group">
+
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" formControlName="CannedFile" name="CannedFile"
+                                                id="cannedFile" class="custom-control-input"
+                                                (change)="onCannedFileChange(item)" [checked]="item.cannedFile"
+                                                [ngClass]="{
+                                'is-invalid': submitted && f.CannedFile.errors
+                              }" [disabled]="isDisabled" /><label for="cannedFile"
+                                                class="custom-control-label form-check-label"
+                                                translate>InvestigationResult.CannedFile</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-8 col-sm-8 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" formControlName="UploadTemplate"
+                                                name="UploadTemplate" id="uploadTemplate" class="custom-control-input"
+                                                (change)="onUploadTemplateChange(item)" [checked]="item.uploadTemplate"
+                                                [ngClass]="{
+                                'is-invalid': submitted && f.UploadTemplate.errors
+                              }" [disabled]="isDisabled" /><label for="uploadTemplate"
+                                                class="custom-control-label form-check-label"
+                                                translate>InvestigationResult.UploadTemplate</label>
+                                        </div>
+                                        <div *ngIf="formGroup.get('UploadTemplate').errors?.serverError"
+                                            class="invalid-feedback" translate>
+                                            {{ this.formGroup.get("UploadTemplate").errors?.serverError }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-8 col-sm-8 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check">
+                                            <input type="checkbox" formControlName="CreateTemplate"
+                                                name="CreateTemplate" id="createTemplate" class="custom-control-input"
+                                                (change)="onCreateTemplateChange(item)" [checked]="item.createTemplate"
+                                                [ngClass]="{
+                                'is-invalid': submitted && f.CreateTemplate.errors
+                              }" [disabled]="isDisabled" /><label for="createTemplate"
+                                                class="custom-control-label form-check-label"
+                                                translate>InvestigationResult.CreateTemplate</label>
+                                        </div>
+                                        <div *ngIf="formGroup.get('CreateTemplate').errors?.serverError"
+                                            class="invalid-feedback" translate>
+                                            {{ this.formGroup.get("CreateTemplate").errors?.serverError }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="form-group">
+                                        <label translate>InvestigationResult.FilePath</label> &nbsp;&nbsp;
+                                        <input [attr.disabled]="disableFilePath ? '' : null" (change)="picked($event)"
+                                            type="file" />
+                                        <!-- <div *ngIf="submitted && f.FilePath.errors?.required"
+                                                                                                    class="invalid-feedback showerror">formControlName="FilePath" 
+                                                                                                    <label translate>Common.Required</label>
+                                                                                                </div> -->
+                                        <br />
+                                        <br />
+                                        <button (click)="openTemplate()" [disabled]="createTemplateDisable"
+                                            class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+                                            <label translate>Common.Template</label>
+                                        </button>
+
+                                        <!-- <button (click)="openPreview()"
+                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+                                    <label translate>Common.Preview</label>
+                                </button> -->
+
+                                        <style type="text/css">
+                                            #show-pdf-button {
+                                                width: 150px;
+                                                display: block;
+                                                margin: 20px auto;
+                                            }
+
+                                            #file-to-upload {
+                                                display: none;
+                                            }
+
+                                            #pdf-main-container {
+                                                width: 400px;
+                                                margin: 20px auto;
+                                            }
+
+                                            #pdf-loader {
+                                                display: none;
+                                                text-align: center;
+                                                color: #999999;
+                                                font-size: 13px;
+                                                line-height: 100px;
+                                                height: 100px;
+                                            }
+
+                                            #pdf-contents {
+                                                display: none;
+                                            }
+
+                                            #pdf-meta {
+                                                overflow: hidden;
+                                                margin: 0 0 20px 0;
+                                            }
+
+                                            #pdf-buttons {
+                                                float: left;
+                                            }
+
+                                            #page-count-container {
+                                                float: right;
+                                            }
+
+                                            #pdf-current-page {
+                                                display: inline;
+                                            }
+
+                                            #pdf-total-pages {
+                                                display: inline;
+                                            }
+
+                                            #pdf-canvas {
+                                                border: 1px solid rgba(0, 0, 0, 0.2);
+                                                box-sizing: border-box;
+                                            }
+
+                                            #page-loader {
+                                                height: 100px;
+                                                line-height: 100px;
+                                                text-align: center;
+                                                display: none;
+                                                color: #999999;
+                                                font-size: 13px;
+                                            }
+                                        </style>
+                                        <ng-template #previewcontent let-c="close" let-d="dismiss">
+                                            <div class="modal-header">
+                                                <label class="modal-title"
+                                                    translate>InvestigationResult.FilePreview</label>
+                                                <button type="button" class="close" aria-label="Close"
+                                                    (click)="d('Cross click')">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <perfect-scrollbar class="h-60">
+                                                    <tx-document-viewer width="800px" height="800px"
+                                                        basePath="" documentData={{base64datadoc}}
+                                                        dock="Window" toolbarDocked=true documentPath="test.docx"
+                                                        isSelectionActivated=true showThumbnailPane=true>
+                                                    </tx-document-viewer>
+                                                </perfect-scrollbar>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="form-group">
+                                        <!-- <label translate>InvestigationResult.template</label> &nbsp;&nbsp;
+                                        <a class="view-btn-attach mt-r-5" [href]="selectedFileBLOB" target="_blank">
+                                            <label translate>Common.View</label>
+                                        </a>
+                                        <br />
+                                        <br />-->
+                                        <button (click)="openPreview()" [disabled]="disablePreview"
+                                            class="btn-shadow d-inline-flex align-items-center btn btn-primary">
+                                            <label translate>Common.Preview</label>
+                                        </button>
+
+
+                                        <ng-template #editorcontent let-c="close" let-d="dismiss">
+                                            <div class="modal-header">
+                                                <label class="modal-title"
+                                                    translate>InvestigationResult.Template</label>
+                                                <button type="button" class="close" aria-label="Close"
+                                                    (click)="d('Cross click')">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <perfect-scrollbar class="h-60">
+                                                    <angular-editor formControlName="Template" nanme="Template"
+                                                        [(ngModel)]="item.template" [config]="config"
+                                                        name="item_template"></angular-editor>
+                                                </perfect-scrollbar>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <div class="form-row">
+                                                    <div class="col-md-12 align-right">
+                                                        <button class="btn btn btn-add professional-btn mr-2"
+                                                            type="button" (click)="saveEditor($event)">
+                                                            <label translate> Common.Save</label>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <p align="justify" translate>InvestigationResult.Note</p>
+                                </div>
+                            </div>
+
+
+
+                            <!--<div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>-->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

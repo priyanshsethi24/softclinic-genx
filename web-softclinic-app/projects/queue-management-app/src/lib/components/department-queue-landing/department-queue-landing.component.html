@@ -1,0 +1,32 @@
+<div class="app-page-title app-page-title-simple mb-3">
+  <div class="page-title-wrapper">
+    <div class="page-title-heading"><span translate>SubMenu.DepartmentQueue</span></div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="text-center py-4 text-muted">
+  <span translate>Common.Loading</span>
+</div>
+
+<div *ngIf="!isLoading && loadFailed" class="alert alert-warning">
+  <span translate>DepartmentQueue.NoDepartmentsHint</span>
+</div>
+
+<div *ngIf="!isLoading && !loadFailed" class="card p-4" style="max-width: 560px">
+  <p class="text-muted mb-3"><span translate>DepartmentQueue.LandingHint</span></p>
+  <div class="form-group">
+    <label class="d-block" for="deptSelect"><span translate>DepartmentQueue.SelectDepartment</span></label>
+    <select
+      id="deptSelect"
+      class="form-control"
+      [(ngModel)]="selectedDepartmentId"
+      (keyup.enter)="openQueue()"
+    >
+      <option value="">{{ choosePlaceholder }}</option>
+      <option *ngFor="let d of departments" [value]="d.id">{{ d.name }}</option>
+    </select>
+  </div>
+  <button type="button" class="btn btn-primary" [disabled]="!selectedDepartmentId.trim()" (click)="openQueue()">
+    <span translate>DepartmentQueue.OpenQueue</span>
+  </button>
+</div>

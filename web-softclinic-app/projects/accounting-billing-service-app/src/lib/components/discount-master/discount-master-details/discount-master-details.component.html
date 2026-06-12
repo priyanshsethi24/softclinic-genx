@@ -1,0 +1,73 @@
+<general-page-title class="mobile-title-head" heading="DiscountMaster.Title" [formGroup]="fGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="fGroup"
+                                    [submitted]="submitted" serviceName="accountingserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" [lableinputmask]="'DiscountMaster.Code'"
+                                    name="DiscountMaster_Code" controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="fGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'DiscountMaster.Name'" [maxLength]="50" [inputType]="'text'"
+                                    name="DiscountMaster_Name'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="fGroup"
+                                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="visitTypes" translate>DiscountMaster.VisitType</label>
+                                <ng-multiselect-dropdown [ngModelOptions]="{standalone: true}" name="visitTypes" id="id"
+                                    [data]="visitTypeData" [(ngModel)]="item.visitTypeIds" [settings]="dropdownSettings"
+                                    (onSelect)="onVisitTypeSelect($event,true)"
+                                    (onDeSelect)="onVisitTypeSelect($event,false)">
+                                </ng-multiselect-dropdown>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="fGroup.controls['AccountCode']" [fieldText]="'accountCode'"
+                                    [fieldValue]="item.accountCode" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'DiscountMaster.AccountCode'" [maxLength]="50"
+                                    [inputType]="'text'" name="DiscountMaster_AccountCode'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right mb-3">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <span translate> Common.Save</span>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

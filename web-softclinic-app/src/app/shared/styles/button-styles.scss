@@ -1,0 +1,59 @@
+// Save button styles
+.btn-save {
+  &:disabled,
+  &.btn-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+    
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+}
+
+// General button disable styles
+button[disabled],
+button.btn-disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  
+  &:hover,
+  &:focus,
+  &:active {
+    opacity: 0.6 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// Loading state for save buttons
+.btn-loading {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    border: 2px solid transparent;
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: button-loading-spinner 1s ease infinite;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  }
+}
+
+@keyframes button-loading-spinner {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}

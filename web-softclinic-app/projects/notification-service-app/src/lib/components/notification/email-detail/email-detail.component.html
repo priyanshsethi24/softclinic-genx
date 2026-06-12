@@ -1,0 +1,133 @@
+<div class="col-md-12">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <form [formGroup]="formGroup" class="needs-validation">
+                <perfect-scrollbar class="h-40">
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="itemEmail.name" value="id" title="name"
+                                    (selectionChange)="emailNameChange($event)" cssClass="form-control"
+                                    [dataSource]="emailNameData" [fControl]="formGroup.controls['Name']"
+                                    [isRequired]="true" [showError]="submitted" [lableinputmask]="'Notification.Name'"
+                                    name="Notification_Name" [CustomErrorValidationMsg]="'Common.NameExist'">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="itemEmail.type" value="id" title="name"
+                                    (selectionChange)="emailTypeChange($event)" cssClass="form-control"
+                                    [dataSource]="emailTypeData" [fControl]="formGroup.controls['Type']"
+                                    [isRequired]="true" [showError]="submitted" [lableinputmask]="'Notification.Type'"
+                                    name="Notification_Type">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Server']" [fieldText]="'server'"
+                                    [fieldValue]="itemEmail.server" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Notification.Host'" name="Notification_Host" [isRequired]="true"
+                                    [canDisable]="serverEnable">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Port']" [fieldText]="'port'"
+                                    [fieldValue]="itemEmail.port" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Notification.Port'" name="Notification_Port" [isRequired]="true"
+                                    [canDisable]="portEnable">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['User']" [fieldText]="'user'"
+                                    [fieldValue]="itemEmail.user" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Notification.UserName'" name="Notification_UserName"
+                                    [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-1">
+                                        <label for="or" translate>Notification.Or</label>
+                                    </div> -->
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Password']" [fieldText]="'password'"
+                                    [fieldValue]="itemEmail.password" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Notification.Password'" [inputType]="'password'"
+                                    name="'Notification_Password'" [isRequired]="true">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Token']" [fieldText]="'token'"
+                                    [fieldValue]="itemEmail.token" (onTextValueChange)="onTextValueChange($event)"
+                                    [isRequired]="false" [lableinputmask]="'Notification.Token'"
+                                    name="Notification_Token" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['From']" [fieldText]="'from'"
+                                    [fieldValue]="itemEmail.from" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Notification.From'" name="Notification_From"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['FromToName']" [fieldText]="'fromToName'"
+                                    [fieldValue]="itemEmail.fromToName" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Notification.FromToName'" name="Notification_FromToName"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isEnableSsl" class="custom-control-input"
+                                        (change)="onIsEnableSslChange(itemEmail)"
+                                        [checked]="itemEmail.isEnableSsl" /><label for="isEnableSsl"
+                                        class="custom-control-label form-check-label"
+                                        translate>Notification.EnableSsl</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+
+                <div class="modal-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="AddItem()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                (onCancelSelect)="onBackClick()">
+                            </gc-general-cancel-button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

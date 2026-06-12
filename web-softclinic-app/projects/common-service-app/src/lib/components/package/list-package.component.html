@@ -1,0 +1,109 @@
+<mat-card class="mb-3">
+    <div class="row">
+        <div class="col-md-12">
+            <form class="needs-validation" novalidate>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-textbox [fControl]="formGroup.controls['packageCode']" [fieldText]="'name'"
+                                    [fieldValue]="itemSearch.packageCode"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PackageModule.PackageCode'" name="PackageModule_PackageCode"
+                                    [maxLength]="50" [inputType]="'text'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-textbox [fControl]="formGroup.controls['packageName']" [fieldText]="'name'"
+                                    [fieldValue]="itemSearch.packageName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PackageModule.PackageName'" name="PackageModule_PackageName"
+                                    [maxLength]="50" [inputType]="'text'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select [selected]="itemSearch.packageType" [dataSource]="packageTypeData"
+                                    value="id" title="name" [lableinputmask]="'PackageModule.PackageType'"
+                                    name="PackageModule_PackageType" (selectionChange)="onPackageSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['packageType']"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select #ApplicableVisitTypeList [selected]="itemSearch.visitType"
+                                    [dataSource]="ApplicableVisitTypeData" value="id" title="name"
+                                    [lableinputmask]="'ServiceInformation.ApplicableVisitType'"
+                                    name="ServiceInformation_ApplicableVisitType"
+                                    (selectionChange)="onApplicableTypeSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['visitType']" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select [selected]="itemSearch.gender" [dataSource]="ApplicableGenderData"
+                                    value="id" title="name" (selectionChange)="onapplicableGenderSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['gender']"
+                                    [lableinputmask]="'ServiceInformation.ApplicableGender'" [isRequired]="false"
+                                    name="ServiceInformation_ApplicableGender">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <gc-mat-select [selected]="itemSearch.serviceGroupId" value="id" title="name"
+                                    [dataSource]="ServiceGroupdata"
+                                    (selectionChange)="onserviceGroupIdSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['serviceGroupId']"
+                                    [lableinputmask]="'Service.ServiceGroup'" [isRequired]="false"
+                                    name="Service_ServiceGroup">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                <div class="left-btn">
+                                    <button class="btn btn btn-add professional-btn mt-2 mr-1"
+                                        (click)="searchPacakge(itemSearch)">
+                                        <mat-icon class="btn-icon">search</mat-icon>
+                                        <span translate> Common.Search</span>
+                                    </button>
+                                    <button class="btn btn btn-add professional-btn mt-2 mr-1" (click)="clearAll()">
+                                        <mat-icon class="btn-icon">clear</mat-icon>
+                                        <span translate> Common.Clear</span>
+                                    </button>
+                                    <button type="button" class=" btn btn btn-add professional-btn mt-2"
+                                        (click)="create()">
+                                        <mat-icon class="btn-icon">add</mat-icon>
+                                        <span class="font-weight-bold" class="mt-0 margin-bottom"
+                                            translate>Common.AddNew</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</mat-card>
+
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="PackageModule.PackageCode" bind="code" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.mediumWidth" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PackageModule.PackageName" bind="displayName" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.largeWidth" [visible]=true>
+    </gc-text-column>
+    <!-- <gc-text-column column-title="SubMenu.ServiceGroup" bind="serviceGroup" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.largeWidth" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.Specialty" bind="Specialty" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.largeWidth" [visible]=true>
+    </gc-text-column> -->
+    <gc-text-column column-title="PackageModule.PackageType" bind="packageTypeName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="commonmethod.largeWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Amount" bind="packagePrice" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.mediumWidth" [visible]=true>
+    </gc-text-column>
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+    <cmn-package-detail [item]="item" (closeModal)="OnModalContentClose()">
+    </cmn-package-detail>
+</ng-template>

@@ -1,0 +1,125 @@
+<general-page-title class="mobile-title-head" heading="InsuranceApplication.Title" [formGroup]="fGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<form class="needs-validation">
+    <div class="row">
+        <div class="col-md-12">
+            <gc-patient-info *ngIf="item" [item]="item"></gc-patient-info>
+            <general-page-title heading="Deposit.Title">
+            </general-page-title>
+
+            <div class="row mt-2">
+                <div class="col-md-12 font-weight-bold card subheadtitle">
+                    <label translate for="payment" class="ml-2 mt-2">
+                        Claim.ApprovalList</label>
+                </div>
+                <div id="generalcontent" class="col-md-12 col-sm-12 col-xl-12">
+                    <gc-mat-table #ApprovalListTable class="applicationDetails-action-table" [showPagination]="false"
+                        [showFooterRow]="false" [showActionFilter]="false" [showActionColumn]="false"
+                        [listName]="tableListName">
+                        <gc-text-column column-title="InsuranceApproval.Code" bind="code"
+                            [columnWidth]="common.maxWidth" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="InsuranceApproval.ApplicationCode" bind="applicationCode"
+                            [columnWidth]="common.maxWidth" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="InsuranceApproval.DateTime" bind="dateTime"
+                            [columnWidth]="common.maxWidth" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="InsuranceApproval.AppliedAmount" bind="appliedAmount"
+                            [columnWidth]="common.maxWidth" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="InsuranceApproval.ApprovedAmount" bind="approvedAmount"
+                            [columnWidth]="common.maxWidth" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="InsuranceApproval.ApprovalStatus" bind="approvalStatus"
+                            [columnWidth]="common.maxWidth" [visible]=true>
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-12 font-weight-bold card subheadtitle">
+                    <div>
+                        <label translate for="payment" class="ml-2 mt-2">
+                            Claim.BillList </label>
+                        <button mat-icon-button aria-label="Information button" style="float: right;"
+                            (click)="openModal()">
+                            <mat-icon>info</mat-icon>
+                        </button>
+                    </div>
+                </div>
+                <!-- <div id="generalcontent" class="col-md-12 col-sm-12 col-xl-12"> -->
+                <gc-mat-inline-editable-table #ClaimDetailsTable [showActionColumn]=false [editButton]=false
+                    [deleteButton]="false">
+                    <gc-mat-inline-editable-table-text-column column-title="Claim.BillNO" bind="invoiceCode">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="Claim.BillDate" bind="invoiceDateDisplay">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="Claim.BillAmount" bind="billAmount">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="Claim.UnPaidAmount" bind="unPaidAmount">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="Claim.PreClaimAmount" bind="preClaimAmount">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column column-title="Claim.BalAmount" bind="balAmount">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Claim.ClaimAmount" textAlign="right"
+                        bind="claimAmount" columnWidth="0px">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline">
+                                <input type="number" style="text-align: right !important;" matInput
+                                    name="row_percentage" (change)="onChangeClaimAmount($event,row)"
+                                    [ngModelOptions]="{standalone: true}" [(ngModel)]="row.claimAmount"
+                                    [disabled]="row.balAmount === 0">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+
+                    <gc-mat-inline-editable-table-custom-column column-title="Claim.Remark" textAlign="right"
+                        bind="remark">
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline">
+                                <input type="text" style="text-align: right !important;" matInput name="row_remarks"
+                                    [(ngModel)]="row.remark">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+                <!-- </div> -->
+            </div>
+            <div class="card-footer bottom-30">
+                <div class="form-row">
+                    <div class="col-md-12 button">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()"
+                            [disabled]="disableSaveButton">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<ng-template #modalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>Claim.ClaimHistory</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-80">
+            <div class="form-row ">
+                <div class="col-md-12">
+                    <ins-claim-logs [insuranceRegistrationId]="this.insuranceRegistrationId"></ins-claim-logs>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

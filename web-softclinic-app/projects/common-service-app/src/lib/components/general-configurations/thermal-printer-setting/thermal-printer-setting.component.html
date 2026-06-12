@@ -1,0 +1,83 @@
+<div class="row">
+    <div class="col-md-15" style="margin-left: 17px;">
+
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select value="id" title="id" (selectionChange)="onPageTypeChange($event)"
+                        cssClass="form-control" [dataSource]="defaultPageTypeData" [selected]="thermalItem.pagesize"
+                        [fControl]="ThermalPrintSettingformGroup?.controls['pageType']"
+                        [lableinputmask]="'StoreMaster.PageSize'">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="ThermalPrintSettingformGroup?.controls['FontSize']"
+                        [fieldValue]="thermalItem.fontsize || 0" (onTextValueChange)="FontSizeChange($event)"
+                        [inputType]="'text'" [lableinputmask]="'StoreMaster.FontSize'"
+                        (keypress)="allowOnlyDigits($event)" (paste)="blockNonDigitPaste($event)"
+                        (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="ThermalPrintSettingformGroup?.controls['margin']"
+                        [fieldValue]="thermalItem.margin || 0" (onTextValueChange)="MarginChange($event)"
+                        [inputType]="'text'" [lableinputmask]="'Common.Margin'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <div class="position-relative form-group">
+                        <div class="custom-checkbox custom-control form-group form-check">
+                            <input type="checkbox" id="ThermalPrint" name="ThermalPrint"
+                                [checked]="thermalItem.ThermalPrint" (change)="thermalprinterChange($event)"
+                                class="custom-control-input">
+                            <label for="ThermalPrint" class="custom-control-label form-check-label"
+                                translate>Common.ThermalPrinter</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- <div class="thermal-printer-container">
+  <h3>Thermal Printer Settings</h3>
+  
+  <div class="form-group">
+    <label for="pageSize">Page Size:</label>
+    <select id="pageSize" [(ngModel)]="selectedPageSize" class="form-control">
+      <option value="80">80 mm</option>
+      <option value="58">58 mm</option>
+      <option value="110">110 mm</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="fontSize">Font Size:</label>
+    <input type="text" id="fontSize" [(ngModel)]="fontSize" class="form-control" placeholder="Enter font size">
+  </div>
+
+  <div class="form-group checkbox-group">
+    <input type="checkbox" id="thermalPrint" [(ngModel)]="thermalPrintEnabled">
+    <label for="thermalPrint">Thermal Print</label>
+  </div>
+
+  <div class="form-group">
+    <label for="margin">Margin (mm):</label>
+    <input type="text" id="margin" [(ngModel)]="margin" class="form-control" placeholder="Enter margin in mm">
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-primary" (click)="saveSettings()">Save Settings</button>
+    <button type="button" class="btn btn-secondary" (click)="resetSettings()">Reset</button>
+  </div>
+</div> -->

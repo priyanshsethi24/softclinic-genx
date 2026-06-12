@@ -1,0 +1,227 @@
+<div class="row">
+    <!-- Settings Form -->
+    <div class="col-md-8">
+        <!-- Printer Type -->
+
+        <div class="col-md-6 col-sm-6 col-xl-2">
+            <span class="plainmain"><label translate>Common.PrinterType</label></span>
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-radio-group [(ngModel)]="selectedStickerType" (change)="onRadioIPDChange($event)"
+                        class="radio-inline">
+                        <mat-radio-button value="IPD" class="button-margin">
+                            <span class="form-details" translate>Pharmacy.IPD</span>
+                        </mat-radio-button>
+                        <mat-radio-button value="OPD" class="button-margin">
+                            <span class="form-details" translate>Pharmacy.OPD</span>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-radio-group [(ngModel)]="selectedPrinterType" (change)="onRadioChange($event)"
+                        class="radio-inline">
+                        <mat-radio-button value="Sticker" class="button-margin">
+                            <label class="form-details" translate>Common.Sticker</label>
+                        </mat-radio-button>
+                        <mat-radio-button value="General" class="button-margin">
+                            <label class="form-details" translate>Common.General</label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Label Size -->
+    <div class="col-md-15" style="margin-left: 17px;">
+
+        <span class="plainmain"><label translate>Common.LabelSize</label></span>
+
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select value="id" title="id" (selectionChange)="onPageTypeChange($event)"
+                        cssClass="form-control" [dataSource]="defaultPageTypeData"
+                        [selected]="PaperSettingformgroup.controls['pageType'].value"
+                        [fControl]="PaperSettingformgroup.controls['pageType']"
+                        [lableinputmask]="'StoreMaster.PageSize'">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['Height']"
+                        [fieldText]="'labelSizeHeight'" [fieldValue]="item.Height || 0"
+                        (onTextValueChange)="labelSizeHeightChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.Height'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['Width']" [fieldText]="'labelSizeWidth'"
+                        [fieldValue]="item.Width || 0" (onTextValueChange)="labelSizeWidthChange($event)"
+                        [inputType]="'text'" [lableinputmask]="'Common.Width'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <!-- <span class="plainmain"><label translate>Common.Margin</label></span> -->
+
+
+        </div>
+    </div>
+
+    <div class="col-md-15" style="margin-left: 17px;">
+        <!-- <span class="plainmain"><label translate>Common.Padding</label></span> -->
+        <span class=" plainmain"><label translate>Common.LabelMargin</label></span>
+        <div class="form-row">
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['TopBottom']"
+                        [fieldText]="'marginTopBottom'" [fieldValue]="item.TopBottom || 0"
+                        (onTextValueChange)="marginTopBottomChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.LabelTopBottom'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['LeftRight']"
+                        [fieldText]="'marginLeftRight'" [fieldValue]="item.LeftRight || 0"
+                        (onTextValueChange)="marginLeftRightChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.LabelLeftRight'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3" style="margin-top: -24px">
+                <span class=" plainmain"><label translate>Common.PageMargin</label></span>
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['PageTopBottom']"
+                        [fieldText]="'pagemarginTopBottom'" [fieldValue]="item.PageTopBottom || 0"
+                        (onTextValueChange)="pagemarginTopBottomChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.PageTopBottom'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['PageLeftRight']"
+                        [fieldText]="'pagemarginLeftRight'" [fieldValue]="item.PageLeftRight || 0"
+                        (onTextValueChange)="pagemarginLeftRightChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.PageLeftRight'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Padding -->
+    <div class="col-md-15" style="margin-left: 17px;">
+        <span class="plainmain"><label translate>Common.Padding</label></span>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['PaddingTop']" [fieldText]="'paddingTop'"
+                        [fieldValue]="item.PaddingTop || 0" (onTextValueChange)="paddingTopChange($event)"
+                        [inputType]="'text'" [lableinputmask]="'Common.PaddingTop'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['PaddingBottom']"
+                        [fieldText]="'paddingBottom'" [fieldValue]="item.PaddingBottom || 0"
+                        (onTextValueChange)="paddingBottomChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.PaddingBottom'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['PaddingRight']"
+                        [fieldText]="'paddingRight'" [fieldValue]="item.PaddingRight || 0"
+                        (onTextValueChange)="paddingRightChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.PaddingRight'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['PaddingLeft']"
+                        [fieldText]="'paddingLeft'" [fieldValue]="item.PaddingLeft || 0"
+                        (onTextValueChange)="paddingLeftChange($event)" [inputType]="'text'"
+                        [lableinputmask]="'Common.PaddingLeft'" (keypress)="allowOnlyDigits($event)"
+                        (paste)="blockNonDigitPaste($event)" (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-15" style="margin-left: 17px;">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-5">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PaperSettingformgroup.controls['FontSize']" [fieldText]="'fontSize'"
+                        [fieldValue]="item.FontSize || 0" (onTextValueChange)="fontSizeChange($event)"
+                        [inputType]="'text'" [lableinputmask]="'StoreMaster.FontSize'"
+                        (keypress)="allowOnlyDigits($event)" (paste)="blockNonDigitPaste($event)"
+                        (input)="removeNonDigitInput($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-5">
+                <div class="position-relative form-group">
+                    <gc-mat-select value="id" title="id" (selectionChange)="onPerSheetChange($event)"
+                        cssClass="form-control" [dataSource]="PerSheet"
+                        [selected]="PaperSettingformgroup.controls['PeerSheet'].value"
+                        [fControl]="PaperSettingformgroup.controls['PeerSheet']"
+                        [lableinputmask]="'StoreMaster.PerSheet'">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-15" style="margin-left: 17px;">
+        <span class="plainmain"><label translate>SelectField.SelectField</label></span>
+        <div class="form-row">
+
+            <div class="col-md-12 col-sm-12 col-xl-4" *ngFor="let field of checkboxFields">
+                <div class="label-field-wrapper">
+                    <div class="label-field-row">
+                        <input type="text" maxlength="4" [name]="field.key + '_seq'" class="field-seq-input"
+                            [ngModel]="field.sequenceNo === null || field.sequenceNo === undefined ? '' : field.sequenceNo"
+                            (ngModelChange)="onFieldSequenceChange(field.key, $event)"
+                            (keypress)="allowSequenceDigits($event)" inputmode="numeric" autocomplete="off"
+                            aria-label="Sequence">
+                        <div class="custom-control custom-checkbox label-field-checkbox">
+                            <input type="checkbox" [id]="field.key" [name]="field.key" [checked]="field.isSelected"
+                                (change)="toggleField(field.key)" class="custom-control-input">
+                            <label [for]="field.key" class="custom-control-label">{{field.label}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

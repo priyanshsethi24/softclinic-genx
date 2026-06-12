@@ -1,0 +1,83 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("LeaveReasonMaster.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0 mt-10">
+    <form [formGroup]="formGroup" class="needs-validation">
+        <div class="form-row mt-4">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup" [submitted]="submitted"
+                        serviceName="hrserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                        controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'" name="Common_Code">
+                    </gc-maskinput>
+
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-status name="status" *ngIf="item?.status" [selected]="item?.status" [formGroup]="formGroup"
+                    (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status>
+            </div>
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['leaveReason']" [fieldText]="'leaveReason'"
+                        [fieldValue]="item?.leaveReason" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'LeaveReasonMaster.LeaveReason'" [maxLength]="50" [inputType]="'text'"
+                        name="leaveReason'" [isRequired]="true">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['interval']" [fieldText]="'interval'"
+                        [fieldValue]="item?.interval" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'LeaveReasonMaster.LeaveInterval'" [maxLength]="5" [inputType]="'text'"
+                        name="interval'" [isRequired]="true" (keypress)="allowOnlyNumbers($event)">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="item?.leaveType" [dataSource]="leaveTypeData" value="id" title="name"
+                        cssClass="form-control" (selectionChange)="onSelectionChange($event,'leaveType')"
+                        [fControl]="formGroup.controls['leaveType']" [lableinputmask]="'LeaveReasonMaster.LeaveType'"
+                        name="leaveType">
+                    </gc-mat-select>
+                </div>
+            </div>
+
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['description']" [fieldText]="'description'"
+                        [fieldValue]="item?.description" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Common.Description'" name="description" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,259 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("Investigation.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="investigationDetailSpinner"
+    [fullScreen]="false" bdColor="transparent"></ngx-spinner> -->
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-80 pr-3">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12 detailTopMargin">
+                <form [formGroup]="formGroup" class="needs-validation investigation-section-pop">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Code']" [fieldText]="'code'"
+                                            [fieldValue]="item.code" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Investigation.InvCode'" name="Investigation_InvCode"
+                                            [maxLength]="50" [canDisable]="true" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <ng-template #rt let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                            <small *ngIf="r.serviceGroupName != null">&nbsp;-
+                                                {{r.serviceGroupName}}</small>
+                                            <small *ngIf="r.serviceTypeName != null">&nbsp;-
+                                                {{r.serviceTypeName}}</small>
+                                        </ng-template>
+                                        <label for="labInvestigationDetailName" translate>Investigation.InvestigationName</label>
+                                        <input autofocus #instance="ngbTypeahead" formControlName="Name"
+                                            [ngClass]="{'is-invalid': submitted && f.Name.errors }"
+                                            placeholder="{{translationService.translate('Common.SearchLaboratoryServices')}}"
+                                            (focus)="focus$.next($event.target.value)"
+                                            (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                            id="labInvestigationDetailName" name="item_name"
+                                            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                                            role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+                                            [ngbTypeahead]="search" container="body" [showHint]="false" [editable]="true"
+                                            [inputFormatter]="formatInvestigationSearchInput" [resultTemplate]="rt" maxlength="500"
+                                            (selectItem)="onInvestigationchange($event)">
+                                        <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                            <div *ngIf="f.Name.errors.required">
+                                                <label translate>Common.NameReq</label>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                            <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['ShortName']"
+                                            [fieldText]="'shortName'" [fieldValue]="item.shortName"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'Common.ShortName'" name="Common_ShortName"
+                                            [maxLength]="500" [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+
+
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <gc-mat-select #specialityDDL [selected]="item.specialtyCode" value="id"
+                                            title="name" (selectionChange)="onspecialtyCodeSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['Speciality']"
+                                            [showError]="submitted" [lableinputmask]="'Investigation.Speciality'"
+                                            name="Investigation_Speciality" [isRequired]="false">
+                                        </gc-mat-select> -->
+                                        <gc-mat-select #sectionDDL [selected]="item.sectionMasterId" value="id"
+                                            title="name" (selectionChange)="onSectionTypeSelection($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['Section']"
+                                            [showError]="submitted" [lableinputmask]="'Investigation.SectionType'"
+                                            name="Investigation_Section" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #ServiceTypeDDL [selected]="item.investigationServiceTypeCode"
+                                            [dataSource]="ServiceTypeData" value="id" title="name"
+                                            (selectionChange)="onInvestigationSelectedChange($event)"
+                                            cssClass="form-control" [fControl]="formGroup.controls['ServiceType']"
+                                            [showError]="submitted" [lableinputmask]="'Investigation.ServiceType'"
+                                            name="Investigation_ServiceType">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select #InvestigationTypeDDL
+                                            [dataSource]="InvestigationTypeData" value="id" title="name"
+                                            cssClass="form-control" [selected]="item.investigationType"
+                                            (selectionChange)="onInvestigationTypeSelectedChange($event)"
+                                            [fControl]="formGroup.controls['InvestigationType']" [showError]="submitted"
+                                            [lableinputmask]="'Investigation.InvestigationType'"
+                                            name="Investigation_InvestigationType"
+                                            [canDisable]="isDisableInvestigationType">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row detailTopMargin">
+                        <div class="col-md-12 col-sm-12 col-xl-12 lab-investigation-profile">
+                            <mat-tab-group disablePagination="true" class="multiline" *ngIf="showAllTabs">
+                                <mat-tab *ngIf="IsInvestigationProfile" label="{{inv_profile}}">
+                                    <lab-investigation-profile #investigationProfile
+                                        *ngIf="item && item.investigationHierarchies"
+                                        [data]="item.investigationHierarchies">
+                                    </lab-investigation-profile>
+                                </mat-tab>
+                                <ng-container *ngIf="!IsInvestigationProfile">
+                                    <mat-tab *ngIf="IsInvestigationInfo" label="{{inv_moreinfo}}">
+                                        <lab-investigation-more-info *ngIf="item" [item]="item" [formGroup]="formGroup"
+                                            [submitted]="submitted">
+                                        </lab-investigation-more-info>
+                                    </mat-tab>
+                                    <mat-tab *ngIf="IsSpecimenInfo" label="{{inv_specimeninfo}}">
+                                        <!-- <div class="form-row col-md-12">
+                                            <div class="col-md-12 col-sm-12 col-xl-6">
+                                                <label translate>Investigation.SampleCodeColl</label>&nbsp;&nbsp;
+                                                <mat-radio-group [(ngModel)]="item.sampleCollectionType"
+                                                    name="item_sampleCollectionType" #radioGroup="matRadioGroup"
+                                                    [ngModelOptions]="{ standalone: true }">
+                                                    <mat-radio-button value="Multiple" [checked]="true"
+                                                        (change)="radioChange('Multiple')">
+                                                        <label translate>Investigation.Multiple</label>
+                                                    </mat-radio-button>&nbsp;
+                                                    &nbsp;
+                                                    <mat-radio-button value="Free Text" (change)="radioChange('Free Text')">
+                                                        <label translate>Investigation.Freetext</label>
+                                                    </mat-radio-button>
+                                                </mat-radio-group>
+                                                <br />
+                                            </div>
+                                        </div> -->
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-12 mt-l-15 mb-2"
+                                                [style.display]="IsVisiblestylemuliple ? 'block' : 'none'">
+                                                <button type="button"
+                                                    *ngIf="item?.investigationSpecimenSamples?.length == 0"
+                                                    [disabled]="item?.investigationSpecimenSamples?.length > 0"
+                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary float-right"
+                                                    (click)="openContact(content)">
+                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                    <label translate>Common.AddNew</label>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-row col-md-12"
+                                            [style.display]="IsVisiblestylefreetext ? 'block' : 'none'">
+                                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textarea [fControl]="formGroup.controls['SampleType']"
+                                                        [fieldText]="'freetextCollection'"
+                                                        [fieldValue]="freetextCollection"
+                                                        (onTextValueChange)="onfreetextAreaValueChange($event)"
+                                                        [lableinputmask]="'SpecimenInfo.SampleType'"
+                                                        name="SpecimenInfo_SampleType" [maxLength]="1000"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div [style.display]="IsVisiblestylemuliple ? 'block' : 'none'">
+                                            <lab-specimen-info-table #specimenInfoTableComponent
+                                                (onSpecimenEdit)="onSpecimenDetailEdit($event, content)"
+                                                *ngIf="item && item.investigationSpecimenSamples"
+                                                [item]="item.investigationSpecimenSamples">
+                                            </lab-specimen-info-table>
+                                        </div>
+                                        <div class="card-body">
+                                            <ng-template #content let-c="close" let-d="dismiss">
+                                                <div class="modal-header">
+                                                    <label class="modal-title"
+                                                        translate>Investigation.SpecimenInfo</label>
+                                                    <button type="button" class="close" aria-label="Close"
+                                                        (click)="d('Cross click')">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body p-0">
+                                                    <lab-specimen-info (onNewRowAdd)="onNewRowAddinDetail($event)"
+                                                        *ngIf="item && item.investigationSpecimenSamples"
+                                                        [mainitem]="item" [item]="item.investigationSpecimenSamples"
+                                                        (onClose)="onClose($event)">
+                                                    </lab-specimen-info>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab *ngIf="IsResultEntry" label="{{inv_resultentry}}">
+                                        <lab-result-entry-configuration-detail #resultEntryConfigurationDetailComponent
+                                            id="'resultEntryConfigurationDetailComponent"
+                                            *ngIf="item.resultEntryConfigurationDetail"
+                                            [item]="item.resultEntryConfigurationDetail"
+                                            [formGroup]="formGroup.controls['resultEntryConfigurationDetails']"
+                                            [submitted]="submitted">
+                                        </lab-result-entry-configuration-detail>
+                                    </mat-tab>
+                                    <mat-tab *ngIf="IsDeltaCheckProfile" label="{{inv_deltacheck}}">
+                                        <lab-delta-check *ngIf="item" [item]="item" [formGroup]="formGroup"
+                                            [submitted]="submitted" [IsDeltaCheckProfile]="IsDeltaCheckProfile">
+                                        </lab-delta-check>
+                                    </mat-tab>
+                                    <mat-tab
+                                        *ngIf="IsDerivedResults && item.resultEntryConfigurationDetail && item.resultEntryConfigurationDetail.resultType == 'NUMERIC'"
+                                        label="{{inv_derived}}">
+                                        <lab-derived-result #derivedResults *ngIf="item.derivedResults"
+                                            [item]="item.derivedResults"
+                                            [formGroup]="formGroup.controls['derivedResults']">
+                                        </lab-derived-result>
+                                    </mat-tab>
+                                    <mat-tab *ngIf="IsParameterDef" label="{{inv_parameter}}">
+                                        <lab-parameter-definition #parameterDefinition
+                                            [formGroup]="formGroup.controls['resultEntryConfigurationDetails']"
+                                            *ngIf="item.resultEntryConfigurationDetail"
+                                            [item]="item.resultEntryConfigurationDetail"
+                                            [InvestigationType]="item.investigationType"></lab-parameter-definition>
+                                        <!-- <lab-derived-result #derivedResults
+                                            [item]="item.derivedResults"
+                                            [formGroup]="formGroup.controls['derivedResults']">
+                                        </lab-derived-result> -->
+                                    </mat-tab>
+                                </ng-container>
+                            </mat-tab-group>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class=" modal-footer modal-footer-fixed ">
+    <div class=" form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

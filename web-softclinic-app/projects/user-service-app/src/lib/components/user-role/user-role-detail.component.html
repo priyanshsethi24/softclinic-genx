@@ -1,0 +1,153 @@
+<general-page-title heading="UserRole.Title" [formGroup]="fGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="fGroup" class="needs-validation mb-40" novalidate>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <gc-mat-textbox [fControl]="fGroup.controls['Name']" [fieldText]="'name'"
+                                [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'UserRole.RoleName'" name="UserRole_RoleName">
+                            </gc-mat-textbox>
+
+                            <!-- <label for="name" class="asterisk_input" translate>UserRole.RoleName</label>
+                            <input autofocus formControlName="Name" id="name"
+                                placeholder="{{translationService.translate('UserRole.RoleName')}}"
+                                [(ngModel)]="item.name"name="item_name"
+                                [ngClass]="{'is-invalid': submitted && UserRoleFormGroup.Name.errors}" type="text"
+                                class="form-control" required />
+                            <div *ngIf="submitted && UserRoleFormGroup.Name.errors" class="invalid-feedback">
+                                <div *ngIf="UserRoleFormGroup.Name.errors.required">
+                                    <label translate>UserRole.RoleRequired</label>
+                                </div>
+                            </div> -->
+                            <!-- <div *ngIf="fGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                <label>{{translationService.translate(fGroup.get("Name").errors?.serverError)}}</label>
+                            </div> -->
+                        </div>
+                    </div>
+                    <div class="container col-md-12">
+                        <div class="row align-items-start">
+                            <div class="col-sm-4 border bg-light">
+                                <label translate>UserRole.ModuleName</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>UserRole.None</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>UserRole.Read</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>Common.Add</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>UserRole.Update</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>Common.Delete</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>UserRole.Print</label>
+                            </div>
+                            <div class="col-sm border bg-light">
+                                <label translate>UserRole.SignAndSubmit</label>
+                            </div>
+                        </div>
+                        <div class="row user-role-detail-section"
+                            *ngFor="let module of item.moduleRoleRightDTOs; let i = index">
+                            <div class="col-sm-4 border">
+                                {{module.name | titlecase }}
+                            </div>
+                            <div class="container col-sm-8">
+                                <div class="row">
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].none"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'none')"
+                                            type="checkbox" />
+                                    </div>
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].read"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'read')"
+                                            type="checkbox" />
+                                    </div>
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].add"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'add')"
+                                            type="checkbox" />
+                                    </div>
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].update"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'update')"
+                                            type="checkbox" />
+                                    </div>
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].delete"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'delete')"
+                                            type="checkbox" />
+                                    </div>
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].print"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'print')"
+                                            type="checkbox" />
+                                    </div>
+                                    <div class="col border">
+                                        <input id="name" [checked]="item.moduleRoleRightDTOs[i].signAndSave"
+                                            (change)="onChangeItem(item.moduleRoleRightDTOs[i],'signAndSave')"
+                                            type="checkbox" />
+                                    </div>
+                                </div>
+                                <!-- <mat-radio-group
+                                    class="row"
+                                    [(ngModel)]="module.permission"name="module_permission"
+                                    #radioGroup="matRadioGroup"
+                                    [ngModelOptions]="{ standalone: true }">
+                                    <div class="col border">
+                                        <mat-radio-button value="None" [checked]="module.permission == 'None'">
+                                        </mat-radio-button>
+                                    </div>
+                                    <div class="col border">
+                                        <mat-radio-button value="Read" [checked]="module.permission == 'Read'">
+                                        </mat-radio-button>
+                                    </div>
+                                    <div class="col border">
+                                        <mat-radio-button value="Write" [checked]="module.permission == 'Write'">
+                                        </mat-radio-button>
+                                    </div>
+                                </mat-radio-group> -->
+                            </div>
+                            <!-- <div class="col-sm border">
+                                <mat-radio-button [checked]="module.permission == 'None'"
+                                    [(ngModel)]="module.permission" name="{{module.name}}_radio"name="module.permission" name="{{module_name}}_radio"
+                                    [value]="None" [ngModelOptions]="{standalone: true}"></mat-radio-button>
+                            </div>
+                            <div class="col-sm border">
+                                <mat-radio-button [checked]="module.permission == 'Read'"
+                                    [(ngModel)]="module.permission" name="{{module.name}}_radio"name="module.permission" name="{{module_name}}_radio"
+                                    [value]="Read" [ngModelOptions]="{standalone: true}"></mat-radio-button>
+                            </div>
+                            <div class="col-sm border">
+                                <mat-radio-button [checked]="module.permission == 'Write'"
+                                    [(ngModel)]="module.permission" name="{{module.name}}_radio"name="module.permission" name="{{module_name}}_radio"
+                                    [value]="Write" [ngModelOptions]="{standalone: true}"></mat-radio-button>
+                            </div> -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

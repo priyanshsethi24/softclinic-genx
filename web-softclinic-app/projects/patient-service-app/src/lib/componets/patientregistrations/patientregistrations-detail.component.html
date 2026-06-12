@@ -1,0 +1,355 @@
+<div *ngIf="!IsPatientModal" class="modal-header">
+  <div class="modal-title">
+    <label>{{
+      translationService.translate("Common.PatientRegistration")
+      }}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!--<general-page-title *ngIf="!IsModal" heading="PatientRegistration.Title" [formGroup]="formGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>-->
+<gc-default-template *ngIf="hideSaveTemplate" #defaultTemplate [moduleName]="moduleName" (getData)="recieveData($event)"
+  (CallBackOptionBtnClick)="CallBackOptionBtnClick($event)"></gc-default-template>
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="h-78">
+    <div class="row">
+      <div class="col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation">
+          <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex">
+            <mat-tab label="{{ pregistration }}">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <div class="card mb-3">
+                    <!-- add scan id button -->
+                    <!-- <div class="d-flex justify-content-end mb-3">
+                      <button type="button" class="btn btn-success btn-lg shadow-sm" (click)="scanId()">
+                        <i class="fa fa-qrcode mr-2"></i> Scan ID
+                      </button>
+                    </div> -->
+                    <!-- <div class="card-header">
+                      Aadhaar QR Scanner
+                    </div>
+                    <div class="card-body">
+                      <div class="alert alert-warning" role="alert">
+                        <strong>OCR Not Working?</strong> If image quality is poor, manually enter patient details in
+                        the form below.
+                      </div>
+                      <div class="row mb-3">
+                        <div class="col-md-6">
+                          <label><strong>Upload Aadhaar Front:</strong></label>
+                          <input #frontInput type="file" class="form-control" accept="image/*"
+                            (change)="uploadAadhaarImage($event, 'front')">
+                          <div *ngIf="aadhaarFrontImage" class="mt-2 position-relative">
+                            <img [src]="aadhaarFrontImage" class="img-thumbnail" style="max-height: 150px;">
+                            <button type="button" class="btn btn-sm btn-danger position-absolute"
+                              style="top: 5px; right: 5px;" (click)="removeAadhaarImage('front')">
+                              <i class="fa fa-times"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <label><strong>Upload Aadhaar Back:</strong></label>
+                          <input #backInput type="file" class="form-control" accept="image/*"
+                            (change)="uploadAadhaarImage($event, 'back')">
+                          <div *ngIf="aadhaarBackImage" class="mt-2 position-relative">
+                            <img [src]="aadhaarBackImage" class="img-thumbnail" style="max-height: 150px;">
+                            <button type="button" class="btn btn-sm btn-danger position-absolute"
+                              style="top: 5px; right: 5px;" (click)="removeAadhaarImage('back')">
+                              <i class="fa fa-times"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      <div *ngIf="aadhaarFrontImage || aadhaarBackImage" class="mb-3">
+                        <button type="button" class="btn btn-primary" (click)="processAadhaarImages()">
+                          <i class="fa fa-check"></i> Process Images
+                        </button>
+                      </div>
+                      <small class="text-success d-block mb-3"><i class="fa fa-info-circle"></i> Upload clear photos of
+                        both sides of your Aadhaar card for automatic data extraction</small>
+                      <div *ngIf="!cameraStarted" class="mb-3">
+                        <button type="button" class="btn btn-primary" (click)="startCamera()">
+                          <i class="fa fa-camera"></i> Start Camera
+                        </button>
+                      </div>
+                      <div *ngIf="cameraStarted" class="mb-3">
+                        <video #video autoplay playsinline style="width:100%; max-width:500px;"></video>
+                        <canvas #canvas style="display:none;"></canvas>
+                        <div class="mt-2">
+                          <button type="button" class="btn btn-info ml-2" (click)="captureOCR()">
+                            <i class="fa fa-camera"></i> Capture OCR
+                          </button>
+                          <button type="button" class="btn btn-danger ml-2" (click)="stopCamera()">
+                            <i class="fa fa-stop"></i> Stop Camera
+                          </button>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+                  <!--    <div class="card mb-3">
+                    <div class="card-header">Manual QR Data Input</div>
+                    <div class="card-body">
+                      <textarea class="form-control" rows="4" [(ngModel)]="item.aadhaarQrData" 
+                        placeholder="Paste QR code data here..." [ngModelOptions]="{standalone: true}"></textarea>
+                      <button type="button" class="btn btn-primary mt-2" (click)="parseAadhaarData()">
+                        Parse & Fill Data
+                      </button>
+                    </div>
+                  </div> -->
+                  <div class="d-flex justify-content-end mr-3 w-100">
+                    <button type="button" class="btn btn-success professional-btn mr-2" (click)="scanId()">
+                      <i class="fa fa-qrcode mr-2"></i> Scan ID
+                    </button>
+                  </div>
+                  <psa-patregi #patientpetreg *ngIf="item && item.patregi && item.patientGuardianDetails"
+                    [item]="item.patregi" [itemguardian]="item.patientGuardianDetails"
+                    [patientContactDetail]="item.patientContactDetail"
+                    [patientContactDetailformGroup]="patientContactDetailformGroup" [countryData]="countryData"
+                    [focus$]="focus$" [click$]="click$" [formGroup]="formGroup" [patientRegistrationformGroup]="
+                      patientRegistrationformGroup
+                    " [submitted]="submitted" (onMotherCrNumberCall)="onMotherCrNumberCallDetail($event)"
+                    (onStaffCrNumberCall)="onStaffCrNumberCallDetail($event)"
+                    (onInfoSettingCall)="onInfoSettingCallDetail($event)"
+                    (onStaffAndMothertype)="onStaffAndMothertypeCall($event)" (onChangeGender)="onChangeGender($event)"
+                    (ClearBasedOnCrNumber)="onClearBasedOnCrNumber($event)"
+                    (ontelephonecodeSelection)="ontelephonecodeSelection($event)"
+                    (onContactTextValueChange)="onContactTextValueChange($event)" [disablefield]="disablefield"
+                    [LastNameReq]="LastNameReq" [DobReq]="DobReq" [tempNo]="tempNo"
+                    [PatientPrefixReq]="isPatientPrefixReq">
+                  </psa-patregi>
+                  <div class="form-row" *ngIf="
+                      item &&
+                      item.patientContactDetail &&
+                      !patientpetregComponent?.isHideForRegistrationType
+                      ">
+                    <!-- item.patregi?.registrationtypeId !== '4f53d21b-a28e-4482-883d-3fed1b404fdb' -->
+                    <div class="mt-22-m Patient-input-visibil">
+                      <div formGroupName="patientContactDetail">
+                        <ng-template #rt let-r="result" let-t="term">
+                          <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <label class="asterisk_input" for="CountryCode" translate>Country.Code</label>
+                        <input #instance="ngbTypeahead" placeholder="{{
+                            translationService.translate('Country.Code')
+                          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                          type="text" class="form-control" id="telephoneCode" [ngbTypeahead]="search"
+                          [(ngModel)]="countryData" [formControl]="
+                            patientContactDetailformGroup.controls[
+                              'CountryCode'
+                            ]
+                          " [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                          (selectItem)="ontelephonecodeSelection($event)" />
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                      <div class="position-relative form-group" formGroupName="patientContactDetail">
+                        <gc-mat-textbox id="MobileNo" [fControl]="
+                            patientContactDetailformGroup.controls['MobileNo']
+                          " [fieldText]="'mobileNo'" [fieldValue]="item.patientContactDetail.mobileNo"
+                          (onTextValueChange)="onContactTextValueChange($event)"
+                          [lableinputmask]="'EmployeeContact.MobilePhone'"
+                          [patternValidationMsg]="'Common.InvalidMobileNo'" name="'Referrals.MobilePhone'"
+                          [MinLengthValidationMsg]="
+                            'Common.InvalidMin6MobileNo'
+                          " [MaxLengthValidationMsg]="'Common.InvalidMaxMobileNo'">
+                        </gc-mat-textbox>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                      <div class="position-relative form-group" formGroupName="patientContactDetail">
+                        <gc-mat-textbox id="EmailId" [fControl]="
+                            patientContactDetailformGroup.controls['EmailId']
+                          " [fieldText]="'emailId'" [fieldValue]="item.patientContactDetail.emailId"
+                          (onTextValueChange)="onContactTextValueChange($event)"
+                          [lableinputmask]="'Referrals.EmailAddress'" name="Referrals_EmailAddress" [maxLength]="50"
+                          [isRequired]="false" [inputType]="'email'">
+                        </gc-mat-textbox>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{ pidentification }}" *ngIf="IsPersonalIdentification">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-personalidentification #personalidentification *ngIf="
+                      item &&
+                      item.patientPersonalInfo &&
+                      item.patientPersonalIdentificationDetails
+                    " [data]="item.patientPersonalIdentificationDetails" [item]="item.patientPersonalInfo">
+                  </psa-personalidentification>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{ contactdetail }}" *ngIf="IsContactDetails">
+              <div class="row mx-auto" style="height: 100vh">
+                <div class="col-md-12">
+                  <gc-general-contact-detail #PatientContactDetailComponent [item]="item.patientContactDetail"
+                    [ContactDetailformGroup]="patientContactDetailformGroup" [submitted]="submitted"
+                    (selectCountryData)="getCountrychangedata($event)">
+                  </gc-general-contact-detail>
+                  <!--<div class="form-row" *ngIf="item && item.patientContactDetail">
+                    <div class="mt-22-m Patient-input-visibil">
+                      <div formGroupName="patientContactDetail">
+                        <ng-template #rt let-r="result" let-t="term">
+                          <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <label class="asterisk_input" for="CountryCode" translate>Country.Code</label>
+                        <input #instance="ngbTypeahead" placeholder="{{
+                            translationService.translate('Country.Code')
+                          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                          type="text" class="form-control" id="telephoneCode" [ngbTypeahead]="search"
+                          [(ngModel)]="countryData"
+                          [formControl]="patientContactDetailformGroup.controls['CountryCode']"
+                          [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                          (selectItem)="ontelephonecodeSelection($event)" />
+
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                      <div class="position-relative form-group" formGroupName="patientContactDetail">
+                        <gc-mat-textbox id="MobileNo" [fControl]="patientContactDetailformGroup.controls['MobileNo']"
+                          [fieldText]="'mobileNo'" [fieldValue]="item.patientContactDetail.mobileNo"
+                          (onTextValueChange)="onContactTextValueChange($event)"
+                          [lableinputmask]="'Referrals.MobilePhone'" [patternValidationMsg]="'Common.InvalidMobileNo'"
+                          name="'Referrals.MobilePhone'" [MinLengthValidationMsg]="'Common.InvalidMinMobileNo'"
+                          [MaxLengthValidationMsg]="'Common.InvalidMaxMobileNo'">
+                        </gc-mat-textbox>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                      <div class="position-relative form-group" formGroupName="patientContactDetail">
+                        <gc-mat-textbox id="EmailId" [fControl]="patientContactDetailformGroup.controls['EmailId']"
+                          [fieldText]="'emailId'" [fieldValue]="item.patientContactDetail.emailId"
+                          (onTextValueChange)="onContactTextValueChange($event)"
+                          [lableinputmask]="'Referrals.EmailAddress'" name="Referrals_EmailAddress" [maxLength]="50"
+                          [isRequired]="false" [inputType]="'email'">
+                        </gc-mat-textbox>
+                      </div>
+                    </div>
+                  </div>-->
+                </div>
+              </div>
+            </mat-tab>
+
+            <mat-tab label="{{ emergencycontact }}" *ngIf="IsEmergencyContactDetails">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-emergencycontactdetails *ngIf="item && item.patientEmergencyContactDetails"
+                    [item]="item.patientEmergencyContactDetails" [patientEmergencyContactDetailformGroup]="
+                      patientEmergencyContactDetailformGroup
+                    " [submitted]="submitted">
+                  </psa-emergencycontactdetails>
+
+                  <span class="mtextbox">{{
+                    translationService.translate(
+                    "PatientRegistration.EmgContactAddr"
+                    )
+                    }}</span>
+
+                  <gc-general-contact-detail *ngIf="item && item.patientEmergencyContactDetails"
+                    [item]="item.patientEmergencyContactDetails" #PatientEmergencyDetailComponent
+                    [ContactDetailformGroup]="
+                      patientEmergencyContactDetailformGroup
+                    " [submitted]="submitted">
+                  </gc-general-contact-detail>
+                </div>
+              </div>
+            </mat-tab>
+
+            <mat-tab label="{{ fertility_information }}" *ngIf="IsFertilityInformation">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-fertilityinformation #fertilityinformationComponent
+                    [item]="item.patientFertilityInformationDetail" [patientfertilityinformationformGroup]="
+                      patientfertilityinformationformGroup
+                    ">
+                  </psa-fertilityinformation>
+                </div>
+              </div>
+            </mat-tab>
+
+            <mat-tab label="{{ refferaldetail }}" *ngIf="IsReffrelDetail">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-refferealdetails *ngIf="item && item.patientReferralDetails"
+                    [refferealDetailFormGroup]="refferealDetailFormGroup" [submitted]="submitted"
+                    [item]="item.patientReferralDetails">
+                  </psa-refferealdetails>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{ biometric }}" *ngIf="IsBioMatrixDetail">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-biometricdetails #biometricdetails *ngIf="
+                      item &&
+                      item.patientPhotographDetail &&
+                      item.patientSignatureDetail &&
+                      item.patientFingerPrintDetail &&
+                      item.patregi
+                    " [itemPhoto]="item.patientPhotographDetail" [itemSign]="item.patientSignatureDetail"
+                    [itemFingerPrint]="item.patientFingerPrintDetail" [model]="item.patregi">
+                  </psa-biometricdetails>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{ insurance }}" *ngIf="IsInsuranceDetail">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-patientinsurance [item]="item.patientInsuranceDetail" *ngIf="item && item.patientInsuranceDetail"
+                    [patientinsuranceDetailFormGroup]="
+                      patientinsuranceDetailFormGroup
+                    " [submitted]="submitted"></psa-patientinsurance>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab label="{{ accdeath }}" *ngIf="IsPatientDeathDetail && IsEditable">
+              <div class="row mx-auto">
+                <div class="col-md-12">
+                  <psa-deathdetails *ngIf="item && item.patientDeathDetail" [item]="item.patientDeathDetail"
+                    [patientDeathDetailformGroup]="patientDeathDetailformGroup" [submitted]="submitted">
+                  </psa-deathdetails>
+                </div>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+        </form>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed" [ngClass]="[singlePage ? 'singlepage_footer' : '']">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <!-- <button type="button" class="btn btn-success professional-btn mr-2" (click)="scanId()">
+        <i class="fa fa-qrcode mr-2"></i> Scan ID
+      </button> -->
+      <ng-container *ngIf="routeid">
+        <button id="btnSaveId" [disabled]="hideSave" class="btn btn-add professional-btn mr-2" type="submit"
+          (click)="save($event)">
+          <label translate> Common.Update</label>
+        </button>
+      </ng-container>
+      <ng-container *ngIf="!routeid">
+        <button id="btnSaveId" [disabled]="hideSave" class="btn btn-add professional-btn mr-2" type="submit"
+          (click)="save($event, 'register')">
+          <label translate> Common.SaveAndCreateAppointment</label>
+        </button>
+        <button id="btnSaveId" [disabled]="hideSave" class="btn btn-add professional-btn mr-2" type="submit"
+          (click)="save($event)">
+          <label translate> Common.SaveAndClose</label>
+        </button>
+      </ng-container>
+      <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+  </div>
+</div>

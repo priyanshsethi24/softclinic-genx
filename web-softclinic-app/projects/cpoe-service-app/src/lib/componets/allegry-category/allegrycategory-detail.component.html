@@ -1,0 +1,18 @@
+<general-page-title class="mobile-title-head" heading="AllegryCategory.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="AllegryCategory.Code" bind="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/allegrycategorys" orderBy="code" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/allegrycategorys" orderBy="displayName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <!-- <gc-text-column column-title="AllegryCategory.symbol" bind="symbol" orderBy="symbol" [isDefaultColumn]=true
+        [visible]=true>
+
+    </gc-text-column> -->
+</gc-mat-table>

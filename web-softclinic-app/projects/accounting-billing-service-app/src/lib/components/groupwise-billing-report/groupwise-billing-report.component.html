@@ -1,0 +1,214 @@
+<div class="accounts-mainbilling">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select [selected]="item.facilityId" value="id" title="name"
+                        [lableinputmask]="'CurrencyConversationRate.FacilityName'"
+                        name="CurrencyConversationRate_FacilityName" [showSelectOption]=false
+                        (selectionChange)="selectChangeHandler($event)" cssClass="form-control"
+                        [dataSource]="facilityData" [isRequired]="true" [fControl]="formGroup.controls['FacilityName']"
+                        [showError]="submitted">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #ServiceGroupList [selected]="item.serviceGroupId" value="id" title="name"
+                        [dataSource]="ServiceGroupdata" (selectionChange)="onserviceGroupIdSelection($event)"
+                        cssClass="form-control" [fControl]="formGroup.controls['ServiceGroupId']"
+                        [showError]="submitted" [lableinputmask]="'Service.ServiceGroup'"
+                        [canDisable]="serviceNameEnable" name="Service_ServiceGroup">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #ServiceTypeList [selected]="item.serviceTypeId" [dataSource]="serviceTypeData"
+                        value="id" title="name" (selectionChange)="onServiceTypeChange($event)"
+                        cssClass="form-control" [lableinputmask]="'Service.ServiceType'" name="Service_ServiceType"
+                        [fControl]="formGroup.controls['ServiceType']" [canDisable]="serviceNameEnable"
+                        [isRequired]="false" [showError]="submitted" [showSelectOption]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #SectionMaster [selected]="item.sectionMasterId" value="id" title="displayName"
+                        (selectionChange)="onSectionMasterChange($event)" cssClass="form-control"
+                        [dataSource]="sectionMasterDataSource" [fControl]="formGroup.controls['SectionMaster']"
+                        [showError]="submitted" [lableinputmask]="'SubMenu.SectionMaster'" name="SectionMaster"
+                        [isRequired]="false" [showSelectOption]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-2 column1-5 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+                        [fControl]="formGroup.controls['FromDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event, 'FromDate')" [lableinputmask]="'BillingMain.FromDate'"
+                        name="BillingMain_FromDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-2 column1-5 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlToDate [inputvalue]="item.toDate"
+                        [fControl]="formGroup.controls['ToDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event, 'ToDate')" [lableinputmask]="'BillingMain.ToDate'"
+                        name="BillingMain_ToDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn btn-add professional-btn mr-2" (click)="searchAppointment(item)">
+                    <mat-icon class="btn-icon">search</mat-icon>
+                    <span translate> Common.Search</span>
+                </button>
+                <button class="btn btn-add professional-btn" (click)="ExportCSV()">
+                    <i class="fa fa-file-excel-o mr-1"></i>
+                    <span translate>Common.ExportToCSV</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <general-page-title class="mobile-title-head" heading="Groupwise Billing Report" [exportButton]="false">
+    </general-page-title>
+</div>
+
+
+<div class="table-container">
+    <div class="mat-elevation-z8">
+        <table class="mat-table">
+            <thead>
+                <tr class="mat-header-row">
+                    <th class="mat-header-cell" style="width: 50px;"></th>
+                    <th class="mat-header-cell" (click)="sortData('serviceGroupName')" style="cursor: pointer;">
+                        Service Group
+                        <i *ngIf="sortColumn === 'serviceGroupName'"
+                            [class]="sortDirection === 'asc' ? 'fa fa-sort-asc' : 'fa fa-sort-desc'"></i>
+                    </th>
+                    <th class="mat-header-cell text-center" (click)="sortData('billingCount')" style="cursor: pointer;">
+                        Billing Count
+                        <i *ngIf="sortColumn === 'billingCount'"
+                            [class]="sortDirection === 'asc' ? 'fa fa-sort-asc' : 'fa fa-sort-desc'"></i>
+                    </th>
+                    <th class="mat-header-cell text-center" (click)="sortData('basicAmount')" style="cursor: pointer;">
+                        Basic Amount
+                        <i *ngIf="sortColumn === 'basicAmount'"
+                            [class]="sortDirection === 'asc' ? 'fa fa-sort-asc' : 'fa fa-sort-desc'"></i>
+                    </th>
+                    <th class="mat-header-cell text-center" (click)="sortData('discount')" style="cursor: pointer;">
+                        Discount (₹)
+                        <i *ngIf="sortColumn === 'discount'"
+                            [class]="sortDirection === 'asc' ? 'fa fa-sort-asc' : 'fa fa-sort-desc'"></i>
+                    </th>
+                    <th class="mat-header-cell text-center" (click)="sortData('tax')" style="cursor: pointer;">
+                        Tax
+                        <i *ngIf="sortColumn === 'tax'"
+                            [class]="sortDirection === 'asc' ? 'fa fa-sort-asc' : 'fa fa-sort-desc'"></i>
+                    </th>
+                    <th class="mat-header-cell text-center" (click)="sortData('payableAmount')"
+                        style="cursor: pointer;">
+                        Net Payable Amount
+                        <i *ngIf="sortColumn === 'payableAmount'"
+                            [class]="sortDirection === 'asc' ? 'fa fa-sort-asc' : 'fa fa-sort-desc'"></i>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let row of paginatedData">
+                    <tr class="mat-row">
+                        <td class="mat-cell text-center" (click)="toggleRow(row)" style="cursor: pointer;">
+                            <i [class]="row.expanded ? 'fa fa-minus-square' : 'fa fa-plus-square'"></i>
+                        </td>
+                        <td class="mat-cell text-center">{{row.serviceGroupName}}</td>
+                        <td class="mat-cell text-center">{{row.totalBillingCount}}</td>
+                        <td class="mat-cell text-center">{{row.totalBasicAmount}}</td>
+                        <td class="mat-cell text-center">{{row.totalDiscount}}</td>
+                        <td class="mat-cell text-center">{{row.totalTax}}</td>
+                        <td class="mat-cell text-center">{{row.totalPayableAmount}}</td>
+                    </tr>
+                    <tr class="mat-row" *ngIf="row.expanded">
+                        <td class="mat-cell" colspan="7" style="padding: 15px; background-color: #f5f5f5;">
+                            <table class="table table-bordered table-sm mb-0">
+                                <thead style="background-color: #e0e0e0;">
+                                    <tr>
+                                        <th class="text-center">Patient Name</th>
+                                        <th class="text-center">Service Name</th>
+                                        <th class="text-center">Billing Count</th>
+                                        <th class="text-center">Basic Amount</th>
+                                        <th class="text-center">Discount Amount</th>
+                                        <th class="text-center">Tax</th>
+                                        <th class="text-center">Net Payable Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let service of row.services">
+                                        <td>{{service.patientName}}</td>
+                                        <td>{{service.serviceName}}</td>
+                                        <td class="text-center">{{service.billingCount}}</td>
+                                        <td class="text-center">{{service.basicAmount | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{service.discount | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{service.tax | number:'1.2-2'}}</td>
+                                        <td class="text-center">{{service.payableAmount | number:'1.2-2'}}</td>
+                                    </tr>
+                                    <tr *ngIf="!row.services || row.services.length === 0">
+                                        <td colspan="6" class="text-center">No Records Found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </ng-container>
+                <tr class="mat-row" style="font-weight: 700; background-color: #e3f2fd; font-size: 15px;"
+                    *ngIf="paginatedData && paginatedData.length > 0">
+                    <td class="mat-cell"></td>
+                    <td class="mat-cell text-center">Total</td>
+                    <td class="mat-cell text-center">{{getTotals().totalBillingCount}}</td>
+                    <td class="mat-cell text-center">{{getTotals().totalBasicAmount | number:'1.2-2'}}</td>
+                    <td class="mat-cell text-center">{{getTotals().totalDiscount | number:'1.2-2'}}</td>
+                    <td class="mat-cell text-center">{{getTotals().totalTax | number:'1.2-2'}}</td>
+                    <td class="mat-cell text-center">{{getTotals().totalPayableAmount | number:'1.2-2'}}</td>
+                </tr>
+                <tr class="mat-row" *ngIf="!paginatedData || paginatedData.length === 0">
+                    <td class="mat-cell" colspan="7" style="text-align: center; padding: 20px;">No Records Found</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="mat-paginator">
+            <div class="mat-paginator-container">
+                <div class="mat-paginator-page-size">
+                    <div class="mat-paginator-page-size-label">Items per page:</div>
+                    <select class="mat-paginator-page-size-select" [(ngModel)]="pageSize"
+                        (change)="onPageSizeChange(pageSize)">
+                        <option [value]="10">10</option>
+                        <option [value]="20">20</option>
+                        <option [value]="50">50</option>
+                        <option [value]="100">100</option>
+                    </select>
+                </div>
+                <div class="mat-paginator-range-label">
+                    {{totalCount > 0 ? (currentPage-1)*pageSize + 1 : 0}} - {{currentPage*pageSize > totalCount ?
+                    totalCount : currentPage*pageSize}} of {{totalCount}}
+                </div>
+                <button class="mat-paginator-navigation-first" [disabled]="currentPage === 1" (click)="onPageChange(1)">
+                    <span>«</span>
+                </button>
+                <button class="mat-paginator-navigation-previous" [disabled]="currentPage === 1"
+                    (click)="onPageChange(currentPage - 1)">
+                    <span>‹</span>
+                </button>
+                <button class="mat-paginator-navigation-next" [disabled]="currentPage * pageSize >= totalCount"
+                    (click)="onPageChange(currentPage + 1)">
+                    <span>›</span>
+                </button>
+                <button class="mat-paginator-navigation-last" [disabled]="currentPage * pageSize >= totalCount"
+                    (click)="onPageChange(Math.ceil(totalCount / pageSize))">
+                    <span>»</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,169 @@
+<div class="modal-body">
+  <perfect-scrollbar class="centre_padding">
+    <!-- <ng-template #rt let-r="result" let-t="term">
+          <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+      </ng-template> -->
+    <div class="modal-body pb-0  ">
+      <perfect-scrollbar class="h-78">
+        <div class="form-row">
+          <div class="col-md-12">
+            <form [formGroup]="PatientAddressDetailformGroup" class="needs-validation" *ngIf="item">
+
+              <!-- <div class="form-row ">
+                  <div class="col-md-12 col-sm-12 col-xl-4">
+                    <mat-radio-group [(ngModel)]="item.residentType" #radioGroup="matRadioGroup" name="item_residentType"
+                      [ngModelOptions]="{ standalone: true }">
+                      <mat-radio-button value="Urban" [checked]="true" (change)="radioChange('Urban')">
+                        <label translate>Common.Urban</label>
+                      </mat-radio-button>
+                      &nbsp; &nbsp;<mat-radio-button value="Rural" (change)="radioChange('Rural')">
+                        <label translate>Common.Urban</label>
+                      </mat-radio-button>
+                    </mat-radio-group>
+                    <br /><br />
+                  </div>
+                </div> -->
+
+              <div class="form-row">
+
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="IsVisiblestyleurban ? 'block' : 'none'">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PatientAddressDetailformGroup.controls['encryptedAddressOne']"
+                      [fieldText]="'encryptedAddressOne'" [fieldValue]="item.encryptedAddressOne"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.HouseNumber'"
+                      name="item_houseNumber" [maxLength]="25">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PatientAddressDetailformGroup.controls['encryptedAddressTwo']"
+                      [fieldText]="'encryptedAddressTwo'" [fieldValue]="item.encryptedAddressTwo"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Referrals.Street'"
+                      name="item_street" [maxLength]="25">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PatientAddressDetailformGroup.controls['encryptedAddressThree']"
+                      [fieldText]="'encryptedAddressThree'" [fieldValue]="item.encryptedAddressThree"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Referrals.Location'"
+                      name="location" [maxLength]="25">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-row">
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #CountryDDL [selected]="item?.countryId" [dataSource]="CountryData" value="id"
+                      title="name" (selectionChange)="onCountrySelectedChange($event)" cssClass="form-control"
+                      [fControl]="PatientAddressDetailformGroup.controls['countryCode']" [showError]="submitted"
+                      [lableinputmask]="'Referrals.CountryName'">
+                    </gc-mat-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #StateDDL [selected]="item?.stateId" [dataSource]="StateData" value="id" title="name"
+                      (selectionChange)="onStateSelectedChange($event)" cssClass="form-control"
+                      [fControl]="PatientAddressDetailformGroup.controls['stateCode']"
+                      [lableinputmask]="'Referrals.StateName'" [showError]="submitted">
+                    </gc-mat-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4" [style.display]="IsVisiblestylerular ? 'none' : 'block'">
+                  <div class="position-relative form-group">
+                    <gc-mat-select #CityDDL [selected]="item?.cityId" [attr.disabled]="IsVisiblestyleurban ? '' : null"
+                      [dataSource]="CityData" value="id" title="name" (selectionChange)="oncitySelectedChange($event)"
+                      cssClass="form-control" [fControl]="PatientAddressDetailformGroup.controls['encryptedCityCode']"
+                      [showError]="submitted" [lableinputmask]="'Referrals.CityName'">
+                    </gc-mat-select>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-row">
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PatientAddressDetailformGroup.controls['Pincode']"
+                      [fieldText]="'pincode'" [fieldValue]="item.pincode"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Referrals.PIN'"
+                      name="item_pincode" [maxLength]="25">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PatientAddressDetailformGroup.controls['contactOne']"
+                      [fieldText]="'contactOne'" [fieldValue]="item.contactOne"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.LandHomePhoneno'"
+                      name="item_landHomePhoneNo" [maxLength]="10">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="PatientAddressDetailformGroup.controls['contactTwo']"
+                      [fieldText]="'contactTwo'" [fieldValue]="item.contactTwo"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Common.LandOfficePhoneno'"
+                      name="item_landOfficePhoneNo" [maxLength]="10">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                  <div class="position-relative form-group">
+                    <mat-radio-button value="standardtariffs" (change)="radioChange('change')"
+                      [checked]="this.item.defaultFlag">
+                      <label class="form-details button-margin" translate>
+                        Common.DefaultFlag
+                      </label>
+                    </mat-radio-button>
+                    <!-- <mat-radio-button value="isPre" [checked]="true" (change)="radioChange('Cash')">
+                      <label translate>IpdBilling.Cash</label>
+                    </mat-radio-button> -->
+                  </div>
+                </div>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </perfect-scrollbar>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+
+      <button id="btnSaveId" class="btn btn-add professional-btn mr-2" [disabled]="hideButton" type="submit"
+        (click)="save($event)">
+        <label translate> Common.Save</label>
+      </button>
+      <gc-general-cancel-button [formGroup]="PatientAddressDetailformGroup" [label]="'Cancel'"
+        (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+  </div>
+</div>
+
+<!-- (click)="save($event)" -->

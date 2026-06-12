@@ -1,0 +1,75 @@
+<form [formGroup]="EmployeeAddresseDtailsformgroup" class="needs-validation">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="form-row">
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #CountryDDL value="id" title="name" (selectionChange)="onCountryChange($event)"
+                            cssClass="form-control" [isRequired]="false" [selected]="item.defaultCountryId"
+                            [showSelectOption]=true [fControl]="EmployeeAddresseDtailsformgroup.controls['Country']"
+                            [showError]="submitted" [lableinputmask]="'ApplicationConfigurations.Country'"
+                            name="ApplicationConfigurations_Country">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #StateDDL value="id" title="name" (selectionChange)="onStateChange($event)"
+                            cssClass="form-control" [isRequired]="false" name="defaultStateId" [showSelectOption]=true
+                            id="defaultStateId" [selected]="item.defaultStateId"
+                            [fControl]="EmployeeAddresseDtailsformgroup.controls['State']" [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.State'" name="ApplicationConfigurations_State">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #CityDDL value="id" title="name" (selectionChange)="onCityChange($event)"
+                            cssClass="form-control" [isRequired]="false" id="defaultCityId" name="defaultCityId"
+                            [showSelectOption]=true [selected]="item.defaultCityId"
+                            [fControl]="EmployeeAddresseDtailsformgroup.controls['City']" [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.City'" name="ApplicationConfigurations_City">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #DistDDL value="id" title="name" (selectionChange)="onDistChange($event)"
+                            [showSelectOption]=true cssClass="form-control" [isRequired]="false"
+                            [selected]="item.defaultDistrictId" id="defaultDistrictId" name="defaultDistrictId"
+                            [fControl]="EmployeeAddresseDtailsformgroup.controls['Dist']" [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.Dist'" name="ApplicationConfigurations_Dist">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #TownofCityDDL value="id" title="name" [dataSource]="citydataData"
+                            [selected]="item.defaultTownAreaCityId" (selectionChange)="onTownofCityChange($event)"
+                            cssClass="form-control" [isRequired]="false"
+                            [fControl]="EmployeeAddresseDtailsformgroup.controls['TownofCity']" [showError]="submitted"
+                            [lableinputmask]="'ApplicationConfigurations.TownofCity'"
+                            name="ApplicationConfigurations_TownofCity">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select id="Language" #LanguageDDL [selected]="item.language" value="id" title="name"
+                            (selectionChange)="onLanguageSelectedChange($event)" cssClass="form-control"
+                            [fControl]="EmployeeAddresseDtailsformgroup.controls['Language']" [showError]="submitted"
+                            [lableinputmask]="'Common.Language'" name="Common_Language" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

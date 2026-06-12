@@ -1,0 +1,56 @@
+<general-page-title heading="Provider.Title" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-8">
+                            <mat-radio-group [(ngModel)]="item.type" #radioGroup="matRadioGroup" name="item_type"
+                                [ngModelOptions]="{ standalone: true }">
+                                <mat-radio-button value="Email" [checked]="true" (change)="radioChange('Email')">
+                                    {{translationService.translate("Notification.Email")}}
+
+                                </mat-radio-button>&nbsp;
+                                &nbsp;
+                                <mat-radio-button value="Sms" (change)="radioChange('Sms')">
+                                    {{translationService.translate("Notification.SMS")}}
+                                </mat-radio-button>
+                            </mat-radio-group>
+                            <br /><br />
+                        </div>
+                    </div>
+                    <div class="form-row" [style.visibility]="
+            IsVisiblestyleemail ? 'visible' : 'hidden'
+          " [style.display]="IsVisiblestyleemail ? 'block' : 'none'">
+                        <div class="col-md-12">
+                            <noti-email-provider [item]="EmailDetails" [formGroup]="Emailformgroup"
+                                [submitted]="submitted"></noti-email-provider>
+                        </div>
+                    </div>
+                    <div class="form-row" [style.visibility]="
+            IsVisiblestylesms ? 'visible' : 'hidden'
+          " [style.display]="IsVisiblestylesms ? 'block' : 'none'">
+                        <div class="col-md-12">
+                            <noti-sms-provider [item]="SmsDetails" [formGroup]="Smsformgroup" [submitted]="submitted">
+                            </noti-sms-provider>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <button class="btn btn-secondary professional-btn" type="reset" (click)="onBackClick()">
+                                    <label translate> Common.Cancel</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

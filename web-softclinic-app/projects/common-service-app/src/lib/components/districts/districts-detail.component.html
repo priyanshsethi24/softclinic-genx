@@ -1,0 +1,145 @@
+<general-page-title class="mobile-title-head" heading="District.Title" [formGroup]="fGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <div class="card-body">
+        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="fGroup" [submitted]="submitted"
+                  serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  [lableinputmask]="'Common.Code'" name="Common_Code" controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="districtName" class="asterisk_input" translate>District.DistrictName</label>
+              <input autofocus formControlName="DistrictName" id="districtName" max="50" [(ngModel)]="item.districtName"name="item_districtName"
+                [ngClass]="{
+                  'is-invalid':
+                    submitted && DistrictFormGroup.DistrictName.errors
+                }" type="text" class="form-control"
+                placeholder="{{translationService.translate('District.DistrictNamePH')}}" />
+              <div *ngIf="submitted && DistrictFormGroup.DistrictName.errors" class="invalid-feedback">
+                <div *ngIf="DistrictFormGroup.DistrictName.errors.required">
+                  <label translate> District.districtNamerequired </label>
+                </div>
+              </div>
+              <div *ngIf="fGroup.get('DistrictName').errors?.serverError" class="invalid-feedback">
+                <label>{{translationService.translate(fGroup.get("DistrictName").errors?.serverError)}}</label>
+              </div> -->
+                <gc-mat-textbox [fControl]="fGroup.controls['DistrictName']" [fieldText]="'name'"
+                  [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'District.DistrictName'" [maxLength]="50" [inputType]="'text'"
+                  name="District_DistrictName'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="shortName" translate>District.ShortName</label>
+              <input formControlName="ShortName" name="shortName" id="shortName" [(ngModel)]="item.shortName"name="item_shortName"
+                type="text" class="form-control" [ngClass]="{
+                'is-invalid':
+                  submitted && DistrictFormGroup.ShortName.errors
+              }" placeholder="{{translationService.translate('District.ShortNamePH')}}" />
+              <div *ngIf="submitted && DistrictFormGroup.ShortName.errors" class="invalid-feedback">
+                <div *ngIf="DistrictFormGroup.ShortName.errors.pattern">
+                  <label translate> Common.OnlyAlpha</label>
+                </div>
+              </div>
+              <div *ngIf="fGroup.get('ShortName').errors?.serverError" class="invalid-feedback">
+                <label>{{translationService.translate(fGroup.get("ShortName").errors?.serverError)}}</label>
+              </div> -->
+                <gc-mat-textbox [fControl]="fGroup.controls['ShortName']" [fieldText]="'shortName'"
+                  [fieldValue]="item.shortName" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'District.ShortName'" [inputType]="'text'" name="District_ShortName'"
+                  [patternValidationMsg]="'Common.OnlyAlpha'" [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="districtName" class="asterisk_input" translate>District.CountryName</label>-->
+                <gc-mat-select #CountryDDL [selected]="item.countryID" [dataSource]="countrylist" value="id"
+                  title="name" (selectionChange)="onCountrySelectedChange($event)" cssClass="form-control"
+                  [fControl]="fGroup.controls['CountryID']" [showError]="submitted"
+                  [lableinputmask]="'District.CountryName'" name="District_CountryName">
+                </gc-mat-select>
+
+                <!-- <div *ngIf="submitted && fGroup.controls['CountryID'].errors?.required"
+                class="invalid-feedback showerror">
+                <label translate> District.countryNameRequire </label>
+              </div>
+              <div *ngIf="submitted && fGroup.controls['CountryID'].errors?.serverError"
+                class="invalid-feedback showerror">
+                {{ fGroup.controls["CountryID"].errors?.serverError }}
+              </div>  -->
+
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <!-- <label for="districtName" class="asterisk_input" translate>District.StateName</label>-->
+
+                <gc-mat-select cssClass="form-control" [fControl]="fGroup.controls['StateID']" #StateDDL
+                  [showError]="submitted" [selected]="item.stateID" (selectionChange)="onStateSelectedChange($event)"
+                  [dataSource]="stateList" value="id" title="name" [showSelectOption]=true
+                  [lableinputmask]="'District.StateName'" name="District_StateName">
+                </gc-mat-select>
+
+                <!-- <div *ngIf="submitted && fGroup.controls['StateID'].errors?.required" class="invalid-feedback showerror">
+                <label translate> State.stateNamerequired </label>
+              </div>
+              <div *ngIf="fGroup.get('StateID').errors?.serverError" class="invalid-feedback">
+                {{ this.fGroup.get("StateID").errors?.serverError }}
+              </div>  -->
+
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <!-- <div class="position-relative form-group">
+              <label for="status" translate>District.Status</label> -->
+              <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="fGroup"
+                (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+              <!-- </div> -->
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                  <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+        <mat-radio-group #radioGroup="matRadioGroup" name="item_pattern" [(ngModel)]="itemlist.eligibilityType">
+            <mat-radio-button [value]="1" (change)="onEligibilityTypeChange($event)">
+                <label translate>AdmissionEligibilityDetails.Selfpaying</label>
+            </mat-radio-button>
+            &nbsp; &nbsp;<mat-radio-button [value]="2" (change)="onEligibilityTypeChange($event)">
+                <label translate>AdmissionEligibilityDetails.InsuredPatient</label>
+            </mat-radio-button>
+        </mat-radio-group>
+    </div>
+</div>
+<div [style.visibility]="itemlist.eligibilityType == 2 ? 'visible' : 'hidden'"
+    [style.display]="itemlist.eligibilityType == 2 ? 'block' : 'none'">
+    <gc-mat-inline-editable-table id="listTable" #listTable class="col-md-12" [deleteButton]="false"
+        [showActionColumn]=false [downloadButton]="false" rowHeight="40px" headerFontColor="#6666a7"
+        headerBgColor="#eaf3f1" [editButton]=false footerFontColor="#46990F" footerBgColor="#EEFAE6" HeaderText=""
+        [showFooterRow]="false" headerFontSize="15px">
+        <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="" bind="active" columnWidth="50px">
+            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                <mat-radio-group #radioGroup="matRadioGroup" name="item_Ins">
+                    <mat-radio-button value="Active" (change)="onRadioChange(row,'Active')"
+                        [checked]="row.organizationName === itemlist.organisationId">
+                    </mat-radio-button>
+                </mat-radio-group>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.OrganizationName"
+            bind="orgName" orderBy="orgName" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+        <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="PatientInsurance.SponsorType"
+            bind="sponsorType" orderBy="sponsorType" [isEditable]=false>
+        </gc-mat-inline-editable-table-text-column>
+    </gc-mat-inline-editable-table>
+</div>
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

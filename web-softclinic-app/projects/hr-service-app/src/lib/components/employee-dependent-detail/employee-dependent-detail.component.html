@@ -1,0 +1,195 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="mb-3">
+            <div class="">
+                <form [formGroup]="formGroup" class="needs-validation">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Dependent']"
+                                    [fieldText]="'dependentNumber'" [fieldValue]="itemDependent.dependentNumber"
+                                    (onTextValueChange)="onTextValueChange($event)" [isRequired]="false"
+                                    [lableinputmask]="'EmployeeDependent.Dependent'" name="EmployeeDependent_Dependent"
+                                    [maxLength]="50">
+                                </gc-mat-textbox>
+
+                                <!-- <label for="dependent" translate>EmployeeDependent.Dependent</label>
+                                <input placeholder="{{ translationService.translate('EmployeeDependent.Dependent') }}"
+                                    [ngModelOptions]="{ standalone: true }" [(ngModel)]="itemDependent.dependentNumber"name="itemDependent_dependentNumber"
+                                    type="number" class="form-control" /> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="Relationship" class="asterisk_input"
+                                    translate>EmployeeDependent.Relationship</label> -->
+
+                                <gc-mat-select #RelationshipList [selected]="itemDependent.relation"
+                                    [dataSource]="relationshipData" value="id" title="name"
+                                    (selectionChange)="onRelationshipSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Relation']" [showError]="submitted"
+                                    [isRequired]="false" [lableinputmask]="'EmployeeDependent.Relationship'"
+                                    name="EmployeeDependent_Relationship">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && EmpDependentformGroup.Relation.errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="EmpDependentformGroup.Relation.errors.required">
+                                        <label translate>EmployeeDependent.relationship</label>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="prefix" class="asterisk_input" translate>EmployeeDependent.Prefix</label> -->
+                                <div class="col-md-4 dep_prefix">
+                                    <gc-mat-select #PrefixList [selected]="itemDependent.prefix" value="id" title="name"
+                                        (selectionChange)="onprefixSelection($event)" cssClass="form-control"
+                                        [fControl]="formGroup.controls['Prefix']" [showError]="submitted"
+                                        [isRequired]="false" [lableinputmask]="'EmployeeDependent.Prefix'"
+                                        name="EmployeeDependent_Prefix">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="col-md-8 dep_firstname">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['FirstName']"
+                                        [fieldText]="'firstName'" [fieldValue]="itemDependent.firstName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'EmployeeDependent.EmpFirstName'"
+                                        name="EmployeeDependent_EmpFirstName" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                                <!-- <div *ngIf="submitted && EmpDependentformGroup.Prefix.errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="EmpDependentformGroup.Prefix.errors.required">
+                                        <label translate>EmployeeDependent.prefix</label>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['MiddleName']" [fieldText]="'middleName'"
+                                    [fieldValue]="itemDependent.middleName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeDependent.MiddleName'"
+                                    name="EmployeeDependent_MiddleName" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['LastName']" [fieldText]="'lastName'"
+                                    [fieldValue]="itemDependent.lastName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeDependent.EmpLastName'"
+                                    name="EmployeeDependent_EmpLastName" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="itemDependent.gender" [dataSource]="genderData" value="id"
+                                    title="name" (selectionChange)="ongenderSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['Gender']" [showError]="submitted"
+                                    [isRequired]="false" [lableinputmask]="'Common.Gender'" name="Common_Gender">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="dob" translate>EmployeeDependent.Dob</label> -->
+                                <gc-mask-date-input #dateControldob [inputvalue]="itemDependent.dob"
+                                    [fControl]="formGroup.controls['Dob']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'dob')" (blur)="calculateage()"
+                                    [lableinputmask]="'EmployeeDependent.Dob'" name="EmployeeDependent_Dob"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox #Year [fControl]="formGroup.controls['EmpDYear']"
+                                    [fieldText]="'ageyear'" [fieldValue]="ageyear" (onTextValueChange)="setdob($event)"
+                                    [isRequired]="false" [lableinputmask]="'EmployeeDependent.EmpAge'"
+                                    name="EmployeeDependent_EmpAge" [canDisable]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input #dateControldob [inputvalue]="itemDependent.validTill"
+                                    [fControl]="formGroup.controls['validTill']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'validTill')"
+                                    [lableinputmask]="'EmployeeDependent.ValidTill'" name="EmployeeDependent_ValidTill"
+                                    [isRequired]="false">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <!--<label for="crnumber" translate>EmployeeDependent.crnumber</label>-->
+                                <div class="input-group">
+                                    <input id="crnumber" #instance="ngbTypeahead" [ngModelOptions]="{standalone: true}"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text"
+                                        class=" form-control more_info_input" id="cRNumber" [ngbTypeahead]="search"
+                                        [(ngModel)]="itemDependent.crNumber" [inputFormatter]="formatter"
+                                        name="itemDependent_crNumber" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                        maxlength="50" (selectItem)="onMothercrnochange($event)"
+                                        placeholder="{{ translationService.translate('EmployeeDependent.crnumber') }}" />
+                                </div>
+                            </div>
+                            <!--div class="form-row">
+                                <div class="col-md-2">
+                                    <div class="position-relative form-group">
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="position-relative form-group">
+
+                                        <gc-mat-textbox #Month [fControl]="formGroup.controls['EmpDMonth']"
+                                            [fieldText]="'agemonth'" [fieldValue]="agemonth"
+                                            [lableinputmask]="'PatientRegistration.Month'" name="PatientRegistration_Month" [canDisable]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox #Day [fControl]="formGroup.controls['EmpDDay']"
+                                            [fieldText]="'ageday'" [fieldValue]="ageday"
+                                            [lableinputmask]="'PatientRegistration.Days'" name="PatientRegistration_Days" [canDisable]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>-->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" (click)="save($event)" [disabled]="!disable">
+                            <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                            <label translate> Common.Add</label>
+                        </button>
+                        <button class="btn btn-secondary professional-btn" (click)="onClearClick()">
+                            <label translate> Common.Clear</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

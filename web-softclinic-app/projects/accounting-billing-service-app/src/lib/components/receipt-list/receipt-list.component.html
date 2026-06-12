@@ -1,0 +1,69 @@
+<!-- <gc-barcode [barname]="barcodeVal" [displaybarcodeValue]="true"></gc-barcode> -->
+<div id="maincontnet">
+    <general-page-title heading="Receiptlist.Title" [exportButton]="true" (onExportClick)="ExportCSV($event)">
+    </general-page-title>
+
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+        [listName]="tableListName">
+        <gc-text-column column-title="Receiptlist.ReceiptNo" bind="receiptNo" serviceName="accountingserviceodataurl"
+            filterFieldName="code" controllerRoute="/invoicemasters" [isDefaultColumn]=true [visible]=true
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="Receiptlist.BillNo" bind="inoviceCode" serviceName="accountingserviceodataurl"
+            [isDefaultColumn]=true [visible]=true filterFieldName="code" controllerRoute="/invoicemasters"
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="Receiptlist.ReceiptFor" bind="receiptFor" serviceName="accountingserviceodataurl"
+            [isDefaultColumn]=true orderBy="ReceiptFor" isFilterAllowed="false" [visible]=true
+            [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+        <gc-text-column column-title="Receiptlist.ReceiptDate" bind="receiptDate"
+            serviceName="accountingserviceodataurl" [isDefaultColumn]=true orderBy="receiptDate" isFilterAllowed="false"
+            [visible]=true [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+
+        <gc-text-column column-title="Receiptlist.PatientName" bind="patientName" isFilterAllowed="true"
+            serviceName="patientserviceurl" orderBy="patientId" [isDefaultColumn]=true
+            controllerRoute="/patientregistration/getencpatientlist" [visible]=true></gc-text-column>
+
+        <gc-text-column column-title="Receiptlist.VisitNo" bind="visitNo" serviceName="cpoeserviceodataurl"
+            [isDefaultColumn]=true filterFieldName="code" controllerRoute="/appointmentdetail" [visible]=true
+            [columnWidth]="commonmethod.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="Receiptlist.Amount" bind="amountDisplay" serviceName="accountingserviceodataurl"
+            [isDefaultColumn]=true [visible]=true [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+        <gc-text-column column-title="Receiptlist.DepositUtilized" bind="depositUtilizedDisplay" serviceName=""
+            [isDefaultColumn]=true [visible]=true [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+        <gc-text-column column-title="BillingMain.FacilityName" bind="facilityId" serviceName="commonserviceodataurl"
+            [isDefaultColumn]=true [visible]=true [columnWidth]="commonmethod.maxWidth"></gc-text-column>
+        <gc-text-column column-title="Receiptlist.PaymentMode" bind="paymentMode"
+            serviceName="accountingserviceodataurl" [isDefaultColumn]=true [visible]=true
+            [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        <gc-text-column column-title="Receiptlist.PreparedBy" bind="preparedBy" serviceName="accountingserviceodataurl"
+            [isDefaultColumn]=true [visible]=true [columnWidth]="commonmethod.largeWidth"
+            [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+    </gc-mat-table>
+</div>
+<div class="hide">
+    <acc-invoice-print [jsonvalue]="jsonvalue" #printinvoiceorder></acc-invoice-print>
+</div>
+<gc-printpreview id="printviewdatacontent" *ngIf="contentdata" [ToUserMail]="ToUserMail" [fileNameOfPdf]="fileNameOfPdf"
+    [content]="contentdata" [header]="htmlHeaderData" [defaultfooter]="defaultfooter" [pageFrom]="'INVOICE'">
+</gc-printpreview>
+
+<div class="hide">
+    <acc-deposit-print #printDepositOrder [jsonvalue]="jsonvalue"></acc-deposit-print>
+</div>
+
+<gc-printpreview id="depositPrint" *ngIf="depositContentData" [base64String]="pdfFileName" [header]="htmlHeaderData"
+    [fileNameOfPdf]="fileNameOfPdf" [footerImage]='footerImage' [content]="depositContentData"
+    [isPopupOpen]="isPopupOpen">
+</gc-printpreview>
+
+
+<div class="hide">
+    <acc-refund-print #printRefund [jsonvalue]="jsonvalue"></acc-refund-print>
+</div>
+
+<gc-printpreview id="refundPrint" *ngIf="refundContentData" [base64String]="pdfFileName" [header]="htmlHeaderData"
+    [fileNameOfPdf]="fileNameOfPdf" [footerImage]='footerImage' [content]="refundContentData"
+    [isPopupOpen]="isPopupOpen">
+</gc-printpreview>

@@ -1,0 +1,108 @@
+<form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+    <!-- <div class="form-row" style="margin-top: 15px;">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="form-serch form-serch-tap">
+                    <ng-template #rt1 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t">
+                        </ngb-highlight>
+                    </ng-template>
+                    <input #searchinstance="ngbTypeahead" [class.is-invalid]="searchFailed" formControlName="itemId"
+                        placeholder="Item Name" (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class=" form-control" id="search"
+                        [ngbTypeahead]="filtersearch" [(ngModel)]="invName" name="item_filterSearchData"
+                        (selectionChange)="ChangeNumber()" [inputFormatter]="formatter" [resultTemplate]="rt1"
+                        maxlength="50" (selectItem)="onSearchSelection($event)" (focus)="$event.target.select()" />
+                    <button type="submit">
+                        <i class="fa fa-search pt-8"></i></button>
+                </div>
+                <span *ngIf="searching">searching...</span>
+                <div class="invalid-feedback" *ngIf="searchFailed">
+                    Sorry, suggestions could not be loaded.</div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-select id="batchId" [dataSource]="batchData" [selected]="additem.batchId" value="id"
+                    title="name" (selectionChange)="onBatchSelect($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['batchId']" [lableinputmask]="'Pharmacy.Batch'" name="Pharmacy_Batch"
+                    [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="prReturnQuantity" [fControl]="formGroup.controls['prReturnQuantity']"
+                    [fieldText]="'prReturnQuantity'" (onTextValueChange)="onTextValueChange($event)"
+                    [fieldValue]="additem.prReturnQuantity" name="Pharmacy_Quantity"
+                    [lableinputmask]="'Pharmacy.Quantity'" [maxLength]="50" [isRequired]="true">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xl-7" style="text-align: right;">
+            <div class="position-relative form-group">
+                <button class="btn btn-add professional-btn mr-2" (click)="addReturnItem($event)">
+                    <label translate> Common.Add</label>
+                </button>
+            </div>
+        </div>
+
+
+    </div> -->
+
+    <div class="col-md-12 col-sm-12 col-xl-7">
+        <div class="position-relative form-group">
+            <button id="btnopen" class="btn btn-add" (click)="create()" (closeModal)="OnModalContentClose($event)"
+                [disabled]="!allitem.vendorId" style="font-size: larger">
+                <span translate>PharmacyReturn.SelectItem</span>
+            </button>
+        </div>
+    </div>
+</form>
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Item.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.UOM" bind="uomName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Pharmacy.Batch" bind="batchNumber" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <!--<gc-text-column column-title="GoodsReceipt.POQty" bind="purchaseOrderQty" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>-->
+    <gc-text-column column-title="GoodsReceipt.GrnQty" bind="grnQuantity" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+
+    <gc-text-column column-title="GoodsReceipt.currentStock" bind="currentStock" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.previousPrQty" bind="previousPrQty" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.BalanceQty" bind="balanceQty" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.ReturnQty" bind="prReturnQuantity" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="PriceList.Rate" bind="prReturnRate" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StoreMaster.Store" bind="storeName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <!--<gc-text-column column-title="GoodsReceipt.RejectedQty" bind="rejectedQty" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.PendingQty" bind="pendingQty" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>-->
+</gc-mat-table>
+
+<div class="form-row mt-3">
+    <div class="col-md-12" style="text-align: right;">
+        <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit" (click)="saveReturn($event)">
+            <label translate>Common.Save</label>
+        </button>
+    </div>
+</div>
+
+<ng-template #modalContent let-close="close">
+    <invt-purchase-return-search-grn (closeModal)="OnModalContentClose($event)" [vendorId]="allitem.vendorId"
+        [facilityId]="allitem.facilityId" [id]="allitem.id">
+    </invt-purchase-return-search-grn>
+</ng-template>

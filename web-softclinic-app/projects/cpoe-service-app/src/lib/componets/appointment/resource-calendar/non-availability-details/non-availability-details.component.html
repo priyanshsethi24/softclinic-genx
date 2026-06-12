@@ -1,0 +1,139 @@
+<!-- <form [formGroup]="nonavailabilityFG"> -->
+<div class="col-lg-12">
+    <div class="main-card mb-3 card">
+        <div class="card-body">
+            <button type="button" class="mr-10 mb-10 btn-shadow d-inline-flex align-items-center btn btn-primary"
+                (click)="addRow()" translate>Common.AddNew</button>
+
+            <button type="button" class="mb-10 btn-shadow d-inline-flex align-items-center btn btn-primary"
+                (click)="removeRow()" [disabled]="selectIndex==-1" translate>Common.Remove</button>
+            <table class="mb-0 table table-bordered" #tablenonAvailability>
+                <thead>
+                    <tr>
+                        <th> {{translationService.translate("ResourceCalendar.Select")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.FromDate")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.ToDate")}}
+                        </th>
+                        <th> {{translationService.translate("ResourceCalendar.ReasonForNonAvailability")}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- formArrayName="Rows" -->
+                    <!-- <ng-container *ngFor="let nonAvailability of item; let i = index"> -->
+                    <tr *ngFor="let nonAvailability of item; let i = index">
+                        <!-- [formGroupName]="i" -->
+                        <td>
+                            <mat-radio-button [checked]="item[i].selected" (change)="eventCheck($event,item[i],i)">
+                            </mat-radio-button>
+                        </td>
+                        <td>
+                            <!-- <gc-mask-date-input #dateControlfromDate [inputvalue]="item[i].fromDate"
+                                    [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,item[i].fromDate,'fromDate')">
+                                </gc-mask-date-input> -->
+                            <input type="text" class="form-control" [textMask]="mask" [(ngModel)]="item[i].fromDate"
+                                name="item[i]_fromDate" (blur)="IsValidDate(item[i].fromDate,'fromDate')">
+                            <!-- <div *ngIf="submitted && i.controls['fromDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="i.controls['fromDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="i.get('fromDate').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(i.get('fromDate').errors?.serverError)}}</label>
+                                </div> -->
+                        </td>
+                        <td>
+                            <!-- <gc-mask-date-input #dateControlToDate [inputvalue]="item[i].toDate" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,item[i].toDate,'toDate')">
+                                </gc-mask-date-input> -->
+                            <input type="text" class="form-control" [textMask]="mask" [(ngModel)]="item[i].toDate"
+                                name="item[i]_toDate" (blur)="IsValidDate(item[i].toDate,'toDate')">
+                            <!-- <div *ngIf="submitted && i.controls['ToDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="i.controls['ToDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="i.get('ToDate').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(i.get('ToDate').errors?.serverError)}}</label>
+                                </div> -->
+                        </td>
+                        <td><input [(ngModel)]="item[i].reason" type="text" name="item[i]_reason" type="text" /></td>
+                    </tr>
+                    <!-- </ng-container> -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12" *ngIf="selectIndex >= 0">
+    <div class="main-card mb-3 card">
+        <div class="card-body table-responsive">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <label translate>ResourceCalendar.fromDate</label>
+                        <input type="text" class="form-control" [attr.disabled]="true" [(ngModel)]="selectedfromDate" />
+
+                        <!-- <gc-mask-date-input #dateControlselectedfromDate [inputvalue]="selectedfromDate" [disabled]="true"
+                            [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate" [isRequired]="false">
+                        </gc-mask-date-input> -->
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <label translate>ResourceCalendar.toDate</label>
+                        <input type="text" class="form-control" [attr.disabled]="true" [(ngModel)]="selectedtoDate" />
+
+                        <!-- <gc-mask-date-input #dateControlselectedtoDate [inputvalue]="selectedtoDate" [disabled]="true"
+                            [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate" [isRequired]="false">
+                        </gc-mask-date-input> -->
+                    </div>
+                </div>
+            </div>
+            <table class="mb-0 table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="2">Week Day</th>
+                        <th>Slot Type</th>
+                        <th>From Time</th>
+                        <th>To Time</th>
+                        <th>Active</th>
+                        <th>Available in Diff. Time</th>
+                        <th>Different Available Time – From Time</th>
+                        <th>Different Available Time – To Time</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of item[selectIndex].rcNonAvailabilityAvailTimings">
+                        <tr>
+                            <td colspan="2" [attr.rowspan]="item.slotTypes.length+1" scope="row">{{item.day}}</td>
+                        </tr>
+                        <tr *ngFor="let slots of item.slotTypes;let i = index">
+                            <td>{{slots.name}}</td>
+                            <td><input disabled [(ngModel)]="item.slotTypes[i].fromTime" type="time"
+                                    name="item.slotTypes[i]_fromTime" type="time" /></td>
+                            <td><input disabled [(ngModel)]="item.slotTypes[i].toTime" type="time"
+                                    name="item.slotTypes[i]_toTime" type="time" /></td>
+                            <td><input disabled [(ngModel)]="item.slotTypes[i].active" type="checkbox"
+                                    name="item.slotTypes[i]_active" type="checkbox" /></td>
+                            <td><input [(ngModel)]="item.slotTypes[i].activeInDiffTime" type="checkbox"
+                                    name="item.slotTypes[i]_activeInDiffTime" type="checkbox" />
+                            </td>
+                            <td><input [(ngModel)]="item.slotTypes[i].diffFromTime" type="time"
+                                    name="item.slotTypes[i]_diffFromTime" type="time" /></td>
+                            <td><input [(ngModel)]="item.slotTypes[i].diffToTime" type="time"
+                                    name="item.slotTypes[i]_diffToTime" type="time" /></td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- </form> -->

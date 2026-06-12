@@ -1,0 +1,141 @@
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <button class="btn btn-add professional-btn" (click)="goBack()">
+                <mat-icon class="btn-icon">arrow_back</mat-icon>
+                <span translate>Common.BackToList</span>
+            </button>
+            <h2 class="text-color" translate><strong>AddWalletDetails.AddBalance</strong></h2>
+            <div></div>
+        </div>
+
+        <mat-card class="main-card mb-3 AvailableBalance">
+            <mat-card-header class="card-header">
+                <mat-card-title class="text-color"
+                    translate><strong>AddWalletDetails.RechargeAmount</strong></mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="bg-white p-3 rounded text-color">
+                            <mat-radio-group [(ngModel)]="amount" [ngModelOptions]="{standalone: true}"
+                                #radioGroup="matRadioGroup">
+                                <div class="mb-2">
+                                    <mat-radio-button value="5000" [checked]="isFirstChecked"
+                                        (change)="onAmountSelection('5000')">
+                                        <span translate>AddWalletDetails.5000</span>
+                                    </mat-radio-button>
+                                </div>
+                                <div class="mb-2">
+                                    <mat-radio-button value="10000" [checked]="isSecondChecked"
+                                        (change)="onAmountSelection('10000')">
+                                        <span translate>AddWalletDetails.10000</span>
+                                    </mat-radio-button>
+                                </div>
+                                <div class="mb-2">
+                                    <mat-radio-button [checked]="isThirdChecked" (change)="onAmountSelection('2000')"
+                                        value="2000">
+                                        <div class="d-flex align-items-center">
+                                            <gc-mat-textbox [fControl]="formGroup.controls['Other']"
+                                                [fieldText]="'otherAmount'" [fieldValue]="otherAmount"
+                                                (onTextValueChange)="onTextValueChange($event)"
+                                                [lableinputmask]="'AddWalletDetails.Other'" name="WalletDetails_Name"
+                                                [isRequired]="false" [maxLength]="7">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </mat-radio-button>
+                                </div>
+                                <div *ngIf="f.Other.touched && f.Other.invalid" class="text-danger">
+                                    <small *ngIf="f.Other.errors.pattern">Enter only number</small>
+                                </div>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="text-center text-white p-4">
+                            <h5 class="text-white mb-3" translate><strong>AddWalletDetails.RechargeAmountText</strong>
+                            </h5>
+                            <p class="text-white" translate><strong>AddWalletDetails.RechargeAmountNote</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card class="main-card mb-3">
+            <mat-card-header class="card-header">
+                <mat-card-title class="text-color"
+                    translate><strong>WalletDetails.BillingDetails</strong></mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="card-body">
+                <div class="text-center mb-3">
+                    <p class="text-color mb-2" translate>AddWalletDetails.BillingDetailsNote</p>
+                    <p class="text-color" translate>AddWalletDetails.RechargeAmountMultiple</p>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-4">
+                        <gc-mat-textbox [fControl]="formGroup.controls['ClientName']" [fieldText]="'name'"
+                            [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'WalletDetails.Name'" name="WalletDetails_Name" [isRequired]="false"
+                            [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-4">
+                        <gc-mat-textbox [fControl]="formGroup.controls['PhoneNumber']" [fieldText]="'phone'"
+                            [fieldValue]="item.phone" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'WalletDetails.PhoneNumber'" name="WalletDetails_PhoneNumber"
+                            [isRequired]="false" [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-4">
+                        <gc-mat-textbox [fControl]="formGroup.controls['Email']" [fieldText]="'email'"
+                            [fieldValue]="item.email" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'WalletDetails.EmailAddress'" name="WalletDetails_Email"
+                            [isRequired]="false" [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-4">
+                        <gc-mat-textarea [fControl]="formGroup.controls['Address']" [fieldText]="'address'"
+                            [fieldValue]="item.address" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'WalletDetails.Address'" name="WalletDetails_Address" [maxLength]="1000"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                    <div class="col-md-4">
+                        <gc-mat-textbox [fControl]="formGroup.controls['State']" [fieldText]="'state'"
+                            [fieldValue]="item.state" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'WalletDetails.State'" name="WalletDetails_State" [isRequired]="false"
+                            [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-4">
+                        <gc-mat-textbox [fControl]="formGroup.controls['Country']" [fieldText]="'country'"
+                            [fieldValue]="item.country" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'WalletDetails.Country'" maxlength="7" name="WalletDetails_Country"
+                            [isRequired]="false" [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="custom-checkbox custom-control form-check">
+                            <input type="checkbox" id="SaveBill" class="custom-control-input"
+                                (change)="onSaveBillChnage()" [checked]="true" />
+                            <label for="SaveBill" class="custom-control-label form-check-label"
+                                translate>AddWalletDetails.Note</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button class="btn btn-add professional-btn" id="recharge-button" type="submit"
+                        (click)="save($event)">
+                        <mat-icon class="btn-icon">payment</mat-icon>
+                        <span translate>AddWalletDetails.Recharge</span>
+                    </button>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </mat-card-content>
+</mat-card>

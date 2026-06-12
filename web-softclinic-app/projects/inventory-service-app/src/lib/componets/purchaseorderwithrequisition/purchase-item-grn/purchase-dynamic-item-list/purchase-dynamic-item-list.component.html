@@ -1,0 +1,191 @@
+<div class="row" style="margin-top: 15px;">
+    <div class="col-md-12">
+        <div class="mat-elevation-z8">
+            <form novalidate>
+                <div class="tablecontainer" [style.max-height]="tableMaxHeight">
+                    <table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+
+                        <ng-container *ngFor="let column of columns" [matColumnDef]="column.header">
+                            <th class="font-weight-bold" mat-header-cell *matHeaderCellDef>
+                                {{ column.header }}
+                            </th>
+                            <td mat-cell *matCellDef="let row;let i = index;">
+                                <div *ngIf="column.custom == ''" class="ellipsis" [style.padding-right]="'5px'"
+                                    [style.width]="'100px'" [style.white-space]="'unset !important'"
+                                    matTooltip={{row[column.columnDef]}}>
+                                    {{row[column.columnDef]}}</div>
+
+                                <div *ngIf="column.custom == '2'">
+                                    <span class="plussign" (click)="checkNew(row)"><i class="fa fa-plus mr-2"
+                                            aria-hidden="true"> </i></span>
+                                    <!--<input value="row" (click)="checkNew($event,row)" type="checkbox">-->
+                                </div>
+
+                                <div *ngIf="column.columnDef == 'batchNumber'">
+                                    <input class="form-control properwidth" value="{{row[column.columnDef]}}"
+                                        [(ngModel)]="row[column.columnDef]" id="row.rowIdentifier"
+                                        (keypress)="onTextValueChangeBatch($event)"
+                                        [ngModelOptions]="{standalone: true}" type=text>
+                                </div>
+
+                                <div *ngIf="column.columnDef == 'expiryDateShow'">
+                                    <mat-form-field class="example-full-width">
+                                        <!-- <input type="hidden" [matDatepicker]="picker" id="row.rowIdentifier"
+                                            [(ngModel)]="row.expiryDateShow" [ngModelOptions]="{standalone: true}"> -->
+                                        <input type="date" matInput [value]="row.expiryDateShow"
+                                            (change)="onChange($event,row)">
+                                        <!-- <mat-datepicker-toggle matSuffix [for]="picker">
+                                        </mat-datepicker-toggle> -->
+                                        <!-- <input matInput [(ngModel)]="row.expiryDateShow"
+                                            [ngModelOptions]="{standalone: true}" (focusout)="blurchange($event,row)"
+                                            id="row.rowIdentifier" (click)="picker.open()"> -->
+                                        <!-- <mat-datepicker-toggle matSuffix [for]="picker">
+                                        </mat-datepicker-toggle> -->
+                                        <!-- <mat-datepicker #picker></mat-datepicker> -->
+                                    </mat-form-field>
+
+
+                                    <!--<gc-mask-date-input [inputvalue]="row.rowIdentifier"
+                                        [fControl]="formGroup.controls['expiryDate']" id="row.rowIdentifier"
+                                        (onDateValueChange)="onDateChange($event,'ToDate')"
+                                        [(ngModel)]='row[column.columnDef]' [lableinputmask]="'BillingMain.ToDate'"
+                                        name="BillingMain_ToDate" [isRequired]="false">
+                                    </gc-mask-date-input>-->
+
+                                </div>
+
+                                <div *ngIf="column.columnDef == 'batchMrp'">
+                                    <input class="form-control properwidth" value="{{row[column.columnDef]}}"
+                                        [(ngModel)]="row[column.columnDef]" id="row.rowIdentifier"
+                                        (focusout)="onTextValueChangeMRP($event,row)"
+                                        (keypress)="numberOnly($event,column)" [ngModelOptions]="{standalone: true}"
+                                        type=text>
+                                </div>
+
+                                <div *ngIf="column.columnDef == 'batchSellingPrice'">
+                                    <input class="form-control properwidth" value="{{row[column.columnDef]}}"
+                                        [(ngModel)]="row[column.columnDef]" id="row.rowIdentifier"
+                                        (keypress)="numberOnly($event,column)"
+                                        (focusout)="onTextValueChangeMRP($event,row)"
+                                        [ngModelOptions]="{standalone: true}" type=text>
+                                </div>
+
+                                <div *ngIf="column.columnDef == 'receivedQty'">
+                                    <input class="form-control properwidth" value="{{row[column.columnDef]}}"
+                                        [(ngModel)]="row[column.columnDef]" id="row.rowIdentifier"
+                                        (focusout)="onTextValueChangeQty($event,row)"
+                                        (keypress)="numberOnly($event,column)" [ngModelOptions]="{standalone: true}"
+                                        type=text>
+                                </div>
+                                <ng-container *ngIf="column.custom == '1'">
+
+                                    <div *ngIf="column.columnDef == 'expiryDateShow'">
+                                        <!--<input matInput [matDatepicker]="picker">
+                                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                        <mat-datepicker #picker></mat-datepicker>-->
+
+                                        <!--<mat-form-field class="example-full-width">
+                                            <input type="hidden" [matDatepicker]="picker"
+                                                [(ngModel)]='row[column.columnDef]'
+                                                [ngModelOptions]="{standalone: true}">
+                                            <input matInput [(ngModel)]="row[column.columnDef] | date:'dd/MM/yyyy'"
+                                                [ngModelOptions]="{standalone: true}" (click)="picker.open()">
+                                            <mat-datepicker-toggle matSuffix [for]="picker">
+                                            </mat-datepicker-toggle>
+                                            <mat-datepicker #picker></mat-datepicker>
+                                        </mat-form-field>-->
+
+                                    </div>
+
+                                    <!--<div
+                                        *ngIf="column.columnDef != 'expiryDate' && column.columnDef != 'id' && column.columnDef != 'batchNumber'">
+                                        <input class="form-control properwidth" value="{{row[column.columnDef]}}"
+                                            [(ngModel)]="row[column.columnDef]" id="row.rowIdentifier"
+                                            (keypress)="numberOnly($event,column)" [ngModelOptions]="{standalone: true}"
+                                            type=text>
+                                    </div>-->
+
+                                </ng-container>
+                            </td>
+                        </ng-container>
+
+                        <ng-container *ngIf="showActionColumn" matColumnDef="actionColumn" stickyEnd>
+                            <th mat-header-cell *matHeaderCellDef [style.color]="headerFontColor"
+                                [style.padding-left]="'5px'" [style.font-size]="headerFontSize">
+                                {{translationService.translate("Common.Actions")}}
+                            </th>
+                            <td mat-cell *matCellDef="let element;  let i = index;" [style.padding-left]="'5px'">
+                                <ng-container>
+                                    <mat-icon class="plussign" matTooltip="Delete" (click)="onDeleteItem(element)">
+                                        delete
+                                    </mat-icon>
+                                </ng-container>
+                                <!--<ng-container
+                                    *ngIf="!rowToEdit.rowIdentifier || !element.rowIdentifier || element.rowIdentifier !== rowToEdit.rowIdentifier">
+                                    <mat-icon *ngIf="editButton" matTooltip="Edit" (click)="editItem(element)">edit
+                                    </mat-icon>
+                                    <ng-container *ngIf="deleteButton">
+                                        <mat-icon matTooltip="Delete" (click)="onDeleteItem(element, i)">delete
+                                        </mat-icon>
+                                    </ng-container>
+                                    <ng-container *ngIf="downloadButton">
+                                        <mat-icon matTooltip="Download" (click)="onDownloadItem(element, i)">
+                                            download
+                                        </mat-icon>
+                                    </ng-container>
+                                </ng-container>
+                                <ng-container
+                                    *ngIf="rowToEdit.rowIdentifier && element.rowIdentifier && element.rowIdentifier === rowToEdit.rowIdentifier">
+                                    <mat-icon matTooltip="Apply" (click)="applyEdit(element)">save</mat-icon>
+                                    <mat-icon matTooltip="Cancel" (click)="cancelEdit()">
+                                        cancel</mat-icon>
+                                </ng-container>-->
+
+                                <!--<button mat-icon-button [matMenuTriggerFor]="menu"
+                                    *ngIf="actionColumnsList && actionColumnsList.length > 0">
+                                    <mat-icon>more_vert</mat-icon>
+                                </button>
+                                <mat-menu #menu="matMenu">
+                                    <ng-container *ngFor="let actionItem of actionColumnsList">
+                                        <mat-divider></mat-divider>
+                                        <button class="mat-menu-item" (click)="onActionItemClick(actionItem, element)"
+                                            [disabled]="actionItem.checkActionEnabled === true && actionItem.enabled(element) === false">
+                                            <mat-icon>{{ actionItem.icon }}</mat-icon>
+                                            <span>{{ actionItem.title }}</span>
+                                        </button>
+                                    </ng-container>
+                                    <mat-divider></mat-divider>
+                                </mat-menu>-->
+                            </td>
+                            <td mat-footer-cell *matFooterCellDef></td>
+                        </ng-container>
+
+
+
+
+
+
+
+
+
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="example-element-row"
+                            [ngClass]="row['rowColor'] ? row.rowColor : 'default'"></tr>
+                        <!--<tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                    <tr mat-footer-row *matFooterRowDef="item.fields; sticky: true"
+                        [style.display]="!showFooterRow || totalCount===0 ?'none':''"
+                        [style.background-color]="footerBgColor"></tr>-->
+                    </table>
+
+                    <div class="no-record-found" *ngIf="totalCount === 0">No records found
+                    </div>
+                </div>
+
+                <!--<mat-paginator #paginator *ngIf="showPagination" [length]="totalCount" [pageSize]="10"
+                [pageSizeOptions]="[10, 20, 50, 100, 200]" [showFirstLastButtons]="true" (page)="onPageChange($event)">
+            </mat-paginator>-->
+            </form>
+        </div>
+    </div>
+</div>

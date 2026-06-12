@@ -1,0 +1,228 @@
+<div class="col-md-12">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <form [formGroup]="branchDetailformGroup" class="needs-validation" novalidate>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="branchName" class="asterisk_input"
+                                        translate>BranchDetail.BranchName</label>
+                                    <input formControlName="BranchName" type="text" maxlength="50" class="form-control"
+                                        id="branchName" [ngClass]="{
+                                        'is-invalid': submitted && f.BranchName.errors
+                                      }" [(ngModel)]="itembranch.branchName"name="itembranch_branchName"
+                                        placeholder="{{translationService.translate('BranchDetail.BranchName')}}"
+                                        required />
+                                    <div *ngIf="submitted && f.BranchName.errors" class="invalid-feedback">
+                                        <div *ngIf="f.BranchName.errors.required">
+                                            <label translate> BranchDetail.BranchNameReq</label>
+                                        </div>
+                                    </div> -->
+                                    <gc-mat-textbox autofocus [fControl]="branchDetailformGroup.controls['BranchName']"
+                                        [fieldText]="'branchName'" [fieldValue]="itembranch.branchName"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BranchDetail.BranchName'" name="BranchDetail_BranchName"
+                                        [maxLength]="50">
+                                    </gc-mat-textbox>
+                                    <div *ngIf="branchDetailformGroup.get('BranchName').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(branchDetailformGroup.get("BranchName").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox autofocus [fControl]="branchDetailformGroup.controls['MICR']"
+                                        [fieldText]="'micr'" [fieldValue]="itembranch.micr"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BranchDetail.MICR'" name="BranchDetail_MICR" [maxLength]="20"
+                                        [patternValidationMsg]="'Common.OnlyAlphaNumeric'"
+                                        [CustomErrorValidationMsg]="'BranchDetail.MICRReqq'">
+                                    </gc-mat-textbox>
+                                    <!-- <label for="micr" class="asterisk_input" translate>BranchDetail.MICR</label>
+                                    <input formControlName="MICR" type="text" class="form-control" id="micr" [ngClass]="{
+                                        'is-invalid': submitted && f.MICR.errors
+                                      }" [(ngModel)]="itembranch.micr" maxLength="20"name="itembranch_micr" maxLength="20"
+                                        placeholder="{{translationService.translate('BranchDetail.MICR')}}" required />
+                                    <div *ngIf="submitted && f.MICR.errors" class="invalid-feedback">
+                                        <div *ngIf="f.MICR.errors.required">
+                                            <label translate> BranchDetail.MICRReq</label>
+                                        </div>
+                                        <div *ngIf="f.MICR.errors.pattern">
+                                            <label translate> Common.OnlyAlphaNumeric</label>
+                                        </div>
+                                    </div> -->
+                                    <div *ngIf="branchDetailformGroup.get('MICR').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(branchDetailformGroup.get("MICR").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="branchAddress" translate>BranchDetail.BranchAddress</label>
+                                    <textarea formControlName="BranchAddress" maxlength="1000" type="text"
+                                        class="form-control" id="branchAddress" [ngClass]="{
+                                      'is-invalid': submitted && f.BranchAddress.errors
+                                    }" [(ngModel)]="itembranch.branchAddress"name="itembranch_branchAddress"
+                                        placeholder="{{translationService.translate('BranchDetail.BranchAddressPH')}}"></textarea>
+                                    <div *ngIf="submitted && f.BranchAddress.errors" class="invalid-feedback">
+                                        <div *ngIf="f.BranchAddress.errors.required">
+                                            <label translate> BranchDetail.BranchAddressReq</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="branchDetailformGroup.get('BranchAddress').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(branchDetailformGroup.get("BranchAddress").errors?.serverError)}}</label>
+                                    </div> -->
+                                    <gc-mat-textarea [fControl]="branchDetailformGroup.controls['BranchAddress']"
+                                        [fieldText]="'branchAddress'" [fieldValue]="itembranch.branchAddress"
+                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                        [lableinputmask]="'BranchDetail.BranchAddress'"
+                                        name="BranchDetail_BranchAddress" [maxLength]="1000" [isRequired]="false">
+                                    </gc-mat-textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="accountNo" class="asterisk_input"
+                                        translate>BranchDetail.AccountNo</label>
+                                    <input formControlName="AccountNo" type="number" class="form-control" id="accountNo"
+                                        [ngClass]="{
+                                        'is-invalid': submitted && f.AccountNo.errors
+                                      }" [(ngModel)]="itembranch.accountNo"name="itembranch_accountNo"
+                                        placeholder="{{translationService.translate('BranchDetail.AccountNo')}}" />
+                                    <div *ngIf="submitted && f.AccountNo.errors" class="invalid-feedback">
+                                        <div *ngIf="f.AccountNo.errors.required">
+                                            <label translate> BranchDetail.AccountNoReq</label>
+                                        </div>
+                                    </div> -->
+                                    <gc-mat-textbox [fControl]="branchDetailformGroup.controls['AccountNo']"
+                                        [fieldText]="'accountNo'" [fieldValue]="itembranch.accountNo"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BranchDetail.AccountNo'" name="BranchDetail_AccountNo"
+                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                        [MinLengthValidationMsg]="'BranchDetail.AccountNoLength'"
+                                        [MaxLengthValidationMsg]="'BranchDetail.AccountNoLength'">
+                                    </gc-mat-textbox>
+                                    <div *ngIf="branchDetailformGroup.get('AccountNo').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(branchDetailformGroup.get("AccountNo").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="ifcs" class="asterisk_input" translate>BranchDetail.IFCS</label>
+                                    <input formControlName="IFCS" type="text" class="form-control" id="ifcs" [ngClass]="{
+                                        'is-invalid': submitted && f.IFCS.errors
+                                      }" [(ngModel)]="itembranch.ifcs" maxlength="20"name="itembranch_ifcs" maxlength="20"
+                                        placeholder="{{translationService.translate('BranchDetail.IFCS')}}" required /> -->
+                                    <gc-mat-textbox [fControl]="branchDetailformGroup.controls['IFCS']"
+                                        [fieldText]="'ifcs'" [fieldValue]="itembranch.ifcs"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'BranchDetail.IFCS'" name="BranchDetail_IFCS"
+                                        [MaxLengthValidationMsg]="'BranchDetail.IFSCLength'"
+                                        [patternValidationMsg]="'Common.OnlyAlphaNumeric'" [maxLength]="20"
+                                        [CustomErrorValidationMsg]="'BranchDetail.IFCSReqq'">
+                                    </gc-mat-textbox>
+                                    <!-- <div *ngIf="submitted && f.IFCS.errors" class="invalid-feedback">
+                                        <div *ngIf="f.IFCS.errors.required">
+                                            <label translate> BranchDetail.IFCSReq</label>
+                                        </div>
+                                    </div> -->
+                                    <!-- <div *ngIf="submitted && f.IFCS.errors" class="invalid-feedback">
+                                        <div *ngIf="f.IFCS.errors.required">
+                                            <label translate> BranchDetail.MICRReq</label>
+                                        </div>
+                                        <div *ngIf="f.IFCS.errors.pattern">
+                                            <label translate> Common.OnlyAlphaNumeric</label>
+                                        </div>
+                                    </div> -->
+
+                                    <div *ngIf="branchDetailformGroup.get('IFCS').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(branchDetailformGroup.get("IFCS").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [selected]="itembranch.accountType" value="id" title="name"
+                                        (selectionChange)="accountTypeChange($event)" cssClass="form-control"
+                                        [dataSource]="accountTypeData"
+                                        [fControl]="branchDetailformGroup.controls['AccountType']" [isRequired]="false"
+                                        [showError]="submitted" [lableinputmask]="'BranchDetail.AccountType'"
+                                        name="BranchDetail_AccountType">
+                                    </gc-mat-select>
+                                    <!-- <label for="accountType" translate>BranchDetail.AccountType</label>
+                                    <select formControlName="AccountType" class="form-control" id="accountType"
+                                        [ngClass]="{
+                                  'is-invalid': submitted && f.AccountType.errors
+                                }" [(ngModel)]="itembranch.accountType"name="itembranch_accountType">
+                                        <option value="">--Select--</option>
+                                        <option *ngFor="let data of accountTypeData" [ngValue]="data.displayName">
+                                            {{ data.displayName }}</option>
+                                    </select>
+                                    <div *ngIf="submitted && f.AccountType.errors" class="invalid-feedback">
+                                        <div *ngIf="f.AccountType.errors.required">
+                                            <label translate> BranchDetail.AccountTypeReq</label>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <!-- <label for="accountLimit" class="asterisk_input"
+                                        translate>BranchDetail.AccountLimit</label>
+                                    <input formControlName="AccountLimit" type="number" class="form-control"
+                                        id="accountLimit" [ngClass]="{
+                                    'is-invalid': submitted && f.AccountLimit.errors
+                                  }" [(ngModel)]="itembranch.accountLimit"name="itembranch_accountLimit"
+                                        placeholder="{{translationService.translate('BranchDetail.AccountLimit')}}"
+                                        required />
+                                    <div *ngIf="submitted && f.AccountLimit.errors" class="invalid-feedback">
+                                        <div *ngIf="f.AccountLimit.errors.required">
+                                            <label translate> BranchDetail.AccountLimitReq</label>
+                                        </div>
+                                    </div> -->
+                                    <gc-mat-textbox [fControl]="branchDetailformGroup.controls['AccountLimit']"
+                                        [fieldText]="'accountLimit'" [fieldValue]="itembranch.accountLimit"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                        [lableinputmask]="'BranchDetail.AccountLimit'" name="BranchDetail_AccountLimit"
+                                        [MaxLengthValidationMsg]="'Common.MaxLengthValidation10'">
+                                    </gc-mat-textbox>
+                                    <div *ngIf="branchDetailformGroup.get('AccountLimit').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(branchDetailformGroup.get("AccountLimit").errors?.serverError)}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 ">
+                            <button class="btn btn-add  professional-btn mr-2" (click)="save()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <button class="btn btn-secondary" (click)="onBackClick()">
+                                <label translate> Common.Cancel</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

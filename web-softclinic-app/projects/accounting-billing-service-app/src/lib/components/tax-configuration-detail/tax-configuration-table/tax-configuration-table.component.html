@@ -1,0 +1,81 @@
+<div class="col-sm-12 col-lg-12">
+    <div class="card-hover-shadow-2x mb-3 card pt-1">
+        <table class="mb-0 table table-bordered">
+            <thead>
+                <tr>
+                    <th colspan="2">Visit Type</th>
+                    <th>Tax Components</th>
+                    <th>Applicables</th>
+                    <th>Standard Tax Value</th>
+                    <th>Exception</th>
+                    <th>Applicables</th>
+                    <th>Standard Tax Value</th>
+                    <th>Exception</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let visitData of item;let j = index">
+                    <tr>
+                        <td colspan="2" [attr.rowspan]="visitData.taxConfigurationDetailValues.length+1" scope="row">
+                            {{visitData.visitType}}</td>
+                    </tr>
+                    <ng-container
+                        *ngFor="let parenttaxData of visitData.taxConfigurationDetailValues;let i = index;trackBy:trackByIndex;">
+                        <tr>
+                            <td>
+                                {{visitData.taxConfigurationDetailValues[i].taxComponentSubComponentName}}
+                                {{j}}
+                                {{i}}
+                            </td>
+                            <td>
+                                <input type="checkbox" id="applicable" name=applicable{{j}}{{i}}
+                                    (change)="onApplicableChange(visitData.taxConfigurationDetailValues)"
+                                    [checked]="visitData.taxConfigurationDetailValues[i].applicable" />
+                            </td>
+                            <td>
+                                <input type="text" name=standardTaxValue{{j}}{{i}} [ngModelOptions]="{standalone: true}"
+                                    [(ngModel)]="visitData.taxConfigurationDetailValues[i].standardTaxValue"
+                                    name="visitData.taxConfigurationDetailValues[i]_standardTaxValue"
+                                    placeholder="{{translationService.translate('TaxConfiguration.Tax')}}" />
+                            </td>
+                            <td>
+                                <div
+                                    *ngIf="visitData.taxConfigurationDetailValues[i].parentId=='00000000-0000-0000-0000-000000000000'">
+                                    <input type="checkbox" name=isException{{j}}{{i}}
+                                        (change)="onConfogureChange(visitData.taxConfigurationDetailValues)"
+                                        [checked]="visitData.taxConfigurationDetailValues[i].isException" />
+                                    <button class="btn btn-add  professional-btn mr-2" type="button"
+                                        (click)="openContact(content,visitData.taxConfigurationDetailValues[i].taxComponentSubComponent)">
+                                        <label translate> Common.Configure</label>
+                                    </button>
+                                </div>
+                            </td>
+                            <td>
+                                <!-- <input type="checkbox"
+                                    (change)="onApplicableChange(visitData.taxConfigurationDetailValues)"
+                                    [checked]="visitData.taxConfigurationDetailValues[i].applicable" /> -->
+                            </td>
+                            <td>
+                                <input type="number" name=standardTaxValue1{{j}}{{i}}
+                                    placeholder="{{translationService.translate('TaxConfiguration.Tax')}}" />
+                            </td>
+                            <td>
+                                <!-- <div
+                                    *ngIf="visitData.taxConfigurationDetailValues[i].parentId=='00000000-0000-0000-0000-000000000000'">
+                                    <input type="checkbox"
+                                        (change)="onConfogureMedicaionChange(visitData.taxConfigurationDetailValues)"
+                                        [checked]="visitData.taxConfigurationDetailValues[i].isException" />
+                                    <button class="btn btn-add  professional-btn mr-2" type="button"
+                                        (click)="openContact(content,visitData.taxConfigurationDetailValues[i].taxComponentSubComponent)">
+                                        <label translate> Common.Configure</label>
+                                    </button>
+                                </div> -->
+                            </td>
+                        </tr>
+
+                    </ng-container>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+</div>

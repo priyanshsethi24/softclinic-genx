@@ -1,0 +1,43 @@
+<general-page-title class="mobile-title-head" heading="TempateSection.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/templatesections" orderBy="code" [isDefaultColumn]=true [visible]=true
+        filterAutoStartAfter="1" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/templatesections" orderBy="displayName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="TempateSection.type" bind="sectionType" serviceName="cpoeserviceurl"
+        controllerRoute="/general/enumsbytype/SectionType" orderBy="sectionType" filterFieldName="displayName"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="TempateSection.Container" bind="sectiontypeContainer" serviceName="cpoeserviceurl"
+        controllerRoute="/general/enumsbytype/SectiontypeContainer" orderBy="sectiontypeContainer"
+        [isDefaultColumn]=true filterFieldName="displayName" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="TempateSection.Soap" bind="soapType" serviceName="cpoeserviceurl"
+        controllerRoute="/general/enumsbytype/SoapType" orderBy="soapType" [isDefaultColumn]=true [visible]=true
+        filterFieldName="displayName" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="TempateSection.Systemdefine" bind="systemDefine" serviceName="cpoeserviceurl"
+        orderBy="systemDefine" [isDefaultColumn]=true [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="TempateSection.DisplaySequence" bind="displaySequence" serviceName="cpoeserviceurl"
+        orderBy="displaySequence" [isDefaultColumn]=true [visible]=true [columnWidth]="common.largeWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.mediumWidth"></gc-text-column>
+
+</gc-mat-table>

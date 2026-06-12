@@ -1,0 +1,57 @@
+<div class="m-border h-412">
+    <div class="col-md-12" *ngIf="hideLabinvestgation">
+        <div class="form-serch">
+
+            <ng-template #rt let-r="result" let-t="term">
+                <ul class="investigation-order-list">
+                    <li class="facilit-2">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </li>
+                    <br>
+                    <!-- <li class="facilit-1"> <ngb-highlight *ngIf="r.facilityName" [result]="r.facilityName" [term]="t"></ngb-highlight> </li><br> -->
+                    <li class="facilit-3">
+                        <ngb-highlight [result]="r.standardTariff | currency: r.symbol" [term]="t"></ngb-highlight>
+                    </li>
+                </ul>
+            </ng-template>
+            <input type="text" #instance="ngbTypeahead"
+                placeholder="{{translationService.translate('Requisitions.LaboratoryInvestigationNameProfilePackages')}}"
+                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                class=" form-control" id="investigationSearch" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                (selectItem)="onInvestigationchange($event)" />
+            <button type="submit"><i class="fa fa-search"></i></button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-12 mb-1">
+            <gc-mat-inline-editable-table #InvestigationTable rowHeight="24px" footerRowHeight="26px"
+                headerRowHeight="26px" headerFontColor="#8D8D8D" headerBgColor="#FFFFFF" footerFontColor="#46990F"
+                footerBgColor="#EEFAE6" [showActionColumn]=true [editButton]=false HeaderText="" [showFooterRow]="false"
+                headerFontSize="10px" class="col-sm-12 col-md-12 col-xl-12 investigation-order-list-table"
+                (onRowDeleteClick)="onRowDelete($event)">
+                <!-- <gc-mat-inline-editable-table-text-column class="col-md-12 col-sm-12 col-xl-1" column-title="Common.SrNo"
+                bind="srNo" orderBy="srNo" [isEditable]=false>
+            </gc-mat-inline-editable-table-text-column> -->
+                <gc-mat-inline-editable-table-text-column class="col-md-12 col-sm-12 col-xl-4"
+                    column-title="InvestigationProfile.Investigation" bind="investigationName"
+                    orderBy="investigationName" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-12 col-sm-12 col-xl-4"
+                    column-title="PointOfSale.Information" bind="description" orderBy="description" [isEditable]=false
+                    [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-12 col-sm-12 col-xl-1"
+                    column-title="PointOfSale.Price" bind="displayPrice" orderBy="displayPrice" [isEditable]=false>
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-12 col-sm-12 col-xl-1"
+                    column-title="PointOfSale.Tax" bind="displaytax" orderBy="displaytax" [isEditable]=false>
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-12 col-sm-12 col-xl-1"
+                    column-title="PointOfSale.Net" bind="displayNet" orderBy="displayNet" [isEditable]=false>
+                </gc-mat-inline-editable-table-text-column>
+
+            </gc-mat-inline-editable-table>
+        </div>
+    </div>

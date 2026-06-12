@@ -1,0 +1,547 @@
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <label for="freeTextSig"
+                                    translate>FilterSearchDetails.OrderingItemsDisplayPattern</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="main-card mb-3 border-top-1">
+                                <div class="card-body">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-12">
+                                                    <mat-radio-group [(ngModel)]="item.onlyOrderingItemName"
+                                                        name="item_onlyOrderingItemName" #radioGroup="matRadioGroup"
+                                                        [ngModelOptions]="{ standalone: true }">
+                                                        <mat-radio-button value="OderingItem"
+                                                            (change)="OderingItemChange('OderingItem')">
+                                                            {{translationService.translate("FilterSearchDetails.OnlyOderingItemName")}}
+                                                            <!-- Only Odering Item Name -->
+                                                        </mat-radio-button>
+                                                        &nbsp; &nbsp;<mat-radio-button [checked]="true"
+                                                            value="OrderingParameters"
+                                                            (change)="OderingItemChange('OrderingParameters')">
+                                                            {{translationService.translate("FilterSearchDetails.ItemNameWithOrderingParameters")}}
+
+                                                        </mat-radio-button>
+                                                    </mat-radio-group>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <label for="orderingitems" translate>FilterSearchDetails.OrderingItems</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="main-card mb-3 border-top-1">
+                                <div class="card-body">
+                                    <div class="row mb-20">
+                                        <div class="col-md-12">
+                                            <div class="form-row">
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="allItems"
+                                                                class="custom-control-input"
+                                                                (change)="onAllItemsChange(item)"
+                                                                [checked]="item.allItems" /><label for="allItems"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.AllItems</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="radiology"
+                                                                class="custom-control-input"
+                                                                (change)="onRadiologyChange(item)"
+                                                                [checked]="item.radiology" /><label for="radiology"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Radiology</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="bloodUnit"
+                                                                class="custom-control-input"
+                                                                (change)="onBloodUnitChange(item)"
+                                                                [checked]="item.bloodUnit" /><label for="bloodUnit"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.BloodUnit</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="nursingProcedure"
+                                                                class="custom-control-input"
+                                                                (change)="onNursingProcedureChange(item)"
+                                                                [checked]="item.nursingProcedure" /><label
+                                                                for="nursingProcedure"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.NursingProcedure</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="medications"
+                                                                class="custom-control-input"
+                                                                (change)="onMedicationsChange(item)"
+                                                                [checked]="item.medications" /><label for="medications"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Medications</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="procedures"
+                                                                class="custom-control-input"
+                                                                (change)="onProcedureChange(item)"
+                                                                [checked]="item.procedures" /><label for="procedures"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Procedure</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="diet"
+                                                                class="custom-control-input"
+                                                                (change)="onDietChange(item)"
+                                                                [checked]="item.diet" /><label for="diet"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Diet</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="miscellaneous"
+                                                                class="custom-control-input"
+                                                                (change)="onMiscellaneousChange(item)"
+                                                                [checked]="item.miscellaneous" /><label
+                                                                for="miscellaneous"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Miscellaneous</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="lab" class="custom-control-input"
+                                                                (change)="onLabChange(item)"
+                                                                [checked]="item.lab" /><label for="lab"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Lab</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="orderSets"
+                                                                class="custom-control-input"
+                                                                (change)="onOrderSetsChange(item)"
+                                                                [checked]="item.orderSets" /><label for="orderSets"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.OrderSets</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="position-relative form-group">
+                                                        <div
+                                                            class="custom-checkbox custom-control form-group form-check">
+                                                            <input type="checkbox" id="packages"
+                                                                class="custom-control-input"
+                                                                (change)="onPackagesChange(item)"
+                                                                [checked]="item.packages" /><label for="packages"
+                                                                class="custom-control-label form-check-label"
+                                                                translate>FilterSearchDetails.Packages</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    FilterSearchDetails.MedicationOrders
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="position-relative form-group">
+                                            <label for="MedicationOrderPattern"
+                                                translate>FilterSearchDetails.MedicationOrderPattern</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="main-card mb-3 border-top-1">
+                                            <div class="card-body">
+                                                <div class="row mb-20">
+                                                    <div class="col-md-12">
+                                                        <div class="form-row">
+                                                            <div class="col-md-12">
+                                                                <mat-radio-group
+                                                                    [(ngModel)]="item.medicationOrderPattern"
+                                                                    name="item_medicationOrderPattern"
+                                                                    #radioGroup="matRadioGroup"
+                                                                    [ngModelOptions]="{ standalone: true }">
+                                                                    <mat-radio-button value="BrandName" [checked]="true"
+                                                                        (change)="medicationOrdersChange('BrandName')">
+
+                                                                        {{translationService.translate("FilterSearchDetails.TradeBrandNameMedicationOrders")}}
+
+                                                                    </mat-radio-button>
+                                                                    &nbsp; &nbsp;<mat-radio-button value="GenericName"
+                                                                        (change)="medicationOrdersChange('GenericName')">
+                                                                        {{translationService.translate("FilterSearchDetails.GenericNameMedicationOrders")}}
+
+                                                                    </mat-radio-button>
+                                                                </mat-radio-group>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="position-relative form-group">
+                                            <label for="medicationAvailabilityWhileOrdering"
+                                                translate>FilterSearchDetails.MedicationAvailabilityWhileOrdering</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-6">
+                                        <div class="main-card mb-3 border-top-1">
+                                            <div class="card-body">
+                                                <div class="row mb-20">
+                                                    <div class="col-md-12">
+                                                        <div class="form-row">
+                                                            <div class="col-md-12">
+                                                                <mat-radio-group
+                                                                    [(ngModel)]="item.validationMedicationAvailability"
+                                                                    name="item_validationMedicationAvailability"
+                                                                    #radioGroup="matRadioGroup"
+                                                                    [ngModelOptions]="{ standalone: true }">
+                                                                    <mat-radio-button value="AllDrugs"
+                                                                        (change)="validationMedicationChange('AllDrugs')">
+
+                                                                        {{translationService.translate("FilterSearchDetails.AllDrugs")}}
+
+                                                                    </mat-radio-button>
+                                                                    &nbsp; &nbsp;<mat-radio-button
+                                                                        value="AvailableDrugs" [checked]="true"
+                                                                        (change)="validationMedicationChange('AvailableDrugs')">
+                                                                        {{translationService.translate("FilterSearchDetails.AvailableDrugs")}}
+
+                                                                    </mat-radio-button>
+                                                                </mat-radio-group>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()" translate>
+                                    Common.Previous
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    FilterSearchDetails.LabOrders
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="position-relative form-group">
+                                            <label for="ServiceCenter"
+                                                translate>FilterSearchDetails.ServiceCenter</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-6">
+                                        <div class="position-relative form-group">
+
+
+
+                                            <gc-mat-select cssClass="form-control" id="serviceCenter"
+                                                [fControl]="formGroup.controls['ServiceCenter']" #serviceCenter
+                                                [showError]="submitted" [selected]="item.serviceCenter"
+                                                (selectionChange)="selectserviceCenter($event)"
+                                                [dataSource]="serviceCenterData" value="id" title="name"
+                                                name="serviceCenter" [showSelectOption]=true>
+                                            </gc-mat-select>
+
+
+                                            <div *ngIf="submitted && f.ServiceCenter.errors" class="invalid-feedback">
+                                                <div *ngIf="f.ServiceCenter.errors.required">
+                                                    <label translate> FilterSearchDetails.ServiceCenterReq</label>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="formGroup.get('ServiceCenter').errors?.serverError"
+                                                class="invalid-feedback">
+                                                <label>{{translationService.translate(formGroup.get("ServiceCenter").errors?.serverError)}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="main-card mb-3 border-top-1">
+                                            <div class="card-body">
+                                                <div class="row mb-20">
+                                                    <div class="col-md-12">
+                                                        <div class="form-row">
+                                                            <div class="col-md-12">
+                                                                <div class="position-relative form-group">
+                                                                    <div
+                                                                        class="custom-checkbox custom-control form-group form-check">
+                                                                        <input type="checkbox" id="onlyprofiles"
+                                                                            class="custom-control-input"
+                                                                            (change)="onOnlyprofilesChange(item)"
+                                                                            [checked]="item.onlyprofiles" /><label
+                                                                            for="onlyprofiles"
+                                                                            class="custom-control-label form-check-label"
+                                                                            translate>FilterSearchDetails.Onlyprofiles</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()" translate>
+                                    Common.Previous
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    FilterSearchDetails.RadiologyOrders
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="position-relative form-group">
+                                            <label for="Modality" translate>FilterSearchDetails.Modality</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-6">
+                                        <div class="position-relative form-group">
+
+
+
+                                            <gc-mat-select cssClass="form-control" id="modality"
+                                                [fControl]="formGroup.controls['Modality']" #modality
+                                                [showError]="submitted" [selected]="item.modality"
+                                                (selectionChange)="selectmodality($event)" [dataSource]="modalityData"
+                                                value="id" title="name" name="modality" [showSelectOption]=true>
+                                            </gc-mat-select>
+
+
+                                            <div *ngIf="submitted && f.Modality.errors" class="invalid-feedback">
+                                                <div *ngIf="f.Modality.errors.required">
+                                                    <label translate> FilterSearchDetails.ModalityReq</label>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="formGroup.get('Modality').errors?.serverError"
+                                                class="invalid-feedback">
+                                                <label>{{translationService.translate(formGroup.get("Modality").errors?.serverError)}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()" translate>
+                                    Common.Previous
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="step === 4" (opened)="setStep(4)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    FilterSearchDetails.ProcedureOrders
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="position-relative form-group">
+                                            <label for="Specialty" translate>FilterSearchDetails.Specialty</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-6">
+                                        <div class="position-relative form-group">
+
+
+
+                                            <gc-mat-select cssClass="form-control" id="specialty"
+                                                [fControl]="formGroup.controls['Specialty']" #specialty
+                                                [showError]="submitted" [selected]="item.specialty"
+                                                (selectionChange)="selectspecialtye($event)"
+                                                [dataSource]="specialtyData" value="id" title="name" name="specialty"
+                                                [showSelectOption]=true>
+                                            </gc-mat-select>
+
+                                            <div *ngIf="submitted && f.Specialty.errors" class="invalid-feedback">
+                                                <div *ngIf="f.Specialty.errors.required">
+                                                    <label translate> FilterSearchDetails.SpecialtyReq</label>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="formGroup.get('Specialty').errors?.serverError"
+                                                class="invalid-feedback">
+                                                <label>{{translationService.translate(formGroup.get("Specialty").errors?.serverError)}}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-12">
+                                        <div class="position-relative form-group">
+                                            <label for="ProcedureType"
+                                                translate>FilterSearchDetails.ProcedureType</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col-md-8">
+                                        <div class="main-card mb-3 border-top-1">
+                                            <div class=" card-body">
+                                                <div class="row mb-20">
+                                                    <div class="col-md-8">
+                                                        <div class="form-row">
+                                                            <div class="col-md-12">
+                                                                <mat-radio-group [(ngModel)]="item.procedureTypeGroup"
+                                                                    name="item_procedureTypeGroup"
+                                                                    #radioGroup="matRadioGroup"
+                                                                    [ngModelOptions]="{ standalone: true }">
+                                                                    <mat-radio-button value="Invasive"
+                                                                        (change)="procedureTypeChange('Invasive')">
+
+                                                                        {{translationService.translate("FilterSearchDetails.Invasive")}}
+                                                                    </mat-radio-button>
+                                                                    &nbsp; &nbsp;<mat-radio-button value="NotInvasive"
+                                                                        (change)="procedureTypeChange('NotInvasive')">
+                                                                        {{translationService.translate("FilterSearchDetails.NotInvasive")}}
+
+                                                                    </mat-radio-button>
+                                                                    &nbsp; &nbsp;<mat-radio-button value="Both"
+                                                                        [checked]="true"
+                                                                        (change)="procedureTypeChange('Both')">
+                                                                        {{translationService.translate("FilterSearchDetails.Both")}}
+
+                                                                    </mat-radio-button>
+                                                                </mat-radio-group>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()" translate>
+                                    Common.Previous
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()" translate>
+                                    Common.Next
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

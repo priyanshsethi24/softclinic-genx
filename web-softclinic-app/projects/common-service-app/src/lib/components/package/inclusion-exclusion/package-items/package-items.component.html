@@ -1,0 +1,287 @@
+<mat-tab-group class="multiline">
+    <mat-tab label="{{itemTypeTabName}}">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-row" style="margin-top: 10px;">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <label style="margin-right: 15px;" translate>Package.DefinitionPattern</label>
+                            <mat-radio-group [(ngModel)]="itemSerTypes.pattern" #radioGroup="matRadioGroup"
+                                name="item_pattern" [ngModelOptions]="{ standalone: true }">
+                                <mat-radio-button value="Include" (change)="radioChange('Include')" [checked]="true">
+                                    <label translate>Package.Include</label>
+                                </mat-radio-button>
+                                <!-- &nbsp; &nbsp;<mat-radio-button (change)="radioChange('Exclude')" value="Exclude">
+                                    <label translate>Package.Exclude</label>
+                                </mat-radio-button> -->
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [selected]="itemSerTypes.itemType" value="name" title="displayName"
+                                [dataSource]="ItemTypedata" (selectionChange)="onItemTypeSelection($event)"
+                                cssClass="form-control" [fControl]="formGroup.controls['itemType']"
+                                [lableinputmask]="'ItemCategory.ItemType'" [isRequired]="true"
+                                name="Service_ServiceGroup">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="isLimitAmountCombination" class="custom-control-input"
+                                    (change)="checkboxTick($event,'combination')"
+                                    [checked]="itemSerTypes.isLimitAmountCombination" />
+                                <label for="isLimitAmountCombination" class="custom-control-label form-check-label"
+                                    translate>Package.LimitAountCombination</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['combinationItemTypes']"
+                                [fieldText]="'combinationItemTypes'" [fieldValue]="itemSerTypes.combinationItemTypes"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Package.ComibnationItemType'" name="Package_combinationServiceGroup"
+                                [isRequired]="false">
+                            </gc-mat-textbox>
+                        </div>
+                    </div> -->
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['totalLimitAmount']"
+                                [fieldText]="'totalLimitAmount'" [fieldValue]="itemSerTypes.totalLimitAmount"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Package.TotalLimitAmount'" name="Package_totalLimitAmount"
+                                [isRequired]="false">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <button class="btn btn-add professional-btn mr-2" (click)="save($event)">
+                            <label translate> Common.Add</label>
+                        </button>
+                    </div>
+                </div>
+                <!-- <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="isLimitAmountFixed" class="custom-control-input"
+                                    (change)="checkboxTick($event,'amountfixed')"
+                                    [checked]="itemSerTypes.isLimitAmountFixed" />
+                                <label for="isLimitAmountFixed" class="custom-control-label form-check-label"
+                                    translate>Package.IsLimitAmountFixed</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="isDiscountDistribution" class="custom-control-input"
+                                    (change)="checkboxTick($event,'distribution')"
+                                    [checked]="itemSerTypes.isDiscountDistribution" />
+                                <label for="isDiscountDistribution" class="custom-control-label form-check-label"
+                                    translate>Package.LimitAountCombination</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [selected]="itemSerTypes.discountChargeType" value="id" title="name"
+                                [dataSource]="Discountmethod" (selectionChange)="ondiscountSel($event)"
+                                cssClass="form-control" [fControl]="formGroup.controls['discountChargeType']"
+                                [lableinputmask]="'Package.DiscountCharge'" [isRequired]="false"
+                                name="Package_DiscountCharge" [canDisable]="discountCheck">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountChargeValue']"
+                                [fieldText]="'discountChargeValue'" [fieldValue]="itemSerTypes.discountChargeValue"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Package.DiscountChargeValue'" name="Package_discountChargeValue"
+                                [isRequired]="false" [canDisable]="discountCheck">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <div class="col-md-12">
+                <div id="billingClassDetails" class="col-md-12 col-sm-12 col-xl-12">
+                    <!-- <div class="" style="text-align: right;">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" (click)="save($event)">
+                                    <label translate> Common.Add</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div> -->
+                    <gc-mat-table #ItemTypeList [showPagination]="false" [actionColumnsList]="actionColumns"
+                        [showActionFilter]="true" [listName]="tableListName">
+                        <gc-text-column column-title="ItemCategory.ItemType" bind="itemTypeName" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="Package.TotalLimitAmount" bind="totalLimitAmount" [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="Package.LimitAountCombination" bind="isLimitAmountCombination"
+                            [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="Package.ComibnationItemType" bind="combinationItemTypes"
+                            [visible]=true>
+                        </gc-text-column>
+                        <gc-text-column column-title="Package.IsLimitAmountFixed" bind="isLimitAmountFixed"
+                            [visible]=true>
+                        </gc-text-column>
+                    </gc-mat-table>
+                </div>
+            </div>
+        </div>
+    </mat-tab>
+    <mat-tab label="{{itemTabName}}">
+        <div class="row">
+            <form [formGroup]="formGroupItem" style="width:100%">
+                <div class="col-md-12">
+                    <gc-mat-inline-editable-table #itemtableComponent [showActionColumn]=false [editButton]=false
+                        [deleteButton]="false">
+                        <gc-mat-inline-editable-table-custom-column column-title="Common.Select" bind="select">
+                            <ng-template let-row="row">
+                                <input type="checkbox" (change)="returnselectFunction($event,row)" />
+                            </ng-template>
+                        </gc-mat-inline-editable-table-custom-column>                               
+                        <gc-mat-inline-editable-table-text-column column-title="Item.ItemType" bind="itemTypeName"> 
+                        </gc-mat-inline-editable-table-text-column>
+                    </gc-mat-inline-editable-table>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-row" style="margin-top:15px;">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group" style="margin-top:15px;">
+                                <ng-template #rt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <div class="position-relative form-group facilitylable-box">
+
+
+                                    <input #instance="ngbTypeahead" formControlName="itemId" placeholder="{{
+                                  translationService.translate('Item.ItemName')
+                                }}" (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                        id="itemId" [ngbTypeahead]="search" [ngModel]="itemPackAll.itemName"
+                                        [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                                        (selectItem)="onItemChange($event)" />
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group ml-3" style="margin-top: 15px;">
+                                <label translate>Package.DefinitionPattern</label>
+                                <mat-radio-group [(ngModel)]="itemPackAll.pattern" #radioGroup="matRadioGroup"
+                                    name="item_pattern" [ngModelOptions]="{ standalone: true }">
+                                    <mat-radio-button (change)="radioChangeS('Include')" [checked]="true"
+                                        value="Include">
+                                        <label translate>Package.Include</label>
+                                    </mat-radio-button>
+                                    <!-- &nbsp; &nbsp;<mat-radio-button (change)="radioChangeS('Exclude')"
+                                            [checked]="true" value="Exclude">
+                                            <label translate>Package.Exclude</label>
+                                        </mat-radio-button> -->
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isLimitQuantityFixed" class="custom-control-input"
+                                        (change)="checkboxTick($event,'limitquantity')"
+                                        [checked]="itemPackAll.isLimitQuantityFixed" />
+                                    <label for="isLimitQuantityFixed" class="custom-control-label form-check-label"
+                                        translate>Package.IsLimitQuantityFixed</label>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroupItem.controls['limitQuantity']"
+                                    [fieldText]="'limitQuantity'" [fieldValue]="itemPackAll.limitQuantity"
+                                    (onTextValueChange)="onTextValueChangePack($event)"
+                                    [lableinputmask]="'Package.LimitQuantity'" name="Package_LimitQuantity"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <button class="btn btn-add professional-btn mr-2 mt-2" (click)="saveService($event)">
+                                <label translate> Common.Add</label>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="isDiscountDistribution" class="custom-control-input"
+                                        (change)="checkboxTick($event,'distributionservice')"
+                                        [checked]="itemPackAll.isDiscountDistribution" />
+                                    <label for="isDiscountDistribution" class="custom-control-label form-check-label"
+                                        translate>Package.DefinePackage</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-select [selected]="itemPackAll.discountChargeType" value="id" title="name"
+                                    [dataSource]="Discountmethod" (selectionChange)="ondiscountService($event)"
+                                    cssClass="form-control" [fControl]="formGroupItem.controls['discountChargeType']"
+                                    [lableinputmask]="'Package.DiscountCharge'" [isRequired]="false"
+                                    name="Package_DiscountCharge">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroupItem.controls['discountChargeValue']"
+                                    [fieldText]="'discountChargeValue'" [fieldValue]="itemPackAll.discountChargeValue"
+                                    (onTextValueChange)="onTextValueChangePack($event)"
+                                    [lableinputmask]="'Package.DiscountChargeValue'" name="Package_discountChargeValue"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+                <div class="col-md-12">
+                    <div id="billingClassDetails" class="col-md-12 col-sm-12 col-xl-12">
+                        <!-- <div class="" style="text-align: right;">
+                            <div class="form-row">
+                                <div class="col-md-12 align-right">
+                                    <button class="btn btn-add professional-btn mr-2" (click)="saveItem($event)">
+                                        <label translate> Common.Add</label>
+                                    </button>
+                                </div>
+                            </div>
+                        </div> -->
+                        <gc-mat-table #ItemList [showPagination]="false" [actionColumnsList]="itemactionColumns"
+                            [showActionFilter]="true" [listName]="tableListName">
+                            <gc-text-column column-title="Item.ItemName" bind="itemName" [visible]=true>
+                            </gc-text-column>
+                            <gc-text-column column-title="Package.TotalLimitAmount" bind="pattern" [visible]=true>
+                            </gc-text-column>
+                            <gc-text-column column-title="Package.LimitAountCombination" bind="limitQuantity"
+                                [visible]=true>
+                            </gc-text-column>
+                            <gc-text-column column-title="Package.CombinationSerivceGroup" bind="isLimitQuantityFixed"
+                                [visible]=true>
+                            </gc-text-column>
+                        </gc-mat-table>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </mat-tab>
+</mat-tab-group>

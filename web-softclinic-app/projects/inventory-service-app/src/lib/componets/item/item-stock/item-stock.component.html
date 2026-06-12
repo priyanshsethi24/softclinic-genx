@@ -1,0 +1,101 @@
+<form [formGroup]="itemstockstorageformGroup" class="needs-validation" *ngIf="item">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="itemstockstorageformGroup.controls['MinimumStock']"
+                            [fieldText]="'minimumStock'" [fieldValue]="item.minimumStock"
+                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                            [lableinputmask]="'StockingParameter.MinimumStock'" name="StockingParameter_MinimumStock"
+                            [isRequired]="false" [CustomErrorValidationMsg]="'StockingParameter.MinimumStockreq'"
+                            [MaxLengthValidationMsg]="'StockingParameter.MinimumStockMinreqmsg'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="itemstockstorageformGroup.controls['MaximumStock']"
+                            [fieldText]="'maximumStock'" [fieldValue]="item.maximumStock"
+                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                            [lableinputmask]="'StockingParameter.MaximumStock'" name="StockingParameter_MaximumStock"
+                            [isRequired]="false" [CustomErrorValidationMsg]="'StockingParameter.MaximumStockreq'"
+                            [MaxLengthValidationMsg]="'StockingParameter.MaximumStockMinreqmsg'">
+                        </gc-mat-textbox>
+
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #StockIssue [selected]="item.stockIssueMethod" value="id" title="name"
+                            (selectionChange)="onStockIssueSelection($event)" [isRequired]="false"
+                            [dataSource]="StockIssueMethodData" cssClass="form-control"
+                            [fControl]="itemstockstorageformGroup.controls['StockIssue']" [showError]="submitted"
+                            [lableinputmask]="'StockingParameter.StockIssue'" name="StockingParameter_StockIssue">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="itemstockstorageformGroup.controls['ReorderLevel']"
+                            [fieldText]="'reorderLevel'" [fieldValue]="item.reorderLevel"
+                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                            [lableinputmask]="'StockingParameter.ReorderLevel'" name="StockingParameter_ReorderLevel"
+                            [maxLength]="20" [isRequired]="false"
+                            [CustomErrorValidationMsg]="'StockingParameter.ReorderLevelreq'"
+                            [MaxLengthValidationMsg]="'StockingParameter.ReorderLevelMinreqmsg'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="itemstockstorageformGroup.controls['ReorderQuantity']"
+                            [fieldText]="'reorderQuantity'" [fieldValue]="item.reorderQuantity"
+                            (onTextValueChange)="onTextValueChange($event)" [inputType]="'number'"
+                            [lableinputmask]="'StockingParameter.ReorderQuantity'"
+                            name="StockingParameter_ReorderQuantity" [maxLength]="20" [isRequired]="false"
+                            [CustomErrorValidationMsg]="'StockingParameter.ReorderQuantityreq'"
+                            [MaxLengthValidationMsg]="'StockingParameter.ReorderQuantityMinreqmsg'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #VedCategoryDDL [selected]="item.vedCategoryCode" [dataSource]="VedCategoryData"
+                            value="id" title="name" (selectionChange)="onvedCategoryCodeSelection($event)"
+                            [isRequired]="false" cssClass="form-control"
+                            [fControl]="itemstockstorageformGroup.controls['VedCategoryCode']" [showError]="submitted"
+                            [lableinputmask]="'StockingParameter.VedCategoryCode'"
+                            name="StockingParameter_VedCategoryCode">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #StockCountFrequencyDDL [selected]="item.stockCountFrequency" value="id"
+                            title="name" (selectionChange)="onstockCountFrequencySelection($event)"
+                            cssClass="form-control"
+                            [fControl]="itemstockstorageformGroup.controls['StockCountFrequency']"
+                            [showError]="submitted" [lableinputmask]="'StockingParameter.StockCountFrequency'"
+                            name="StockingParameter_StockCountFrequency" [isRequired]="false">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="itemstockstorageformGroup.controls['closingStock']"
+                            [fieldText]="'closingStock'" [fieldValue]="closingStock" [inputType]="'number'"
+                            [canDisable]="true" [lableinputmask]="'Pharmacy.ClosingStock'"
+                            name="StockingParameter_ClosingStock" [maxLength]="20" [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

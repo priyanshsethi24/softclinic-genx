@@ -1,0 +1,133 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("MISReports.AdvanceFilter")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <div class="col-sm-12 col-xl-12" style="margin-top:10px;">
+        <form [formGroup]="saveFormGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="id" [selected]="edititem.filters.period" title="name"
+                            [dataSource]="periodData" (selectionChange)="changePeriod($event)" cssClass="form-control"
+                            [fControl]="saveFormGroup.controls['period']" [lableinputmask]="'MISReports.Period'"
+                            name="MISReports_Period" [isRequired]="true">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="customDate">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="fromDate" [inputvalue]="edititem.filters.fromDate"
+                            [fControl]="saveFormGroup.controls['fromDate']" (onDateValueChange)="onDateChange($event)"
+                            [lableinputmask]="'MISReports.FromDate'" name="MISReports_FromDate"
+                            [isRequired]="isRequired">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group" *ngIf="customDate">
+                        <gc-mask-date-input id="toDate" [inputvalue]="edititem.filters.toDate"
+                            [fControl]="saveFormGroup.controls['toDate']" (onDateValueChange)="onToChange($event)"
+                            [lableinputmask]="'MISReports.ToDate'" name="OpeningStock_ToDate" [isRequired]="isRequired">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="id" [selected]="filterFields.filterType" title="name"
+                            [dataSource]="filterTypeData" (selectionChange)="changeFilterType($event)"
+                            cssClass="form-control" [fControl]="formGroup.controls['filterType']"
+                            [lableinputmask]="'MISReports.FilterType'" name="MISReports_FilterType" [isRequired]="true">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="id" [selected]="filterFields.filterField" title="name"
+                            [dataSource]="moduleData" (selectionChange)="changeField($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['filterField']" [lableinputmask]="'MISReports.SearchFields'"
+                            name="MISReports_SearchFields" [isRequired]="true">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-select value="id" [selected]="filterFields.operatorType" title="name"
+                            [dataSource]="operatorTypeData" (selectionChange)="changeOperatorType($event)"
+                            cssClass="form-control" [fControl]="formGroup.controls['operatorType']"
+                            [lableinputmask]="'MISReports.OperatorType'" name="MISReports_OperatorType"
+                            [isRequired]="true">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['fieldValue']" [fieldText]="'fieldValue'"
+                            [fieldValue]="filterFields.fieldValue" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'MISReports.FieldValue'" name="MISReports_FieldValue" [maxLength]="50">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6 text-right">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Add</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="finalsave($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>
+
+
+<gc-mat-table #listTable [showPagination]="false" [actionColumnsList]="actionColumns" [showActionFilter]="true"
+    [listName]="tableListName">
+    <gc-text-column column-title="MISReports.FilterType" [columnWidth]="common.mediumWidth" bind="filterTypeName"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="MISReports.SearchFields" [columnWidth]="common.mediumWidth" bind="fieldName"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="MISReports.OperatorType" [columnWidth]="common.mediumWidth" bind="operatorTypeName"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="MISReports.FieldValue" [columnWidth]="common.mediumWidth" bind="fieldValue"
+        [visible]=true>
+    </gc-text-column>
+    <!--<gc-text-column column-title="MISReports.FromDate" bind="fromDateShow" [columnWidth]="common.maxWidth"
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="MISReports.ToDate" bind="toDateShow" [columnWidth]="common.mediumWidth"
+        [visible]=true>
+    </gc-text-column>-->
+
+</gc-mat-table>

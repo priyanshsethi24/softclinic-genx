@@ -1,0 +1,174 @@
+<div class="modal-header">
+	<!-- <general-page-title heading="PatientPrefix.Title" [backButton]="true" [formGroup]="formGroup"
+  (onBackClick)="onBackClick()">
+	</general-page-title> -->
+	<div class="modal-title">
+		<label>{{translationService.translate("PatientPrefix.Title")}}</label>
+		<div class="float-right popup-patientregistration">
+			<button type="button" class="close close-ap-cross" (click)="onBackClick()">
+				<label class="modal-title">&times;</label>
+			</button>
+		</div>
+	</div>
+</div>
+<div class="modal-body pb-0">
+	<perfect-scrollbar class="h-78">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="main-card mb-3 card">
+
+					<div class="card-body">
+						<form [formGroup]="formGroup" class="needs-validation" novalidate>
+							<div class="form-row">
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group ">
+										<!-- <label class="asterisk_input" for="code" translate>Common.Code</label> -->
+										<gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+											[submitted]="submitted" serviceName="patientserviceurl"
+											(onCodeValueChange)="onCodeChange($event)"
+											controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'"
+											name="Common_Code">
+										</gc-maskinput>
+									</div>
+								</div>
+
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<!-- <div class="position-relative form-group">
+					<label for="status" translate>PatientPrefix.Status</label> -->
+									<gc-status name="status" *ngIf="item.status" [selected]="item.status"
+										[formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+										[disbleForm]="false">
+									</gc-status>
+									<!-- </div> -->
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group prefixs-master-input">
+										<!-- <label class="asterisk_input" for="name" translate>PatientPrefix.name</label>
+					<input autofocus formControlName="Name" type="text" class="form-control" id="name" [ngClass]="{
+						'is-invalid': submitted && f.Name.errors
+					  }" [(ngModel)]="item.name" placeholder="Prefix" maxlength="8"name="item_name" placeholder="Prefix" maxlength="8" required />
+					<div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+					  <div *ngIf="f.Name.errors.required">
+						<label translate>Common.NameReq</label>
+					  </div>
+					</div>
+					<div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+					  <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+					</div> -->
+										<!-- <mat-form-field class="example-full-width">
+					  <mat-label translate>PatientPrefix.name</mat-label>
+					  <input type="text" autofocus matInput [formControl]="f.Name" placeholder="Prefix" maxlength="8"
+						[(ngModel)]="item.name"name="item_name" required>
+					  <mat-error *ngIf="f.Name.invalid">
+						<mat-error *ngIf="f.Name.errors.required" translate>Common.Required</mat-error>
+					  </mat-error>
+					  <mat-error *ngIf="formGroup.get('Name').errors?.serverError">
+						{{translationService.translate(formGroup.get("Name").errors?.serverError)}}
+					  </mat-error>
+					</mat-form-field> -->
+
+
+										<gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+											[fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+											[lableinputmask]="'PatientPrefix.name'" name="PatientPrefix_name"
+											[maxLength]="8">
+										</gc-mat-textbox>
+									</div>
+								</div>
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group">
+										<!-- <label class="asterisk_input" for="prefixType" translate>PatientPrefix.prefixType</label> -->
+										<gc-mat-select #prefixTypeDDL cssClass="form-control"
+											[fControl]="formGroup.controls['PrefixType']" [showError]="submitted"
+											[selected]="item.prefixType"
+											(selectionChange)="onPrefixTypeSelectedChange($event)" value="id"
+											title="name" [showSelectOption]=true
+											[lableinputmask]="'PatientPrefix.prefixType'"
+											name="PatientPrefix_prefixType">
+										</gc-mat-select>
+										<!-- <div *ngIf="submitted && formGroup.controls['PrefixType'].errors?.required"
+					  class="invalid-feedback showerror">
+					  <label translate>PatientPrefix.PrefixTypeReq</label>
+					</div> -->
+									</div>
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group">
+										<!-- <label class="asterisk_input" for="applicableGender" translate>Common.Gender</label> -->
+										<gc-mat-select #applicableGenderDDL [selected]="item.applicableGender"
+											value="id" title="name"
+											(selectionChange)="onapplicableGenderSelectedChange($event)"
+											cssClass="form-control" [fControl]="formGroup.controls['ApplicableGender']"
+											[showError]="submitted" [lableinputmask]="'Common.Gender'"
+											name="Common_Gender">
+										</gc-mat-select>
+
+										<!-- <div *ngIf="submitted && formGroup.controls['ApplicableGender'].errors?.required"
+					  class="invalid-feedback showerror">
+					  <label translate> PatientPrefix.GenderReq </label>
+					</div>
+					<div *ngIf="submitted && formGroup.controls['ApplicableGender'].errors?.serverError"
+					  class="invalid-feedback showerror">
+					  {{ formGroup.controls["ApplicableGender"].errors?.serverError }}
+					</div> -->
+									</div>
+								</div>
+
+								<div class="col-md-12 col-sm-12 col-xl-4">
+									<div class="position-relative form-group">
+										<!-- <label for="relationship" [ngClass]="{'asterisk_input': Isprefixtype}"
+					  translate>PatientPrefix.Relationship</label> -->
+										<gc-mat-select #RelationshipDDL [canDisable]="!Isprefixtype"
+											[selected]="item.relationship" value="id" title="name"
+											(selectionChange)="onrelationshipSelectedChange($event)"
+											cssClass="form-control" [fControl]="formGroup.controls['Relationship']"
+											[lableinputmask]="'PatientPrefix.Relationship'"
+											name="PatientPrefix_Relationship">
+										</gc-mat-select>
+
+										<!-- <div *ngIf="submitted && formGroup.controls['Relationship'].errors?.required"
+					  class="invalid-feedback showerror">
+					  <label translate> PatientPrefix.RelationshipReq </label>
+					</div>
+					<div *ngIf="submitted && formGroup.controls['Relationship'].errors?.serverError"
+					  class="invalid-feedback showerror">
+					  {{ formGroup.controls["Relationship"].errors?.serverError }}
+					</div> -->
+									</div>
+								</div>
+							</div>
+
+							<!--<div class="card-footer">
+				<div class="form-row">
+				  <div class="col-md-12 align-right">
+					<button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+					  <label translate> Common.Save</label>
+					</button>
+					<gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+					</gc-general-cancel-button>
+				  </div>
+				</div>
+			  </div>-->
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+	<div class="form-row">
+		<div class="col-md-12 align-right">
+			<button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+				<label translate> Common.Save</label>
+			</button>
+			<button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+				<label translate> Common.Cancel</label>
+			</button>
+		</div>
+	</div>
+</div>

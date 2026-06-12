@@ -1,0 +1,25 @@
+<general-page-title class="mobile-title-head" heading="UOMMaster.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'center'" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="commonserviceodataurl"
+        controllerRoute="/uommasters" [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" orderBy="displayName"
+        serviceName="commonserviceodataurl" controllerRoute="/uommasters" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="UOMMaster.UOMType" bind="uomTypeId" orderBy="uomTypeId" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.nameWidth"> </gc-text-column>
+    <gc-text-column column-title="UOMMaster.UomCodePlural" bind="uomCodePlural" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.width" orderBy="uomCodePlural">
+    </gc-text-column>
+    <gc-text-column column-title="UOMMaster.IsDefault" bind="isdefault" [isDefaultColumn]=false [visible]=true
+        [columnWidth]="common.mediumWidth" orderBy="isdefault">
+    </gc-text-column>
+    <gc-text-column column-title="UOMMaster.IsUomConversion" bind="isuomconversion" [isDefaultColumn]=false
+        [visible]=true [columnWidth]="common.maxWidth" orderBy="isuomconversion"> </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+</gc-mat-table>

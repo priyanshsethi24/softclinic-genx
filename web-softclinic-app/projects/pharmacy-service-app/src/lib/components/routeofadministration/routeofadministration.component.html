@@ -1,0 +1,18 @@
+<general-page-title class="mobile-title-head" heading="RouteofAdministration.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="RouteofAdministration.code" bind="code" orderBy="code" isFilterAllowed="true"
+        [columnWidth]="'common.nameWidth'" [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl"
+        [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl"
+        controllerRoute="/routeofadministrations">
+    </gc-text-column>
+    <gc-text-column column-title="RouteofAdministration.name" bind="displayName" orderBy="displayName"
+        isFilterAllowed="true" [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl"
+        controllerRoute="/routeofadministrations"></gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

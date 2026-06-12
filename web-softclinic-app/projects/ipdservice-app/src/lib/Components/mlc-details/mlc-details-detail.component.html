@@ -1,0 +1,450 @@
+<general-page-title class="mobile-title-head" heading="MLC.Title" [formGroup]="fGroup" [backButton]="true"
+  (onBackClick)="onBackClick()"></general-page-title>
+<div class="row">
+  <div class="col-md-12">
+    <form [formGroup]="fGroup" class="needs-validation" novalidate>
+      <!-- Basic MLC Information Section -->
+      <div class="form-row">
+        <div class="col-md-3">
+          <div class="position-relative form-group">
+            <label class="form-label font-weight-bold">Doctor Name <span class="text-danger">*</span></label>
+            <gc-mat-textbox [fControl]="fGroup.controls['doctorName']" [fieldText]="'doctorName'"
+              [fieldValue]="itemMLC.doctorName" (onTextValueChange)="onTextValueChange($event)"
+              [lableinputmask]="'Doctor Name'" name="Doctor_Name" [isRequired]="true"></gc-mat-textbox>
+            <div class="error-message" *ngIf="submitted && fGroup.controls['doctorName'].invalid">
+              <span *ngIf="fGroup.controls['doctorName'].errors?.required">Doctor Name is required.</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="position-relative form-group">
+            <label class="form-label font-weight-bold">Doctor Designation <span class="text-danger">*</span></label>
+            <gc-mat-textbox [fControl]="fGroup.controls['doctorDesignation']" [fieldText]="'doctorDesignation'"
+              [fieldValue]="itemMLC.doctorDesignation" (onTextValueChange)="onTextValueChange($event)"
+              [lableinputmask]="'Doctor Designation'" name="Doctor_Designation" [isRequired]="true"></gc-mat-textbox>
+            <div class="error-message" *ngIf="submitted && fGroup.controls['doctorDesignation'].invalid">
+              <span *ngIf="fGroup.controls['doctorDesignation'].errors?.required">Doctor Designation is required.</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="position-relative form-group">
+            <label class="form-label font-weight-bold">Doctor Registration Number <span
+                class="text-danger">*</span></label>
+            <gc-mat-textbox [fControl]="fGroup.controls['doctorRegistrationNumber']"
+              [fieldText]="'doctorRegistrationNumber'" [fieldValue]="itemMLC.doctorRegistrationNumber"
+              (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Doctor Registration Number'"
+              name="Doctor_Registration_Number" [isRequired]="true"></gc-mat-textbox>
+            <div class="error-message" *ngIf="submitted && fGroup.controls['doctorRegistrationNumber'].invalid">
+              <span *ngIf="fGroup.controls['doctorRegistrationNumber'].errors?.required">Doctor Registration Number is
+                required.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <gc-mat-textbox [fControl]="fGroup.controls['mlcNo']" [fieldText]="'mlcNo'" [fieldValue]="itemMLC.mlcNo"
+        (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'MLC No'" name="MLC_No"
+        [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['mlcNo'].invalid">
+        <span *ngIf="fGroup.controls['mlcNo'].errors?.required">MLC No is required.</span>
+      </div>
+  </div>
+</div>
+<div class="col-md-3">
+  <div class="position-relative form-group">
+    <label class="form-label font-weight-bold">Date of Incident <span class="text-danger">*</span></label>
+    <gc-mask-date-input [inputvalue]="itemMLC.noticeDate" [fControl]="fGroup.controls['noticeDate']"
+      (onDateValueChange)="onDateChange($event,'noticeDate')" [lableinputmask]="'Notice Date'" name="Notice_Date"
+      [isRequired]="true"></gc-mask-date-input>
+    <div class="error-message" *ngIf="submitted && fGroup.controls['noticeDate'].invalid">
+      <span *ngIf="fGroup.controls['noticeDate'].errors?.required">Date of Incident is required.</span>
+    </div>
+  </div>
+</div>
+<div class="col-md-3">
+  <div class="position-relative form-group">
+    <label class="form-label font-weight-bold">Time of Incident <span class="text-danger">*</span></label>
+    <gc-mat-time [fControl]="fGroup.controls['noticeTime']" [fieldText]="'noticeTime'" [fieldValue]="itemMLC.noticeTime"
+      (onTimeValueChange)="onTimeValueChange($event)" [lableinputmask]="'Notice Time'" name="Notice_Time"
+      [isRequired]="true"></gc-mat-time>
+    <div class="error-message" *ngIf="submitted && fGroup.controls['noticeTime'].invalid">
+      <span *ngIf="fGroup.controls['noticeTime'].errors?.required">Time of Incident is required.</span>
+    </div>
+  </div>
+</div>
+</div>
+<div class="form-row">
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold">FIR Number <span class="text-danger">*</span></label>
+      <gc-mat-textbox [fControl]="fGroup.controls['firNo']" [fieldText]="'firNo'" [fieldValue]="itemMLC.firNo"
+        (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'FIR Number'" name="FIR_No"
+        [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['firNo'].invalid">
+        <span *ngIf="fGroup.controls['firNo'].errors?.required">FIR Number is required.</span>
+        <span *ngIf="fGroup.controls['firNo'].errors?.maxlength">Max length is 50.</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold">ESIC/Insurance Number</label>
+      <gc-mat-textbox [fControl]="fGroup.controls['esicInsuranceNo']" [fieldText]="'esicInsuranceNo'"
+        [fieldValue]="itemMLC.esicInsuranceNo" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'ESIC/Insurance Number'" name="ESIC_Insurance_No" [isRequired]="false"></gc-mat-textbox>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold">Absent Days <span class="text-danger">*</span></label>
+      <gc-mat-textbox [fControl]="fGroup.controls['absentDays']" [fieldText]="'absentDays'"
+        [fieldValue]="itemMLC.absentDays" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'Absent Days'" name="Absent_Days" [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['absentDays'].invalid">
+        <span *ngIf="fGroup.controls['absentDays'].errors?.required">Absent Days is required.</span>
+        <span *ngIf="fGroup.controls['absentDays'].errors?.pattern">Only numeric values allowed.</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold">Return Joining Date <span class="text-danger">*</span></label>
+      <gc-mask-date-input [inputvalue]="itemMLC.returnJoiningDate" [fControl]="fGroup.controls['returnJoiningDate']"
+        (onDateValueChange)="onDateChange($event,'returnJoiningDate')" [lableinputmask]="'Return Joining Date'"
+        name="Return_Joining_Date" [isRequired]="true"></gc-mask-date-input>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['returnJoiningDate'].invalid">
+        <span *ngIf="fGroup.controls['returnJoiningDate'].errors?.required">Return Joining Date is
+          required.</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="form-row">
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold">Place <span class="text-danger">*</span></label>
+      <gc-mat-textbox [fControl]="fGroup.controls['place']" [fieldText]="'place'" [fieldValue]="itemMLC.place"
+        (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Place'" name="Place"
+        [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['place'].invalid">
+        <span *ngIf="fGroup.controls['place'].errors?.required">Place is required.</span>
+        <span *ngIf="fGroup.controls['place'].errors?.maxlength">Max length is 200.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<!-- Examination Details Section -->
+<div class="form-section">
+  <div class="section-header"
+    style="background-color: #e3f2fd; padding: 10px; border-left: 4px solid #2196f3; margin-bottom: 15px;">
+    <i class="fa fa-flask" style="color: #2196f3;"></i>
+    <span style="color: #1976d2; font-weight: 500; margin-left: 8px;">Examination Details</span>
+  </div>
+  <div class="section-content">
+    <div class="form-row">
+      <div class="col-md-3">
+        <div class="position-relative form-group">
+          <label class="form-label font-weight-bold">Examination Date <span class="text-danger">*</span></label>
+          <gc-mask-date-input [inputvalue]="itemMLC.examinationDate" [fControl]="fGroup.controls['examinationDate']"
+            (onDateValueChange)="onDateChange($event,'examinationDate')" [lableinputmask]="'Examination Date'"
+            name="Examination_Date" [isRequired]="true"></gc-mask-date-input>
+          <div class="error-message" *ngIf="submitted && fGroup.controls['examinationDate'].invalid">
+            <span *ngIf="fGroup.controls['examinationDate'].errors?.required">Examination Date is required.</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="position-relative form-group">
+          <label class="form-label font-weight-bold">Examination Time <span class="text-danger">*</span></label>
+          <gc-mat-time [fControl]="fGroup.controls['examinationTime']" [fieldText]="'examinationTime'"
+            [fieldValue]="itemMLC.examinationTime" (onTimeValueChange)="onTimeValueChange($event)"
+            [lableinputmask]="'Examination Time'" name="Examination_Time" [isRequired]="true"></gc-mat-time>
+          <div class="error-message" *ngIf="submitted && fGroup.controls['examinationTime'].invalid">
+            <span *ngIf="fGroup.controls['examinationTime'].errors?.required">Examination Time is required.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ...existing code... -->
+<div class="form-row">
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>FIR No</label>
+      <gc-mat-textbox [fControl]="fGroup.controls['firNo']" [fieldText]="'firNo'" [isRequired]="false"
+        [fieldValue]="itemMLC.firNo" (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'MLC.FIRNo'"
+        [maxLength]="50" [inputType]="'text'" name="FIR_No">
+      </gc-mat-textbox>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>ESIC Insurance No</label>
+      <gc-mat-textbox [fControl]="fGroup.controls['esicInsuranceNo']" [fieldText]="'esicInsuranceNo'"
+        [isRequired]="false" [fieldValue]="itemMLC.esicInsuranceNo" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.ESICInsuranceNo'" [maxLength]="50" [inputType]="'text'" name="ESIC_Insurance_No">
+      </gc-mat-textbox>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>Examination Date</label>
+      <gc-mask-date-input [inputvalue]="itemMLC.examinationDate" [fControl]="fGroup.controls['examinationDate']"
+        (onDateValueChange)="onDateChange($event,'examinationDate')" [lableinputmask]="'MLC.ExaminationDate'"
+        name="Examination_Date" [isRequired]="false">
+      </gc-mask-date-input>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>Examination Time</label>
+      <gc-mat-time [fControl]="fGroup.controls['examinationTime']" [fieldText]="'examinationTime'"
+        [fieldValue]="itemMLC.examinationTime" (onTimeValueChange)="onTimeValueChange($event)"
+        [lableinputmask]="'MLC.ExaminationTime'" name="Examination_Time" [isRequired]="false">
+      </gc-mat-time>
+    </div>
+  </div>
+</div>
+<div class="form-row">
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold">Police Station <span class="text-danger">*</span></label>
+      <gc-mat-textbox [fControl]="fGroup.controls['policeStation']" [fieldText]="'policeStation'"
+        [fieldValue]="itemMLC.policeStation" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'Police Station'" name="Police_Station" [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['policeStation'].invalid">
+        <span *ngIf="fGroup.controls['policeStation'].errors?.required">Police Station is required.</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>Place</label>
+      <gc-mat-textbox [fControl]="fGroup.controls['place']" [fieldText]="'place'" [isRequired]="false"
+        [fieldValue]="itemMLC.place" (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'MLC.Place'"
+        [maxLength]="200" [inputType]="'text'" name="Place">
+      </gc-mat-textbox>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>Return Joining Date</label>
+      <gc-mask-date-input [inputvalue]="itemMLC.returnJoiningDate" [fControl]="fGroup.controls['returnJoiningDate']"
+        (onDateValueChange)="onDateChange($event,'returnJoiningDate')" [lableinputmask]="'MLC.ReturnJoiningDate'"
+        name="Return_Joining_Date" [isRequired]="false">
+      </gc-mask-date-input>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="position-relative form-group">
+      <label>Absent Days</label>
+      <gc-mat-textbox [fControl]="fGroup.controls['absentDays']" [fieldText]="'absentDays'" [isRequired]="false"
+        [fieldValue]="itemMLC.absentDays" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.AbsentDays'" [maxLength]="10" [inputType]="'number'" name="Absent_Days">
+      </gc-mat-textbox>
+    </div>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold" for="causeOfAccident">Cause of Accident <span
+          class="text-danger">*</span></label>
+      <gc-mat-textbox [fControl]="fGroup.controls['causeOfAccident']" [fieldText]="'causeOfAccident'"
+        [fieldValue]="itemMLC.causeOfAccident" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'Cause of Accident'" name="CauseOfAccident" [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['causeOfAccident'].invalid">
+        <span *ngIf="fGroup.controls['causeOfAccident'].errors?.required">Cause of Accident is required.</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <label class="form-label font-weight-bold" for="natureOfInjury">Nature of Injury <span
+          class="text-danger">*</span></label>
+      <gc-mat-textbox [fControl]="fGroup.controls['natureOfInjury']" [fieldText]="'natureOfInjury'"
+        [fieldValue]="itemMLC.natureOfInjury" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'Nature of Injury'" name="NatureOfInjury" [isRequired]="true"></gc-mat-textbox>
+      <div class="error-message" *ngIf="submitted && fGroup.controls['natureOfInjury'].invalid">
+        <span *ngIf="fGroup.controls['natureOfInjury'].errors?.required">Nature of Injury is required.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12 col-sm-12 col-xl-4">
+    <div class="position-relative form-group">
+      <gc-mat-select #BroughtByList [selected]="itemMLC.broughtBy" value="id" title="name"
+        (selectionChange)="onBroughtBySelection($event)" cssClass="form-control"
+        [fControl]="fGroup.controls['broughtBy']" [showError]="submitted" [dataSource]="broughtByList"
+        [lableinputmask]="'MLC.BroughtBy'" name="Brought_By" [isRequired]="true">
+      </gc-mat-select>
+    </div>
+  </div>
+  <div class="col-md-12 col-sm-12 col-xl-4">
+    <div class="position-relative form-group">
+      <gc-mat-select #InformedToPoliceList [selected]="toYesNo(itemMLC.informedToPolice)" value="id" title="name"
+        (selectionChange)="onInformedToPoliceSelection($event)" cssClass="form-control"
+        [fControl]="fGroup.controls['informedToPolice']" [showError]="submitted" [dataSource]="yesNoList"
+        [lableinputmask]="'MLC.InformedToPolice'" name="Informed_To_Police" [isRequired]="false">
+      </gc-mat-select>
+    </div>
+  </div>
+  <div class="col-md-12 col-sm-12 col-xl-4">
+    <div class="position-relative form-group">
+      <gc-mat-select #DeclarationRequiredList [selected]="toYesNo(itemMLC.declarationRequired)" value="id" title="name"
+        (selectionChange)="onDeclarationRequiredSelection($event)" cssClass="form-control"
+        [fControl]="fGroup.controls['declarationRequired']" [showError]="submitted" [dataSource]="yesNoList"
+        [lableinputmask]="'MLC.DeclarationRequired'" name="Declaration_Required" [isRequired]="false">
+      </gc-mat-select>
+    </div>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <gc-mat-textbox [fControl]="fGroup.controls['accompaniedByPC']" [fieldText]="'accompaniedByPC'"
+        [isRequired]="false" [fieldValue]="itemMLC.accompaniedByPC" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.AccompaniedByPC'" [maxLength]="100" [inputType]="'text'" name="Accompanied_By_PC">
+      </gc-mat-textbox>
+    </div>
+  </div>
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <label for="policeDetails" translate>MLC.PoliceDetails</label>
+      <gc-mat-textarea [fControl]="fGroup.controls['policeDetails']" [fieldText]="'policeDetails'"
+        [fieldValue]="itemMLC.policeDetails" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.PoliceDetails'" name="Police_Details" [isRequired]="false">
+      </gc-mat-textarea>
+    </div>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <label for="forceDescription" translate>MLC.ForceDescription</label>
+      <gc-mat-textarea [fControl]="fGroup.controls['forceDescription']" [fieldText]="'forceDescription'"
+        [fieldValue]="itemMLC.forceDescription" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.ForceDescription'" name="Force_Description" [isRequired]="false">
+      </gc-mat-textarea>
+    </div>
+  </div>
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <label for="identificationMark1" translate>MLC.IdentificationMark1</label>
+      <gc-mat-textarea [fControl]="fGroup.controls['identificationMark1']" [fieldText]="'identificationMark1'"
+        [fieldValue]="itemMLC.identificationMark1" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.IdentificationMark1'" name="Identification_Mark1" [isRequired]="false">
+      </gc-mat-textarea>
+    </div>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12 col-sm-12 col-xl-6">
+    <div class="position-relative form-group">
+      <label for="identificationMark2" translate>MLC.IdentificationMark2</label>
+      <gc-mat-textarea [fControl]="fGroup.controls['identificationMark2']" [fieldText]="'identificationMark2'"
+        [fieldValue]="itemMLC.identificationMark2" (onTextValueChange)="onTextValueChange($event)"
+        [lableinputmask]="'MLC.IdentificationMark2'" name="Identification_Mark2" [isRequired]="false">
+      </gc-mat-textarea>
+    </div>
+  </div>
+</div>
+
+<!-- Wound Details Section -->
+<div class="form-row">
+  <div class="col-md-12">
+    <h5 class="card-title" translate>MLC.WoundDetails</h5>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th translate>MLC.DescriptionOfWound</th>
+            <th translate>MLC.DimensionsOfWound</th>
+            <th translate>MLC.AgeOfWound</th>
+            <th translate>MLC.CausativeWeapon</th>
+            <th translate>MLC.SimpleGrievous</th>
+            <th class="text-center" translate>Common.Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="!itemMLC.woundDetails || itemMLC.woundDetails.length === 0">
+            <td colspan="6" class="text-center" translate>MLC.NoWoundDetailsAdded</td>
+          </tr>
+          <tr *ngFor="let wound of itemMLC.woundDetails; let i = index">
+            <td>
+              <textarea class="form-control" [(ngModel)]="wound.descriptionOfWound"
+                [ngModelOptions]="{standalone: true}" rows="2"></textarea>
+            </td>
+            <td>
+              <input type="text" class="form-control" [(ngModel)]="wound.dimension"
+                [ngModelOptions]="{standalone: true}">
+            </td>
+            <td>
+              <input type="text" class="form-control" [(ngModel)]="wound.ageOfWound"
+                [ngModelOptions]="{standalone: true}">
+            </td>
+            <td>
+              <input type="text" class="form-control" [(ngModel)]="wound.causativeWeapon"
+                [ngModelOptions]="{standalone: true}">
+            </td>
+            <td>
+              <select class="form-control" [(ngModel)]="wound.simpleGrievous" [ngModelOptions]="{standalone: true}">
+                <option value="">--Select--</option>
+                <option value="Simple">Simple</option>
+                <option value="Grievous">Grievous</option>
+              </select>
+            </td>
+            <td class="text-center">
+              <button type="button" class="btn btn-danger btn-sm" (click)="removeWoundRow(i)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-add professional-btn btn-sm" (click)="addWoundRow()">
+      <mat-icon class="btn-icon">add</mat-icon>
+      <span translate>MLC.AddWoundDetail</span>
+    </button>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="col-md-12 col-sm-12 col-xl-4">
+    <gc-status name="status" *ngIf="itemMLC.status" [selected]="itemMLC.status" [formGroup]="fGroup"
+      (statusChange)="onStatusChange($event)" [disbleForm]="false">
+    </gc-status>
+  </div>
+</div>
+
+<div class="card-footer">
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" [disabled]!="fGroup.invalid" (click)="save()">
+        <label translate>Common.Save</label>
+      </button>
+      <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+  </div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>

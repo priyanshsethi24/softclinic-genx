@@ -1,0 +1,15 @@
+<general-page-title class="mobile-title-head" heading="EmployeeType.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="hrserviceodataurl"
+        controllerRoute="/employeetypes" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="hrserviceodataurl"
+        controllerRoute="/employeetypes" orderBy="displayName" [isDefaultColumn]=true [visible]=true> </gc-text-column>
+    <gc-text-column column-title="EmployeeType.employeeCategoryId" bind="employeeCategoryId" filterFieldName="name"
+        serviceName="hrserviceurl" controllerRoute="/general/enumsbytype/EmployeeCategorys"
+        orderBy=" employeeCategoryId" [isDefaultColumn]=true [visible]=true> </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>

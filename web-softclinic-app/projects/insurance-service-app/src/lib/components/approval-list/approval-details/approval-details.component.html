@@ -1,0 +1,186 @@
+<general-page-title class="mobile-title-head" heading="InsuranceApplication.Title" [formGroup]="fGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <gc-patient-info *ngIf="item" [item]="item"></gc-patient-info>
+        <div class="row">
+            <div class="col-md-12">
+                <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex">
+                    <mat-tab label="{{newStringTab}}">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="main-card mb-3 card mt-1">
+                                <div class="card-body">
+                                    <form [formGroup]="fGroup" class="needs-validation" novalidate>
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-maskinput [module]="module" [code]="item.code"
+                                                        [formGroup]="fGroup" [submitted]="submitted"
+                                                        serviceName="insuranceServiceUrl"
+                                                        (onCodeValueChange)="onCodeChange($event)"
+                                                        [lableinputmask]="'Common.Code'" name="Country_Code"
+                                                        controllerRoute="/tenantcodeconfiguraton">
+                                                    </gc-maskinput>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select [dataSource]="insuranceApplicationData"
+                                                        [selected]="item.insuranceApplicationId" value="id" title="code"
+                                                        [lableinputmask]="'InsuranceApproval.SelectApplication'"
+                                                        name="InsuranceApproval_InsuranceApplicationId"
+                                                        (selectionChange)="onInsuranceApplicationSelection($event)"
+                                                        cssClass="form-control" [isRequired]="true"
+                                                        [fControl]="fGroup.controls['InsuranceApplicationId']">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox id="discountMethodValue"
+                                                        [fControl]="fGroup.controls['AppliedAmount']"
+                                                        [fieldText]="'appliedAmount'"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [fieldValue]="item.appliedAmount" name="AppliedAmount"
+                                                        [lableinputmask]="'InsuranceApproval.AppliedAmount'"
+                                                        [maxLength]="50" [isRequired]="true" [inputType]="'number'"
+                                                        [canDisable]="true">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox id="discountMethodValue"
+                                                        [fControl]="fGroup.controls['PreviousApprovedAmount']"
+                                                        [fieldText]="'previousApprovedAmount'"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [fieldValue]="item.previousApprovedAmount"
+                                                        name="PreviousApprovedAmount"
+                                                        [lableinputmask]="'InsuranceApproval.PreviousApprovedAmount'"
+                                                        [maxLength]="50" [isRequired]="true" [inputType]="'number'"
+                                                        [canDisable]="true">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox id="discountMethodValue"
+                                                        [fControl]="fGroup.controls['BalanceAmount']"
+                                                        [fieldText]="'balanceAmount'"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [fieldValue]="item.balanceAmount" name="balanceAmount"
+                                                        [lableinputmask]="'InsuranceApproval.Balance'" [maxLength]="50"
+                                                        [isRequired]="true" [inputType]="'number'" [canDisable]="true">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox id="discountMethodValue"
+                                                        [fControl]="fGroup.controls['ApprovedAmount']"
+                                                        [fieldText]="'approvedAmount'"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [fieldValue]="item.approvedAmount" name="ApprovedAmount"
+                                                        [lableinputmask]="'InsuranceApproval.ApprovedAmount'"
+                                                        [maxLength]="50" [isRequired]="true" [inputType]="'number'">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mask-date-input #dateControlDate [inputvalue]="item.dateTime"
+                                                        [fControl]="fGroup.controls['DateTime']"
+                                                        (onDateValueChange)="onDateChange($event)"
+                                                        [lableinputmask]="'InsuranceApplication.DateTime'"
+                                                        name="AddServices_Date" [isRequired]="true">
+                                                    </gc-mask-date-input>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select [dataSource]="approvalStatusData"
+                                                        [selected]="item.approvalStatus" value="id" title="name"
+                                                        [lableinputmask]="'InsuranceApproval.ApprovalStatus'"
+                                                        name="InsuranceApproval_Status"
+                                                        (selectionChange)="onApprovalStatusSelection($event)"
+                                                        cssClass="form-control" [isRequired]="true"
+                                                        [fControl]="fGroup.controls['ApprovalStatus']">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2"
+                                                *ngIf="item.approvalStatus == 'REJECT'">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-select [dataSource]="rejactionOfApprovalData"
+                                                        [selected]="item.rejectionApprovalId" value="id" title="code"
+                                                        [lableinputmask]="'InsuranceApproval.RejectApproval'"
+                                                        name="InsuranceApproval_RejectionApprovalId"
+                                                        (selectionChange)="onRejectionApprovalSelection($event)"
+                                                        cssClass="form-control" [isRequired]="false"
+                                                        [fControl]="fGroup.controls['RejectionApprovalId']">
+                                                    </gc-mat-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-2"
+                                                *ngIf="item.approvalStatus == 'REJECT'">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textbox id="discountMethodValue"
+                                                        [fControl]="fGroup.controls['RejectionBalanceAmount']"
+                                                        [fieldText]="'rejectionBalanceAmount'"
+                                                        (onTextValueChange)="onTextValueChange($event)"
+                                                        [fieldValue]="item.rejectionBalanceAmount"
+                                                        name="rejectionBalanceAmount"
+                                                        [lableinputmask]="'InsuranceApproval.RejectionApprovalBalance'"
+                                                        [maxLength]="50" [isRequired]="true" [inputType]="'number'"
+                                                        [canDisable]="true">
+                                                    </gc-mat-textbox>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textarea [fControl]="fGroup.controls['Remarks']"
+                                                        [fieldText]="'remarks'" [fieldValue]="item.remarks"
+                                                        (onTextValueChange)="onTextAreaValueChange($event)"
+                                                        [lableinputmask]="'InsuranceApproval.Remarks'"
+                                                        name="InsuranceApproval_Remarks" [maxLength]="1000"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="{{historyTab}}">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <ins-approval-history *ngIf="selectedtabIndex"
+                                [insuranceRegistrationId]="this.item.insuranceRegistrationId"
+                                (onEditInsuranceApproval)="onCancelledInsuranceApproval($event)">
+                            </ins-approval-history>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+        </div>
+        <div class="card-footer bottom-30">
+            <div class="form-row">
+                <div class="col-md-12 button">
+                    <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()"
+                        [disabled]="disableSaveButton">
+                        <label translate> Common.Save</label>
+                    </button>
+                    <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                    </gc-general-cancel-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

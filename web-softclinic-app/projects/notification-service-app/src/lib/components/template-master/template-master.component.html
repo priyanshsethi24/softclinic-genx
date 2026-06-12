@@ -1,0 +1,183 @@
+<general-page-title heading="Notification.Template" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="code" class="asterisk_input" translate>Common.Code</label>
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="notificationserviceUrl"
+                                    (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                                <!-- <input formControlName="Code" type="text" class="form-control" id="code" [ngClass]="{
+                'is-invalid': submitted && f.Code.errors
+              }" [(ngModel)]="item.code" placeholder="{{translationService.translate('Common.CodePH')}}"name="item.code" placeholder="{{translationService.translate('Common_CodePH')}}" />
+                                <div *ngIf="submitted && f.Code.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Code.errors.required">
+                                        <label translate> Common.CodeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Code').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Code").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="name" class="asterisk_input" translate>Common.Name</label>
+                                <input autofocus formControlName="Name" type="text" maxlength="50" class="form-control"
+                                    id="name" [ngClass]="{
+                                'is-invalid': submitted && f.Name.errors
+                              }" [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('Common.NamePH')}}" required />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textbox [fControl]="formGroup.get('Name')" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" [maxLength]="50" [inputType]="'text'"
+                                    name="'Common_Name'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="notifyTo" class="asterisk_input" translate>Notification.NotifyTo</label>
+                                <ng-select formControlName="NotifyTo" [items]="notifyToList" bindLabel="name"
+                                    bindValue="name" [(ngModel)]="item.notificationTo" [multiple]="true"
+                                    name="item_notificationTo" [multiple]="true" [addTag]="addCustomUser">
+                                </ng-select>
+                                <!-- <ng-select formControlName="NotifyTo" class="form-control" [items]="notifyToList"
+                                    bindLabel="name" bindValue="name" [addTag]="addCustomUser" [multiple]="true"
+                                    [(ngModel)]="item.notificationTo" placeholder="Select Notify or add Notify To"name="item_notificationTo" placeholder="Select Notify or add Notify To"
+                                    [ngClass]="{ 'is-invalid': submitted && f.EventType.errors }">
+                                </ng-select> -->
+                                <div *ngIf="submitted && f.NotifyTo.errors" class="invalid-feedback">
+                                    <div *ngIf="f.NotifyTo.errors.required">
+                                        <label translate> Notification.NotifyToReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('NotifyTo').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("NotifyTo").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="eventType" class="asterisk_input" translate>Notification.EventType</label>
+                                <select formControlName="EventType" class="form-control" id="eventType" [ngClass]="{
+                              'is-invalid': submitted && f.EventType.errors
+                            }" [(ngModel)]="item.eventType" name="item_eventType">
+                                    <option value="">--Select--</option>
+                                    <option *ngFor="let data of eventTypeEnumData" [value]="eventTypeData[data]">
+                                        {{eventTypeData[data]}}
+                                    </option>
+                                </select>
+                                <div *ngIf="submitted && f.EventType.errors" class="invalid-feedback">
+                                    <div *ngIf="f.EventType.errors.required">
+                                        <label translate> Notification.EventTypeReq</label>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="formGroup.get('EventType').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("EventType").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="description" translate>Notification.Discription</label>
+                                <textarea formControlName="Discription" maxlength="1000" type="text"
+                                    class="form-control" id="description" [ngClass]="{
+                                  'is-invalid': submitted && f.Discription.errors
+                                }" [(ngModel)]="item.description"name="item_description"
+                                    placeholder="{{translationService.translate('Notification.Discription')}}"></textarea>
+                                <div *ngIf="formGroup.get('Discription').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Discription").errors?.serverError)}}</label>
+                                </div> -->
+
+                                <gc-mat-textarea [fControl]="formGroup.controls['Discription']"
+                                    [fieldText]="'description'" [fieldValue]="item.description"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'Notification.Discription'" name="Notification_Discription"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <gc-mat-inline-editable-table #metadata [createButton]="true" (onCreateClick)="additem()">
+                                <gc-mat-inline-editable-table-custom-column column-title="Common.Name" bind="name">
+                                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                        <span *ngIf="!editMode">{{row.name}} </span>
+                                        <div appearance="outline" *ngIf="editMode">
+                                            <input [ngModelOptions]="{standalone: true}" class="form-control"
+                                                *ngIf="editMode" type="text" [(ngModel)]="row.name" name="row_name">
+                                        </div>
+                                        <span>{{geterror(rowNumber,'name')}}</span>
+                                    </ng-template>
+                                </gc-mat-inline-editable-table-custom-column>
+                                <gc-mat-inline-editable-table-custom-column column-title="Notification.Discription"
+                                    bind="description">
+                                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                        <span *ngIf="!editMode">{{row.description}} </span>
+                                        <div appearance="outline" *ngIf="editMode">
+                                            <textarea [ngModelOptions]="{standalone: true}" class="form-control"
+                                                *ngIf="editMode" type="text" [(ngModel)]="row.description"
+                                                name="row_description"></textarea>
+                                        </div>
+                                        <span>{{geterror(rowNumber,'description')}}</span>
+                                    </ng-template>
+                                </gc-mat-inline-editable-table-custom-column>
+                            </gc-mat-inline-editable-table>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                (onCancelSelect)="onBackClick()">
+                            </gc-general-cancel-button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

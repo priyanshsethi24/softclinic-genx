@@ -1,0 +1,117 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("AdditiveFixative.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-8">
+                                    <mat-radio-group [(ngModel)]="item.additiveFixativeType" #radioGroup="matRadioGroup"
+                                        name="item_additiveFixativeType" [ngModelOptions]="{ standalone: true }">
+                                        <mat-radio-button value="Additive" [checked]="true">
+
+                                            <label translate>AdditiveFixative.Additive</label>
+
+                                        </mat-radio-button>&nbsp;
+                                        &nbsp;
+                                        <mat-radio-button value="Fixative">
+                                            <label translate>AdditiveFixative.Fixative</label>
+
+
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                    <br /><br />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <!-- <label for="code" class="asterisk_input" translate>AdditiveFixative.Code</label> -->
+                                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                            [submitted]="submitted" serviceName="labserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            controllerRoute="/tenantcodeconfiguraton"
+                                            [lableinputmask]="'AdditiveFixative.Code'" name="AdditiveFixative_Code">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false">
+                                    </gc-status>
+                                    <!-- </div> -->
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                            [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'AdditiveFixative.Title'" name="AdditiveFixative_Title"
+                                            [maxLength]="50">
+                                        </gc-mat-textbox>
+
+                                        <!-- <label for="name" class="asterisk_input" translate>AdditiveFixative.Title</label>
+                                <input autofocus formControlName="Name" maxlength="50" type="text" class="form-control"
+                                    id="name" [ngClass]="{
+                                  'is-invalid': submitted && f.Name.errors
+                                }" [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('Common.NamePH')}}" required />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> Common.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--<div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>-->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <span translate> Common.Cancel</span>
+            </button>
+        </div>
+    </div>
+</div>

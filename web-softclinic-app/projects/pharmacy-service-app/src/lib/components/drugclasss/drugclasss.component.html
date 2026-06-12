@@ -1,0 +1,19 @@
+<general-page-title class="mobile-title-head" heading="DrugClass.Title" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [listName]="tableListName">
+    <gc-text-column column-title="DrugClass.code" bind="code" orderBy="code" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl" controllerRoute="/drugclasses">
+    </gc-text-column>
+    <gc-text-column column-title="DrugClass.name" bind="displayName" orderBy="name" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true serviceName="pharmacyserviceodataurl" controllerRoute="/drugclasses">
+    </gc-text-column>
+    <gc-text-column column-title="DrugClass.Narcotic" bind="narcoticDrug" orderBy="narcoticDrug" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

@@ -1,0 +1,76 @@
+<div class="modal-body pb-0 mb-5">
+  <div class="row">
+    <div class="col-md-12 col-sm-12 col-xl-12 pb-2 d-flex justify-content-end" *ngIf="!FormAdd">
+      <button id="new" class="btn btn-add professional-btn mr-2" type="button" (click)="AddGroup()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span translate> Common.AddNew</span>
+      </button>
+
+    </div>
+    <div class="col-md-12 mt-3" *ngIf="FormAdd">
+      <div class="card">
+        <div class="card-body">
+          <form [formGroup]="assetStaticMasterForm" class="needs-validation">
+            <div class="row">
+              <div class="col-md-3 col-sm-6">
+                <div class="form-group">
+                  <label class="form-details">{{ formLabels.code }}</label>
+                  <input type="text" class="form-control" formControlName="Code" readonly />
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-6">
+                <div class="form-group">
+                  <label class="form-details">{{ formLabels.value }}<span class="required-asterisk">*</span></label>
+                  <input type="text" class="form-control" formControlName="value" maxlength="100" />
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-6" *ngIf="isShowaddValue2">
+                <div class="form-group">
+                  <label class="form-details">{{ formLabels.addvalue2 }}</label>
+                  <input type="text" class="form-control" formControlName="addvalue2" maxlength="100" />
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-6">
+                <div class="form-group mt-2">
+                  <gc-status name="Status" *ngIf="assetStaticMasterForm.get('Status')?.value"
+                    [selected]="assetStaticMasterForm.get('Status')?.value" [formGroup]="assetStaticMasterForm"
+                    [disbleForm]="false" (statusChange)="onStatusChange($event)">
+                  </gc-status>
+                  <!--  <label *ngIf="assetStaticMasterForm.get('Status')?.value === 'INACTIVE'" class="form-label">Status: Inactive</label>
+ -->
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 d-flex justify-content-end">
+                <button class="btn btn-add professional-btn mr-2" type="button" (click)="save()">
+                  <span translate>Common.Save</span>
+                </button>
+                <button class="btn btn-secondary" type="button" (click)="onBackPage()">
+                  <span translate>Common.Cancel</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-12 col-sm-12 col-xl-12" *ngIf="!FormAdd">
+    <gc-mat-table #listTable [showPagination]="true" [actionColumnsList]="actionColumns" [actionalign]="'center'">
+      <gc-text-column [column-title]="formLabels?.tableCode" bind="code" orderBy="code" isFilterAllowed="true"
+        [visible]="true" [columnWidth]="common. width" [listName]="tableListName">
+      </gc-text-column>
+      <gc-text-column [column-title]="formLabels?.tableValue" bind="value" orderBy="value" [isDefaultColumn]="false"
+        [visible]="true" [columnWidth]="common.nameWidth">
+      </gc-text-column>
+      <gc-text-column *ngIf="isShowaddValue2" [column-title]="formLabels?.tableAddvalue2" bind="addvalue2"
+        orderBy="addvalue2" isFilterAllowed="true" [isDefaultColumn]="false" [visible]="true" columnWidth="150px">
+      </gc-text-column>
+      <gc-text-column column-title="Common.Status" bind="activestatus" isFilterAllowed="true"
+        [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+      </gc-text-column>
+    </gc-mat-table>
+  </div>
+</div>

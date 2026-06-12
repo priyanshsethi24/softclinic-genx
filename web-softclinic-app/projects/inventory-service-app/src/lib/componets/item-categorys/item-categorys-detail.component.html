@@ -1,0 +1,356 @@
+<div class="row" *ngIf="item">
+    <input type="hidden" for="id" [(ngModel)]="item.id" name="item_id" />
+    <input type="hidden" for="parentId" [(ngModel)]="item.parentId" name="item_parentId" />
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="mb-3">
+            <div class="card-header">
+                <label translate>ItemCategory.ItemCategoryDefinition</label>
+            </div>
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <input id="IsReadOnly" formControlName="IsReadOnly" type="hidden" for="IsReadOnly"
+                        [(ngModel)]="item.IsReadOnly" name="item_IsReadOnly" />
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-maskinput #maskInputComponent [module]="module" [code]="item.code"
+                                    [formGroup]="formGroup" [submitted]="submitted" serviceName="inventoryserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="position-relative form-group">
+                                <label for="status" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="group" class="custom-control-input"
+                                        (change)="onGroupChange(item)" [checked]="item.groups" /><label for="group"
+                                        class="custom-control-label form-check-label"
+                                        translate>ItemCategory.Group</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Name'" name="Common_Name" [maxLength]="50">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-select #parentDDL [canDisable]="item.IsReadOnly" [selected]="item.parentId"
+                                    value="id" title="name" (selectionChange)="onparentIdSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ParentId']"
+                                    [showError]="submitted" [lableinputmask]="'ItemCategory.Parent'"
+                                    name="ItemCategory_Parent" [isRequired]="false">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-select #itemTypeDDL [selected]="item.itemType" [dataSource]="itemTypeData"
+                                    value="name" title="displayName" (selectionChange)="onitemTypeSelection($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ItemTypeId']"
+                                    [showError]="submitted" [lableinputmask]="'ItemCategory.ItemType'"
+                                    name="ItemCategory_ItemType">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-20">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check"
+                                            formGroupName="itemcategoryuomaccount">
+                                            <input type="checkbox" id="inventorymaintain" class="custom-control-input"
+                                                (change)="onInventoryMaintainedChange(item.itemcategoryuomaccount)"
+                                                [attr.disabled]="groupBasedDisabled ? '' : null"
+                                                [checked]="item.itemcategoryuomaccount.inventoryMaintained" /><label
+                                                for="inventorymaintain" class="custom-control-label form-check-label"
+                                                translate>ItemCategory.InventoryMaintained</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check"
+                                            formGroupName="itemcategoryuomaccount">
+                                            <input type="checkbox" id="serialized" class="custom-control-input"
+                                                [attr.disabled]="groupBasedDisabled ? '' : null"
+                                                [attr.disabled]="serializeDisable ? '' : null"
+                                                (change)="isserializeChanged(item.itemcategoryuomaccount, 'serialized')"
+                                                [checked]="item.itemcategoryuomaccount.serialized" /><label
+                                                for="serialized" class="custom-control-label form-check-label"
+                                                translate>ItemCategory.Serialized</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check"
+                                            formGroupName="itemcategoryuomaccount">
+                                            <input type="checkbox" id="BatchTracked" class="custom-control-input"
+                                                (change)="isbatchChanged(item.itemcategoryuomaccount, 'batchTracked')"
+                                                [attr.disabled]="batchTrackedDisable ? '' : null"
+                                                [attr.disabled]="groupBasedDisabled ? '' : null"
+                                                [checked]="item.itemcategoryuomaccount.batchTracked" /><label
+                                                for="BatchTracked" class="custom-control-label form-check-label"
+                                                translate>ItemCategory.BatchTracked</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check"
+                                            formGroupName="itemcategoryuomaccount">
+                                            <input type="checkbox" id="SerialNumberAutoGeneration"
+                                                class="custom-control-input"
+                                                (change)="onSerialNumberAutoGenerationChange(item.itemcategoryuomaccount)"
+                                                [attr.disabled]="SerialNumberDisable ? '' : null"
+                                                [checked]="item.itemcategoryuomaccount.serialNumberAutoGeneration" /><label
+                                                for="SerialNumberAutoGeneration"
+                                                class="custom-control-label form-check-label"
+                                                translate>ItemCategory.SerialNumberAutoGeneration</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <div class="custom-checkbox custom-control form-group form-check"
+                                            formGroupName="itemcategoryuomaccount">
+                                            <input type="checkbox" id="Kit" class="custom-control-input"
+                                                (change)="onKitChange(item.itemcategoryuomaccount)"
+                                                [attr.disabled]="groupBasedDisabled ? '' : null"
+                                                [checked]="item.itemcategoryuomaccount.kit" /><label for="Kit"
+                                                class="custom-control-label form-check-label"
+                                                translate>ItemCategory.Kit</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+
+                                        <gc-mat-select #BaseUOMDDL [canDisable]="groupBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.baseUomCode" value="id" title="name"
+                                            (selectionChange)="onbaseUomCodeSelection($event)" cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['BaseUomCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.BaseUOM'"
+                                            name="ItemCategory_BaseUOM" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+
+                                        <gc-mat-select #TrackUOMDDL [canDisable]="invenotryBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.trackUomCode" value="id"
+                                            title="name" (selectionChange)="onTrackUomCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['TrackUomCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.TrackUOM'"
+                                            name="ItemCategory_TrackUOM" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-select #SalesUOMDDL [canDisable]="invenotryBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.salesUomCode" value="id"
+                                            title="name" (selectionChange)="onsalesUomCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['SalesUomCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.SalesUOM'"
+                                            name="ItemCategory_SalesUOM" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-select #PurchaseUOMDDL [canDisable]="groupBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.purchaseUomCode" value="id"
+                                            title="name" (selectionChange)="onpurchaseUomCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['PurchaseUomCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.PurchaseUOM'"
+                                            name="ItemCategory_PurchaseUOM" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6" [style.display]="'none'">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-select #SaleAccountMDDL [canDisable]="invenotryBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.salesAccountCode"
+                                            [dataSource]="SaleAccountMData" value="id" title="name"
+                                            (selectionChange)="onsalesAccountCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['SalesAccountCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.SalesAC'"
+                                            name="ItemCategory_SalesAC" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6" [style.display]="'none'">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-select #PurchaseAccountDDL [canDisable]="groupBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.purchaseAccountCode"
+                                            [dataSource]="PurchaseAccountData" value="id" title="name"
+                                            (selectionChange)="onpurchaseAccountCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['PurchaseAccountCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.PurchaseAC'"
+                                            name="ItemCategory_PurchaseAC" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6" [style.display]="'none'">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+
+                                        <gc-mat-select #StockControlMDDL [canDisable]="groupBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.stockAccountCode"
+                                            [dataSource]="StockControlMData" value="id" title="name"
+                                            (selectionChange)="onstockAccountCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['StockAccountCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.StockControlAC'"
+                                            name="ItemCategory_StockControlAC" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6" [style.display]="'none'">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-select #costSalesDDL [canDisable]="groupBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.costSalesAccountCode"
+                                            [dataSource]="costSalesData" value="id" title="name"
+                                            (selectionChange)="oncostSalesAccountCodeSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['CostSalesAccountCode']"
+                                            [showError]="submitted" [lableinputmask]="'ItemCategory.CostOfSalesAC'"
+                                            name="ItemCategory_CostOfSalesAC" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-select #defaultPricingDDL [canDisable]="groupBasedDisabled"
+                                            [selected]="item.itemcategoryuomaccount.defaultPricingMethod" value="id"
+                                            title="name" (selectionChange)="ondefaultPricingMethodSelection($event)"
+                                            cssClass="form-control"
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['DefaultPricingMethod']"
+                                            [showError]="submitted"
+                                            [lableinputmask]="'ItemCategory.DefaultPricingMethod'"
+                                            name="ItemCategory_DefaultPricingMethod" [isRequired]="false">
+                                        </gc-mat-select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-textbox
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['DefaultMarkUpPercentage']"
+                                            [fieldText]="'defaultMarkUpPercentage'"
+                                            [fieldValue]="item.itemcategoryuomaccount.defaultMarkUpPercentage"
+                                            (onTextValueChange)="onCategoryTextValueChange($event)"
+                                            [lableinputmask]="'ItemCategory.DefaultMarkupPercentage'"
+                                            name="ItemCategory_DefaultMarkupPercentage" [inputType]="'number'"
+                                            [isRequired]="false" [canDisable]="markUpPercentageDisable"
+                                            [canDisable]="groupBasedDisabled"
+                                            [MinValueValidationMsg]="'Common.MaxValueValidate'"
+                                            [MaxValueValidationMsg]="'Common.MaxValueValidate'">
+                                        </gc-mat-textbox>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-textbox
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['ExpiryPeriod']"
+                                            [fieldText]="'expiryPeriod'"
+                                            [fieldValue]="item.itemcategoryuomaccount.expiryPeriod"
+                                            (onTextValueChange)="onCategoryTextValueChange($event)"
+                                            [lableinputmask]="'ItemCategory.ExpiryPeriod'" [inputType]="'number'"
+                                            name="'ItemCategory_ExpiryPeriod'" [inputType]="'number'"
+                                            [isRequired]="false" [canDisable]="groupBasedDisabled"
+                                            [MinValueValidationMsg]="'Common.MaxValueValidate'"
+                                            [MaxValueValidationMsg]="'Common.MaxValueValidate'">
+                                        </gc-mat-textbox>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-6">
+                                    <div class="position-relative form-group" formGroupName="itemcategoryuomaccount">
+                                        <gc-mat-textbox
+                                            [fControl]="itemCategoryUOMAccountformGroup.controls['ShelfLifeLimitPercentage']"
+                                            [fieldText]="'shelfLifeLimitPercentage'"
+                                            [fieldValue]="item.itemcategoryuomaccount.shelfLifeLimitPercentage"
+                                            (onTextValueChange)="onCategoryTextValueChange($event)"
+                                            [lableinputmask]="'ItemCategory.ShelfLifeLimit'" [inputType]="'number'"
+                                            name="'ItemCategory_ShelfLifeLimit'" [inputType]="'number'"
+                                            [isRequired]="false" [canDisable]="groupBasedDisabled"
+                                            [canDisable]="groupBasedDisabled">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

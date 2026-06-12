@@ -1,0 +1,106 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="stockdetailsReportSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="row g-2 align-items-end mb-3">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                <gc-mat-select #hospital cssClass="form-control" [selected]="item.facilityId"
+                    [fControl]="formGroup.controls['Hospital']" (selectionChange)="selectChangeHandler($event)"
+                    value="id" title="name" [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.hospital'"
+                    name="AppointmentOutPatient_hospital" [isRequired]=true [showSelectOption]="false">
+                </gc-mat-select>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                <gc-mat-select #StoreDLL cssClass="form-control" [selected]="item.storeId"
+                    [dataSource]="locationTypeSTORE" [fControl]="formGroup.controls['Store']"
+                    (selectionChange)="selectstoreIdHandler($event)" value="id" title="name" [showSelectOption]=true
+                    [lableinputmask]="'StoreMaster.Store'" name="AppointmentOutPatient_store" [isRequired]=true>
+                </gc-mat-select>
+            </div>
+            <div class="col-xl-6 col-lg-4 col-md-12 col-sm-12 d-flex justify-content-end gap-2">
+                <button class="btn btn-add professional-btn mr-1" type="button" (click)="search()">
+                    <mat-icon class="btn-icon">search</mat-icon>
+                    <span translate>Common.Search</span>
+                </button>
+                <button class="btn btn-add professional-btn" type="button" (click)="clearData()">
+                    <mat-icon class="btn-icon">clear</mat-icon>
+                    <span translate>Common.Clear</span>
+                </button>
+                <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+                    (onExportClick)="ExportCSV($event)" [createButton]="false">
+                </general-page-title>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- <general-page-title class="mobile-title-head" heading="SubMenu.currentstockdetails" [exportButton]="false"
+    (onExportClick)="ExportCSV($event)">
+</general-page-title> -->
+
+<gc-mat-table #listTable [showActionColumn]="false" (onFilterSelected)="onFilterSelect($event)"
+    [showActionColumn]="false" [showActionFilter]="true" [listName]="tableListName">
+
+    <gc-text-column column-title="currentStockSummary.StoreName" bind="storeName" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.ItemType" bind="itemType" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.ItemCategory" bind="itemCatagory" [isDefaultColumn]=true
+        [visible]=true controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="currentStockSummary.ItemCode" bind="code" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="currentStockSummary.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column> -->
+    <gc-text-column column-title="StockExpiryReport.ItemName" bind="itemName" [columnWidth]="commonmethod.maxWidth"
+        isFilterAllowed="true" [isDefaultColumn]=true [visible]=true serviceName="inventoryserviceodataurl"
+        controllerRoute="/items" filterFieldName="displayName" filterExtraCondition="status eq 'ACTIVE'">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.Batch" bind="batchNumber" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.ExpDate" bind="expiryDate" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <!-- <gc-text-column column-title="currentStockSummary.Mfgby" bind="Mfgby" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column> -->
+
+    <gc-text-column column-title="currentStockSummary.UOM" bind="uomName" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <!-- <gc-text-column column-title="currentStockSummary.VED" bind="VED" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.ScheduleDrugs" bind="ScheduleDrugs" [isDefaultColumn]=true
+        [visible]=true controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column> -->
+    <gc-text-column column-title="currentStockSummary.CurrentStockQty" bind="quantity" [isDefaultColumn]=true
+        [visible]=true controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="currentStockSummary.CurrentStockAmt" bind="amount" [isDefaultColumn]=true
+        [visible]=true controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="currentStockSummary.MRP" bind="mrp" [isDefaultColumn]=true [visible]=true
+        controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="currentStockSummary.SellingPrice" bind="sellingPrice" [isDefaultColumn]=true
+        [visible]=true controllerRoute="/items" [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+</gc-mat-table>

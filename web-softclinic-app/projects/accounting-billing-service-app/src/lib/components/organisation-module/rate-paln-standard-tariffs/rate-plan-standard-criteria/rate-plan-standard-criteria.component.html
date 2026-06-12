@@ -1,0 +1,167 @@
+<form [formGroup]="searchcriteriaformGroup" class="needs-validation">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xl-4 ml-2">
+            <gc-mat-select #tariffsName value="id" title="name" cssClass="form-control"
+                [fControl]="searchcriteriaformGroup.controls['tariffsName']" [isRequired]="false" [showError]="false"
+                [lableinputmask]="'Insurance.tariffsName'" name="Ratepaln_tariffsName">
+            </gc-mat-select>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-8 col-sm-8 col-xl-8">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="col-md-8 col-sm-8 col-xl-3 mt-2">
+                                <label class="title button-margin" translate>Insurance.ModificationStyle </label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 col-xl-6">
+                                <mat-radio-group #radiostyleGroup="matRadioGroup" name="modification-style">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <mat-radio-button value="servicewise" [checked]="true">
+                                                <label class="form-details button-margin" translate>
+                                                    Insurance.servicewise
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-5">
+                                            <mat-radio-button value="servicegroupwise">
+                                                <label class="form-details button-margin" translate>
+                                                    Insurance.servicegroupwise
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-3">
+                                            <mat-radio-button value="servicetypewise">
+                                                <label class="form-details" translate> Insurance.servicetypewise
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </div>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-8 col-sm-8 col-xl-3 mt-2">
+                                <label class="title button-margin" translate>Insurance.ModificationPattern </label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 col-xl-6">
+                                <mat-radio-group #radiopatternGroup="matRadioGroup" name="modification-pattern">
+                                    <div class="form-row">
+                                        <div class="col-md-12 col-sm-12 col-xl-4">
+                                            <mat-radio-button value="discount" [checked]="true">
+                                                <label class="form-details button-margin" translate> Common.Discount
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xl-5">
+                                            <mat-radio-button value="add-on">
+                                                <label class="form-details button-margin" translate> Insurance.addon
+                                                </label>
+                                            </mat-radio-button>
+                                        </div>
+                                    </div>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-8 col-sm-8 col-xl-3">
+                                <gc-mat-select #modificationValue value="id" title="name" cssClass="form-control"
+                                    [fControl]="searchcriteriaformGroup.controls['modificationValue']"
+                                    [isRequired]="false" [showError]="false" name="Ratepaln_modificationValue"
+                                    [lableinputmask]="'Insurance.ModificationValue'">
+                                </gc-mat-select>
+                            </div>
+                            <div class="col-md-8 col-sm-8 col-xl-4 mr-3">
+                                <mat-form-field style="width: 180px !important; padding-left: 5px;">
+                                    <input type="text" style="text-align: left !important;" matInput name="row_value">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-8 col-sm-8 col-xl-4 ml-3">
+                                <gc-mat-select #Roundoff value="id" title="name" cssClass="form-control"
+                                    [fControl]="searchcriteriaformGroup.controls['Roundoff']" [isRequired]="false"
+                                    [showError]="false" name="Ratepaln_RoundoffValue"
+                                    [lableinputmask]="'Insurance.RoundoffValue'">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <button id="btnapply" style="margin-left: 90%;" class="btn btn-add professional-btn mr-2"
+                                type="submit">
+                                <label translate> Common.Apply</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-4 col-xl-4">
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <mat-radio-group #radiotariffGroup="matRadioGroup" name="tariffs">
+                                <div class="form-row">
+                                    <mat-radio-button value="billingtariffs" [checked]="true">
+                                        <label class="form-details button-margin" translate> Insurance.billingtariffs
+                                        </label>
+                                    </mat-radio-button>
+                                </div>
+                                <div class="form-row">
+                                    <mat-radio-button value="billingclasstariffs">
+                                        <label class="form-details button-margin" translate>
+                                            Insurance.billingclasstariffs
+                                        </label>
+                                    </mat-radio-button>
+                                </div>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-card mb-3 card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <mat-radio-group #radioserviceGroup="matRadioGroup" name="service">
+                                <div class="form-row">
+                                    <mat-radio-button value="withprice">
+                                        <label class="form-details button-margin" translate>
+                                            Insurance.servicewithprice
+                                        </label>
+                                    </mat-radio-button>
+                                </div>
+                                <div class="form-row">
+                                    <mat-radio-button value="withoutprice">
+                                        <label class="form-details button-margin" translate>
+                                            Insurance.servicewithoutprice
+                                        </label>
+                                    </mat-radio-button>
+                                </div>
+                                <div class="form-row">
+                                    <mat-radio-button value="allservices" [checked]="true">
+                                        <label class="form-details button-margin" translate>
+                                            Insurance.allservices
+                                        </label>
+                                    </mat-radio-button>
+                                </div>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3 ml-2">
+            <gc-mat-select value=" id" title="filterby" cssClass="form-control"
+                [fControl]="searchcriteriaformGroup.controls['filterby']" [isRequired]="false" [showError]="false"
+                [lableinputmask]="'Insurance.filterby'" name="Ratepaln_filterby">
+            </gc-mat-select>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3 ml-5">
+            <gc-mat-textbox [fControl]=" searchcriteriaformGroup.controls['filtervalue']" [fieldText]="'filtervalue'"
+                [lableinputmask]="'Insurance.filtervalue'" [inputType]="'text'" name="filtervalue'"
+                [isRequired]="false">
+            </gc-mat-textbox>
+        </div>
+    </div>
+</form>

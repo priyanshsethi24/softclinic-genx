@@ -1,0 +1,246 @@
+<general-page-title heading="Notification.Title">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <form>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-3">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="email" class="custom-control-input"
+                                        (change)="onNotificationChange(item,'emailChecked')"
+                                        [checked]="item.emailChecked" />
+                                    <label for="email" class="custom-control-label form-check-label"
+                                        translate>Notification.Email</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="sms" class="custom-control-input"
+                                        (change)="onNotificationChange(item,'smsChecked')"
+                                        [checked]="item.smsChecked" />
+                                    <label for="sms" class="custom-control-label form-check-label"
+                                        translate>Notification.SMS</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="whatsapp" class="custom-control-input"
+                                        (change)="onNotificationChange(item,'whatsappChecked')"
+                                        [checked]="item.whatsappChecked" />
+                                    <label for="whatsapp" class="custom-control-label form-check-label"
+                                        translate>Notification.WhatsApp</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="web" class="custom-control-input"
+                                        (change)="onNotificationChange(item,'webChecked')"
+                                        [checked]="item.webChecked" />
+                                    <label for="web" class="custom-control-label form-check-label"
+                                        translate>Notification.Web</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <mat-accordion class="example-headers-align">
+                                <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false"
+                                    *ngIf="showEmail">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title>
+                                            <label translate>Notification.Email</label>
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <div class="card-body">
+                                        <div class=" form-row">
+                                            <div class="col-md-12">
+                                                <button type="button"
+                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary float-right margin-bottom-5"
+                                                    (click)="openContact(modalContentEmail)">
+                                                    <!-- <fa class="mr-2" name="plus"></fa> -->
+                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                    <label translate> Common.AddNew</label>
+                                                </button>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <noti-notification-email-table #emailTable [item]="emailList"
+                                                    (onEmailEdit)="onEmailEditRow($event)">
+                                                </noti-notification-email-table>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <ng-template #modalContentEmail id="modalContentEmail" let-c="close"
+                                                let-d="dismiss">
+                                                <div class="modal-header">
+                                                    <label class="modal-title" translate>Notification.Email</label>
+                                                    <button type="button" class="close" aria-label="Close"
+                                                        (click)="d('Cross click')">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <noti-email-detail #emailDetails
+                                                        (onNewRowEmailAdd)="onNewRowEmailAddClick()" [item]="emailList">
+                                                    </noti-email-detail>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                </mat-expansion-panel>
+                                <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" *ngIf="showSms"
+                                    hideToggle="false">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title>
+                                            <label translate>Notification.SMS</label>
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <div class="card-body">
+                                        <div class=" form-row">
+                                            <div class="col-md-12">
+                                                <button type="button"
+                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary float-right mb-2"
+                                                    (click)="openContact(content)">
+                                                    <!-- <fa class="mr-2" name="plus"></fa> -->
+                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                    Add New
+                                                </button>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <noti-sms-table #SmsTableComponent (onSmsEdit)="onSmsEdit($event)"
+                                                    *ngIf="smsList" [item]="smsList"></noti-sms-table>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <ng-template #content let-c="close" let-d="dismiss">
+                                                <div class="modal-header">
+                                                    <label class="modal-title" translate>Notification.SMS</label>
+                                                    <button type="button" class="close" aria-label="Close"
+                                                        (click)="d('Cross click')">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <noti-sms-details (onNewRowAdd)="onNewRowAddinDetail($event)"
+                                                        (onCloseModel)="onCloseModelPopup($event)" [item]="smsList">
+                                                    </noti-sms-details>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                </mat-expansion-panel>
+                                <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" *ngIf="showWhatsapp"
+                                    hideToggle="false">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title>
+                                            <label translate>Notification.WhatsApp</label>
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <div class="card-body">
+                                        <div class=" form-row">
+                                            <div class="col-md-12">
+                                                <button type="button"
+                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary float-right mb-2"
+                                                    (click)="openContact(contentWhatsApp)">
+                                                    <!-- <fa class="mr-2" name="plus"></fa> -->
+                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                    Add New
+                                                </button>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <noti-whatsapp-table #WhatsappTableComponent
+                                                    (onWhatsappEdit)="onWhatsappEdit($event)" *ngIf="whatsappList"
+                                                    [item]="whatsappList"></noti-whatsapp-table>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <ng-template #contentWhatsApp let-c="close" let-d="dismiss">
+                                                <div class="modal-header">
+                                                    <label class="modal-title" translate>Notification.WhatsApp</label>
+                                                    <button type="button" class="close" aria-label="Close"
+                                                        (click)="d('Cross click')">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <noti-whatsapp-details
+                                                        (onNewRowWhatsappAdd)="onNewRowWhatsappAdd($event)"
+                                                        (onCloseModel)="onCloseModelPopup($event)"
+                                                        [item]="whatsappList">
+                                                    </noti-whatsapp-details>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                </mat-expansion-panel>
+                                <mat-expansion-panel [expanded]="step === 4" (opened)="setStep(4)" *ngIf="showWeb"
+                                    hideToggle="false">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title>
+                                            <label translate>Notification.Web</label>
+                                        </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    <div class="card-body">
+                                        <div class=" form-row">
+                                            <div class="col-md-12">
+                                                <button type="button"
+                                                    class="btn-shadow d-inline-flex align-items-center btn btn-primary float-right mb-2"
+                                                    (click)="openContact(WebContent)">
+                                                    <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                                                    Add New
+                                                </button>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <noti-web-table #WebTableComponent (onWebEdit)="onWebEdit($event)"
+                                                    *ngIf="WebDetailsList" [item]="WebDetailsList"></noti-web-table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <ng-template #WebContent let-c="close" let-d="dismiss">
+                                            <div class="modal-header">
+                                                <label class="modal-title" translate>Notification.Web</label>
+                                                <button type="button" class="close" aria-label="Close"
+                                                    (click)="d('Cross click')">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <noti-web-details (onNewRowAddWeb)="onNewRowWebDetail($event)"
+                                                    (onCloseModel)="onCloseModelPopup($event)" [item]="WebDetailsList">
+                                                </noti-web-details>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </mat-expansion-panel>
+                            </mat-accordion>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="form-row">
+                        <div class="col-md-12 align-right">
+                            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                                <label translate> Common.Save</label>
+                            </button>
+                            <button class="btn btn-secondary professional-btn" (click)="onBackClick()">
+                                <label translate> Common.Cancel</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

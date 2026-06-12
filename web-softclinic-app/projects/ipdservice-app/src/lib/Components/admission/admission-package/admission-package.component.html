@@ -1,0 +1,46 @@
+<gc-mat-inline-editable-table #tableComponent class="col-md-12" [deleteButton]="false" [editButton]="false"
+    [showActionColumn]="true" [actionColumnsList]="actionColumns" [createButton]="true" (onCreateClick)="additem()">
+
+    <gc-mat-inline-editable-table-custom-column column-title="Package.StartDate" bind="startDate"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{ row.startDate | date: 'dd/MM/yyyy' }}</span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput [matDatepicker]="picker" [ngModel]="row.startDate" [ngModelOptions]="{standalone: true}"
+                    (click)="picker.open()" (dateChange)="onDateSelection($event, row)">
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="Package.PackageName" bind="packageId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getPackageName(row.packageId)}}</span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.packageId" name="row.packageId" [disabled]="!row.startDate"
+                    (selectionChange)="onPackageChange($event, row)">
+                    <mat-option *ngFor="let data of filteredPackageMasters" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-text-column column-title="Package.PackageType" bind="packageTypeName"
+        [columnWidth]="common.inlineMaxWidth" [isEditable]="false">
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="Package.EndDate" bind="endDate"
+        [columnWidth]="common.inlineMaxWidth" [isEditable]="false">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span>{{ row.endDate | date: 'dd/MM/yyyy' }}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-text-column column-title="Package.Status" bind="status"
+        [columnWidth]="common.inlineMaxWidth" [isEditable]="false">
+    </gc-mat-inline-editable-table-text-column>
+
+</gc-mat-inline-editable-table>

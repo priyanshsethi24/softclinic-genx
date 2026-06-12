@@ -1,0 +1,244 @@
+@import url("assets/vendor/fonts/fonts.css");
+@import "assets/base";
+@import "app/shared/styles/button-styles.scss";
+@import "app/shared/styles/keyboard-nav-focus.scss";
+@import "assets/global-loader.scss";
+
+@import url("assets/vendor/bootstrap-grid.min.css");
+
+.container,
+.container-fluid {
+  padding: 0;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  font-size: 14px;
+}
+
+body {
+  font-size: 0.875rem;
+}
+
+/* Suffix this section at the end of your styles.css for toogling between @media screen and @media print mode */
+/*############################################################################################################*/
+psa-print-page {
+  /* hide the printing component from @media screen */
+  display: none;
+}
+
+@media print {
+  /* invert the display (show/hide) properties of the main */
+  /* aplication component and the printing component       */
+
+  // psa-print-page {
+  //   display: block;
+  // }
+  // psa-file-manager {
+  //   display: none;
+  // }
+
+  .modal-content {
+    z-index: -1 !important;
+    display: none !important;
+  }
+
+  .modal-backdrop {
+    background-color: transparent !important;
+  }
+
+  // app-sidebar {
+  //   display: none !important;
+  // }
+
+  app-header {
+    display: none !important;
+  }
+
+  app-footer {
+    display: none !important;
+  }
+}
+
+/*#############################################################################################################*/
+@import "../node_modules/angular-calendar/css/angular-calendar.css";
+
+/* Add application styles & imports to this file! */
+.modal-holder {
+  animation-name: example;
+  animation-duration: 0.9s;
+}
+
+@keyframes example {
+  0% {
+    transform: scale(0.5);
+  }
+
+  75% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.overflowHidden {
+  overflow: hidden;
+}
+
+/* TV Display — only on qm-tv-no-sidebar class (added/removed by TvWaitingDisplayComponent) */
+.qm-tv-no-sidebar {
+  .app-sidebar { display: none !important; }
+  .app-main__outer { padding-left: 0 !important; }
+  .app-header .app-header__content { padding-left: 0 !important; }
+  .app-header .app-header-right { display: none !important; }
+  .app-header .app-header-left .headerTextClass { display: none !important; }
+  .app-header .logo-src { display: none !important; }
+  .app-header .app-header__content::before {
+    content: 'SoftGenX - Queue Management System';
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #3d3d3d;
+    padding-left: 1.5rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    height: 60px;
+  }
+  .app-footer__inner { margin-left: 0 !important; }
+}
+
+.show-scroll {
+  height: 90vh;
+}
+
+.show-scroll>div {
+  padding-right: 15px;
+  padding-bottom: 25px;
+}
+
+/* Table header styling */
+table thead th,
+table th,
+th,
+.table thead th,
+.table th,
+.mat-header-cell,
+.professional-header {
+  text-transform: none !important;
+  //color: white !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* Slide toggle (Material) — ensure track is visible.
+   Some global themes make the bar nearly transparent, which looks like only a dot. */
+.column-visibility-toggle.mat-slide-toggle,
+.example-margin.mat-slide-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.column-visibility-toggle .mat-slide-toggle-bar,
+.example-margin .mat-slide-toggle-bar {
+  display: inline-block !important;
+  width: 34px !important;
+  height: 14px !important;
+  border-radius: 999px !important;
+  opacity: 1 !important;
+  background-color: rgba(0, 0, 0, .38);
+  /* OFF (grey-blue) */
+}
+
+.column-visibility-toggle.mat-checked .mat-slide-toggle-bar,
+.example-margin.mat-checked .mat-slide-toggle-bar {
+  opacity: 1 !important;
+  background-color: rgba(92, 128, 222, .54);
+  /* ON */
+}
+
+.column-visibility-toggle.mat-disabled .mat-slide-toggle-bar,
+.example-margin.mat-disabled .mat-slide-toggle-bar {
+  opacity: 1 !important;
+  background-color: rgba(148, 163, 184, 0.35) !important;
+  /* DISABLED OFF */
+}
+
+.column-visibility-toggle.mat-checked.mat-disabled .mat-slide-toggle-bar,
+.example-margin.mat-checked.mat-disabled .mat-slide-toggle-bar {
+  opacity: 1 !important;
+  background-color: rgba(46, 89, 132, 0.35) !important;
+  /* DISABLED ON */
+}
+
+.column-visibility-toggle .mat-slide-toggle-thumb-container,
+.example-margin .mat-slide-toggle-thumb-container {
+  // top: 1px !important;
+}
+
+.column-visibility-toggle .mat-slide-toggle-thumb,
+.example-margin .mat-slide-toggle-thumb {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  opacity: 1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+.column-visibility-toggle.mat-checked .mat-slide-toggle-thumb,
+.example-margin.mat-checked .mat-slide-toggle-thumb {
+  background-color: #5c80de !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+}
+
+.column-visibility-toggle.mat-disabled .mat-slide-toggle-thumb,
+.example-margin.mat-disabled .mat-slide-toggle-thumb {
+  background-color: #5c80de !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+
+.column-visibility-toggle.mat-checked.mat-disabled .mat-slide-toggle-thumb,
+.example-margin.mat-checked.mat-disabled .mat-slide-toggle-thumb {
+  background-color: #5c80de !important;
+}
+
+table thead th *,
+table th *,
+th *,
+.table thead th *,
+.table th *,
+.mat-header-cell *,
+.professional-header * {
+  color: white !important;
+  //text-align: center !important;
+}
+
+.mat-row[style*="background-color"] .mat-cell {
+  background: inherit !important;
+}
+
+.mat-cell.mat-column-actionColumn {
+  background: inherit !important;
+}
+
+/* Global table fix for column overlap */
+// gc-mat-table table,
+// .mat-table {
+//   table-layout: auto !important;
+//   width: 100% !important;
+//   overflow-x: auto !important;
+//   display: block !important;
+// }
+
+// gc-mat-table th,
+// gc-mat-table td,
+// .mat-header-cell,
+// .mat-cell {
+//   white-space: nowrap !important;
+//   overflow: hidden !important;
+//   text-overflow: ellipsis !important;
+//   padding: 8px !important;
+// }

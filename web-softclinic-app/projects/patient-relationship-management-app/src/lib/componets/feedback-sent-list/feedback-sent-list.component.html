@@ -1,0 +1,325 @@
+<mat-card class="mb-3">
+<mat-card-content>
+
+<!-- KPI Cards -->
+<div class="fsl-kpi-row">
+  <div class="fsl-kpi-card">
+    <div class="fsl-kpi-icon fsl-kpi-icon--total"><mat-icon>forum</mat-icon></div>
+    <div class="fsl-kpi-content">
+      <span class="fsl-kpi-value">{{ analyticsLoading ? '—' : totalFeedbacksKpi }}</span>
+      <span class="fsl-kpi-label">Total Notifications Sent</span>
+    </div>
+  </div>
+  <div class="fsl-kpi-card">
+    <div class="fsl-kpi-icon fsl-kpi-icon--rating"><mat-icon>star</mat-icon></div>
+    <div class="fsl-kpi-content">
+      <span class="fsl-kpi-value">{{ analyticsLoading ? '—' : averageRatingKpi }}</span>
+      <span class="fsl-kpi-label">Average Rating</span>
+    </div>
+  </div>
+  <div class="fsl-kpi-card">
+    <div class="fsl-kpi-icon fsl-kpi-icon--rate"><mat-icon>reply</mat-icon></div>
+    <div class="fsl-kpi-content">
+      <span class="fsl-kpi-value">{{ analyticsLoading ? '—' : responseRateKpi }}</span>
+      <span class="fsl-kpi-label">Response Rate</span>
+    </div>
+  </div>
+  <div class="fsl-kpi-card">
+    <div class="fsl-kpi-icon fsl-kpi-icon--positive"><mat-icon>thumb_up</mat-icon></div>
+    <div class="fsl-kpi-content">
+      <span class="fsl-kpi-value">{{ analyticsLoading ? '—' : positiveFeedbacksKpi }}</span>
+      <span class="fsl-kpi-label">Feedbacks Submitted</span>
+    </div>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="fsl-filters">
+  <div class="row">
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="triggerEvents"
+          value="id"
+          title="displayName"
+          [fControl]="filtersForm.controls['TriggerEventId']"
+          [selected]="filtersForm.controls['TriggerEventId'].value"
+          [canSelectFirstOne]="false"
+          [showSelectOption]="true"
+          [lableinputmask]="'PF_TriggerEventLabel'"
+          [isRequired]="false"
+          (selectionChange)="onTriggerEventSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="feedbackForms"
+          value="id"
+          title="displayName"
+          [fControl]="filtersForm.controls['FeedbackFormId']"
+          [selected]="filtersForm.controls['FeedbackFormId'].value"
+          [canSelectFirstOne]="false"
+          [showSelectOption]="true"
+          [lableinputmask]="'PF_FormNameLabel'"
+          [isRequired]="false"
+          (selectionChange)="onFeedbackFormSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-select
+          cssClass="form-control"
+          [dataSource]="channelOptions"
+          value="id"
+          title="displayName"
+          [fControl]="filtersForm.controls['Channel']"
+          [selected]="filtersForm.controls['Channel'].value"
+          [canSelectFirstOne]="false"
+          [showSelectOption]="false"
+          [lableinputmask]="'PF_ChannelHeader'"
+          [isRequired]="false"
+          (onSelected)="onChannelSelected($event)">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mask-date-input
+          [inputvalue]="filtersForm.controls['StartDate'].value"
+          [fControl]="filtersForm.controls['StartDate']"
+          [showError]="false"
+          [lableinputmask]="'PF_StartDateLabel'"
+          [isRequired]="false"
+          (onDateValueChange)="onStartDateValueChange($event)">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mask-date-input
+          [inputvalue]="filtersForm.controls['EndDate'].value"
+          [fControl]="filtersForm.controls['EndDate']"
+          [showError]="false"
+          [lableinputmask]="'PF_EndDateLabel'"
+          [isRequired]="false"
+          (onDateValueChange)="onEndDateValueChange($event)">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-12 col-md-2 mb-2">
+      <div class="form-group mb-0">
+        <gc-mat-textbox
+          [fControl]="filtersForm.controls['SearchPatientName']"
+          [fieldText]="'patientName'"
+          [lableinputmask]="'PF_SearchPatientNameLabel'"
+          [isRequired]="false"
+          [showError]="false"
+          (onTextValueChange)="onPatientNameTextChange($event)">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-12 col-md-auto mb-2 d-flex align-items-end justify-content-end fsl-btn-row ml-md-auto">
+      <button class="btn btn-add professional-btn mr-1" type="button" (click)="clearFilters()">
+        <mat-icon class="btn-icon">clear</mat-icon><span>Clear</span>
+      </button>
+      <button class="btn btn-add professional-btn mr-1" type="button" (click)="exportCSV()">
+        <i class="fa fa-file-excel-o btn-icon mr-1" aria-hidden="true"></i><span>Export CSV</span>
+      </button>
+      <button class="btn btn-add professional-btn mr-1" type="button" (click)="exportExcel()">
+        <i class="fa fa-file-excel-o btn-icon mr-1" aria-hidden="true"></i><span>Export Excel</span>
+      </button>
+      <button class="btn btn-add professional-btn mr-1" type="button" (click)="downloadLogFile()"
+        [title]="'Download log file (entries: ' + logService.count + ', errors: ' + logService.errorCount + ')'">
+        <mat-icon class="btn-icon">download</mat-icon><span>Log File</span>
+        <span class="fsl-log-badge" *ngIf="logService.errorCount > 0">{{ logService.errorCount }}</span>
+      </button>
+      <button class="btn btn-add professional-btn" type="button" (click)="downloadLogCsv()">
+        <mat-icon class="btn-icon">download</mat-icon><span>Log CSV</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Log Detail Panel -->
+<div class="fsl-log-detail" *ngIf="selectedLog">
+  <div class="fsl-log-detail__header">
+    <span class="fsl-log-detail__title">
+      <mat-icon>info</mat-icon> Notification Log Detail
+    </span>
+    <button type="button" class="fsl-log-detail__close" (click)="closeLogDetail()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div class="fsl-log-detail__body">
+    <div class="fsl-log-grid">
+
+      <div class="fsl-log-section">
+        <div class="fsl-log-section__title">Patient Info</div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Patient Name</span><span class="fsl-log-value">{{ selectedLog.patientName }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Mobile No</span><span class="fsl-log-value">{{ selectedLog.mobileNoDisplay }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Email</span><span class="fsl-log-value">{{ selectedLog.emailIdDisplay }}</span></div>
+      </div>
+
+      <div class="fsl-log-section">
+        <div class="fsl-log-section__title">Trigger Info</div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Trigger Event</span><span class="fsl-log-value">{{ selectedLog.triggerEventName }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Feedback Form</span><span class="fsl-log-value">{{ selectedLog.formName }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Channel</span>
+          <span class="fsl-log-value">
+            <span class="fsl-channel-badge" [class.fsl-channel-badge--sms]="selectedLog.channel==='SMS'"
+              [class.fsl-channel-badge--email]="selectedLog.channel==='Email'"
+              [class.fsl-channel-badge--whatsapp]="selectedLog.channel==='WhatsApp'">
+              {{ selectedLog.channel }}
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="fsl-log-section">
+        <div class="fsl-log-section__title">Send Timing</div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Created At</span><span class="fsl-log-value">{{ selectedLog.createdAtDisplay }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Scheduled At</span><span class="fsl-log-value">{{ selectedLog.scheduledAtDisplay }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Sent At</span><span class="fsl-log-value">{{ selectedLog.sentAtDisplay }}</span></div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Send Date</span><span class="fsl-log-value">{{ selectedLog.sendDateDisplay }}</span></div>
+      </div>
+
+      <div class="fsl-log-section">
+        <div class="fsl-log-section__title">Delivery Status</div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Delivery Status</span>
+          <span class="fsl-log-value">
+            <span class="fsl-status-badge"
+              [class.fsl-status-badge--sent]="selectedLog.deliveryStatusDisplay==='Sent' || selectedLog.deliveryStatusDisplay==='Delivered'"
+              [class.fsl-status-badge--failed]="selectedLog.deliveryStatusDisplay==='Failed'"
+              [class.fsl-status-badge--pending]="selectedLog.deliveryStatusDisplay==='Pending' || selectedLog.deliveryStatusDisplay==='—'">
+              {{ selectedLog.deliveryStatusDisplay }}
+            </span>
+          </span>
+        </div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Notification Status</span>
+          <span class="fsl-log-value">
+            <span class="fsl-status-badge"
+              [class.fsl-status-badge--sent]="selectedLog.sentStatus==='Sent'"
+              [class.fsl-status-badge--pending]="selectedLog.sentStatus==='Pending'"
+              [class.fsl-status-badge--submitted]="selectedLog.sentStatus==='Submitted'">
+              {{ selectedLog.sentStatus }}
+            </span>
+          </span>
+        </div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Error Message</span>
+          <span class="fsl-log-value fsl-log-value--error">{{ selectedLog.errorMessageDisplay }}</span>
+        </div>
+      </div>
+
+      <div class="fsl-log-section">
+        <div class="fsl-log-section__title">Feedback</div>
+        <div class="fsl-log-row"><span class="fsl-log-label">Feedback Submitted</span>
+          <span class="fsl-log-value">
+            <span class="fsl-status-badge"
+              [class.fsl-status-badge--sent]="selectedLog.feedbackSubmitted==='Yes'"
+              [class.fsl-status-badge--pending]="selectedLog.feedbackSubmitted==='No'">
+              {{ selectedLog.feedbackSubmitted }}
+            </span>
+          </span>
+        </div>
+        <div class="fsl-log-row" *ngIf="selectedLog.feedbackLink">
+          <span class="fsl-log-label">Feedback Link</span>
+          <span class="fsl-log-value">
+            <a [href]="selectedLog.feedbackLink" target="_blank" rel="noopener noreferrer" class="fsl-link">
+              Open Link <mat-icon style="font-size:14px;vertical-align:middle;">open_in_new</mat-icon>
+            </a>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- In-Page Log Viewer -->
+<div class="fsl-log-viewer" *ngIf="logService.count > 0">
+  <div class="fsl-log-viewer__header">
+    <span class="fsl-log-viewer__title">
+      <mat-icon>receipt_long</mat-icon>
+      Notification Activity Log
+      <span class="fsl-log-viewer__count">{{ logService.count }} entries</span>
+      <span class="fsl-log-badge" *ngIf="logService.errorCount > 0">{{ logService.errorCount }} errors</span>
+    </span>
+    <div class="fsl-log-viewer__actions">
+      <button type="button" class="btn btn-add professional-btn mr-1" (click)="downloadLogFile()">
+        <mat-icon class="btn-icon">download</mat-icon><span>Download .log</span>
+      </button>
+      <button type="button" class="btn btn-add professional-btn mr-1" (click)="downloadLogCsv()">
+        <mat-icon class="btn-icon">download</mat-icon><span>Download .csv</span>
+      </button>
+      <button type="button" class="btn btn-secondary professional-btn" (click)="clearLog()">
+        <mat-icon class="btn-icon">delete_sweep</mat-icon><span>Clear</span>
+      </button>
+    </div>
+  </div>
+  <div class="fsl-log-viewer__body">
+    <table class="fsl-log-table">
+      <thead>
+        <tr>
+          <th>Created At</th>
+          <th>Level</th>
+          <th>Event</th>
+          <th>Patient</th>
+          <th>Channel</th>
+          <th>Trigger</th>
+          <th>Delivery</th>
+          <th>Detail / Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of logService.getAll()" [class.fsl-log-row--error]="e.level==='ERROR'" [class.fsl-log-row--success]="e.level==='SUCCESS'" [class.fsl-log-row--warn]="e.level==='WARN'">
+          <td class="fsl-log-td--time">{{ e.timestamp | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td><span class="fsl-level-badge fsl-level-badge--{{e.level.toLowerCase()}}">{{ e.level }}</span></td>
+          <td class="fsl-log-td--event">{{ e.event }}</td>
+          <td>{{ e.patientName || '—' }}</td>
+          <td><span *ngIf="e.channel" class="fsl-channel-badge fsl-channel-badge--{{e.channel.toLowerCase()}}">{{ e.channel }}</span><span *ngIf="!e.channel">—</span></td>
+          <td>{{ e.triggerEventName || '—' }}</td>
+          <td>{{ e.deliveryStatus || '—' }}</td>
+          <td class="fsl-log-td--detail">{{ e.errorMessage || e.detail || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="fsl-card" [class.fsl-card--loading]="isLoading">
+  <div class="fsl-loading-overlay" *ngIf="isLoading" aria-live="polite" aria-busy="true">
+    <div class="fsl-loading-spinner"></div>
+    <span class="fsl-loading-text">Loading…</span>
+  </div>
+  <gc-mat-table
+    #listTable
+    [listName]="'FeedbackSentList'"
+    [showActionFilter]="false"
+    [showSrNoColumn]="true"
+    [showActionColumn]="true"
+    [actionColumnsList]="actionColumns"
+    [actionalign]="'center'"
+    [showPagination]="true"
+    rowHeight="40px">
+    <gc-text-column column-title="PF_PatientNameHeader"  bind="patientName"          [columnWidth]="'150px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+    <gc-text-column column-title="PF_TriggerEventHeader" bind="triggerEventName"      [columnWidth]="'170px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+    <gc-text-column column-title="PF_ChannelHeader"      bind="channel"               [columnWidth]="'100px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_CreatedAtHeader"    bind="createdAtDisplay"      [columnWidth]="'160px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_SendDateHeader"     bind="sendDateDisplay"       [columnWidth]="'150px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_ScheduledAtHeader"  bind="scheduledAtDisplay"    [columnWidth]="'150px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_SentAtHeader"       bind="sentAtDisplay"         [columnWidth]="'150px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_DeliveryStatusHeader" bind="deliveryStatusDisplay" [columnWidth]="'130px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_StatusHeader"       bind="sentStatus"            [columnWidth]="'120px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_FeedbackSubmittedHeader" bind="feedbackSubmitted" [columnWidth]="'120px'" [isDefaultColumn]="true" [visible]="true" textAlign="center"></gc-text-column>
+    <gc-text-column column-title="PF_FormNameHeader"     bind="formName"              [columnWidth]="'150px'" [isDefaultColumn]="true" [visible]="true"></gc-text-column>
+  </gc-mat-table>
+</div>
+
+</mat-card-content>
+</mat-card>

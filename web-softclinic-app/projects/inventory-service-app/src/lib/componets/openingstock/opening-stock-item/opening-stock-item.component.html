@@ -1,0 +1,130 @@
+<form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+    <div class="form-row" style="margin-top: 15px;">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+
+            <div class="position-relative form-group">
+                <input formControlName="itemId" type="text" #instance="ngbTypeahead"
+                    placeholder="{{translationService.translate('Item.ItemName')}}"
+                    (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                    class=" form-control" id="itemId" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                    maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                    (selectItem)="onSearchSelection($event)" />
+
+                <span *ngIf="searching">searching...</span>
+                <div class="invalid-feedback" *ngIf="searchFailed">
+                    Sorry, suggestions could not be loaded.</div>
+            </div>
+            <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2" style="text-align: right;">
+            <div class="position-relative form-group">
+                <button class="btn btn-add professional-btn mr-2" (click)="addOpeningStock($event)">
+                    <mat-icon class="btn-icon">add</mat-icon>
+                    <span translate> Common.Add</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['batchNumber']" [fieldText]="'batchNumber'"
+                    [fieldValue]="additem.batchNumber" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'OpeningStock.BatchNumber'" [isRequired]="true" name="OpeningStock_BatchNumber"
+                    [maxLength]="50">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mask-date-input id="expiryDate" [inputvalue]="additem.expiryDate"
+                    [fControl]="formGroup.controls['expiryDate']" (onDateValueChange)="onDateChange($event)"
+                    [lableinputmask]="'OpeningStock.ExpiryDate'" name="OpeningStock_ExpiryDate" [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['batchQuantity']" [fieldText]="'batchQuantity'"
+                    [fieldValue]="additem.batchQuantity" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Drug.Quantity'" [inputType]="'number'" [isRequired]="true"
+                    name="batchStock_batchQuantity" [maxLength]="10" [patternValidationMsg]="'Common.OnlyNumeric'"
+                    [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['batchRate']" [fieldText]="'batchRate'"
+                    [fieldValue]="additem.batchRate" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'GoodsReceipt.PurchaseRate'" [isRequired]="true" name="batchStockbatchRate"
+                    [maxLength]="10" [minLength]="0" [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                    [patternValidationMsg]="'OpeningStock.InvalidAmount'"
+                    [CustomErrorValidationMsg]="'OpeningStock.InvalidAmount'" [inputType]="'number'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['mrp']" [fieldText]="'mrp'" [fieldValue]="additem.mrp"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'GoodsReceipt.MRP'"
+                    [isRequired]="true" name="mrp" [maxLength]="10" [minLength]="0"
+                    [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                    [patternValidationMsg]="'OpeningStock.InvalidAmount'"
+                    [CustomErrorValidationMsg]="'OpeningStock.InvalidAmount'" [inputType]="'number'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['sellPrice']" [fieldText]="'sellPrice'"
+                    [fieldValue]="additem.sellPrice" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'AccPurchaseSales.SellingPrice'" [isRequired]="true" name="sellPrice"
+                    [maxLength]="10" [minLength]="0" [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                    [patternValidationMsg]="'OpeningStock.InvalidAmount'"
+                    [CustomErrorValidationMsg]="'OpeningStock.InvalidAmount'" [inputType]="'number'">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+</form>
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="currentStockSummary.ItemCode" bind="itemCode" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Item.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.UOM" bind="uomName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Pharmacy.Batch" bind="batchNumber" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.ExpiryDate" bind="expiryDateShow" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.Quantity" bind="batchQuantity" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.Rate" bind="batchRate" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.SalesPrice" bind="sellPrice" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.MRPPrice" bind="mrp" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="CommissionDetail.Amount" bind="amount" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

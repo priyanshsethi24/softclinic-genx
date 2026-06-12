@@ -1,0 +1,121 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="form-row met-tap-wrpaeer settlementtab">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <mat-radio-group [(ngModel)]="settlementItem.settlementDetail.settlementType" #radioGroup="matRadioGroup"
+                name="settlementItem.settlementDetail_settlementType" [ngModelOptions]="{ standalone: true }">
+                <mat-radio-button value="FullSettlement" [checked]="true" (change)="radioChange('FullSettlement')">
+                    <label translate>Settlement.FullSettlement</label>
+                </mat-radio-button>
+                &nbsp; &nbsp;<mat-radio-button value="PartialSettlement" (change)="radioChange('PartialSettlement')">
+                    <label translate>Settlement.PartialSettlement</label>
+                </mat-radio-button>
+            </mat-radio-group>
+        </div>
+    </div>
+    <div class="form-row mt-2">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['TotalInvoiceAmount']" [fieldText]="'totalInvoiceAmount'"
+                    [fieldValue]="settlementItem.settlementDetail.totalInvoiceAmount"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Settlement.TotalInvoiceAmount'"
+                    name="Settlement_TotalInvoiceAmount" [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['TotalPayableAmount']" [fieldText]="'totalPayableAmount'"
+                    [fieldValue]="settlementItem.settlementDetail.totalPayableAmount"
+                    (onTextValueChange)="onTextValueChange($event)" [canDisable]="true"
+                    [lableinputmask]="'Settlement.TotalPayableAmount'" [inputType]="'number'"
+                    name="'Settlement_TotalPayableAmount'" [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['TotalDepositeAmount']"
+                    [fieldText]="'totalDepositeAmount'"
+                    [fieldValue]="settlementItem.settlementDetail.totalDepositeAmount"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Settlement.TotalDepositAmount'"
+                    name="Settlement_TotalDepositAmount" [canDisable]="true" [inputType]="'number'"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['TotalAdjustDeposiAmount']" [canDisable]="true"
+                    [fieldText]="'totalDepositeAmount'"
+                    [fieldValue]="settlementItem.settlementDetail.totalDepositeAmount"
+                    (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Settlement.TotalAdjustDeposiAmount'" name="'Settlement_TotalAdjustDeposiAmount'"
+                    [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['AdjustDeposiAmount']" [canDisable]="true"
+                    [fieldText]="'totalAdjustDeposite'"
+                    [fieldValue]="settlementItem.settlementDetail.totalAdjustDeposite"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Settlement.AdjustDeposiAmount'"
+                    name="Settlement_AdjustDeposiAmount" [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['NetPayableAmount']" [fieldText]="'netPayableAmount'"
+                    [fieldValue]="settlementItem.settlementDetail.netPayableAmount"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Settlement.NetPayableAmount'"
+                    name="Settlement_NetPayableAmount" [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['RefundAmount']" [fieldText]="'refundAmount'"
+                    [fieldValue]="settlementItem.settlementDetail.refundAmount"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Settlement.RefundAmount'"
+                    name="Settlement_RefundAmount" [inputType]="'number'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check mt-4">
+                    <input checked type="checkbox" id="newborn" class="custom-control-input"
+                        [checked]="settlementItem.settlementDetail.adjustDeposite" /><label for="newborn"
+                        class="custom-control-label form-check-label" translate>Settlement.AdjustAmount</label>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                    <label translate> Settlement.DepostiteDetail</label>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="form-row" *ngIf="partialSettlement">
+        <div class="col-md-12 col-sm-12 col-xl-8">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['PartiaSettlementReason']"
+                    [fieldText]="'partialSettlementReason'"
+                    [fieldValue]="settlementItem.settlementDetail.partialSettlementReason"
+                    (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Settlement.PartialSettlementReason'" name="'Settlement_PartialSettlementReason'"
+                    [inputType]="'text'" [isRequired]="true">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+    </div>
+</form>

@@ -1,0 +1,39 @@
+<!-- <div id="billingClassDetails" class="col-md-12 col-sm-12 col-xl-12">
+    <gc-mat-inline-editable-table #billingClassDetails [createButton]="false">
+        <gc-mat-inline-editable-table-custom-column column-title="BedMaster.BedMasterName" bind="bedClassId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getBedClassName(row.bedClassId)}} </span>
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.bedClassId" name="row_doctorId">
+                        <mat-option *ngFor="let data of bedClassData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+
+        <gc-mat-inline-editable-table-custom-column column-title="Billing.Price" bind="bedClassAmount"
+            [columnWidth]="commonMethod.inlineMaxWidth">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{row.bedClassAmount}} </span>
+                <div appearance="outline" *ngIf="editMode">
+                    <input [ngModelOptions]="{standalone: true}" class="form-control" *ngIf="editMode"
+                        name="bedClassAmount" [(ngModel)]="row.bedClassAmount" type="number" name="row_bedClassAmount">
+                </div>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+</div> -->
+
+<gc-mat-inline-editable-table #stateTable [deleteButton]="false" [editButton]="false" [showActionColumn]="false">
+    <!-- (onSelectAllCheckBox)="onSelectAllCheckBox($event)" -->
+    <gc-mat-inline-editable-table-text-column column-title="BedMaster.BedClass" bind="name" [isEditable]=false>
+    </gc-mat-inline-editable-table-text-column>
+    <gc-mat-inline-editable-table-custom-column column-title="Feature.SelectAll" bind="selectAll"
+        [enableCheckBox]="false">
+        <ng-template let-row="row">
+            <mat-checkbox [checked]="row.selectAll" (change)="onCheckboxChange(row, $event.checked)">
+            </mat-checkbox>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

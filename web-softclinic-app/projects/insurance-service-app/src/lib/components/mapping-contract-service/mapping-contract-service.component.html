@@ -1,0 +1,121 @@
+<form [formGroup]="servicecodeMappingformGroup" class="needs-validation">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="modal-title">
+                <label class="title" translate>Insurance.MappingContractServiceCodes </label>
+            </div>
+            <button id="export" style="margin-left: 50%;" class="btn btn-add professional-btn mr-2" type="submit"
+                disabled>
+                <label translate> Insurance.exporttoexcelfile</label>
+            </button>
+            <button id="import" class="btn btn-add professional-btn mr-2" type="submit">
+                <label translate> Insurance.importtoexcelfile</label>
+            </button>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-9">
+                        <gc-mat-select #facility id="facilityId" value="id" title="name" cssClass="form-control"
+                            [fControl]="servicecodeMappingformGroup.controls['facility']" name="Service_facility"
+                            [isRequired]="false" [showError]="false" [lableinputmask]="'Department.Facility'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-9">
+                        <gc-mat-select #serviceGroup value="id" title="name" cssClass="form-control"
+                            [fControl]="servicecodeMappingformGroup.controls['serviceGroup']"
+                            name="Service_serviceGroup" [isRequired]="false" [showError]="false"
+                            [lableinputmask]="'Service.ServiceGroup'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-9">
+                        <gc-mat-select #contractOrganisation id="contractOrganisationId" value="id" title="name"
+                            cssClass="form-control"
+                            [fControl]="servicecodeMappingformGroup.controls['contractOrganisation']"
+                            name="Service_contractOrganisation" [isRequired]="false" [showError]="false"
+                            [lableinputmask]="'Insurance.ContractOrganisationSelect'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-9">
+                        <gc-mat-select #speciality id="contractOrganisationId" value="id" title="name"
+                            cssClass="form-control" [fControl]="servicecodeMappingformGroup.controls['speciality']"
+                            name="Service_speciality" [isRequired]="false" [showError]="false"
+                            [lableinputmask]="'Common.Speciality'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <label class="button-margin mt-2" translate>Insurance.FilterSearchOptions
+                </label>
+                <mat-radio-group name="item_isPostConsultation" #radioGroup="matRadioGroup">
+                    <mat-radio-button value="all" [checked]="true">
+                        <label class="button-margin" translate>Insurance.allServices</label>
+                    </mat-radio-button>
+                    <mat-radio-button value="unmapped">
+                        <label class="button-margin" translate>Insurance.unmappedServices</label>
+                    </mat-radio-button>
+                    <mat-radio-button value="mapped">
+                        <label class="button-margin" translate>Insurance.mappedServices</label>
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+        </div>
+        <div class="modal-title">
+            <label class="title" translate>AuditLog.services </label>
+        </div>
+        <perfect-scrollbar class="h-150">
+            <div class="row">
+                <gc-mat-inline-editable-table id="serviceDetails" #listTable class="col-md-12" [deleteButton]="false"
+                    [showActionColumn]="false" [editButton]="false" [downloadButton]="false" rowHeight="24px"
+                    headerFontColor="#6666a7" headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                    HeaderText="" [showFooterRow]="true" headerFontSize="12px">
+                    <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceCode"
+                        bind="servicecode" orderBy="servicecode" [isEditable]=false [columnWidth]="customLargeWidth">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceName"
+                        bind="serviceName" orderBy="serviceName" [isEditable]=false [columnWidth]="customLargeWidth">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceGroup"
+                        bind="servicegroup" orderBy="servicegroup" [isEditable]=false [columnWidth]="customLargeWidth">
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceType"
+                        bind="serviceType" orderBy="serviceType" [isEditable]=false>
+                    </gc-mat-inline-editable-table-text-column>
+                    <gc-mat-inline-editable-table-custom-column column-title="Insurance.contractServiceCode"
+                        bind="contractservicecode" [columnWidth]="customLargeWidth" [isEditable]=true>
+                        <ng-template let-row="row" let-editMode="editMode">
+                            <mat-form-field appearance="outline" style="width:300px !important;">
+                                <input type="text" style="text-align: right !important;" matInput
+                                    name="row_contractservicecode" maxlength="2">
+                            </mat-form-field>
+                        </ng-template>
+                    </gc-mat-inline-editable-table-custom-column>
+                </gc-mat-inline-editable-table>
+            </div>
+        </perfect-scrollbar>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnSaveId" style="margin-left: 83%;" class="btn btn-add professional-btn mr-2"
+                    type="submit">
+                    <label translate> Common.Print</label>
+                </button>
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit">
+                    <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [label]="'Close'" (click)="close()">
+                </gc-general-cancel-button>
+            </div>
+        </div>
+    </div>
+</form>

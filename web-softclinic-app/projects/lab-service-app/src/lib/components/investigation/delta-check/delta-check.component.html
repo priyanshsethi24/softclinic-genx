@@ -1,0 +1,56 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="deltaCheckReq" class="custom-control-input"
+                        (change)="ondeltaCheckRequiredChange(item,'deltaCheckRequired')"
+                        [checked]="item.deltaCheckRequired" /><label for="deltaCheckReq"
+                        class="custom-control-label form-check-label" translate>DeltaCheck.DeltaCheckReq</label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #DeltaLimitTypeDDL [selected]="item.deltaLimitType" value="id" title="name"
+                    (selectionChange)="ondeltaLimitTypeSelection($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['DeltaLimitType']" [showError]="submitted"
+                    [lableinputmask]="'DeltaCheck.DeltaLimitType'" name="DeltaCheck_DeltaLimitType"
+                    [isRequired]="!isDeltadisabled" [canDisable]="isdeltaLimitTypedisabled">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['DeltaLimitValue']" [fieldText]="'deltaLimitValue'"
+                    [fieldValue]="item.deltaLimitValue" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'DeltaCheck.DeltaLimitValue'" [inputType]="'number'"
+                    name="'DeltaCheck_DeltaLimitValue'" [isRequired]="!isDeltadisabled" [canDisable]="isDeltadisabled">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['DeltaPeriod']" [fieldText]="'deltaPeriod'"
+                    [fieldValue]="item.deltaPeriod" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'DeltaCheck.DeltaPeriod'" [inputType]="'number'" name="'DeltaCheck_DeltaPeriod'"
+                    [isRequired]="!isDeltadisabled" [canDisable]="isDeltadisabled">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-select #deltaPeriodUomList [attr.disabled]="isDeltadisabled ? '' : null" #DeltaPeriodUomDDL
+                    [selected]="item.deltaPeriodUom" value="id" title="name"
+                    (selectionChange)="ondeltaPeriodUomSelection($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['DeltaPeriodUom']" [showError]="submitted"
+                    [lableinputmask]="'DeltaCheck.DeltaPeriodUom'" name="DeltaCheck_DeltaPeriodUom"
+                    [canDisable]="isdeltaPeriodUomdisabled" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,200 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-2">
+                <div class="position-relative form-group">
+                    <gc-mat-select #hospital cssClass="form-control" [selected]="item.facilityId"
+                        [fControl]="formGroup.controls['Hospital']" (selectionChange)="selectfacilityIdHandler($event)"
+                        value="id" title="name" [showSelectOption]=true [showSelectOption]="false"
+                        [lableinputmask]="'AppointmentOutPatient.hospital'" name="AppointmentOutPatient_hospital"
+                        [isRequired]=true>
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="position-relative form-group">
+                    <gc-mat-select #StoreDll cssClass="form-control" [selected]="item.storeId"
+                        [dataSource]="locationTypeSTORE" [fControl]="formGroup.controls['Store']"
+                        (selectionChange)="selectStoreChange($event)" value="id" title="name" [showSelectOption]=true
+                        [lableinputmask]="'GstReports.Store'" name="AppointmentOutPatient_Store">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="position-relative form-group">
+                    <gc-mat-select cssClass="form-control" #ReportTypeDDl [fControl]="formGroup.controls['ReportType']"
+                        [selected]="item.grnType" (selectionChange)="selectReportTypeChange($event)" value="id"
+                        title="displayName" [showSelectOption]=true [lableinputmask]="'GstReports.ReportType'"
+                        name="AppointmentOutPatient_ReportType">
+                    </gc-mat-select>
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <div class="position-relative form-group">
+                    <gc-mat-select cssClass="form-control" #TransactionTypeDDl
+                        [fControl]="formGroup.controls['TransactionType']" [selected]="item.transactionType"
+                        (selectionChange)="selectTransactionTypeeChange($event)" value="id" title="name"
+                        [showSelectOption]=true [lableinputmask]="'GstReports.TransactionType'"
+                        name="AppointmentOutPatient_TransactionType">
+                    </gc-mat-select>
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <gc-mask-date-input [fControl]="formGroup.controls['FormDate']" [inputvalue]="item.fromdate"
+                    (onDateValueChange)="onDateChange($event,'fromdate')" [lableinputmask]="'ResourceCalendar.fromDate'"
+                    name="ResourceCalendar_fromDate" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-2">
+                <gc-mask-date-input [fControl]="formGroup.controls['ToDate']" [inputvalue]="item.todate"
+                    (onDateValueChange)="onDateChange($event,'todate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                    name="ResourceCalendar_toDate" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-4 col-sm-12 col-xl-2">
+                <div class="position-relative" [formGroup]="formGroup">
+                    <input formControlName="Name" type="text" #instance="ngbTypeahead"
+                        placeholder="{{translationService.translate('Common.Search')}}"
+                        (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                        class=" form-control" id="search" [ngbTypeahead]="onSearch" [inputFormatter]="formatter"
+                        maxlength="50" [resultTemplate]="rt" (selectItem)="selectOnChange($event)"
+                        [(ngModel)]="item.itemName" />
+                </div>
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+            </div>
+            <div class="col-xm-1">
+                <div class="pull-right ">
+                    <button class="btn btn-add professional-btn" (click)="searchingbutton()">
+                        <mat-icon class="btn-icon">search</mat-icon>
+                        <span translate> Common.Search</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-xm-1">
+                <div class="pull-right ">
+                    <button class="btn btn-add professional-btn" (click)="clear()">
+                        <mat-icon class="btn-icon">clear</mat-icon>
+                        <span translate> Common.Clear</span>
+                    </button>
+                </div>
+            </div>
+            <!--  <div class="col-md-7"></div> -->
+            <div class="col-xm-1">
+                <div class="left-btn" style="text-align: left;">
+                    <button class="btn btn-add professional-btn" (click)="ExportCSV($event)">
+                        <i aria-hidden="true" class="fa fa-file-excel-o mr-2"></i>
+                        <span translate> Common.Export</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<general-page-title class="mobile-title-head" heading="SubMenu.GstReports">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'right'" [showActionColumn]="true" [showActionFilter]="true" [listName]="tableListName">
+
+    <gc-text-column column-title="GstReports.StoreName" bind="displayStoreId" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ReportType" bind="reportType" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.TransactionType" bind="transactionType" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.PatientName" bind="displayVendorName" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Date" bind="displayDocumentDate" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.VendorGstNo" bind="VendorGstNo" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.InvoiceDate" bind="displayInvoiceDate" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.InvoiceNo" bind="invoiceNumber" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ChallanNo" bind="challanNumber" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.ItemName" bind="displayItemId" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.HSNNo" bind="hsnCode" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Quantity" bind="batchQuantity" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Uom" bind="displayUomId" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Rate" bind="bachRate" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.Discount" bind="discountAmount" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="GstReports.NetTaxable" bind="netTaxable" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.IGCT" bind="igst" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.CGST" bind="cgst" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.SGST" bind="cgsts" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth"></gc-text-column>
+
+    <gc-text-column column-title="GstReports.IGSTAMT" bind="igstamt" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.SGSTAMT" bind="sgstamt" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="GstReports.CGSTAMT" bind="cgstamt" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="GstReports.TotPurchase" bind="totPurchase" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="GstReports.TotPurBefDisc" bind="totPurBefDisc" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="GstReports.RefNo" bind="refNo" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+
+
+</gc-mat-table>

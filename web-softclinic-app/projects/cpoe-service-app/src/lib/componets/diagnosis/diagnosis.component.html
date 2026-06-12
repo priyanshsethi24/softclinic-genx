@@ -1,0 +1,31 @@
+<general-page-title heading="Diagnosis.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Diagnosis.Terminology" bind="terminologyName" serviceName="commonserviceodataurl"
+        filterFieldName="displayName" controllerRoute="/terminologycodificationsmasters" orderBy="terminologyName"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosis.HierarchyLevel" bind="hierarchyLevel" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" orderBy="hierarchyLevel" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosis.Description" bind="description" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" orderBy="description" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosis.Alias" bind="alias" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" orderBy="alias" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosis.Remark" bind="remark" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" orderBy="remark" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosis.Sensitive" bind="sensitive" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" orderBy="sensitive" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosis.Notifiable" bind="notifiable" serviceName="cpoeserviceodataurl"
+        controllerRoute="/diagnosiss" orderBy="notifiable" [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

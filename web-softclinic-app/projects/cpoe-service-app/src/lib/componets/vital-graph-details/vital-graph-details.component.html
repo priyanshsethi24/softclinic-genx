@@ -1,0 +1,68 @@
+<div class="modal-header">
+  <div>
+    <h5 class="modal-title" style="margin: 0;" translate>VitalSignChartConfiguration.VitalGraph</h5>
+    <div class="text-muted small" *ngIf="patientName">
+      {{ patientName }}<ng-container *ngIf="selectedDate"> — {{ formattedSelectedDate }}</ng-container>
+    </div>
+  </div>
+  <button type="button" class="btn-close" aria-label="Close" (click)="onCancel()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body p-3">
+  <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+    <button type="button" class="btn btn-add btn-sm" (click)="exportPdf()" translate>
+      VitalSignChartConfiguration.ExportPDF
+    </button>
+  </div>
+
+  <div
+    #exportArea
+    class="vital-graph-export-area bg-white"
+    [class.vital-graph-pdf-capture]="isPdfExporting"
+  >
+    <div class="vital-graph-export-meta" *ngIf="patientName || selectedDate">
+      <div class="vital-graph-export-title" *ngIf="patientName">{{ patientName }}</div>
+      <div class="vital-graph-export-date text-muted" *ngIf="selectedDate">{{ formattedSelectedDate }}</div>
+    </div>
+
+    <div class="vital-graph-legend-panel" *ngIf="allChartResults.length">
+      <div class="vital-graph-legend-hint text-muted small mb-2">
+        Click vitals below to show or hide lines. PDF includes only selected vitals.
+      </div>
+      <div class="vital-legend-rows d-flex flex-wrap gap-1 align-items-center">
+        <button
+          type="button"
+          *ngFor="let r of allChartResults; trackBy: trackByVitalKey"
+          class="vital-legend-chip"
+          [class.vital-legend-chip--off]="!isVitalSelected(r.vitalKey)"
+          [class.vital-legend-chip--on]="isVitalSelected(r.vitalKey)"
+          (click)="toggleVital(r.vitalKey)"
+        >
+          <span class="vital-legend-swatch" [style.background]="colorForVital(r.vitalKey)"></span>
+          <span class="vital-legend-label">{{ r.name }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="vital-graph-chart-wrap">
+      <ngx-charts-line-chart
+        [view]="chartView"
+        [scheme]="chartColorScheme"
+        [schemeType]="schemeType"
+        [customColors]="chartCustomColors"
+        [results]="displayedChartResults"
+        [xAxis]="showXAxis"
+        [yAxis]="showYAxis"
+        [legend]="showLegend"
+        [animations]="chartAnimations"
+      >
+      </ngx-charts-line-chart>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="onCancel()" translate>Common.Close</button>
+</div>

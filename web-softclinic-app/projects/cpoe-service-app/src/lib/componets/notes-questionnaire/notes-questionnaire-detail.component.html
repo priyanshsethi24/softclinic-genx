@@ -1,0 +1,285 @@
+<general-page-title class="mobile-title-head" heading="NotesQuestionnaire.Title" [formGroup]="formGroup"
+    [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body notesquestionnaires">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>NotesQuestionnaire.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="cpoeserviceurl"
+                                    [lableinputmask]="'NotesQuestionnaire.Code'" name="NotesQuestionnaire_Code"
+                                    (onCodeValueChange)="onCodeChange($event)"
+                                    controllerRoute="/tenantcodeconfiguraton">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                        <div class="col-auto">
+                            <div class="position-relative form-group m-2">
+                                <label for="supressinprint" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="supressinprint" class="custom-control-input"
+                                        (change)="onSupressinprintChange(item)" /><label for="supressinprint"
+                                        class="custom-control-label form-check-label"
+                                        translate>NotesQuestionnaire.SupressInPrint</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <!-- <label for="name" class="asterisk_input" translate>NotesQuestionnaire.Name</label>
+                                <input autofocus formControlName="Name" placeholder="Name" type="text"
+                                    class="form-control" id="name"
+                                    [ngClass]="{'is-invalid': submitted && f.Name.errors}" [(ngModel)]="item.name"name="item_name"
+                                    placeholder="{{translationService.translate('NotesQuestionnaire.Name')}}" />
+                                <div *ngIf="submitted && f.Name.errors" class="invalid-feedback showError">
+                                    <div *ngIf="f.Name.errors.required">
+                                        <label translate> NotesQuestionnaire.NameReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Name').errors?.serverError"
+                                    class="invalid-feedback showError">
+                                    <label>{{translationService.translate(formGroup.get("Name").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'NotesQuestionnaire.Name'" [inputType]="'text'"
+                                    name="'NotesQuestionnaire_Name'" [inputType]="'text'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="gender" class="asterisk_input" translate>NotesQuestionnaire.Gender</label> -->
+                                <gc-mat-select #applicableGenderDDL [selected]="item.applicableGender" value="id"
+                                    title="name" (selectionChange)="onapplicableGenderSelectedChange($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ApplicableGender']"
+                                    [showError]="submitted" [lableinputmask]="'NotesQuestionnaire.Gender'"
+                                    name="NotesQuestionnaire_Gender">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && f.ApplicableGender.errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>NotesQuestionnaire.GenderReq</label>
+                                </div>
+                                <div *ngIf="formGroup.get('ApplicableGender').errors?.serverError"
+                                    class="invalid-feedback showError">
+                                    <label>{{translationService.translate(formGroup.get("ApplicableGender").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="responseType" class="asterisk_input"
+                                    translate>NotesQuestionnaire.RespeonseTyp</label> -->
+                                <gc-mat-select cssClass="form-control" id="ResponseType"
+                                    [fControl]="formGroup.controls['ResponseType']" #responseTypeDDL
+                                    [showError]="submitted" [selected]="item.responseType"
+                                    [lableinputmask]="'NotesQuestionnaire.ResponseType'"
+                                    name="NotesQuestionnaire_ResponseType" (change)="ResponseorAnswer()"
+                                    (selectionChange)="onresponsetypeSelectedChange($event)" value="id" title="name"
+                                    name="responseType" [showSelectOption]=true>
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && formGroup.controls['ResponseType'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <label translate>NotesQuestionnaire.ResponseTypeReq</label>
+                                </div>
+                                <div *ngIf="formGroup.get('ResponseType').errors?.serverError"
+                                    class="invalid-feedback showError">
+                                    <label>{{translationService.translate(formGroup.get("ResponseType").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <!-- <gc-mat-select cssClass="form-control" id="ResponseType"
+                                    [fControl]="formGroup.controls['ResponseType']" #responseTypeDDL
+                                    [showError]="submitted" [selected]="item.responseType"
+                                    [lableinputmask]="'NotesQuestionnaire.ResponseType'"
+                                    name="NotesQuestionnaire_ResponseType" (change)="ResponseorAnswer()"
+                                    (selectionChange)="onresponsetypeSelectedChange($event)" value="id" title="name"
+                                    name="responseType" [showSelectOption]=true>
+                                </gc-mat-select> -->
+                                <gc-mat-textbox [fControl]="formGroup.controls['DrawingPadHeight']"
+                                    [fieldText]="'drawingPadHeight'" [fieldValue]="item.drawingPadHeight"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'NotesQuestionnaire.Height'" [inputType]="'number'"
+                                    name="'NotesQuestionnaire_Height'" [inputType]="'number'"
+                                    [canDisable]="!item.responseType?.includes('DRAWING')"
+                                    [isRequired]="item.responseType?.includes('DRAWING')">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <!-- <gc-mat-select cssClass="form-control" id="ResponseType"
+                                    [fControl]="formGroup.controls['ResponseType']" #responseTypeDDL
+                                    [showError]="submitted" [selected]="item.responseType"
+                                    [lableinputmask]="'NotesQuestionnaire.ResponseType'"
+                                    name="NotesQuestionnaire_ResponseType" (change)="ResponseorAnswer()"
+                                    (selectionChange)="onresponsetypeSelectedChange($event)" value="id" title="name"
+                                    name="responseType" [showSelectOption]=true>
+                                </gc-mat-select> -->
+                                <gc-mat-textbox [fControl]="formGroup.controls['DrawingPadWidth']"
+                                    [fieldText]="'drawingPadWidth'" [fieldValue]="item.drawingPadWidth"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'NotesQuestionnaire.Width'" [inputType]="'number'"
+                                    name="'NotesQuestionnaire_Width'" [inputType]="'number'"
+                                    [canDisable]="!item.responseType?.includes('DRAWING')"
+                                    [isRequired]="item.responseType?.includes('DRAWING')">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-auto">
+                            <div class="position-relative form-group m-2">
+                                <label for="showanswer" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="showanswer" class="custom-control-input"
+                                        [disabled]="disable" [checked]="item.showAnswers"
+                                        (change)="onShowanswerChange(item)" /><label for="showanswer"
+                                        class="custom-control-label form-check-label"
+                                        translate>NotesQuestionnaire.ShowAnswer</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="position-relative form-group m-2">
+                            <div class="col-auto">
+                                <label for="shownote" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="shownote" class="custom-control-input"
+                                        (change)="onShownoteChange(item,'shownote')" [checked]="item.showNotes" />
+                                    <label for="shownote" class="custom-control-label form-check-label"
+                                        translate>NotesQuestionnaire.ShowNote</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="position-relative form-group m-2">
+                            <div class="col-auto">
+                                <label for="showomitaction" translate></label>
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" id="showomitaction" class="custom-control-input"
+                                        (change)="onShowomitactionChange(item,'showomitaction')"
+                                        [checked]="item.showOmitAction" />
+                                    <label for="showomitaction" class="custom-control-label form-check-label"
+                                        translate>NotesQuestionnaire.ShowOmitAction</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-2" *ngIf="isTableSelect">
+                            <div class="position-relative form-group">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit"
+                                    (click)="tableConfiguration()">
+                                    <label translate> NotesQuestionnaire.TableConfig</label>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-2"
+                            *ngIf="showListTypes && (!item.showAnswers && !item.showNotes && !item.showOmitAction)">
+                            <div class="position-relative form-group">
+
+                                <!-- <gc-mat-select id="ListType" [fControl]="formGroup.controls['ListType']"
+                                    [lableinputmask]="'NotesQuestionnaire.ListType'" [dataSource]="ListType "
+                                    title="name" value="name">
+                                     <option *ngFor="let list of ListType " [value]="list.id">{{ list.name }}</option>
+                                </gc-mat-select> -->
+                                <gc-mat-select [selected]="item.subListValueType" value="id" title="name"
+                                    cssClass="form-control" [dataSource]="listType"
+                                    [fControl]="formGroup.controls['ListType']" [isRequired]="false"
+                                    [showError]="submitted" [lableinputmask]="'NotesQuestionnaire.ListType'"
+                                    (selectionChange)="customizeTypeChange($event)" name="NotesQuestionnaire_ListType">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-3"
+                            *ngIf="showSubListTypes && (!item.showAnswers && !item.showNotes && !item.showOmitAction)">
+                            <div class="position-relative form-group">
+                                <label class="form-detail" translate
+                                    for="Insurance.ContractClasses">NotesQuestionnaire.SubListType</label>
+                                <div class="main-card mb-3 card">
+                                    <ng-multiselect-dropdown [ngModelOptions]="{standalone: true}"
+                                        [settings]="dropdownSettings" (onSelect)="onItemSelect($event, true)"
+                                        [data]="SubListType" (onDeSelect)="onItemSelect($event, false)"
+                                        (onDeSelectAll)="onDeSelectAll()" (onSelectAll)="onSelectAll($event)"
+                                        [(ngModel)]="item.subListValue">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-2"
+                            *ngIf="showCustomizedInput && (!item.showAnswers && !item.showNotes && !item.showOmitAction)">
+                            <div class="position-relative form-group">
+                                <label for="subList" translate>NotesQuestionnaire.CustomizedInput</label>
+                                <input type="text" id="subList" (change)="onValueChange('subListValue',$event)"
+                                    [value]="item.subListValue" class="form-control" />
+                            </div>
+                        </div> -->
+
+                    </div>
+
+                    <div class="card-footer mt-10"></div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4 align-right">
+                            <label translate>NotesQuestionnaire.ResponseorAnswerDetail</label>
+                            <!-- <label translate>AnswerResponse.Title</label> -->
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-md-12">
+                            <cpoe-response-answer-detail #cpoeresponseanswer [item]="item"
+                                *ngIf="item && item.answerResponseDetails" [data]="item.answerResponseDetails"
+                                [responseAnswerformGroup]="responseAnswerformGroup" [submitted]=" submitted">
+                            </cpoe-response-answer-detail>
+                        </div>
+                    </div>
+                    <div class="card-footer mt-10">
+                        <div class="form-row mb-3">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #tableContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>NotesQuestionnaire.TableConfig</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <cpoe-dynemic-table [notesItem]="item" (closeModal)="OnModalContentClose()" (TableData)="save($event)">
+    </cpoe-dynemic-table>
+</ng-template>

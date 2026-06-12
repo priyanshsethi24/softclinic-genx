@@ -1,0 +1,46 @@
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="mb-3">
+                <div class="form-row">
+                    <div class="col-md-8 padding15">
+                        <mat-radio-group #radioGroup="matRadioGroup" [(ngModel)]="Radiobutton"
+                            [ngModelOptions]="{ standalone: true }">
+                            <mat-radio-button value="CurrentVisitOrders" [checked]="true"
+                                (change)="radioChange('CurrentVisitOrders')">
+                                <label translate>PatientOrder.CurrentVisitOrders</label>
+                            </mat-radio-button>
+                            &nbsp; &nbsp;<mat-radio-button value="AllVisitsOrders"
+                                (change)="radioChange('AllVisitsOrders')">
+                                <label translate>PatientOrder.AllVisitsOrders</label>
+
+                            </mat-radio-button>
+                            &nbsp; &nbsp;<mat-radio-button value="ActiveOrders" (change)="radioChange('ActiveOrders')">
+                                <label translate>PatientOrder.ActiveOrders</label>
+
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <gc-mat-select cssClass="form-control" id="visitNumberId" #visitNumberId
+                                    [selected]="visitNumberId" [fControl]="formGroup.controls['VisitNumber']"
+                                    (selectionChange)="onVisitNumberchange($event)" [dataSource]="visitNumberData"
+                                    value="id" title="name" name="visitNumberId" [showSelectOption]=true
+                                    [lableinputmask]="'Common.VisitNumber'" name="Common_VisitNumber"
+                                    [isRequired]="false" [canDisable]="isDisableVisitNumber">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <cpoe-patient-order-history-table *ngIf="historyfilterData.length > 0"
+                [visitNumberRecord]="visitNumberRecord" [module]="module" [historyfilterData]="historyfilterData"
+                [moduleNameList]="moduleNameList" [inputModuleName]="inputModuleName">
+            </cpoe-patient-order-history-table>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<general-page-title class="mobile-title-head" heading="ReactionMaster.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" *ngIf="showCreateButton" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionColumn]="showActionColumn" [showLinkColumn]="showLinkColumn" (onItemSelected)="onItemSelect($event)"
+    [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="ReactionMaster.Code" bind="code" orderBy="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/reactionsmasters" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ReactionMaster.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/reactionsmasters" orderBy="name" [isDefaultColumn]=true [visible]=true
+        filterFieldName="displayName">
+    </gc-text-column>
+    <gc-text-column column-title="ReactionMaster.TerminologyId" bind="terminologyId" serviceName="commonserviceodataurl"
+        controllerRoute="/terminologycodificationsmasters" orderBy="terminologyId" filterFieldName="displayName"
+        [isDefaultColumn]=false [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ReactionMaster.TerminologyCode" bind="terminologyCode"
+        serviceName="cpoeserviceodataurl" controllerRoute="/reactionsmasters" orderBy="terminologycode"
+        [isDefaultColumn]=false [visible]=true filterFieldName="terminologyCode">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>

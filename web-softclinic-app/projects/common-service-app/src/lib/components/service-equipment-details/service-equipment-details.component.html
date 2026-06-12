@@ -1,0 +1,15 @@
+<general-page-title heading="ServiceEquipmentDetail.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="ServiceEquipmentDetail.FacilityName" bind="FacilityName" orderBy="FacilityName"
+        serviceName="commonserviceodataurl" controllerRoute="/serviceequipmentdetails" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="ServiceEquipmentDetail.EquipmentName" bind="equipmentType"
+        serviceName="commonserviceodataurl" controllerRoute="/serviceequipmentdetails" orderBy="equipmentType"
+        [isDefaultColumn]=true [visible]=true> </gc-text-column>
+    <gc-text-column column-title="ServiceEquipmentDetail.EquipmentGroupName" bind="equipmentGroupType"
+        orderBy="equipmentGroupType" [isDefaultColumn]=true [visible]=true></gc-text-column>
+</gc-mat-table>

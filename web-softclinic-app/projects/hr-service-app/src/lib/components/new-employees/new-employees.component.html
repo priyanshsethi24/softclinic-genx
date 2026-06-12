@@ -1,0 +1,37 @@
+<general-page-title class="mobile-title-head" heading="Employee.newTitle" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+<div class="form-row">
+    <div class="col-md-11"></div>
+    <button type="button" class=" btn btn-primary ml-5 addbtn" (click)="create()">
+        <label class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</label>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Employee.Code" bind="code" orderBy="code" serviceName="hrserviceodataurl"
+        controllerRoute="/employeemasters" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Employee.Name" bind="displayName" orderBy="displayName"
+        serviceName="hrserviceodataurl" controllerRoute="/employeemasters" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <!-- <gc-text-column column-title="Common.Gender" bind="employeeGender" orderBy="gender" [isDefaultColumn]=true
+        [visible]=true> -->
+
+    <gc-text-column column-title="Common.Gender" bind="employeeGender" orderBy="gender" serviceName="patientserviceurl"
+        controllerRoute="/general/enumsbytype/Gender" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="Employee.Nationality" bind="employeeNationality" orderBy="nationality"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+    <gc-text-column column-title="Employee.Designation" bind="employeeDesignation" orderBy="designation"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+    <gc-text-column column-title="Employee.Department" bind="employeeDepartment" orderBy="department"
+        [isDefaultColumn]=false [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+    <hr-new-employees-detail [item]="item" (closeModal)="OnModalContentClose()"></hr-new-employees-detail>
+</ng-template>

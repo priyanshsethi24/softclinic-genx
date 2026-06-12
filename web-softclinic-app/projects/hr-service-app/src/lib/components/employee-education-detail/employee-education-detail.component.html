@@ -1,0 +1,210 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="mb-3">
+            <div class="">
+                <form [formGroup]="formGroup" class="needs-validation employ-detail">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="QualificationType" translate>EmployeeEducation.QualificationType</label> -->
+                                <gc-mat-select cssClass="form-control" #QualificationTypeDDL
+                                    [selected]="itemEdu.qualificationType"
+                                    [fControl]="formGroup.controls['QualificationType']"
+                                    (selectionChange)="onQualificationTypeSelection($event)"
+                                    [dataSource]="QualificationTypeData" value="id" title="name" [showSelectOption]=true
+                                    [lableinputmask]="'EmployeeEducation.QualificationType'"
+                                    name="EmployeeEducation_QualificationType" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group university-school">
+                                <label for="degree" [ngClass]="{'asterisk_input': allItemRequired}"
+                                    translate>EmployeeEducation.Degree</label>
+                                <ng-select formControlName="Degree" [items]="DegreeData" [addTag]="adddegreeFn"
+                                    bindLabel="name" [(ngModel)]="itemEdu.degree" bindValue="name" name="itemEdu_degree"
+                                    (change)="selectdegree($event)" [required]="allItemRequired"
+                                    [ngClass]="{'is-invalid': submitted && formGroup.controls['Degree'].errors}">
+                                </ng-select>
+
+                                <div *ngIf="submitted && formGroup.controls['Degree'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['Degree'].errors.required">
+                                        <label translate>EmployeeEducation.DegreeReq</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('Degree').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("Degree").errors?.serverError)}}</label>
+                                </div>
+
+                            </div>
+
+                            <!-- <div class="position-relative form-group">
+                                <label for="universitySchool" translate>EmployeeEducation.UniversitySchool</label>
+                                <input formControlName="UniversitySchool"
+                                    placeholder="{{ translationService.translate('EmployeeEducation.UniversitySchool') }}"
+                                    [(ngModel)]="itemEdu.university" type="text"name="itemEdu_university" type="text"
+                                    [ngClass]="{'is-invalid': submitted && EmpEducationformGroup.UniversitySchool.errors}"
+                                    class="form-control" /> -->
+
+
+                            <!-- <div *ngIf="formGroup.get('UniversitySchool').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("UniversitySchool").errors?.serverError)}}</label>
+                                </div>
+                            </div> -->
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group university-school">
+                                <label for="fieldofStudy" translate>EmployeeEducation.FieldofStudy</label>
+                                <ng-select formControlName="FieldofStudy" [items]="FieldofStudy" [addTag]="adddegreeFn"
+                                    bindLabel="name" [(ngModel)]="itemEdu.fieldofStudy" bindValue="name"
+                                    name="itemEdu_fieldofStudy" bindValue="name" (change)="selecedfield($event)"
+                                    [ngClass]="{'is-invalid': submitted && EmpEducationformGroup.FieldofStudy.errors}">
+                                </ng-select>
+
+
+                                <div *ngIf="formGroup.get('FieldofStudy').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("FieldofStudy").errors?.serverError)}}</label>
+                                </div>
+
+
+
+                                <!-- <div *ngIf="submitted && formGroup.Degree.errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="EmpEducationformGroup.Degree.errors.incorrect">
+                                        <label translate>EmployeeEducation.DegreeReq</label>
+                                    </div>
+                                </div> -->
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group university-school">
+                                <label for="university" translate>EmployeeEducation.UniversitySchool</label>
+                                <ng-select #uniersityDDL formControlName="UniversitySchool" [items]="university"
+                                    [addTag]="adddegreeFn" bindLabel="name" [(ngModel)]="itemEdu.university"
+                                    name="itemEdu_university" bindValue="name" (change)="selectedUniversity($event)"
+                                    [ngClass]="{'is-invalid': submitted && EmpEducationformGroup.UniversitySchool.errors}">
+                                </ng-select>
+
+                                <div *ngIf="formGroup.get('UniversitySchool').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("UniversitySchool").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="startdate" class="asterisk_input"
+                                    translate>EmployeeEducation.StartDate</label> -->
+                                <gc-mask-date-input #startDateControl [inputvalue]="itemEdu.startDate"
+                                    [fControl]="formGroup.controls['StartDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'StartDate')"
+                                    [lableinputmask]="'EmployeeEducation.StartDate'" name="EmployeeEducation_StartDate"
+                                    [isRequired]="study">
+                                </gc-mask-date-input>
+                                <!-- <div *ngIf="submitted && formGroup.controls['StartDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['StartDate'].errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                    <div *ngIf="formGroup.controls['StartDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div> -->
+                                <!-- <div *ngIf="formGroup.get('StartDate').errors?.serverError" class="invalid-feedback">
+                                    <label>{{
+                                        translationService.translate(formGroup.get("StartDate").errors?.serverError)
+                                        }}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="enddate" class="asterisk_input" translate>EmployeeEducation.EndDate</label> -->
+                                <gc-mask-date-input #startDateControl [inputvalue]="itemEdu.endDate"
+                                    [fControl]="formGroup.controls['EndDate']" [showError]="submitted"
+                                    (onDateValueChange)="onDateChange($event,'EndDate')"
+                                    [lableinputmask]="'EmployeeEducation.EndDate'" name="EmployeeEducation_EndDate"
+                                    [isRequired]="study">
+                                </gc-mask-date-input>
+                                <!-- <div *ngIf="submitted && formGroup.controls['EndDate'].errors"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['EndDate'].errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                    <div *ngIf="formGroup.controls['EndDate'].errors.incorrect">
+                                        <label translate>Common.InvalideDate</label>
+                                    </div>
+                                </div> -->
+                                <!-- <div *ngIf="formGroup.get('EndDate').errors?.serverError" class="invalid-feedback">
+                                    <label>{{
+                                        translationService.translate(formGroup.get("EndDate").errors?.serverError)
+                                        }}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Grade']" [fieldText]="'grade'"
+                                    [fieldValue]="itemEdu.grade" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeEducation.Grade'" name="EmployeeEducation_Grade"
+                                    [maxLength]="50" [isRequired]="allItemRequired">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Registration']"
+                                    [fieldText]="'registrationNo'" [fieldValue]="itemEdu.registrationNo"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeEducation.Registration'" name="EmployeeEducation_Grade"
+                                    [maxLength]="50" [isRequired]="allItemRequired">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <!-- <label for="achivement" translate>EmployeeEducation.Achivement</label> -->
+
+                                <!-- <textarea class="form-control" [ngModelOptions]="{ standalone: true }"
+                                    [(ngModel)]="itemEdu.achivement"name="itemEdu_achivement"
+                                    placeholder="{{ translationService.translate('EmployeeEducation.Achivement') }}"></textarea> -->
+                                <gc-mat-textarea [fControl]="formGroup.controls['achivement']"
+                                    [fieldText]="'achivement'" [fieldValue]="itemEdu.achivement"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'EmployeeEducation.Achivement'"
+                                    name="EmployeeEducation_Achivement" [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="">
+                <div class="form-row">
+                    <div class="col-md-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" (click)="save($event)" [disabled]="!click">
+                            <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                            <label translate> Common.Add</label>
+                        </button>
+                        <button class="btn btn-secondary professional-btn" (click)="onClearClick()">
+                            <label translate> Common.Clear</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+<general-page-title class="mobile-title-head" heading="MLC.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [actionalign]="'center'" [listName]="tableListName">
+    <gc-text-column column-title="MLC.MLCNo" bind="mlcNo" orderBy="mlcNo" serviceName="ipdserviceodataurl"
+        controllerRoute="/mlcdetails" [isDefaultColumn]=true [visible]=true [columnWidth]="common.mediumWidth">
+    </gc-text-column>
+    <gc-text-column column-title="MLC.PatientName" bind="patientName" orderBy="patientName"
+        serviceName="ipdserviceodataurl" controllerRoute="/mlcdetails" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="MLC.NoticeDate" bind="noticeDate" orderBy="noticeDate" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="MLC.FIRNo" bind="firNo" orderBy="firNo" [isDefaultColumn]=false [visible]=true
+        [columnWidth]="common.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="MLC.PoliceStation" bind="policeStation" orderBy="policeStation"
+        [isDefaultColumn]=false [visible]=true [columnWidth]="common.width"></gc-text-column>
+    <gc-text-column column-title="MLC.BroughtBy" bind="broughtBy" orderBy="broughtBy" [isDefaultColumn]=false
+        [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.mediumWidth"></gc-text-column>
+</gc-mat-table>

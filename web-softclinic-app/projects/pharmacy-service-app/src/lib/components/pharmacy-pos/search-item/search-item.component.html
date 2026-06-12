@@ -1,0 +1,161 @@
+<form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+    <!-- <div class="form-row st-right">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="position-relative form-group">
+                    <mat-radio-group [(ngModel)]="additem.searchType" #radioGroup="matRadioGroup" name="additem_searchType"
+                        [ngModelOptions]="{ standalone: true }">
+                        <mat-radio-button value="InStock" [checked]="true" (change)="radioChange('instock')">
+                            <label translate>Pharmacy.InStock</label>
+                        </mat-radio-button>
+                        &nbsp; &nbsp;<mat-radio-button value="All" (change)="radioChange('All')">
+                            <label translate>Pharmacy.AllItems</label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+        </div> -->
+    <div class="form-row pt-2">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="form-serch form-serch-tap">
+                    <ng-template #rt1 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t">
+                        </ngb-highlight>
+                    </ng-template>
+                    <input #searchinstance="ngbTypeahead" [class.is-invalid]="searchFailed" formControlName="itemId"
+                        placeholder="Medicine Name / Code" (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class=" form-control" id="search"
+                        [ngbTypeahead]="filtersearch" [(ngModel)]="invName" name="item_filterSearchData"
+                        (selectionChange)="ChangeNumber()" [inputFormatter]="formatter" [resultTemplate]="rt1"
+                        maxlength="50" (selectItem)="onSearchSelection($event)"
+                        [ngClass]="posItem.patientType && posItem.patientType == 'IPD' && disableField == true ? 'enableDisplay' : posItem.patientType && posItem.patientType == 'IPD' ? 'enableDisplay' : 'disableDisplay'" />
+                    <button type="submit">
+                        <i class="fa fa-search pt-8"></i></button>
+                </div>
+                <span *ngIf="searching">searching...</span>
+                <div class="invalid-feedback" *ngIf="searchFailed">
+                    Sorry, suggestions could not be loaded.</div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <!-- <gc-mat-select id="batchId" #bacthDDL [selected]="additem.combineNameExp" value="combineNameExp"
+                    title="name" (selectionChange)="onBatchSelect($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['batchId']" [lableinputmask]="'Pharmacy.Batch'" name="Pharmacy_Batch"
+                    [isRequired]="true"
+                    [canDisable]="posItem.patientType && posItem.patientType == 'IPD' && disableField">
+                </gc-mat-select> -->
+
+                <mat-form-field class="w-100">
+                    <mat-label translate>Pharmacy.Batch</mat-label>
+                    <mat-select formControlName="batchId" [value]="additem.combineNameExp"
+                        (selectionChange)="onBatchSelect($event.value)"
+                        [disabled]="posItem.patientType && posItem.patientType == 'IPD' && disableField" required>
+                        <mat-option [value]="">--Select--</mat-option>
+                        <mat-option *ngFor="let batch of batchdata_sort" [value]="batch.combineNameExp"
+                            [ngClass]="{'expired-option': isExpired(batch.expiryDate)}">
+                            {{ batch.displayName }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error
+                        *ngIf="formGroup.get('batchId')?.hasError('required') && formGroup.get('batchId')?.touched">
+                        <!-- <span translate>Pharmacy.Batch</span>  -->
+                        <span translate>Common.IsRequired</span>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="quantity" [fControl]="formGroup.controls['quantity']" [fieldText]="'quantity'"
+                    (onTextValueChange)="onTextValueChange($event)" [fieldValue]="additem.quantity"
+                    name="Pharmacy_Quantity" [lableinputmask]="'Pharmacy.Quantity'" [maxLength]="50" [isRequired]="true"
+                    [canDisable]="posItem.patientType && posItem.patientType == 'IPD' && disableField">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1" *ngIf="posItem.patientType && posItem.patientType == 'OPD'">
+            <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="discountMethod"
+                    [fControl]="formGroup.controls['DiscountMethodId']" #DiscountmethodDDL
+                    [selected]="additem.discountMethod" (selectionChange)="onDiscountMethodChange($event)" value="id"
+                    title="name" name="discountMethod" [showSelectOption]=true [dataSource]="Discountmethod"
+                    [lableinputmask]="'ModeOfPayment.Discountmethod'" [isRequired]="false"
+                    [canDisable]="!isLineWiseDiscount">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1" *ngIf="posItem.patientType && posItem.patientType == 'OPD'">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="discountMethodValue" [fControl]="formGroup.controls['DiscountMethodAmount']"
+                    [fieldText]="'discountMethodValue'" (onTextValueChange)="onTextValueChange($event)"
+                    [fieldValue]="additem.discountMethodValue" name="Pharmacy_DiscountAmount"
+                    [lableinputmask]="'ModeOfPayment.DiscountAmount'" [maxLength]="50" [isRequired]="false"
+                    [inputType]="'number'" [canDisable]="!isLineWiseDiscount">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-1" style="margin-top:10px;">
+            <div class="position-relative form-group">
+                <button class="btn btn-primary mr-1" (click)="save($event)"
+                    [disabled]="(posItem.patientType && posItem.patientType == 'IPD' && disableField) || (isAddButtonDisable)">
+                    <span translate> Common.Add</span>
+                </button>
+                <!--<button class="btn btn-secondary" (click)="onClearClick()">
+                        <label translate> Common.Clear</label>
+                    </button>-->
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3" *ngIf="additem.itemClass">
+            <div class="position-relative form-group">
+                <!-- <div
+                    [ngClass]="{'text-danger': additem.itemClass !== 'General', 'text-dark': additem.itemClass === 'General'}">
+                    {{additem.itemClass}}
+                </div> -->
+                <gc-mat-textbox id="itemClass" [fControl]="formGroup.controls['itemClass']" [fieldText]="'itemClass'"
+                    (onTextValueChange)="onTextValueChange($event)" [fieldValue]="additem.itemClass"
+                    name="Pharmacy_ItemClass" [lableinputmask]="'Pharmacy.ItemClass'"
+                    [ngClass]="{'text-danger': additem.itemClass !== 'General', 'text-dark': additem.itemClass === 'General'}">
+                </gc-mat-textbox>
+            </div>
+        </div>
+
+    </div>
+</form>
+<div class="row">
+    <div class="form-inline mb-4">
+        <input [style.background]="'#ff8080'" class="Confirmed ml-3 mr-2" [disabled]="true" />
+        <label for="favcolor" translate>StockTransfer.OutOfStockExpired</label>
+    </div>
+</div>
+<div id="generalcontent mt-1">
+    <gc-mat-table #listTable [showPagination]="false" [showFooterRow]="false" [actionColumnsList]="actionColumns"
+        [showActionFilter]="false" [listName]="tableListName">
+        <gc-text-column column-title="Medicationdetails.MedicineName" bind="itemName" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.BatchNumber" bind="batchNumber" [columnWidth]="common.mediumWidth"
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.ExpDate" bind="expiryDateShow" [columnWidth]="common.mediumWidth"
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.Quantity" bind="quantity" [columnWidth]="common.lowWidth" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="PriceList.Rate" [columnWidth]="common.lowWidth" bind="mrp" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Billing.Discount" [columnWidth]="common.lowWidth" bind="discount" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.TaxAmount" [columnWidth]="common.lowWidth" bind="taxAmountDisplay"
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.TaxPercentage" [columnWidth]="common.lowWidth" bind="taxPercantage"
+            [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.Taxablevalue" [columnWidth]="common.mediumWidth"
+            bind="taxableValueDisplay" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Pharmacy.TotalAmount" [columnWidth]="common.mediumWidth" bind="amount"
+            [visible]=true>
+        </gc-text-column>
+    </gc-mat-table>
+</div>

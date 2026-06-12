@@ -1,0 +1,78 @@
+<div *ngIf="!norecords" class="form-row">
+    <div class="col-md-12 align-right">
+        <button id="cancelsearch" (click)="cancelSearch()" class="btn btn-add professional-btn mr-2 ft-right"
+            type="button">
+            <label translate>Common.Cancel</label>
+        </button>
+        <button id="exporttocsv" class="disabled btn btn-add professional-btn mr-2 ft-right" type="button">
+            <label translate>Common.Export</label>
+        </button>
+
+        <button id="print" class="disabled btn btn-add professional-btn mr-2 ft-right" type="button">
+            <label translate>Common.Print</label>
+        </button>
+
+        <button id="btnSaveId" data-backdrop="static" data-keyboard="false"
+            class="btn btn-add professional-btn mr-2 ft-right" type="button" (click)="saveReport($event)">
+            <label translate>MISReports.SaveReport</label>
+        </button>
+    </div>
+</div>
+
+
+<rpv-custom-grid *ngIf="columns.length >0" [totalCount]="totalcount" [item]="item" (action)="onTableAction($event)"
+    [dataset]="data" [columns]="columns">
+</rpv-custom-grid>
+
+<div *ngIf="norecords" style="margin-top:15px;">
+    <label translate>Common.NoRecord</label>
+</div>
+
+
+<ng-template #saveReportPopup let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>MISReports.SaveReport</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [canDisable]="true" [fControl]="formGroup.controls['moduleId']"
+                            [fieldText]="'moduleId'" [fieldValue]="item.moduleId"
+                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'MISReports.GroupName'"
+                            name="MISReports_GroupName">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['reportName']" [fieldText]="'reportName'"
+                            [fieldValue]="item.reportName" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'MISReports.ReportName'" name="MISReports_ReportName">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-6">
+                    <div class="position-relative form-group">
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-6 text-right">
+                    <div class="position-relative form-group">
+                        <button class="btn btn-add professional-btn mr-2" type="submit"
+                            (click)="saveReportList($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</ng-template>

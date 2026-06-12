@@ -1,0 +1,59 @@
+<gc-mat-inline-editable-table #Child [deleteButton]=false>
+    <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno" orderBy="srno" [isEditable]=false
+        [columnWidth]="common.mediumWidth">
+    </gc-mat-inline-editable-table-text-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.AnswerOrResponse" bind="answerOrResponse"
+        [isEditable]=false>
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+            <span *ngIf="!editMode">{{row.answerOrResponse}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="answerOrResponse" [(ngModel)]="row.answerOrResponse" maxlength="20"
+                    name="row_answerOrResponse">
+            </mat-form-field>
+            <!-- <span>{{geterror(rowNumber,'answerOrResponse')}}</span> -->
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.BeforeResponse" bind="beforeResponse">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+            <span *ngIf="!editMode">{{row.beforeResponse}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="beforeResponse" [(ngModel)]="row.beforeResponse" maxlength="20"
+                    name="row_beforeResponse" (blur)="generateSentenceChild(row)">
+            </mat-form-field>
+            <!-- <span>{{geterror(rowNumber,'beforeResponse')}}</span> -->
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.AfterResponse" bind="afterResponse">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+            <span *ngIf="!editMode">{{row.afterResponse}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="afterResponse" [(ngModel)]="row.afterResponse" maxlength="20"
+                    name="row_afterResponse" (blur)="generateSentenceChild(row)">
+            </mat-form-field>
+            <!-- <span>{{geterror(rowNumber,'afterResponse')}}</span> -->
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.Sentence" bind="sentence">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+            <mat-form-field appearance="outline">
+                <input matInput name="sentence" [(ngModel)]="row.sentence" maxlength="50" name="row_sentence">
+            </mat-form-field>
+            <!-- <span>{{geterror(rowNumber,'sentence')}}</span> -->
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+</gc-mat-inline-editable-table>
+
+<div class="card-footer mt-10">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> DefineChild.OK</label>
+            </button>
+        </div>
+    </div>
+</div>

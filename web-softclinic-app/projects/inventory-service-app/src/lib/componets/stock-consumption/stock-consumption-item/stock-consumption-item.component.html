@@ -1,0 +1,104 @@
+<form [formGroup]="formGroup" class="needs-validation" id="mainform" novalidate>
+    <div class="form-row" style="margin-top: 15px;">
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <div class="form-serch form-serch-tap">
+                    <ng-template #rt1 let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t">
+                        </ngb-highlight>
+                    </ng-template>
+                    <input #searchinstance="ngbTypeahead" [class.is-invalid]="searchFailed" formControlName="itemId"
+                        placeholder="Item Name" (focus)="focus$.next($event.target.value)"
+                        (click)="click$.next($event.target.value)" type="text" class=" form-control" id="search"
+                        [ngbTypeahead]="filtersearch" [(ngModel)]="invName" name="item_filterSearchData"
+                        (selectionChange)="ChangeNumber()" [inputFormatter]="formatter" [resultTemplate]="rt1"
+                        maxlength="50" (selectItem)="onSearchSelection($event)" (focus)="$event.target.select()" />
+                    <button type="submit">
+                        <i class="fa fa-search pt-8"></i></button>
+                </div>
+                <span *ngIf="searching">searching...</span>
+                <div class="invalid-feedback" *ngIf="searchFailed">
+                    Sorry, suggestions could not be loaded.</div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-select id="batchId" [dataSource]="batchData" [selected]="additem.batchId" value="id"
+                    title="name" (selectionChange)="onBatchSelect($event)" cssClass="form-control"
+                    [fControl]="formGroup.controls['batchId']" [lableinputmask]="'Pharmacy.Batch'" name="Pharmacy_Batch"
+                    [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="consumptionQty" [fControl]="formGroup.controls['consumptionQty']"
+                    [fieldText]="'consumptionQty'" (onTextValueChange)="onTextValueChange($event)"
+                    [fieldValue]="additem.consumptionQty" name="Pharmacy_Quantity"
+                    [lableinputmask]="'Pharmacy.Quantity'" [maxLength]="50" [isRequired]="true">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+                <gc-mat-textbox id="reason" [fControl]="formGroup.controls['reason']" [fieldText]="'reason'"
+                    (onTextValueChange)="onTextValueChange($event)" [fieldValue]="additem.reason"
+                    name="Pharmacy_Quantity" [lableinputmask]="'StockAdjustment.reason'" [maxLength]="50"
+                    [isRequired]="true">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="d-flex gap-2">
+                <button class="btn btn-add professional-btn mr-1" (click)="loadRequest($event)"
+                    [disabled]="isLoadButtonDisabled">
+                    <mat-icon class="btn-icon">cloud_download</mat-icon>
+                    <span translate>StockConsumption.LoadRequest</span>
+                </button>
+                <button class="btn btn-add professional-btn" (click)="addConsumptionItem($event)">
+                    <mat-icon class="btn-icon">add</mat-icon>
+                    <span translate>Common.Add</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="currentStockSummary.ItemCode" bind="itemCode" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Item.ItemName" bind="itemName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="SubMenu.UOM" bind="uomName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Pharmacy.Batch" bind="batchNumber" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="GoodsReceipt.ExpiryDate" bind="expiryDateShow" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockAdjustment.AvailableQty" bind="availableQty" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.ConsumedQty" bind="consumptionQty" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.Rate" bind="rate" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.SalesPrice" bind="sellPrice" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="StockConsumption.MRPPrice" bind="mrp" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>
+
+<ng-template class="modal-content" #loadmodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>PurchaseOrder.LoadRequest</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <invt-load-stock-consumption-request [item]="allitem" [itemDetail]="item"
+                (closeModal)="OnModalContentClose($event)"></invt-load-stock-consumption-request>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

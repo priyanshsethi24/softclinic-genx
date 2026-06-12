@@ -1,0 +1,22 @@
+<general-page-title class="mobile-title-head" heading="Notification.TemplateSetting" [createButton]="true"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [listName]="tableListName">
+    <gc-text-column column-title="Common.Name" bind="name" orderBy="name" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Notification.Category" bind="category" orderBy="category" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Notification.SubCategory" bind="subCategory" orderBy="subCategory"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Notification.NotifyTo" bind="notifiers" orderBy="notifiers" [isDefaultColumn]=true
+        [visible]=true [isDetailColumn]=true detailColumnClass="col-md-12"></gc-text-column>
+    <gc-text-column column-title="Notification.NotifyVia" bind="sendVia" orderBy="sendVia" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusType" orderBy="statusType" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

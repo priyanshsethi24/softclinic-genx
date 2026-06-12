@@ -1,0 +1,116 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['PreparationTime']" [fieldText]="'preparationTime'"
+                        [fieldValue]="item.preparationTime" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Investigation.PreparationTime'" [inputType]="'number'"
+                        name="Investigation_PreparationTime'" [isRequired]="false"
+                        [MaxValueValidationMsg]="'ItemCategory.MaxValue100'"
+                        [MinValueValidationMsg]="'Common.Value100'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #PreparationTimeUomDDL [selected]="item.preparationTimeUom" value="id" title="name"
+                        (selectionChange)="onpreparationTimeUomSelection($event)" cssClass="form-control"
+                        [fControl]="formGroup.controls['PreparationTimeUom']" [showError]="submitted"
+                        [lableinputmask]="'Investigation.PreparationTimeUom'" name="Investigation_PreparationTimeUom"
+                        [canDisable]="PreparationTimeUomdisabled" [isRequired]="!PreparationTimeUomdisabled">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="formGroup.controls['MaxTimeRequired']" [fieldText]="'maxTimeRequired'"
+                        [fieldValue]="item.maxTimeRequired" (onTextValueChange)="onTextValueChange($event)"
+                        [lableinputmask]="'Investigation.MaxTimeRequired'" [inputType]="'number'"
+                        name="Investigation_MaxTimeRequired'" [isRequired]="false"
+                        [MaxValueValidationMsg]="'ItemCategory.MaxValue100'">
+                    </gc-mat-textbox>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #UomTimeDDL [selected]="item.maxTimeRequiredUom" value="id" title="name"
+                        (selectionChange)="onmaxTimeRequiredUomSelection($event)" cssClass="form-control"
+                        [fControl]="formGroup.controls['MaxTimeRequiredUom']" [showError]="submitted"
+                        [lableinputmask]="'Investigation.MaxTimeRequiredUom'" name="Investigation_MaxTimeRequiredUom"
+                        [canDisable]="MaxTimeRequiredUomdisabled" [isRequired]="!MaxTimeRequiredUomdisabled">
+                    </gc-mat-select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['PretestRequirementsForPatients']"
+                        [fieldText]="'pretestRequirementsForPatients'"
+                        [fieldValue]="item.pretestRequirementsForPatients"
+                        (onTextValueChange)="onTextAreaValueChange($event)"
+                        [lableinputmask]="'Investigation.PretestRequirementsForPatients'"
+                        name="Investigation_PretestRequirementsForPatients" [maxLength]="1000" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['ClinicalSignificance']"
+                        [fieldText]="'clinicalSignificance'" [fieldValue]="item.clinicalSignificance"
+                        (onTextValueChange)="onTextAreaValueChange($event)"
+                        [lableinputmask]="'Investigation.ClinicalSignificance'"
+                        name="Investigation_ClinicalSignificance" [maxLength]="1000" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['PhlebotomistInstructions']"
+                        [fieldText]="'phlebotomistInstructions'" [fieldValue]="item.phlebotomistInstructions"
+                        (onTextValueChange)="onTextAreaValueChange($event)"
+                        [lableinputmask]="'Investigation.PhlebotomistInstructions'"
+                        name="'Investigation_PhlebotomistInstructions'" [maxLength]="1000" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['TechnicianiInstructions']"
+                        [fieldText]="'technicianiInstructions'" [fieldValue]="item.technicianiInstructions"
+                        (onTextValueChange)="onTextAreaValueChange($event)"
+                        [lableinputmask]="'Investigation.TechnicianiInstructions'"
+                        name="Investigation_TechnicianiInstructions" [maxLength]="1000" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-8">
+                <div class="position-relative form-group">
+                    <gc-mat-textarea [fControl]="formGroup.controls['Method']" [fieldText]="'Method'"
+                        [fieldValue]="item.method" (onTextValueChange)="onTextAreaValueChange($event)"
+                        [lableinputmask]="'InvestigationResult.Method'" name="InvestigationResult_Method"
+                        [maxLength]="1000" [isRequired]="false">
+                    </gc-mat-textarea>
+                </div>
+            </div>
+        </div> -->
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-8">
+                <div class="position-relative form-group">
+                    <label for="name" translate>InvestigationResult.InvestigationDescription
+                    </label>
+                    <angular-editor formControlName="InvestigationDescription" name="InvestigationDescription"
+                        [(ngModel)]="item.investigationDescription" [config]="config"
+                        name="item_investigationDescription">
+                    </angular-editor>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

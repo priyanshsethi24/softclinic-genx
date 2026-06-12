@@ -1,0 +1,196 @@
+<form [formGroup]="TariffformGroup" class="needs-validation" novalidate>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #TariffFacilityList [selected]="item?.tariffFacilityId" value="id" title="name"
+          [lableinputmask]="'ServiceTariff.FacilityName'" name="ServiceTariff_FacilityName" [showSelectOption]=true
+          (selectionChange)="ontariffFacilityIdSelection($event)" cssClass="form-control"
+          [fControl]="TariffformGroup.controls['TariffFacilityId']" [showError]="submitted"
+          [isRequired]="validationmark">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #BaseCurrencyList [selected]="item?.baseCurrencyId" value="id" title="name"
+          (selectionChange)="onbaseCurrencyIdSelection($event)" cssClass="form-control"
+          [lableinputmask]="'ServiceTariff.BaseCurrency'" name="ServiceTariff_BaseCurrency"
+          [fControl]="TariffformGroup.controls['BaseCurrencyId']" [showError]="submitted" [isRequired]="false"
+          [canDisable]="true">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+  <span class="mtextbox">{{translationService.translate("Common.TarrifValidity")}}</span>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="TariffformGroup.controls['TariffHeader']" [isRequired]="false" [canDisable]="true"
+          [fieldText]="'tarifStartDate'" [fieldValue]="tarifStartDate" (onTextValueChange)="onTextValueChange($event)"
+          [lableinputmask]="'ServiceTariff.TariffHeader'" [inputType]="'text'" name="'ServiceTariff_TariffHeader'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlTariffStartDate [inputvalue]="item?.tariffStartDate"
+          [fControl]="TariffformGroup.controls['TariffStartDate']" [showError]="submitted"
+          (onDateValueChange)="onDateChange($event,'TariffStartDate')"
+          [lableinputmask]="'ServiceTariff.TariffStartDate'" name="ServiceTariff_TariffStartDate" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3" style="
+    margin-top: -2%;">
+      <div class="position-relative form-group">
+        <gc-mat-time [fControl]="TariffformGroup.controls['tariffStartTime']" [fieldText]="'tariffStartTime'"
+          [fieldValue]="item?.tariffStartTime" (onTimeValueChange)="onTimeValueChange($event)"
+          [lableinputmask]="'ServiceTariff.TariffStartTime'" name="ServiceTariff_TariffStartTime" [isRequired]="false">
+        </gc-mat-time>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlTariffEndDate [inputvalue]="item?.tariffEndDate"
+          [fControl]="TariffformGroup.controls['TariffEndDate']" [showError]="submitted"
+          (onDateValueChange)="onDateChange($event,'TariffEndDate')" [lableinputmask]="'ServiceTariff.TariffEndDate'"
+          name="ServiceTariff_TariffEndDate" [isRequired]="false">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3" style="
+    margin-top: -2%;">
+      <div class="position-relative form-group">
+        <gc-mat-time [fControl]="TariffformGroup.controls['tariffEndTime']" [fieldText]="'tariffEndTime'"
+          [fieldValue]="item?.tariffEndTime" (onTimeValueChange)="onTimeValueChange($event)"
+          [lableinputmask]="'ServiceTariff.TariffEndTime'" name="ServiceTariff_TariffEndTime" [isRequired]="false">
+        </gc-mat-time>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="TariffformGroup.controls['StandardTariff']" [fieldText]="'standardTariff'"
+          [fieldValue]="item?.standardTariff" (onTextValueChange)="onTextValueChange($event)"
+          [CustomErrorValidationMsg]="'Common.InvalidAmount'" [lableinputmask]="'ServiceTariff.StandardTariff'"
+          name="ServiceTariff_StandardTariff" [inputType]="'number'" [isRequired]="validationmark">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="TariffformGroup.controls['DepositAmount']"
+          [isRequired]="servicesService.ServiceDipositeDisable" [fieldText]="'depositAmount'"
+          [fieldValue]="item?.depositAmount" [canDisable]="!servicesService.ServiceDipositeDisable"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceTariff.DepositAmount'"
+          name="ServiceTariff_DepositAmount" [inputType]="'number'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="TariffformGroup.controls['SecurityAmount']"
+          [isRequired]="servicesService.SecurityDipositeDisable" [fieldText]="'depositAmount'"
+          [fieldValue]="item?.securityAmount" [canDisable]="!servicesService.SecurityDipositeDisable"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceTariff.SecurityAmount'"
+          name="ServiceTariff_SecurityAmount" [inputType]="'number'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input ng-model="checked" type="checkbox" id="isDeffForExtPatient" class="custom-control-input" (change)="
+              isDeffForExtPatientChanged('isDeffForExtPatient')
+            " [checked]="item?.isDeffForExtPatient" /><label for="isDeffForExtPatient" translate
+            class="custom-control-label form-check-label">ServiceTariff.IsDeffForExtPatient</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <gc-mat-textbox [fControl]="TariffformGroup.get('ExtPatientTariff')" [fieldText]="'extPatientTariff'"
+          [fieldValue]="item?.extPatientTariff" [canDisable]="!item?.isDeffForExtPatient" [isRequired]="true"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceTariff.ExtPatientTariff'"
+          name="ServiceTariff_ExtPatientTariff" [inputType]="'number'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+  </div>
+
+  <div id="parentDiv" class="form-row">
+
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input ng-model="checked" type="checkbox" id="isDoctorWiseTariff" class="custom-control-input"
+            (click)="isDoctorWiseTarrifChanged('isDoctorWiseTariff')" [(ngModel)]="item.isDoctorWiseTariff"
+            name="item_isDoctorWiseTariff" [checked]=" item.isDoctorWiseTariff" /><label for="isDoctorWiseTariff"
+            translate class="custom-control-label form-check-label">ServiceTariff.DoctorWiseTarrif</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input ng-model="checked" type="checkbox" id="isBedWiseTariff" class="custom-control-input"
+            (click)="isBedWiseTarrifChanged('isBedWiseTariff')" [(ngModel)]="item.isBedWiseTariff"
+            name="item_isBedWiseTariff" [checked]="item.isBedWiseTariff" /><label for="isBedWiseTariff" translate
+            class="custom-control-label form-check-label">ServiceTariff.BedWiseTarrif</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input ng-model="checked" type="checkbox" id="isOrganizationWishTariff" class="custom-control-input"
+            (click)="isOrganizationWiseTarrifChanged('isOrganizationWishTariff')"
+            [(ngModel)]="item.isOrganizationWishTariff" name="item_isOrganizationWishTariff"
+            [checked]="item.isOrganizationWishTariff" /><label for="isOrganizationWishTariff" translate
+            class="custom-control-label form-check-label">ServiceTariff.OrganisationWiseTarrif</label>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-3">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input ng-model="checked" type="checkbox" id="isOrganizationBedWishTariff" class="custom-control-input"
+            (click)="isOrganizationBedWiseTarrifChanged('isOrganizationBedWishTariff')"
+            [(ngModel)]="item.isOrganizationBedWishTariff" name="item_isOrganizationBedWiseTariff"
+            [checked]="item.isOrganizationBedWishTariff" /><label for="isOrganizationBedWishTariff" translate
+            class="custom-control-label form-check-label">ServiceTariff.OrganisaionBedWiseTarrif</label>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <div [ngClass]="showDoctorCreateButton ? 'show' : 'hide'" id="DoctorWiseTarrifTable"
+    class="col-md-12 col-sm-12 col-xl-12">
+    <cmn-service-tariff-doctorwise [currency]="item.baseCurrencyId"></cmn-service-tariff-doctorwise>
+  </div>
+
+  <div [ngClass]="showBedWiseTarriffCreateButton ? 'show' : 'hide'" id="BedWiseTarrifTable"
+    class="col-md-12 col-sm-12 col-xl-12">
+    <cmn-service-tariff-bedwise></cmn-service-tariff-bedwise>
+  </div>
+
+  <div [ngClass]="showOrganizationwiseCreateButton ? 'show' : 'hide'" id="OrganizationWiseTarrifDetail"
+    class="col-md-12 col-sm-12 col-xl-12">
+    <cmn-service-tariff-oraganisationwise></cmn-service-tariff-oraganisationwise>
+  </div>
+
+  <div [ngClass]="showOrganizationbedwiseCreateButton ? 'show' : 'hide'" id="OrganizationBedWiseTarrifDetail"
+    class="col-md-12 col-sm-12 col-xl-12">
+    <cmn-organisation-bedwise></cmn-organisation-bedwise>
+  </div>
+</form>

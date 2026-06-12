@@ -1,0 +1,932 @@
+<!-- <perfect-scrollbar class="h-78 "> -->
+<div class="modal-body pb-0 mb-5">
+  <div class="row">
+    <div class="col-md-12 mt-0">
+      <form [formGroup]="assetRegistrationForm" class="needs-validation">
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[0].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[0]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start">
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-maskinput [code]="code" [formGroup]="assetRegistrationForm" submitted="false"
+                      serviceName="vehicleserviceurl" controllerRoute="/tenantcodeconfiguraton">
+                    </gc-maskinput>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.controls['assetName']
+                          " [fieldText]="'assetName'" [fieldValue]="item?.assetName"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AssetRegistration.assetName'"
+                      name="assetName">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.controls['assetTypeId']
+                          " [dataSource]="assetTypeList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.assetTypeId'" [lableinputmask]="'AssetRegistration.assetTypeId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'company')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <gc-mat-select #hospital cssClass="form-control" #hospitalDDL [selected]="item.facilityId"
+                      (selectionChange)="facilitySelection($event)" [dataSource]="facilityData"
+                      [fControl]="assetRegistrationForm.controls['facilityId']" value="id" title="name"
+                      [showSelectOption]=false [lableinputmask]="'AssetRegistration.facilityName'"
+                      name="AssetRegistration_facilityName" [isRequired]=true>
+                    </gc-mat-select>
+                    <!-- <asset-searchable-select [fControl]="assetRegistrationForm.controls['facilityId']"
+                      [dataSource]="groupList" [label]="'name'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.facilityName'"
+                      [lableinputmask]="'AssetRegistration.facilityName'" (selectionChange)="
+                            onSelectionChange($event, 'company')
+                          ">
+                    </asset-searchable-select> -->
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+
+                    <gc-mat-select #departmentlist cssClass="form-control" #departmentIdDDL
+                      [dataSource]="departmentList" (selectionChange)="onSelectionChange($event,'department')"
+                      [selected]="item.departmentId" [fControl]="assetRegistrationForm.controls['departmentId']"
+                      value="id" title="name" [showSelectOption]=true
+                      [lableinputmask]="'AppointmentOutPatient.departmentId'" name="AppointmentOutPatient_departmentId"
+                      [isRequired]=true>
+                    </gc-mat-select>
+
+                    <!--  <asset-searchable-select [fControl]="
+                            assetRegistrationForm.controls['departmentId']
+                          " [dataSource]="departmentList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.departmentId'"
+                      [lableinputmask]="'AssetRegistration.departmentId'" (selectionChange)="
+                            onSelectionChange($event, 'company')
+                          ">
+                    </asset-searchable-select> -->
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.controls['locationId']
+                          " [dataSource]="locationList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.locationId'" [lableinputmask]="'AssetRegistration.locationId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'company')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <!-- <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="assetRegistrationForm.controls['classId']"
+                      [dataSource]="classList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.classId'" [lableinputmask]="'AssetRegistration.classId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'company')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div> -->
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.controls['manufactureId']
+                          " [dataSource]="manufactureList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.manufactureId'"
+                      [lableinputmask]="'AssetRegistration.manufactureId'" (selectionChange)="
+                            onSelectionChange($event, 'company')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <!--  <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="assetRegistrationForm.controls['make']" [fieldText]="'make'"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AssetRegistration.make'"
+                      name="make" [isRequired]="true">
+                    </gc-mat-textbox>
+                  </div>
+                </div> -->
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="assetRegistrationForm.controls['modelName']" [fieldText]="'model'"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AssetRegistration.model'"
+                      name="model" [isRequired]="true">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.controls['serialNumber']
+                          " [fieldText]="'serialNumber'" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="
+                            'AssetRegistration.serialOrEngineNo'
+                          " name="serialOrEngineNo" [isRequired]="true">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <!-- <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="assetRegistrationForm.controls['accountCode']"
+                      [fieldText]="'accountCode'" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'AssetRegistration.accountCode'" name="accountCode" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div> -->
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="deliveryDate" [fControl]="
+                            assetRegistrationForm.controls['deliveryDate']
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'deliveryDate')
+                          " [lableinputmask]="'AssetRegistration.deliveryDate'" name="deliveryDate"
+                      [isRequired]="true">
+                    </gc-mask-date-input>
+                    <div *ngIf="
+                            assetRegistrationForm.get('deliveryDate')?.errors
+                              ?.invalid
+                          " class="invalid-date">
+                      <label translate>Common.InvalidDate</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="commissionDate" [fControl]="
+                            assetRegistrationForm.controls['commissionDate']
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'commissionDate')
+                          " [lableinputmask]="'AssetRegistration.commissionDate'" name="commissionDate"
+                      [isRequired]="true">
+                    </gc-mask-date-input>
+                    <div *ngIf="
+                            assetRegistrationForm.get('commissionDate')?.errors
+                              ?.invalid
+                          " class="invalid-date">
+                      <label translate>Common.InvalidDate</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!--   <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <mat-checkbox (change)="
+                            radioChange($event, 'applicableOnlyForVehicle')
+                          " [checked]="
+                            assetRegistrationForm.get(
+                              'applicableOnlyForVehicle'
+                            )?.value
+                          ">
+                      <span translate>AssetRegistration.applicableOnlyForVehicle</span>
+                    </mat-checkbox>
+                  </div>
+                </div> -->
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                      [formGroup]="assetRegistrationForm" (statusChange)="setStatus($event)" [disbleForm]="false">
+                    </gc-status>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[1].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[1]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start"
+                formGroupName="assetWarrantyDetails">
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetWarrantyDetails.vendorId'
+                            )
+                          " [dataSource]="vendorList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.vendorId'" [lableinputmask]="'AssetRegistration.vendorId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'vendorId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="warrantyStartDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetWarrantyDetails.warrantyStartDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'warrantyStartDate')
+                          " [lableinputmask]="
+                            'AssetRegistration.warrantyStartDate'
+                          " name="warrantyStartDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="warrantyEndDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetWarrantyDetails.warrantyEndDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'warrantyEndDate')
+                          " [lableinputmask]="'AssetRegistration.warrantyEndDate'" name="warrantyEndDate"
+                      [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetWarrantyDetails.warrantyTypeId'
+                            )
+                          " [dataSource]="warrantyTypelist" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.warrantyTypeId'"
+                      [lableinputmask]="'AssetRegistration.warrantyTypeId'" (selectionChange)="
+                            onSelectionChange($event, 'warrantyTypeId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <mat-checkbox (change)="
+                            radioChange($event, 'extendedWarrantyApplicable')
+                          " [checked]="
+                            assetRegistrationForm.get(
+                              'assetWarrantyDetails.extendedWarrantyApplicable'
+                            )?.value
+                          ">
+                      <span translate>AssetRegistration.extendedWarrantyApplicable</span>
+                    </mat-checkbox>
+                  </div>
+                </div>
+
+                <ng-container *ngIf="
+                        assetRegistrationForm.get(
+                          'assetWarrantyDetails.extendedWarrantyApplicable'
+                        )?.value
+                      ">
+                  <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                    <div class="position-relative form-group">
+                      <gc-mask-date-input id="extendedWarrantyStartDate" [fControl]="
+                              assetRegistrationForm.get(
+                                'assetWarrantyDetails.extendedWarrantyStartDate'
+                              )
+                            " (onDateValueChange)="
+                              onDateSelect($event, 'extendedWarrantyStartDate')
+                            " [lableinputmask]="
+                              'AssetRegistration.extendedWarrantyStartDate'
+                            " name="extendedWarrantyStartDate" [isRequired]="false">
+                        <!-- [isRequired]="
+                              assetRegistrationForm.get(
+                                'assetWarrantyDetails.extendedWarrantyApplicable'
+                              )?.value
+                            " -->
+                      </gc-mask-date-input>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                    <div class="position-relative form-group">
+                      <gc-mask-date-input id="extendedWarrantyEndDate" [fControl]="
+                              assetRegistrationForm.get(
+                                'assetWarrantyDetails.extendedWarrantyEndDate'
+                              )
+                            " (onDateValueChange)="
+                              onDateSelect($event, 'extendedWarrantyEndDate')
+                            " [lableinputmask]="
+                              'AssetRegistration.extendedWarrantyEndDate'
+                            " name="extendedWarrantyEndDate" [isRequired]="false">
+                        <!-- [isRequired]="
+                              assetRegistrationForm.get(
+                                'assetWarrantyDetails.extendedWarrantyApplicable'
+                              )?.value
+                            " -->
+                      </gc-mask-date-input>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[1].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[7]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-start">
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                           assetRegistrationForm.controls['physicalStatus']
+                          " [dataSource]="physicalStatusList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.physicalStatus'"
+                      [lableinputmask]="'AssetRegistration.physicalStatus'" (selectionChange)="
+                            onSelectionChange($event, 'physicalStatus')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                           assetRegistrationForm.controls['calibrationType']
+                          " [dataSource]="calibrationTypeList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.calibrationType'"
+                      [lableinputmask]="'AssetRegistration.calibrationType'" (selectionChange)="
+                            onSelectionChange($event, 'calibrationType')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                           assetRegistrationForm.controls['condemnationType']
+                          " [dataSource]="condemnationTypeList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.condemnationType'"
+                      [lableinputmask]="'AssetRegistration.condemnationType'" (selectionChange)="
+                            onSelectionChange($event, 'condemnationType')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[2].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[2]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-around">
+                <div class="col-md-12 col-sm-12 col-xl-12 p-3">
+                  <div class="position-relative form-group col-md-6 col-sm-6 col-xl-6">
+                    <gc-mat-textarea [fControl]="
+                            assetRegistrationForm.controls[
+                              'technicalSpecifications'
+                            ]
+                          " [fieldText]="'technicalSpecifications'" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="
+                            'AssetRegistration.technicalSpecifications'
+                          " name="technicalSpecifications" [isRequired]="false">
+                    </gc-mat-textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[3].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[3]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-around"
+                formGroupName="assetAmcProjection">
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="amcStartDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAmcProjection.amcStartDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'amcStartDate')
+                          " [lableinputmask]="'AssetRegistration.amcStartDate'" name="amcStartDate"
+                      [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="amcEndDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAmcProjection.amcEndDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'amcEndDate')
+                          " [lableinputmask]="'AssetRegistration.amcEndDate'" name="amcEndDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAmcProjection.amcAmount'
+                            )
+                          " [fieldText]="'amcAmount'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="'AssetRegistration.amcAmount'" name="amcAmount"
+                      [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAmcProjection.amcTypeId'
+                            )
+                          " [dataSource]="amcTypeList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.amcTypeId'" [lableinputmask]="'AssetRegistration.amcTypeId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'amcTypeId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-12 p-3">
+                  <div class="position-relative form-group col-md-6 col-sm-6 col-xl-6">
+                    <gc-mat-textarea [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAmcProjection.remarks'
+                            )
+                          " [fieldText]="'remarks'" (onTextValueChange)="onTextValueChange($event)"
+                      [lableinputmask]="'AssetRegistration.remarks'" name="remarks" [isRequired]="false">
+                    </gc-mat-textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[4].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[4]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-around"
+                formGroupName="assetFinancialDetails">
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.salesAgentId'
+                            )
+                          " [dataSource]="salesAgentList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.salesAgentId'"
+                      [lableinputmask]="'AssetRegistration.salesAgentId'" (selectionChange)="
+                            onSelectionChange($event, 'salesAgentId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <!-- <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.poId'
+                            )
+                          " [dataSource]="poList" [label]="'code'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.poId'" [lableinputmask]="'AssetRegistration.poId'"
+                      (selectionChange)="onSelectionChange($event, 'poId')">
+                    </asset-searchable-select>
+                  </div>
+                </div>-->
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                              assetRegistrationForm.get(
+                              'assetFinancialDetails.poNo'
+                            )
+                          " [fieldText]="'poNo'" [fieldValue]="item?.poNo"
+                      (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'AssetRegistration.poNumber'"
+                      name="poNo" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.purchaseCountryId'
+                            )
+                          " [dataSource]="purchaseCountryList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.purchaseCountryId'" [lableinputmask]="
+                            'AssetRegistration.purchaseCountryId'
+                          " (selectionChange)="
+                            onSelectionChange($event, 'purchaseCountryId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="orderDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.orderDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'orderDate')
+                          " [lableinputmask]="'AssetRegistration.orderDate'" name="orderDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.currencyId'
+                            )
+                          " [dataSource]="currencyList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.currencyId'" [lableinputmask]="'AssetRegistration.currencyId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'currencyId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.conversionRate'
+                            )
+                          " [fieldText]="'conversionRate'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="'AssetRegistration.conversionRate'" name="conversionRate"
+                      [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.purchaseAmountInInr'
+                            )
+                          " [fieldText]="'purchaseAmountInInr'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="
+                            'AssetRegistration.purchaseAmountInInr'
+                          " name="purchaseAmountInInr" [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetFinancialDetails.amountInPurchasedCurrency'
+                            )
+                          " [fieldText]="'amountInPurchasedCurrency'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="
+                            'AssetRegistration.amountInPurchasedCurrency'
+                          " name="amountInPurchasedCurrency" [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[5].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[5]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-around"
+                formGroupName="assetDepreciationDetails">
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="depreciationStartDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetDepreciationDetails.depreciationStartDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'depreciationStartDate')
+                          " [lableinputmask]="
+                            'AssetRegistration.depreciationStartDate'
+                          " name="depreciationStartDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mask-date-input id="depreciationEndDate" [fControl]="
+                            assetRegistrationForm.get(
+                              'assetDepreciationDetails.depreciationEndDate'
+                            )
+                          " (onDateValueChange)="
+                            onDateSelect($event, 'depreciationEndDate')
+                          " [lableinputmask]="
+                            'AssetRegistration.depreciationEndDate'
+                          " name="depreciationEndDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetDepreciationDetails.depreciationTypeId'
+                            )
+                          " [dataSource]="depreciationTypeList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.depreciationTypeId'" [lableinputmask]="
+                            'AssetRegistration.depreciationTypeId'
+                          " (selectionChange)="
+                            onSelectionChange($event, 'depreciationTypeId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-3 p-3">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetDepreciationDetails.depreciationPercentage'
+                            )
+                          " [fieldText]="'depreciationPercentage'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="
+                            'AssetRegistration.depreciationPercentage'
+                          " name="depreciationPercentage" [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion #accordion>
+          <mat-expansion-panel [(expanded)]="panels[6].expanded">
+            <mat-expansion-panel-header>
+              <mat-panel-title style="color: white !important;">
+                {{ panels[6]?.title }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mb-3">
+              <div class="form-row col-sm-12 col-xl-12 d-flex justify-content-around"
+                formGroupName="assetAdditionalCostsForm">
+                <div class="col-md-12 col-sm-12 col-xl-2 p-2">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAdditionalCostsForm.costTypeId'
+                            )
+                          " [dataSource]="costTypeList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.costTypeId'" [lableinputmask]="'AssetRegistration.costTypeId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'costTypeId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-2 p-2">
+                  <div class="mt3">
+                    <asset-searchable-select [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAdditionalCostsForm.currencyId'
+                            )
+                          " [dataSource]="currencyList" [label]="'displayName'" [value]="'id'"
+                      [placeholder]="'AssetRegistration.currencyId'" [lableinputmask]="'AssetRegistration.currencyId'"
+                      (selectionChange)="
+                            onSelectionChange($event, 'currencyId')
+                          ">
+                    </asset-searchable-select>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-2 p-2">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAdditionalCostsForm.amountInPurchasedCurrency'
+                            )
+                          " [fieldText]="'amountInPurchasedCurrency'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="
+                            'AssetRegistration.amountInPurchasedCurrency'
+                          " name="amountInPurchasedCurrency" [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-2 p-2">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAdditionalCostsForm.conversionRate'
+                            )
+                          " [fieldText]="'conversionRate'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="'AssetRegistration.conversionRate'" name="conversionRate"
+                      [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+
+                <div class="col-md-12 col-sm-12 col-xl-2 p-2">
+                  <div class="position-relative form-group">
+                    <gc-mat-textbox [fControl]="
+                            assetRegistrationForm.get(
+                              'assetAdditionalCostsForm.purchaseAmountInInr'
+                            )
+                          " [fieldText]="'purchaseAmountInInr'" (onTextValueChange)="onTextValueChange($event)"
+                      inputType="number" [lableinputmask]="
+                            'AssetRegistration.purchaseAmountInInr'
+                          " name="purchaseAmountInInr" [maxLength]="15" [isRequired]="false">
+                    </gc-mat-textbox>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 mb-3 d-flex justify-content-end">
+                <button type="button" class="btn btn-primary btn-sm mb-3" (click)="addAdditionalCost()">
+                  {{ editingIndex >= 0 ? "Update" : "Add" }} Cost
+                </button>
+                <button type="button" class="btn btn-secondary professional-btn btn-sm mb-3 ms-2"
+                  (click)="resetAdditionalCostForm()" *ngIf="editingIndex >= 0">
+                  Cancel
+                </button>
+              </div>
+
+              <div class="col-12">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Cost Type</th>
+                      <th>Currency</th>
+                      <th>Amount (Purchased Currency)</th>
+                      <th>Conversion Rate</th>
+                      <th>Amount (INR)</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="
+                            let cost of additionalCostsData;
+                            let i = index
+                          ">
+                      <td>{{ getCostTypeName(cost.costTypeId) }}</td>
+                      <td>{{ getCurrencyName(cost.currencyId) }}</td>
+                      <td>{{ cost.amountInPurchasedCurrency }}</td>
+                      <td>{{ cost.conversionRate }}</td>
+                      <td>{{ cost.purchaseAmountInInr }}</td>
+                      <td>
+                        <i class="fa fa-edit text-primary me-2 mr-4" (click)="editAdditionalCost(i)" title="Edit"
+                          style="cursor: pointer; font-size: large"></i>
+                        <i class="fa fa-trash text-danger" (click)="removeAdditionalCost(i)" title="Delete"
+                          style="cursor: pointer; font-size: large"></i>
+                      </td>
+                    </tr>
+                    <tr *ngIf="additionalCostsData.length === 0">
+                      <td colspan="6" class="text-center">
+                        No additional costs added
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <div class="col-md-12 mt-0 pb-100">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="position-relative form-group">
+                <label>Attachments</label>
+                <div class="upload-area text-center p-4 border border-primary rounded"
+                  style="background-color: #f0f4ff; cursor: pointer;" (click)="fileInput.click()">
+                  <mat-icon class="text-primary">cloud_upload</mat-icon>
+                  <mat-icon class="text-primary ml-2">attach_file</mat-icon>
+                  <p class="text-primary font-weight-bold mb-0 mt-2">UPLOAD PHOTOS/ DOCS</p>
+                  <input #fileInput type="file" class="d-none" (change)="onFileUpload($event)" multiple>
+                </div>
+
+                <!-- Uploaded Files List -->
+                <div *ngIf="uploadedFiles?.length > 0" class="mt-3">
+                  <div *ngFor="let file of uploadedFiles; let i = index"
+                    class="d-flex align-items-center justify-content-between p-2 border rounded mb-2">
+                    <div class="d-flex align-items-center">
+                      <mat-icon class="text-muted mr-2">insert_drive_file</mat-icon>
+                      <span>{{file?.fileName}}</span>
+                      <small class="text-muted ml-2">
+                        ({{(file?.fileSize)}} KB)
+                        <!-- ({{(file?.fileSize / 1024).toFixed(2)}} KB) -->
+                      </small>
+                    </div>
+                    <div class="d-flex">
+                      <button type="button" class="btn btn-sm mr-1" style="color: #17a2b8; border: 1px solid #17a2b8;"
+                        (click)="viewFile(i)" title="View">
+                        View
+                      </button>
+                      <button type="button" class="btn btn-sm mr-1" style="color: #007bff; border: 1px solid #007bff;"
+                        (click)="downloadFile(i)" title="Download">
+                        Download
+                      </button>
+                      <button type="button" class="btn btn-sm" style="color: #dc3545; border: 1px solid #dc3545;"
+                        (click)="deleteFile(file, i)" title="Delete">
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<br />
+<div class="modal-footer modal-footer-fixed singlepage_footer mr-13">
+  <div class="form-row">
+    <div class="col-md-12 align-right mr-3" style="line-height: 2">
+      <button class="btn btn-add professional-btn mr-1" type="submit" (click)="clearForm()">
+        <span translate> Common.Clear</span>
+      </button>
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+        <span translate> Common.Save</span>
+      </button>
+      <button class="btn btn-secondary professional-btn mr-2" type="button" (click)="onBackClick()">
+        <span translate> Common.Cancel</span>
+      </button>
+    </div>
+  </div>
+</div>

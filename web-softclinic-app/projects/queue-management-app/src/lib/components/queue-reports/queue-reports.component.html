@@ -1,0 +1,97 @@
+<div class="app-page-title app-page-title-simple mb-0">
+  <div class="page-title-wrapper">
+    <div class="page-title-heading">Queue Reports</div>
+    <div class="page-title-actions d-flex flex-wrap align-items-center">
+      <label class="mr-2 mb-0">From:</label>
+      <input type="date" class="form-control d-inline-block mr-3" style="width:160px" [(ngModel)]="fromDate" (change)="onDateChange()">
+      <label class="mr-2 mb-0">To:</label>
+      <input type="date" class="form-control d-inline-block" style="width:160px" [(ngModel)]="toDate" (change)="onDateChange()">
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="text-center py-4">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!isLoading && report">
+  <div class="row">
+    <div class="col-md-2"><div class="card mb-3 p-3 text-center"><div class="text-muted">Total</div><h3>{{report.totalTokens}}</h3></div></div>
+    <div class="col-md-2"><div class="card mb-3 p-3 text-center"><div class="text-muted">Completed</div><h3 class="text-success">{{report.completedTokens}}</h3></div></div>
+    <div class="col-md-2"><div class="card mb-3 p-3 text-center"><div class="text-muted">Skipped</div><h3 class="text-secondary">{{report.skippedTokens}}</h3></div></div>
+    <div class="col-md-2"><div class="card mb-3 p-3 text-center"><div class="text-muted">No Show</div><h3 class="text-danger">{{report.noShowTokens}}</h3></div></div>
+    <div class="col-md-2"><div class="card mb-3 p-3 text-center"><div class="text-muted">Avg Wait</div><h3 class="text-warning">{{report.averageWaitTimeMinutes | number:'1.1-1'}}m</h3></div></div>
+    <div class="col-md-2"><div class="card mb-3 p-3 text-center"><div class="text-muted">Avg Service</div><h3 class="text-info">{{report.averageServiceTimeMinutes | number:'1.1-1'}}m</h3></div></div>
+  </div>
+
+  <mat-card class="mb-3" *ngIf="report.departmentWise && report.departmentWise.length > 0">
+    <mat-card-content class="p-0">
+      <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom">Department Wise Report</h6>
+      <div class="qm-gc-table-host">
+        <gc-mat-table
+          #departmentWiseTable
+          [showActionFilter]="false"
+          [showActionColumn]="false"
+          [showPagination]="true"
+          [listName]="'Queue-reports-department-wise'"
+        >
+          <gc-text-column column-title="QueueReports.Department" bind="departmentName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Total" bind="totalTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Completed" bind="completedTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Skipped" bind="skippedTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.NoShow" bind="noShowTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.AvgWait" bind="avgWaitDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+          <gc-text-column column-title="QueueReports.AvgService" bind="avgServiceDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        </gc-mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mb-3" *ngIf="report.doctorWise && report.doctorWise.length > 0">
+    <mat-card-content class="p-0">
+      <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom">Doctor Wise Report</h6>
+      <div class="qm-gc-table-host">
+        <gc-mat-table
+          #doctorWiseTable
+          [showActionFilter]="false"
+          [showActionColumn]="false"
+          [showPagination]="true"
+          [listName]="'Queue-reports-doctor-wise'"
+        >
+          <gc-text-column column-title="QueueReports.Doctor" bind="doctorName" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.nameWidth"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Total" bind="totalTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Completed" bind="completedTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Skipped" bind="skippedTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.NoShow" bind="noShowTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.AvgWait" bind="avgWaitDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+          <gc-text-column column-title="QueueReports.AvgService" bind="avgServiceDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+        </gc-mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mb-3" *ngIf="report.dailyTokenCounts && report.dailyTokenCounts.length > 1">
+    <mat-card-content class="p-0">
+      <h6 class="qm-section-head mb-0 px-3 py-2 border-bottom">Daily Token Count</h6>
+      <div class="qm-gc-table-host">
+        <gc-mat-table
+          #dailyTokenTable
+          [showActionFilter]="false"
+          [showActionColumn]="false"
+          [showPagination]="true"
+          [listName]="'Queue-reports-daily-tokens'"
+        >
+          <gc-text-column column-title="QueueReports.Date" bind="dateDisplay" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.mediumWidth"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Total" bind="totalTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Completed" bind="completedTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.Skipped" bind="skippedTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+          <gc-text-column column-title="QueueReports.NoShow" bind="noShowTokens" isFilterAllowed="false" [isDefaultColumn]="true" [visible]="true" [columnWidth]="commonmethod.width"></gc-text-column>
+        </gc-mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="mat-elevation-z8 qm-mat-table-wrap" *ngIf="!isLoading && !report">
+  <div class="no-record-found py-5">No report data available for selected date range.</div>
+</div>

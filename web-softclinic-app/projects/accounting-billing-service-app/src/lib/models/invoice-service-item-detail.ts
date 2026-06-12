@@ -1,0 +1,65 @@
+export class InvoiceServiceItemDetail {
+    id: string;
+    invoiceServiceDetailId: string;
+    serviceGroupId: string;
+    serviceGroupName: string;
+    requisitionNumber: string;
+    serviceDate: any;
+    displayserviceDate: any;
+    serviceId: string;
+    serviceName: string;
+    itemId: string;
+    itemName: string;
+    quantity: number;
+    price: number;
+    amount: number;
+    rendered: boolean;
+    discount: number;
+    percentage: number = 0;
+    isPay: boolean;
+    isCancel: boolean;
+    orderingConsultantId: string;
+    packageId: string;
+    coveredIndicator: string;
+    patientAmount: number;
+    sponsorAmount: number;
+    patientDiscount: number;
+    patientEligibilityDisco: number;
+    sponsorDiscount: number;
+    sponsorEligibilityDisco: number;
+    coPaymentAmount: number;
+    patientNetAmount: number;
+    sponsorNetAmount: number;
+    returnedQuantity: number;
+    transactionDateand: Date;
+    serviceDoctorName: string;
+    approvalStatus: string;
+    batchNumber: string;
+    isChargeable: boolean;
+    isReturn: boolean;
+    billStatus: string;
+    taxAmount: number;
+    netamonunt: number;
+    displaydiscount: string;
+    displayprice: string;
+    displaynetamonunt: string;
+    displaytax: string;
+    displayamount: string;
+    isServiceDisable: boolean = false;
+    isAddedService: boolean = false;
+    isVariableService: boolean = false;
+    isLineWiseDiscount: boolean = false;
+    isInBillingServiceAdded: boolean = true;
+    investigationId: string;
+    orderId: string;
+    isDefaultRendered: boolean;
+    selectAll: boolean = false;
+    docShrAppFlag: string;
+    docShrAmtPrcntFlag: string;
+    docShrPrcnt: number
+    docShrAmt: number
+    docShrAmtSingleService: number
+    shrDocId: string;
+    opdBedClassId: string;
+    consultantdocid: string;
+}

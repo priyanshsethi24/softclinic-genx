@@ -1,0 +1,31 @@
+export class EmployeeProfessionalDetail {
+    id: string;
+    employeeId: string;
+    dateOfJoining: Date;
+    dateOfResignation: Date;
+    officePhoneNumber: string;
+    levelId: string = "";
+    employeeCategoryId: string = "";
+    typeId: string = "";
+    employmentStatus: string = "";
+    designation: string = "00000000-0000-0000-0000-000000000000";
+    specialityId: string = "";
+    specialityCategoryId: string = "";
+    displayName: string;
+    appointable: boolean;
+    codeBlueStatusApplicable: boolean = false;
+    rewardSchemeApplicable: boolean;
+    codeBlueStatusId: string = "00000000-0000-0000-0000-000000000000";
+    experiencInYears: number;
+    knownLanguages: string = "";
+    detailedExperienceAndAchievements: string;
+    reportingAuthorityId: string;
+    reportingAuthorityName: string;
+    colorType: string;
+    ipdAutoVisitChargeApplicable: boolean = false;
+    doctorChargeService: string;
+    doctorChargeServiceName: string;
+    payScaleId:string;
+    salaryBasedOn:string;
+    weeklyOff:string;
+}

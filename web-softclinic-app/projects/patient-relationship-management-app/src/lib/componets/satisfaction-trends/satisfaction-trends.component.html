@@ -1,0 +1,297 @@
+<mat-card class="mb-3">
+  <mat-card-content>
+
+    <!-- Page Header -->
+    <div class="st-page-header mb-3">
+      <h2 class="st-page-title">
+        <mat-icon class="st-title-icon">trending_up</mat-icon>
+        Satisfaction Trends
+      </h2>
+      <p class="st-page-desc">Track NPS, average ratings, and response trends over time.</p>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="fdb-kpi-row">
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon st-kpi-icon--nps"><mat-icon>thumb_up_alt</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value" [ngClass]="npsClass">{{ isLoading ? '—' : currentNps }}</span>
+          <span class="fdb-kpi-label">Net Promoter Score</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--positive"><mat-icon>sentiment_very_satisfied</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : promoterPct }}</span>
+          <span class="fdb-kpi-label">Promoters</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon st-kpi-icon--passive"><mat-icon>sentiment_neutral</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : passivePct }}</span>
+          <span class="fdb-kpi-label">Passives</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon st-kpi-icon--detractor"><mat-icon>sentiment_dissatisfied</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : detractorPct }}</span>
+          <span class="fdb-kpi-label">Detractors</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--rating"><mat-icon>star</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : averageRating }}</span>
+          <span class="fdb-kpi-label">Avg Rating</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--rate"><mat-icon>forum</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : totalResponses }}</span>
+          <span class="fdb-kpi-label">Total Responses</span>
+        </div>
+      </div>
+      <div class="fdb-kpi-card">
+        <div class="fdb-kpi-icon fdb-kpi-icon--total"><mat-icon>reply</mat-icon></div>
+        <div class="fdb-kpi-content">
+          <span class="fdb-kpi-value">{{ isLoading ? '—' : responseRate }}</span>
+          <span class="fdb-kpi-label">Response Rate</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="fdb-filters mb-3">
+      <div class="row">
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mat-select
+            cssClass="form-control"
+            [dataSource]="durationOptions"
+            value="id"
+            title="displayName"
+            [fControl]="filtersForm.controls['Duration']"
+            [selected]="filtersForm.controls['Duration'].value"
+            [canSelectFirstOne]="false"
+            [showSelectOption]="false"
+            lableinputmask="Duration"
+            [isRequired]="false"
+            (selectionChange)="onDurationSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mat-select
+            cssClass="form-control"
+            [dataSource]="visitTypeOptions"
+            value="id"
+            title="displayName"
+            [fControl]="filtersForm.controls['VisitType']"
+            [selected]="filtersForm.controls['VisitType'].value"
+            [canSelectFirstOne]="false"
+            [showSelectOption]="false"
+            lableinputmask="Visit Type"
+            [isRequired]="false"
+            (selectionChange)="onVisitTypeSelected($event)">
+          </gc-mat-select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mask-date-input
+            [inputvalue]="filtersForm.controls['StartDate'].value"
+            [fControl]="filtersForm.controls['StartDate']"
+            [showError]="false"
+            lableinputmask="Start Date"
+            [isRequired]="false"
+            (onDateValueChange)="onStartDateValueChange()">
+          </gc-mask-date-input>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2 mb-2">
+          <gc-mask-date-input
+            [inputvalue]="filtersForm.controls['EndDate'].value"
+            [fControl]="filtersForm.controls['EndDate']"
+            [showError]="false"
+            lableinputmask="End Date"
+            [isRequired]="false"
+            (onDateValueChange)="onEndDateValueChange()">
+          </gc-mask-date-input>
+        </div>
+        <div class="col-12 col-md-auto mb-2 d-flex align-items-end">
+          <button class="btn btn-add professional-btn" type="button" (click)="clearFilters()">
+            <mat-icon class="btn-icon">clear</mat-icon> Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="st-loading" *ngIf="isLoading">Loading…</div>
+
+    <ng-container *ngIf="!isLoading">
+
+      <!-- Row 1: NPS Trend + Rating Trend -->
+      <div class="fdb-charts-row mb-3">
+
+        <!-- NPS Trend Line Chart -->
+        <div class="fdb-chart-card" *ngIf="npsTrendLineData.length">
+          <h3 class="fdb-chart-title">NPS Over Time</h3>
+          <div class="fdb-chart-wrap">
+            <ngx-charts-line-chart
+              [view]="chartView"
+              [results]="npsTrendLineData"
+              [scheme]="lineColorScheme"
+              [xAxis]="true"
+              [yAxis]="true"
+              [legend]="true"
+              [showGridLines]="true"
+              [animations]="false"
+              [roundDomains]="true"
+              [showXAxisLabel]="true"
+              [showYAxisLabel]="true"
+              xAxisLabel="Period"
+              yAxisLabel="Score / %">
+            </ngx-charts-line-chart>
+          </div>
+        </div>
+        <div class="fdb-chart-card st-empty-chart" *ngIf="!npsTrendLineData.length">
+          <h3 class="fdb-chart-title">NPS Over Time</h3>
+          <div class="st-no-data">No trend data available for the selected period.</div>
+        </div>
+
+        <!-- Rating Trend Line Chart -->
+        <div class="fdb-chart-card" *ngIf="ratingTrendLineData.length">
+          <h3 class="fdb-chart-title">Average Rating Over Time</h3>
+          <div class="fdb-chart-wrap">
+            <ngx-charts-line-chart
+              [view]="chartView"
+              [results]="ratingTrendLineData"
+              [scheme]="ratingColorScheme"
+              [xAxis]="true"
+              [yAxis]="true"
+              [legend]="false"
+              [showGridLines]="true"
+              [animations]="false"
+              [roundDomains]="true"
+              [yScaleMin]="0"
+              [yScaleMax]="5"
+              [showXAxisLabel]="true"
+              [showYAxisLabel]="true"
+              xAxisLabel="Period"
+              yAxisLabel="Avg Rating (out of 5)">
+            </ngx-charts-line-chart>
+          </div>
+        </div>
+        <div class="fdb-chart-card st-empty-chart" *ngIf="!ratingTrendLineData.length">
+          <h3 class="fdb-chart-title">Average Rating Over Time</h3>
+          <div class="st-no-data">No rating trend data for this period.</div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Visit Type Bar + NPS Breakdown -->
+      <div class="fdb-charts-row">
+
+        <!-- Visit-type Average Rating Bar Chart -->
+        <div class="fdb-chart-card" *ngIf="visitTypeBarData.length">
+          <h3 class="fdb-chart-title">Average Rating by Visit Type</h3>
+          <div class="fdb-chart-wrap">
+            <ngx-charts-bar-vertical
+              [view]="smallChartView"
+              [results]="visitTypeBarData"
+              [scheme]="visitColorScheme"
+              [xAxis]="true"
+              [yAxis]="true"
+              [showGridLines]="true"
+              [legend]="false"
+              [showDataLabel]="true"
+              [animations]="false"
+              [yScaleMax]="5"
+              [roundDomains]="true"
+              [showXAxisLabel]="true"
+              [showYAxisLabel]="true"
+              xAxisLabel="Visit Type"
+              yAxisLabel="Avg Rating (out of 5)">
+            </ngx-charts-bar-vertical>
+          </div>
+        </div>
+        <div class="fdb-chart-card st-empty-chart" *ngIf="!visitTypeBarData.length">
+          <h3 class="fdb-chart-title">Average Rating by Visit Type</h3>
+          <div class="st-no-data">No visit type data available.</div>
+        </div>
+
+        <!-- NPS Breakdown Bar Chart -->
+        <div class="fdb-chart-card" *ngIf="npsBreakdownData.length">
+          <h3 class="fdb-chart-title">NPS Breakdown (Promoters / Passives / Detractors)</h3>
+          <div class="fdb-chart-wrap">
+            <ngx-charts-bar-vertical
+              [view]="smallChartView"
+              [results]="npsBreakdownData"
+              [scheme]="npsColorScheme"
+              [xAxis]="true"
+              [yAxis]="true"
+              [showGridLines]="true"
+              [legend]="false"
+              [showDataLabel]="true"
+              [animations]="false"
+              [yScaleMax]="100"
+              [roundDomains]="true"
+              [showXAxisLabel]="true"
+              [showYAxisLabel]="true"
+              xAxisLabel="Segment"
+              yAxisLabel="Percentage (%)">
+            </ngx-charts-bar-vertical>
+          </div>
+        </div>
+        <div class="fdb-chart-card st-empty-chart" *ngIf="!npsBreakdownData.length">
+          <h3 class="fdb-chart-title">NPS Breakdown</h3>
+          <div class="st-no-data">No NPS breakdown data available.</div>
+        </div>
+
+      </div>
+
+      <!-- Visit Type Summary Table -->
+      <div class="fdb-data-section mt-3" *ngIf="analytics?.visitTypeWiseSummary?.length">
+        <h3 class="fdb-section-title">Visit Type Summary</h3>
+        <div class="tablecontainer fdb-table-wrap">
+          <table class="fdb-table" role="grid">
+            <thead>
+              <tr class="fdb-table-header-row">
+                <th>Visit Type</th>
+                <th class="text-center">Responses</th>
+                <th class="text-center">Avg Rating</th>
+                <th class="text-center">NPS</th>
+                <th class="text-center">Promoters</th>
+                <th class="text-center">Passives</th>
+                <th class="text-center">Detractors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let vt of analytics?.visitTypeWiseSummary" class="fdb-table-row">
+                <td>
+                  <span class="st-visit-badge" [ngClass]="'st-vt-' + vt.visitType.toLowerCase()">{{ vt.visitType }}</span>
+                </td>
+                <td class="text-center">{{ vt.responseCount }}</td>
+                <td class="text-center">{{ vt.averageRating?.toFixed(2) }}/5</td>
+                <td class="text-center">
+                  <span class="df-nps-badge" [ngClass]="npsService.scoreClass(vt.npsScore)">
+                    {{ npsService.formatNps(vt.npsScore) }}
+                  </span>
+                </td>
+                <td class="text-center st-promoter-val">{{ vt.promoterCount != null ? vt.promoterCount : '—' }}</td>
+                <td class="text-center st-passive-val">{{ vt.passiveCount != null ? vt.passiveCount : '—' }}</td>
+                <td class="text-center st-detractor-val">{{ vt.detractorCount != null ? vt.detractorCount : '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- No data state -->
+      <div class="fdb-no-records mt-3" *ngIf="!analytics">
+        No satisfaction data found for the selected filters.
+      </div>
+
+    </ng-container>
+
+  </mat-card-content>
+</mat-card>

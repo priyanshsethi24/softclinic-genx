@@ -1,0 +1,101 @@
+<div class="form-row" id="policyInfoSearch" [formGroup]="formGroup">
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <gc-mat-select class="dropdown" #organisation value="id1" title="displayName" cssClass="form-control"
+                    [fControl]="formGroup.controls['organisationName']"
+                    [lableinputmask]="'Insurance.ContractOrganisationName'" name="contractOrganisation_organisationName"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <label class="form-details" translate>Insurance.ContractType
+                </label>
+                <mat-radio-group #radioGroup="matRadioGroup" name="item_contract">
+                    <mat-radio-button value="ISCASH" [checked]="true" class="form-details">
+                        <label translate> BillingMain.Cash </label>
+                    </mat-radio-button>
+                    <mat-radio-button value="ISCREDIT" class="form-details">
+                        <label translate> Common.Credit </label>
+                    </mat-radio-button>
+                    <mat-radio-button value="ISBOTH" class="form-details">
+                        <label translate> FilterSearchDetails.Both </label>
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+                <label class="form-details" translate>Insurance.RecordStatus
+                </label>
+                <mat-radio-group #radioGroup="matRadioGroup" name="item_payment">
+                    <mat-radio-button value="ISPAY" [checked]="true" class="form-details">
+                        <label translate> Billing.AllPay </label>
+                    </mat-radio-button>
+                    <mat-radio-button value="ISACTIVE" class="form-details">
+                        <label translate> Insurance.onlyActive </label>
+                    </mat-radio-button>
+                    <mat-radio-button value="ISNOT" class="form-details">
+                        <label translate> Insurance.notActive </label>
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4 form-block">
+                <div class="form-serch">
+                    <input type="search" id="PolicyNumber" placeholder="Search" class="form-control"
+                        name="item_motherCrNo" />
+                    <i class="fa fa-search"></i>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-8" style="margin-top: 8px;">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-10 mr-3">
+                        <button class="btn btn-add professional-btn mb-2 mr-1">
+                            <mat-icon>search</mat-icon>
+                            <span translate> Common.Search</span>
+                        </button>
+                        <button class="btn btn-add professional-btn mb-2">
+                            <mat-icon>clear</mat-icon>
+                            <span translate> Common.Clear</span>
+                        </button>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-1 ml-4">
+                        <general-page-title heading="Common.AddNew" [createButton]="false" (click)="OnAdd()">
+                        </general-page-title>
+                        <button type="button" class=" btn btn-add professional-btn" (click)="OnAdd()">
+                            <mat-icon>add</mat-icon>
+                            <span class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <gc-mat-table #policyDataTable [actionColumnsList]="actionColumns" [showActionFilter]="true"
+                [showFooterRow]="true" [actionalign]="'right'" style="width: 100%;" [listName]="tableListName">
+
+                <gc-text-column column-title="Insurance.ContractCode" bind="contractcode" orderBy="code"
+                    isFilterAllowed="true" orderBy="contractcode" filterFieldName="contractcode"
+                    [isDefaultColumn]="false" [visible]=true columnWidth="'200px">
+                </gc-text-column>
+                <gc-text-column column-title="Insurance.ContractName" bind="contractname" filterFieldName="contractname"
+                    [isDefaultColumn]="false" orderBy="contractname" isFilterAllowed="true" columnWidth="'200px'">
+                </gc-text-column>
+                <gc-text-column column-title="Insurance.ContractClass" bind="contractclass" isFilterAllowed="true"
+                    filterFieldName="contractclass" [isDefaultColumn]="false" [visible]=true columnWidth="'200px">
+                </gc-text-column>
+            </gc-mat-table>
+        </div>
+        <button class="btn btn-secondary mb-2" style="margin-left: 95%;" (click)="close()">
+            <label translate> Common.Close</label>
+        </button>
+    </div>
+</div>

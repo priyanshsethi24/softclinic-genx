@@ -1,0 +1,949 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12 mt-3">
+        <form [formGroup]="diagnosisFormGroup" class="needs-validation">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <div class="form-row">
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                                <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['diagnosisDetails']"
+                                    [fieldText]="'diagnosisDetails'" [lableinputmask]="'Insurance.DiagnosisDetails'"
+                                    [inputType]="'text'" name="Insurance_DiagnosisDetails'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xl-6">
+                                <gc-mat-select id="diagnosisType" #diagnosisType value="id" title="name"
+                                    cssClass="form-control" [fControl]="diagnosisFormGroup.controls['diagnosisType']"
+                                    [showError]="false" [lableinputmask]="'Insurance.DiagnosisType'"
+                                    name="Insurance_DiagnosisType" [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xl-4">
+                        <general-page-title heading="Common.Add" [createButton]="true">
+                        </general-page-title>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="position-relative form-group">
+                        <gc-mat-table #contactpersonTable [showActionColumn]="true" [showPagination]="false"
+                            [actionalign]="'right'">
+                            <gc-text-column column-title="Insurance.Diagnosis" bind="contactPersonName"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.Type" bind="designationDisplayName"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'110px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                        </gc-mat-table>
+                    </div>
+                </div>
+            </div>
+            <span class="mtextbox" translate>Insurance.TreatmentDetails</span>
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <label translate>Insurance.ProposedLineOfTreatment</label>
+                <input type="checkbox" id="MedicalManagement" checked="false" class="mt-5 ml-5"
+                    style="margin-right: 5px" />
+                <label class="form-details" translate>Insurance.MedicalManagement</label>
+                <input type="checkbox" id="SurgicalManagement" checked="false" class="mt-5 ml-5"
+                    style="margin-right: 5px" />
+                <label class="form-details" translate>Insurance.SurgicalManagement</label>
+                <input type="checkbox" id="IntensiveCare" checked="false" class="mt-5 ml-5" style="margin-right: 5px" />
+                <label class="form-details" translate>Insurance.IntensiveCare</label>
+                <input type="checkbox" id="Investigation" checked="false" class="mt-5 ml-5" style="margin-right: 5px" />
+                <label class="form-details" translate>Insurance.Investigation</label>
+                <input type="checkbox" id="NonAllopathicTreatment" checked="false" class="mt-5 ml-5"
+                    style="margin-right: 5px" />
+                <label class="form-details" translate>Insurance.NonAllopathicTreatment</label>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="position-relative form-group">
+                        <gc-mat-table #contactpersonTable [showActionColumn]="true" [showPagination]="false"
+                            [scrollLeft]="true" [actionalign]="'right'">
+                            <gc-text-column column-title="Insurance.ServiceGroupItemCategory" bind="contactPersonName"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [filterFieldName]=""
+                                [columnWidth]="'180px'">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.ServiceItem" bind="designationDisplayName"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.NumberOfDays" bind="phone2" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'180px'" [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.RequestQty" bind="phone1" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'180px'" [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.ApprovalReq" bind="emailId" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'180px'" [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.ReasonForApproval" bind="ReasonForApproval"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.StatusOfApproval" bind="StatusOfApproval"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.RequestDate" bind="RequestDate"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.UnitPrice" bind="UnitPrice" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'180px'" [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.ServiceItemAmount" bind="ServiceItemAmount"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.ApprovedQty" bind="ApprovedQty"
+                                isFilterAllowed="true" [isDefaultColumn]="false" [columnWidth]="'180px'"
+                                [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.ICDPCSCode" bind="ICDPCSCode" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'180px'" [filterFieldName]="">
+                            </gc-text-column>
+                            <gc-text-column column-title="Insurance.UploadFile" bind="UploadFile" isFilterAllowed="true"
+                                [isDefaultColumn]="false" [columnWidth]="'180px'" [filterFieldName]="">
+                            </gc-text-column>
+                        </gc-mat-table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-12 mt-4">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="diagnosisFormGroup.controls['natureOfIllness']"
+                                [fieldText]="'natureOfIllness'" [lableinputmask]="'Insurance.NatureOfIllnessDisease'"
+                                name="Insurance_NatureOfIllnessDisease" [maxLength]="1000" [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="diagnosisFormGroup.controls['relevantClinicalFindings']"
+                                [fieldText]="'relevantClinicalFindings'"
+                                [lableinputmask]="'Insurance.RelevantClinicalFindings'"
+                                name="Insurance_RelevantClinicalFindings" [maxLength]="1000" [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['presentDuration']"
+                            [fieldText]="'presentDuration'" [lableinputmask]="'Insurance.DurationOfPresent'"
+                            [inputType]="'number'" name="Insurance_DurationOfPresent'" [isRequired]="false">
+                        </gc-mat-textbox>
+                    </div>
+                    <label class="mt-4" translate>Insurance.DurationDays</label>
+                    <div class="col-md-12 col-sm-12 col-xl-4 ml-3">
+                        <label translate>Insurance.InCaseOfMaternity</label>
+                        <input type="checkbox" id="G" checked="false" class="mt-4 ml-4" style="margin-right: 5px" />
+                        <label class="form-details" translate>Insurance.G</label>
+                        <input type="checkbox" id="P" checked="false" class="mt-4 ml-4" style="margin-right: 5px" />
+                        <label class="form-details" translate>Insurance.P</label>
+                        <input type="checkbox" id="L" checked="false" class="mt-4 ml-4" style="margin-right: 5px" />
+                        <label class="form-details" translate>Insurance.L</label>
+                        <input type="checkbox" id="A" checked="false" class="mt-4 ml-4" style="margin-right: 5px" />
+                        <label class="form-details" translate>Insurance.A</label>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mask-date-input id="deliveryDate" #dateControldeliveryDate [disabled]="false"
+                                [fControl]="diagnosisFormGroup.controls['deliveryDate']" [showError]="false"
+                                [lableinputmask]="'Insurance.ExpectedDateOfDelivery'"
+                                name="Insurance_ExpectedDateOfDelivery" [isRequired]="false">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="diagnosisFormGroup.controls['otherTreatmentDetails']"
+                                [fieldText]="'otherTreatmentDetails'"
+                                [lableinputmask]="'Insurance.OtherTreatmentDetails'"
+                                name="Insurance_OtherTreatmentDetails" [maxLength]="1000" [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="diagnosisFormGroup.controls['injuryOccur']"
+                                [fieldText]="'injuryOccur'" [lableinputmask]="'Insurance.InjuryOccur'"
+                                name="Insurance_InjuryOccur" [maxLength]="1000" [isRequired]="false">
+                            </gc-mat-textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <mat-accordion class="example-headers-align">
+                            <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                                <mat-expansion-panel-header>
+                                    <mat-panel-title translate>
+                                        Insurance.AccidentDetails
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <div class="card-body">
+                                    <div class="col-md-12 col-sm-12 col-xl-12">
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-6 main-card p-3">
+                                                <!-- <label translate>Insurance.AccidentDetails</label> -->
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                        <label class="form-details"
+                                                            translate>Insurance.RoadTraffic</label>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xl-4">
+                                                        <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                                            name="item_standard">
+                                                            <mat-radio-button value="Yes">
+                                                                <label class="form-details" translate> Common.Yes
+                                                                </label>
+                                                            </mat-radio-button>
+                                                            <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                                                <label class="form-details" translate> Common.No
+                                                                </label>
+                                                            </mat-radio-button>
+                                                        </mat-radio-group>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                        <div class="position-relative form-group">
+                                                            <gc-mask-date-input id="injuryDate" #dateControlinjuryDate
+                                                                [disabled]="false"
+                                                                [fControl]="diagnosisFormGroup.controls['dateOfInjury']"
+                                                                [showError]="false"
+                                                                [lableinputmask]="'Insurance.DateOfInjury'"
+                                                                name="Insurance_DateOfInjury" [isRequired]="false">
+                                                            </gc-mask-date-input>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                        <label class="form-details"
+                                                            translate>Insurance.ReportedToPolice</label>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xl-4">
+                                                        <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                                            name="item_standard">
+                                                            <mat-radio-button value="Yes">
+                                                                <label class="form-details" translate> Common.Yes
+                                                                </label>
+                                                            </mat-radio-button>
+                                                            <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                                                <label class="form-details" translate> Common.No
+                                                                </label>
+                                                            </mat-radio-button>
+                                                        </mat-radio-group>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                        <div class="position-relative form-group">
+                                                            <gc-mask-date-input id="firNo" #dateControlfirNo
+                                                                [disabled]="false"
+                                                                [fControl]="diagnosisFormGroup.controls['firNo']"
+                                                                [showError]="false" [lableinputmask]="'Insurance.FIRNo'"
+                                                                name="Insurance_FIRNo" [isRequired]="false">
+                                                            </gc-mask-date-input>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xl-4" style="margin-left:80%;">
+                                                        <a href="#" style="text-decoration: none;"
+                                                            translate>Insurance.AttachReports</a>
+                                                    </div>
+                                                </div>
+                                                <br />
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                        <label class="form-details"
+                                                            translate>Insurance.InjuryDisease</label>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xl-4">
+                                                        <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                                            name="item_standard">
+                                                            <mat-radio-button value="Yes">
+                                                                <label class="form-details" translate> Common.Yes
+                                                                </label>
+                                                            </mat-radio-button>
+                                                            <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                                                <label class="form-details" translate> Common.No
+                                                                </label>
+                                                            </mat-radio-button>
+                                                        </mat-radio-group>
+                                                    </div>
+                                                </div>
+                                                <br />
+                                                <div class="form-row">
+                                                    <div class="col-md-8 col-sm-8 col-xl-8">
+                                                        <label class="form-details"
+                                                            translate>Insurance.TestToEstablish</label>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xl-4">
+                                                        <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                                            name="item_standard">
+                                                            <mat-radio-button value="Yes">
+                                                                <label class="form-details" translate> Common.Yes
+                                                                </label>
+                                                            </mat-radio-button>
+                                                            <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                                                <label class="form-details" translate> Common.No
+                                                                </label>
+                                                            </mat-radio-button>
+                                                        </mat-radio-group>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <mat-accordion class="example-headers-align">
+                            <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                                <mat-expansion-panel-header>
+                                    <mat-panel-title translate>
+                                        Insurance.PastHistory
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <div class="card-body">
+                                    <div class="col-md-12 col-sm-12 col-xl-12 main-card p-3">
+                                        <!-- <label translate>Insurance.PastHistory</label> -->
+                                        <div class="form-row">
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <label translate>Insurance.IfYes</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <label translate>Insurance.IfYes</label>
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="form-row">
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <input type="checkbox" id="Diabetes" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details" translate>Insurance.Diabetes</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['diabetesMonth']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['diabetesYear']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <input type="checkbox" id="Cancer" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details" translate>Insurance.Cancer</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <input type="checkbox" id="HeartDisease" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details" translate>Insurance.HeartDisease</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <input type="checkbox" id="AlcoholOrDrugAbuse" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details"
+                                                    translate>Insurance.AlcoholOrDrugAbuse</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <input type="checkbox" id="Hypertension" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details" translate>Insurance.Hypertension</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-3 col-sm-3 col-xl-1">
+                                                        <input type="checkbox" id="HIVSTDRelatedDiseases"
+                                                            checked="false" class="mt-4" />
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xl-10 mt-4">
+                                                        <label class="form-details"
+                                                            translate>Insurance.HIVSTDRelatedDiseases</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                                <input type="checkbox" id="Hyperlipidemas" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details" translate>Insurance.Hyperlipidemas</label>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-3 col-sm-3 col-xl-1">
+                                                        <input type="checkbox" id="AsmaCPODBronchites" checked="false"
+                                                            class="mt-4" />
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xl-10 mt-4">
+                                                        <label class="form-details"
+                                                            translate>Insurance.AsmaCPODBronchites</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <input type="checkbox" id="Osteoarthritis" checked="false"
+                                                    style="margin-right: 5px;" class="mt-4" />
+                                                <label class="form-details" translate>Insurance.Osteoarthritis</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xl-3">
+                                                <div class="form-row">
+                                                    <div class="col-md-1 col-sm-1 col-xl-3">
+                                                        <gc-mat-textbox
+                                                            [fControl]="diagnosisFormGroup.controls['month']"
+                                                            [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                            [inputType]="'number'" name="Insurance_Month'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                    <div class="col-md-1 col-sm-1 col-xl-4">
+                                                        <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                            [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                            [inputType]="'number'" name="Insurance_Year'"
+                                                            [isRequired]="false">
+                                                        </gc-mat-textbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-6 col-xl-6">
+                                                <div class="position-relative form-group">
+                                                    <gc-mat-textarea
+                                                        [fControl]="diagnosisFormGroup.controls['anyOtherAliments']"
+                                                        [fieldText]="'anyOtherAliments'"
+                                                        [lableinputmask]="'Insurance.AnyOtherAliments'"
+                                                        name="Insurance_AnyOtherAliments" [maxLength]="1000"
+                                                        [isRequired]="false">
+                                                    </gc-mat-textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="form-row">
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-5 main-card p-3">
+                            <label translate>Insurance.AccidentDetails</label>
+                            <br />
+                            <br />
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                    <label class="form-details" translate>Insurance.RoadTraffic</label>
+                                </div>
+                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                    <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                        name="item_standard">
+                                        <mat-radio-button value="Yes">
+                                            <label class="form-details" translate> Common.Yes </label>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                            <label class="form-details" translate> Common.No </label>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input id="injuryDate" #dateControlinjuryDate [disabled]="false"
+                                            [fControl]="diagnosisFormGroup.controls['dateOfInjury']" [showError]="false"
+                                            [lableinputmask]="'Insurance.DateOfInjury'" name="Insurance_DateOfInjury"
+                                            [isRequired]="false">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                    <label class="form-details" translate>Insurance.ReportedToPolice</label>
+                                </div>
+                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                    <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                        name="item_standard">
+                                        <mat-radio-button value="Yes">
+                                            <label class="form-details" translate> Common.Yes </label>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                            <label class="form-details" translate> Common.No </label>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                    <div class="position-relative form-group">
+                                        <gc-mask-date-input id="firNo" #dateControlfirNo [disabled]="false"
+                                            [fControl]="diagnosisFormGroup.controls['firNo']" [showError]="false"
+                                            [lableinputmask]="'Insurance.FIRNo'" name="Insurance_FIRNo"
+                                            [isRequired]="false">
+                                        </gc-mask-date-input>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                </div>
+                                <div class="col-md-4 col-sm-4 col-xl-4" style="margin-left:77%;">
+                                    <a href="#" style="text-decoration: none;" translate>Insurance.AttachReports</a>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                    <label class="form-details" translate>Insurance.InjuryDisease</label>
+                                </div>
+                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                    <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                        name="item_standard">
+                                        <mat-radio-button value="Yes">
+                                            <label class="form-details" translate> Common.Yes </label>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                            <label class="form-details" translate> Common.No </label>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="form-row">
+                                <div class="col-md-8 col-sm-8 col-xl-8">
+                                    <label class="form-details" translate>Insurance.TestToEstablish</label>
+                                </div>
+                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                    <mat-radio-group #radioGroup="matRadioGroup" class="float-right"
+                                        name="item_standard">
+                                        <mat-radio-button value="Yes">
+                                            <label class="form-details" translate> Common.Yes </label>
+                                        </mat-radio-button>
+                                        <mat-radio-button value="No" class="ml-3" [checked]="true">
+                                            <label class="form-details" translate> Common.No </label>
+                                        </mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                            </div>
+                        </div> -->
+                        <!-- <div class="col-md-12 col-sm-12 col-xl-7 main-card p-3">
+                            <label translate>Insurance.PastHistory</label>
+                            <br />
+                            <br />
+                            <div class="form-row">
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <label translate>Insurance.IfYes</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <label translate>Insurance.IfYes</label>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="form-row">
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <input type="checkbox" id="Diabetes" checked="false" style="margin-right: 5px;"
+                                        class="mt-4" />
+                                    <label class="form-details" translate>Insurance.Diabetes</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['diabetesMonth']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['diabetesYear']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <input type="checkbox" id="Cancer" checked="false" style="margin-right: 5px;"
+                                        class="mt-4" />
+                                    <label class="form-details" translate>Insurance.Cancer</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <input type="checkbox" id="HeartDisease" checked="false" style="margin-right: 5px;"
+                                        class="mt-4" />
+                                    <label class="form-details" translate>Insurance.HeartDisease</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <input type="checkbox" id="AlcoholOrDrugAbuse" checked="false"
+                                        style="margin-right: 5px;" class="mt-4" />
+                                    <label class="form-details" translate>Insurance.AlcoholOrDrugAbuse</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <input type="checkbox" id="Hypertension" checked="false" style="margin-right: 5px;"
+                                        class="mt-4" />
+                                    <label class="form-details" translate>Insurance.Hypertension</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-3 col-sm-3 col-xl-1">
+                                            <input type="checkbox" id="HIVSTDRelatedDiseases" checked="false"
+                                                class="mt-4" />
+                                        </div>
+                                        <div class="col-md-3 col-sm-3 col-xl-10 mt-4 ml-1">
+                                            <label class="form-details"
+                                                translate>Insurance.HIVSTDRelatedDiseases</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <input type="checkbox" id="Hyperlipidemas" checked="false"
+                                        style="margin-right: 5px;" class="mt-4" />
+                                    <label class="form-details" translate>Insurance.Hyperlipidemas</label>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-3 col-sm-3 col-xl-1">
+                                            <input type="checkbox" id="AsmaCPODBronchites" checked="false"
+                                                class="mt-4" />
+                                        </div>
+                                        <div class="col-md-3 col-sm-3 col-xl-10 mt-4 ml-1">
+                                            <label class="form-details" translate>Insurance.AsmaCPODBronchites</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <input type="checkbox" id="Osteoarthritis" checked="false"
+                                        style="margin-right: 5px;" class="mt-4" />
+                                    <label class="form-details" translate>Insurance.Osteoarthritis</label>
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xl-3">
+                                    <div class="form-row">
+                                        <div class="col-md-1 col-sm-1 col-xl-3">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['month']"
+                                                [fieldText]="'month'" [lableinputmask]="'Insurance.Month'"
+                                                [inputType]="'number'" name="Insurance_Month'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                        <div class="col-md-1 col-sm-1 col-xl-4">
+                                            <gc-mat-textbox [fControl]="diagnosisFormGroup.controls['year']"
+                                                [fieldText]="'year'" [lableinputmask]="'Insurance.Year'"
+                                                [inputType]="'number'" name="Insurance_Year'" [isRequired]="false">
+                                            </gc-mat-textbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xl-6">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textarea [fControl]="diagnosisFormGroup.controls['anyOtherAliments']"
+                                            [fieldText]="'anyOtherAliments'"
+                                            [lableinputmask]="'Insurance.AnyOtherAliments'"
+                                            name="Insurance_AnyOtherAliments" [maxLength]="1000" [isRequired]="false">
+                                        </gc-mat-textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

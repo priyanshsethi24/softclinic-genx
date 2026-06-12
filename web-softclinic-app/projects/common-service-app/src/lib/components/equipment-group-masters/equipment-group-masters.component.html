@@ -1,0 +1,25 @@
+<general-page-title heading="EquipmentGroupMaster.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="commonserviceodataurl"
+        filterExtraCondition="type eq 'EquipmentGroup'" controllerRoute="/equipmentmasters" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="commonserviceodataurl"
+        filterExtraCondition="type eq 'EquipmentGroup'" controllerRoute="/equipmentmasters" orderBy="displayName"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+
+</gc-mat-table>
+<!-- 
+<sc-table
+    #listTable
+    [dataSource]="dataSource"
+    [columnInfo]="infodetailColumns"
+    (onRowClick)="redirectToEdit($event)"
+    [actionColumnsList]="actionColumns">
+</sc-table> -->

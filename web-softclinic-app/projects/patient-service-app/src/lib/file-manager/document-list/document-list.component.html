@@ -1,0 +1,13 @@
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="false" [showActionColumn]="true" (onRowClick)="onRowClick($event)" [listName]="tableListName">
+    <gc-text-column column-title="Common.PatientName" bind="patientName" isFilterAllowed="true" [isDefaultColumn]="true"
+        [visible]="true" serviceName="patientserviceurl" controllerRoute="/patientregistration/getencpatientlist">
+    </gc-text-column>
+    <gc-text-column column-title="Common.FileName" bind="name" orderBy="name" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Date" bind="createdAt" orderBy="createdAt" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Group" bind="group" orderBy="group" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

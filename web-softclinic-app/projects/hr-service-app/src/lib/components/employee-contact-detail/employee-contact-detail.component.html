@@ -1,0 +1,247 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="mb-3 ">
+            <div class="">
+                <form [formGroup]="formGroup" class="needs-validation" *ngIf="item">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class class="position-relative form-group">
+                                <!-- <select formControlName="ContactType" [(ngModel)]="itemcontact.contactType"name="itemcontact_contactType"
+                                    class="form-control"
+                                    [ngClass]="{'is-invalid': submitted && EmpContactAddressformGroup.ContactType.errors}">
+                                    <option *ngFor="let data of contactTypeenumData" [value]="contactTypeData[data]">
+                                        {{contactTypeData[data]}}
+                                    </option>
+                                </select>
+                                <div *ngIf="formGroup.get('ContactType').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ContactType").errors?.serverError)}}</label>
+                                </div> -->
+                                <gc-mat-select #ContactType cssClass="form-control" [dataSource]="contactTypeData"
+                                    [fControl]="formGroup.controls['ContactType']" [showError]="submitted" value="id"
+                                    title="name" [showSelectOption]=true
+                                    (selectionChange)="onContactTypeSelectedChange($event)"
+                                    [lableinputmask]="'EmployeeContact.ContactType'" name="EmployeeContact_ContactType">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label translate>EmployeeContact.ResidentType</label>: &nbsp;
+                                <mat-radio-group [(ngModel)]="itemcontact.residentType" #radioGroup="matRadioGroup"
+                                    name="itemcontact_residentType" [ngModelOptions]="{ standalone: true }">
+                                    <mat-radio-button value="Urban" (change)="radioChange('Urban')">
+                                        <label translate>Common.Urban</label>
+                                    </mat-radio-button>
+                                    &nbsp; &nbsp;<mat-radio-button value="Rural" (change)="radioChange('Rural')">
+                                        <label translate>Common.Rural</label>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class="form-row">
+                        <div class="mb-3">
+                            <div class="ptl-0 mt-25-m">
+                                <label translate>EmployeeContact.ResidentType</label>
+                                <div class="position-relative form-group">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.visibility]="IsVisiblestyleurban ? 'visible' : 'hidden'"
+                            [style.display]="IsVisiblestyleurban ? 'block' : 'none'">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['HouseNumber']" [fieldText]="'houseNo'"
+                                    [fieldValue]="itemcontact.houseNo" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeContact.HouseNo'" name="EmployeeContact_HouseNo"
+                                    [maxLength]="15">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.visibility]="IsVisiblestyleurban ? 'visible' : 'hidden'"
+                            [style.display]="IsVisiblestyleurban ? 'block' : 'none'">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Street']" [fieldText]="'street'"
+                                    [fieldValue]="itemcontact.street" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Referrals.Street'" name="Referrals_Street" [maxLength]="50">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.visibility]="IsVisiblestyleurban ? 'visible' : 'hidden'"
+                            [style.display]="IsVisiblestyleurban ? 'block' : 'none'">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Location']" [fieldText]="'location'"
+                                    [fieldValue]="itemcontact.location" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Common.Location'" name="Common_Location" [maxLength]="50"
+                                    [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!-- 
+                                <label for="location" translate>Common.Location</label>
+                                <input name="location" id="location" [(ngModel)]="itemcontact.location" maxlength="50"name="itemcontact_location" maxlength="50"
+                                    [ngModelOptions]="{ standalone: true }" type="text"
+                                    placeholder="{{translationService.translate('Common.Location')}}"
+                                    class="form-control" /> -->
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.visibility]="IsVisiblestylerular ? 'visible' : 'hidden'"
+                            [style.display]="IsVisiblestylerular ? 'block' : 'none'">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Village']" [fieldText]="'village'"
+                                    [fieldValue]="itemcontact.village" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeContact.Village'" name="EmployeeContact_Village"
+                                    [maxLength]="50" [isRequired]="IsVisiblestylerular">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.visibility]="IsVisiblestylerular ? 'visible' : 'hidden'"
+                            [style.display]="IsVisiblestylerular ? 'block' : 'none'">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['PostOffice']" [fieldText]="'postOffice'"
+                                    [fieldValue]="itemcontact.postOffice"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeContact.PostOffice'" name="EmployeeContact_PostOffice"
+                                    [maxLength]="50" [isRequired]="false">
+                                </gc-mat-textbox>
+
+                                <!-- <label for="postOffice" translate>EmployeeContact.PostOffice</label>
+                                <input name="postOffice" id="postOffice" [(ngModel)]="itemcontact.postOffice"name="itemcontact_postOffice"
+                                    [ngModelOptions]="{ standalone: true }" type="text"
+                                    placeholder="{{translationService.translate('EmployeeContact.PostOffice')}}"
+                                    class="form-control" /> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="countryName" class="asterisk_input"
+                                    translate>Common.Country</label> -->
+
+                                <!-- <div *ngIf="submitted && formGroup.controls['CountryName'].errors?.required"
+                                    class="invalid-feedback showerror">
+                                    <div *ngIf="formGroup.controls['CountryName'].errors.required">
+                                        <label translate> Common.CountryReq </label>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #countryDDL cssClass="form-control" id="countryId"
+                                    [fControl]="formGroup.controls['CountryName']" [showError]="submitted"
+                                    [selected]="itemcontact.country" (selectionChange)="onCountrySelectedChange($event)"
+                                    value="id" title="name" name="countryId" [showSelectOption]=true
+                                    [lableinputmask]="'Common.Country'" name="Common_Country">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select #stateDDL [selected]="itemcontact.state" value="id" title="name"
+                                    (selectionChange)="onStateNameSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['StateName']" [showError]="submitted"
+                                    [lableinputmask]="'EmployeeContact.StateName'" name="EmployeeContact_StateName">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.display]="IsVisiblestylerular ? 'none' : 'block'">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="cityId"
+                                    [attr.disabled]="IsVisiblestylerular ? '' : null"
+                                    [fControl]="formGroup.controls['CityName']" #CityDDL [showError]="submitted"
+                                    [selected]="itemcontact.city" (selectionChange)="onCitySelectedChange($event)"
+                                    value="id" title="name" name="cityId" [showSelectOption]=true
+                                    [lableinputmask]="'Common.City'" name="Common_City">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4"
+                            [style.display]="IsVisiblestyleurban ? 'none' : 'block'">
+                            <div class="position-relative form-group">
+                                <!-- <label for="districtName" class="asterisk_input"
+                                    translate>EmployeeContact.DistrictName</label> -->
+
+                                <gc-mat-select cssClass="form-control" id="districtId"
+                                    [attr.disabled]="IsVisiblestyleurban ? '' : null"
+                                    [fControl]="formGroup.controls['DistrictName']" #districtDDL [showError]="submitted"
+                                    [selected]="itemcontact.district"
+                                    (selectionChange)="onDistrictSelectedChange($event)" value="id" title="name"
+                                    name="districtId" [showSelectOption]=true
+                                    [lableinputmask]="'EmployeeContact.DistrictName'"
+                                    name="EmployeeContact_DistrictName" [isRequired]="!IsVisiblestyleurban">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Pin']" [fieldText]="'pincode'"
+                                    [fieldValue]="itemcontact.pincode" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeContact.PIN'" name="EmployeeContact_PIN" [maxLength]="6"
+                                    [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['HomePhoneNumber']"
+                                    [fieldText]="'landlinePhone'" [fieldValue]="itemcontact.landlinePhone"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [MinLengthValidationMsg]="'EmployeeContact.LandHomePhonelenght'"
+                                    [patternValidationMsg]="'Common.Pattern'"
+                                    [lableinputmask]="'EmployeeContact.LandHomePhoneno'"
+                                    name="EmployeeContact_LandHomePhoneno" [maxLength]="10" [isRequired]="false">
+                                </gc-mat-textbox>
+                                <!--<gc-mat-textbox [fControl]="formGroup.controls['Email']" [fieldText]="'emailAddress'"
+                                    [fieldValue]="itemcontact.emailAddress"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'EmployeeContact.Email'" name="EmployeeContact_Email" [maxLength]="50" [isRequired]="false"
+                                    [inputType]="'email'">
+                                </gc-mat-textbox>-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+            <div class="">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                        <button class="btn btn-add professional-btn mr-2" (click)="save($event)">
+                            <fa-icon [icon]="faPlus" class="mr-2"></fa-icon>
+                            <label translate> Common.Add</label>
+                        </button>
+                        <button class="btn btn-secondary professional-btn" (click)="onClearClick()">
+                            <label translate> Common.Clear</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

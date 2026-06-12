@@ -1,0 +1,66 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="invoicesettlementpatientledger"
+    [fullScreen]="false" bdColor="transparent"></ngx-spinner>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form class="needs-validation facilities-detail-section">
+                    <div>
+
+                        <gc-mat-table #invoiceModalTable [showActionFilter]="false" [showActionColumn]="true"
+                            class="mt-2" [showPagination]="false" [actionColumnsList]="actionColumns"
+                            [listName]="tableListName">
+
+                            <gc-text-column column-title="GstReports.InvoiceNo" bind="invoiceNumber"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="GstReports.InvoiceDate" bind="invoiceDate"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="Invoice.totalamount" bind="totalAmount"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="BillAdjustment.PatientAmount" bind="patientAmount"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="BillAdjustment.DepositAmount" bind="depositAmount"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="BillAdjustment.DiscountAmount" bind="discountAmount"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="BillingMain.settlementAmt" bind="settlementAmount"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="BillAdjustment.UnSettledAmount" bind="unSettlementAmount"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <gc-text-column column-title="Billing.InvoiceBy" bind="invoiceByName"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column>
+                            <!-- <gc-text-column column-title="Settlement.SettlementBy" bind="d"
+                                [columnWidth]="commonmethod.mediumWidth">
+                            </gc-text-column> -->
+                        </gc-mat-table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<ng-template #settlementModalTable let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>IPOPReceipts.Title</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <acc-settlementdetails [settlmentid]="settlmentid">
+            </acc-settlementdetails>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

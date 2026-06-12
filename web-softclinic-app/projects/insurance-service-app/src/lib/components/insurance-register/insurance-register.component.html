@@ -1,0 +1,83 @@
+<form class="needs-validation" novalidate>
+    <div class="form-row">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <gc-mask-date-input [inputvalue]="itemSearch.fromDate" [fControl]="formGroup.controls['fromDate']"
+                        (onDateValueChange)="onDateChange($event,'FromDate')"
+                        [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <gc-mask-date-input [inputvalue]="itemSearch.toDate" [fControl]="formGroup.controls['toDate']"
+                        (onDateValueChange)="onDateChange($event,'ToDate')" [lableinputmask]="'ResourceCalendar.toDate'"
+                        name="ResourceCalendar_toDate">
+                    </gc-mask-date-input>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-5">
+                    <mat-radio-group #radiotariffGroup="matRadioGroup" name="tariffs"
+                        class="d-flex flex-wrap align-items-center mt-2">
+                        <mat-radio-button value="RegisterdButNotApplied" [checked]="true" class="mr-3 mb-2"
+                            (change)="radioChange('RegisterdButNotApplied')">
+                            <label class="form-details" translate>
+                                InsuranceRegister.RegisterNotApplied
+                            </label>
+                        </mat-radio-button>
+                        <mat-radio-button value="AppliedButNotApproved" class="mr-3 mb-2"
+                            (change)="radioChange('AppliedButNotApproved')">
+                            <label class="form-details" translate>
+                                InsuranceRegister.AppliedNotApproved
+                            </label>
+                        </mat-radio-button>
+                        <mat-radio-button value="ApprovedButNotClaimSubmitted" class="mb-2"
+                            (change)="radioChange('ApprovedButNotClaimSubmitted')">
+                            <label class="form-details" translate>
+                                InsuranceRegister.ApprovedNotClaim
+                            </label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="d-flex align-items-center mt-2">
+                        <button class="btn btn-add professional-btn mr-2" (click)="searchRegistration(itemSearch)">
+                            <mat-icon>search</mat-icon>
+                            <span translate> Common.Search</span>
+                        </button>
+                        <button class="btn btn-add professional-btn mr-2" (click)="clearAll()">
+                            <mat-icon>clear</mat-icon>
+                            <span translate> Common.Clear</span>
+                        </button>
+                        <general-page-title class="mobile-title-head" heading="InsuranceRegister.Title"
+                            [exportButton]="true" (onExportClick)="ExportCSV($event)">
+                        </general-page-title>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionColumn]="false"
+    [listName]="tableListName" noDataFoundString="No Insurance Application Registered for selected period"
+    [actionalign]="'right'">
+    <gc-text-column column-title="InsuranceRegister.CRNO" bind="crNo" serviceName="insuranceserviceodataurl"
+        filterFieldName="crNo" [isDefaultColumn]=true [visible]=true isFilterAllowed="false"
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceRegister.AdmissionNo" bind="admissionCode" [isDefaultColumn]=true
+        [visible]=true isFilterAllowed="false" [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.PatientName" bind="patientName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceRegister.OrganizationName" isFilterAllowed="false" bind="organizationName"
+        [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceRegister.AdmissionDate" bind="admissionDate" [isDefaultColumn]=true
+        [visible]=true isFilterAllowed="true">
+    </gc-text-column>
+    <gc-text-column column-title="InsuranceRegister.Amount" bind="amount" [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+</gc-mat-table>

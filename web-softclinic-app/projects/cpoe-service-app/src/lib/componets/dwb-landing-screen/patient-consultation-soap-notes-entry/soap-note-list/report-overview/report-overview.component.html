@@ -1,0 +1,236 @@
+<general-page-title class="mobile-title-head" heading="Report Overview" [backButton]="true" (onBackClick)="goBack()">
+</general-page-title>
+
+<div class="row">
+  <div class="col-md-12">
+
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-xl-3 col-lg-4 col-md-12 sidebar-system-variable">
+            <label class="mb-3">Reports</label>
+            <mat-accordion #accordion>
+              <mat-expansion-panel *ngFor="let group of reportGroups" (opened)="closeOtherPanels(panel)" #panel
+                [hideToggle]="!group.reports || group.reports.length === 0">
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <span>{{ group.displayName }}</span>
+                    <span *ngIf="!group.reports || group.reports.length === 0" class="text-muted ml-2"></span>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="properties-list" style="max-height: 400px; overflow-y: auto;"
+                  *ngIf="group.reports && group.reports.length > 0">
+                  <div *ngFor="let report of group.reports" class="property-item"
+                    [class.selected]="selectedReport?.id === report.id" (click)="selectReport(report)">
+                    {{ report.reportName }}
+                  </div>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+          <div class="col-xl-9 col-lg-8 col-md-12">
+            <div class="d-flex justify-content-end align-items-center mb-3" *ngIf="selectedReport">
+              <div class="report-actions">
+                <button class="btn btn-sm btn-outline-primary mr-2" (click)="exportReport()" title="Export">
+                  <i class="fa fa-download"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary" (click)="toggleFullscreen()"
+                  [title]="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+                  <i class="fa" [class.fa-expand]="!isFullscreen" [class.fa-compress]="isFullscreen"></i>
+                </button>
+              </div>
+            </div>
+            <div class="report-preview" [class.fullscreen]="isFullscreen"
+              *ngIf="selectedReport && selectedReport.reportName === 'Patient Report'; else noReportSelected">
+              <div class="preview-content">
+                <div class="report-header mb-4">
+                  <h4 class="text-center">{{ selectedPatientData.name }} Report Summary</h4>
+                </div>
+                <div class="patient-info-section">
+                  <div class="row">
+                    <div class="col-md-5">
+                      <div class="info-box border">
+                        <h6 class="text-center bg-light p-2 m-0">Patient Details</h6>
+                        <div class="p-3">
+                          <div class="mb-2"><strong>Patient Name:</strong> {{ selectedPatientData.name }}</div>
+                          <div class="mb-2"><strong>Age:</strong> {{ selectedPatientData.age }}</div>
+                          <div class="mb-2"><strong>Gender:</strong> {{ selectedPatientData.gender }}</div>
+                          <div class="mb-2"><strong>Religion:</strong> {{ selectedPatientData.religion }}</div>
+                          <div class="mb-2"><strong>Height:</strong> {{ selectedPatientData.height }}</div>
+                          <div class="mb-2"><strong>Weight:</strong> {{ selectedPatientData.weight }}</div>
+                          <div class="mb-2"><strong>Blood Group:</strong> {{ selectedPatientData.bloodGroup }}</div>
+                          <div class="mb-2"><strong>Patient Contact:</strong> {{ selectedPatientData.phone }}</div>
+                          <div class="mb-2"><strong>Patient Email:</strong> {{ selectedPatientData.email }}</div>
+                          <div class="mb-2"><strong>Parent's Contact No:</strong> {{ selectedPatientData.parentsContact
+                            }}</div>
+                          <div class="mb-2"><strong>Address:</strong> {{ selectedPatientData.address }}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-5">
+                      <div class="info-box border">
+                        <h6 class="text-center bg-light p-2 m-0">Medical History</h6>
+                        <div class="p-3">
+                          <div class="mb-2"><strong>Hospital:</strong> {{ medicalHistoryData.hospital }}</div>
+                          <div class="mb-2"><strong>Any Other aliments other than Thalassemia:</strong> {{
+                            medicalHistoryData.allergies }}</div>
+                          <div class="mb-2"><strong>Splenectomy:</strong> {{ medicalHistoryData.splenectomy }}</div>
+                          <div class="mb-2"><strong>Consulting Doctor:</strong> {{ medicalHistoryData.diagnosis }}</div>
+                          <div class="mb-2"><strong>Chelation Started:</strong> {{ medicalHistoryData.chelationStarted
+                            }}</div>
+                          <div class="mb-2"><strong>Thalassemia diagnosis Year:</strong> {{
+                            medicalHistoryData.thalassemiaDiagnosisYear }}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <div class="border">
+                        <h6 class="text-center bg-light p-2 m-0">Photograph</h6>
+                        <div class="p-3 text-center">
+                          <div class="patient-photo-container">
+                            <img *ngIf="getPatientPhoto()" [src]="'data:image/jpeg;base64,' + getPatientPhoto()"
+                              alt="Patient Photo"
+                              style="width: 100px; height: 100px; object-fit: contain; border: 1px solid #ccc; display: block; margin: 0 auto;">
+                            <img *ngIf="!getPatientPhoto()" [src]="getDefaultAvatarPath()" alt="Default Avatar"
+                              style="width: 100px; height: 100px; object-fit: contain; border: 1px solid #ccc; display: block; margin: 0 auto;">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="family-members-section mt-4">
+                  <h6>Family Member Details</h6>
+                  <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Relationship</th>
+                        <th>Occupation</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let member of familyMembersData">
+                        <td>{{ member.name }}</td>
+                        <td>{{ member.relationship }}</td>
+                        <td>{{ member.occupation }}</td>
+                      </tr>
+                      <tr *ngIf="familyMembersData.length === 0">
+                        <td colspan="3" class="text-center text-muted">No records found</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="patient-vitals-transfusion-section mt-4">
+                  <h6>Patient Vitals and Transfusion Details</h6>
+                  <div *ngIf="isLoading" class="text-center p-4">
+                    <i class="fa fa-spinner fa-spin fa-2x"></i>
+                    <p class="mt-2">Loading vitals data...</p>
+                  </div>
+                  <div class="table-responsive" *ngIf="!isLoading">
+                    <table class="table table-striped table-bordered">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>Sr.No</th>
+                          <th>No of Transfusion</th>
+                          <th>Date</th>
+                          <th>BP</th>
+                          <th>Spo2</th>
+                          <th>F</th>
+                          <th>HT</th>
+                          <th>WT</th>
+                          <th>Unit</th>
+                          <th>Blood Component</th>
+                          <th>HB</th>
+                          <th>Filter</th>
+                          <th>INJ.LASIX</th>
+                          <th>Next BT Date</th>
+                          <th>Blood Bank</th>
+                          <th>No of Pricks</th>
+                          <th>Time Taken FOR Transfusion</th>
+                          <th>Remark</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let record of combinedVitalsTransfusionTable; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ record.noOfTransfusion }}</td>
+                          <td>{{ record.date }}</td>
+                          <td>{{ record.bp }}</td>
+                          <td>{{ record.speed }}</td>
+                          <td>{{ record.pulse }}</td>
+                          <td>{{ record.height }}</td>
+                          <td>{{ record.weight }}</td>
+                          <td>{{ record.unit }}</td>
+                          <td>{{ record.bloodComponent }}</td>
+                          <td>{{ record.hb }}</td>
+                          <td>{{ record.filter }}</td>
+                          <td>{{ record.irrData }}</td>
+                          <td>{{ record.nextBTDate }}</td>
+                          <td>{{ record.bloodBank }}</td>
+                          <td>{{ record.noOfPricks }}</td>
+                          <td>{{ record.transfusionTime }}</td>
+                          <td>{{ record.remark }}</td>
+                        </tr>
+                        <tr *ngIf="combinedVitalsTransfusionTable.length === 0">
+                          <td colspan="18" class="text-center text-muted">No data available</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="charts-section mt-4">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <h6>Hemoglobin Level Graph
+                        <!--  <button class="btn btn-sm btn-secondary ml-2" (click)="refreshChartData()">Refresh
+                          Chart</button> -->
+                      </h6>
+                      <div class="chart-container">
+                        <ngx-charts-bar-vertical-2d [view]="chartView" [scheme]="chartColorScheme"
+                          [results]="hemoglobinChartData" [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                          [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" [barPadding]="barPadding"
+                          [groupPadding]="groupPadding" [maxBarWidth]="maxBarWidth">
+                        </ngx-charts-bar-vertical-2d>
+                      </div>
+                    </div>
+                    <!--  <div class="col-md-6">
+                      <h6>Test Reports</h6>
+                      <div class="test-reports">
+                        <p><strong>Last Ferritin:</strong></p>
+                        <p><strong>Average HB:</strong> 8.5 g/dL</p>
+                        <div class="mt-3">
+                          <small class="text-muted">Report generated on: {{ getCurrentDate() }}</small>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fullscreen-header" *ngIf="isFullscreen">
+              <i class="fa fa-download fullscreen-action-icon" (click)="exportReport(); $event.stopPropagation()"
+                title="Download Report"></i>
+              <i class="fa fa-times exit-fullscreen-icon" (click)="toggleFullscreen()" title="Exit Fullscreen"></i>
+            </div>
+            <ng-template #noReportSelected>
+              <div class="no-report-selected text-center mt-5">
+                <i class="fa fa-file-text-o fa-5x text-muted mb-3"></i>
+                <h5 class="text-muted">No Report Selected</h5>
+                <p class="text-muted">Please select a report from the left panel to view the preview</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="row">
+    <div class="col-sm-12 col-xl-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <mat-tab-group (selectedTabChange)="onTabClick($event)" disablePagination="true" class="multiline">
+                <mat-tab label="{{generatlTab}}">
+                    <invt-purchase-general [item]='item' [submitted]="submitted" [formGroup]="formGroup">
+                    </invt-purchase-general>
+                </mat-tab>
+                <mat-tab label="{{itemTab}}">
+                    <invt-purchase-item-list *ngIf="!isPurchaseOrderRequestScreen" #itemDetail [formGroup]="formGroup"
+                        [itemcheck]="item" [item]="item.purchaseorderdetail">
+                    </invt-purchase-item-list>
+                    <invt-purchaseorderrequisition-item-list *ngIf="isPurchaseOrderRequestScreen" #itemDetails
+                        [formGroup]="formGroup" [itemcheck]="item" [item]="item.purchaseorderdetail"
+                        [disableLoadRequisitionButton]="disableLoadRequisitionButton"></invt-purchaseorderrequisition-item-list>
+                </mat-tab>
+                <mat-tab label="{{billingTab}}">
+                    <invt-purchase-biiling-details #billDetail [formGroup]="formGroup" [itemcheck]="item"
+                        [item]="item.purchasebillingdetail">
+                    </invt-purchase-biiling-details>
+                </mat-tab>
+                <mat-tab label="{{LCTab}}" [disabled]='!item.isLetterCredit'>
+                    <invt-purchase-lc-details [item]='item' [submitted]="submitted" [formGroup]="formGroup">
+                    </invt-purchase-lc-details>
+                </mat-tab>
+                <mat-tab label="{{advanceTab}}">
+                    <invt-purchase-advance *ngIf="item && item.purchaseAdvanceDetail"
+                        [item]="item.purchaseAdvanceDetail" [formGroup]="advanceDetail" [submitted]="submitted">
+                    </invt-purchase-advance>
+                </mat-tab>
+                <mat-tab label="{{termsTab}}">
+                    <invt-purchase-terms #termDetail [formGroup]="formGroup" [itemcheck]="item"
+                        [item]="item.purchasetermdetail">
+                    </invt-purchase-terms>
+                </mat-tab>
+            </mat-tab-group>
+        </form>
+    </div>
+</div>
+
+<div class="modal-footer modal-footer-fixed" [ngClass]="[singlePage ? 'singlepage_footer' : '']">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button *ngIf="showSubmitButton" id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+            <button *ngIf="item.documentStatus == 'DOCUMENTSUBMITTED' && loadType == 'view'" id="btnSaveId"
+                class="btn btn-add professional-btn mr-2" type="submit" style="margin-left: 10px;"
+                (click)="updateStatus($event)">
+                <label translate> Common.Approve</label>
+            </button>
+        </div>
+    </div>
+</div>

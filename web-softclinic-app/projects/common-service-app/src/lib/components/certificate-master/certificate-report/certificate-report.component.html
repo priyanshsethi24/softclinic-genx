@@ -1,0 +1,209 @@
+<div class="container-fluid">
+    <form [formGroup]="formGroup" class="needs-validation requisitions-detail-section" id="mainform">
+
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3 mt-2">
+                <div class="position-relative form-group">
+                    <lib-patientinfo-search class="patientInfo-search1" [item]="item" [text]="text"
+                        (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                        (CallBackGetVisitNumber)="onVisitNumberchange($event)" [IsLoadAppointmentList]="false"
+                        [IsVisibilityVisit]="false" [HideVisibilityAddPatient]="true"
+                        (getPateintClick)="getPateintClick($event)" (ClearData)="clearSelection($event, 'clearCard')"
+                        [IsVisibilitySelectPatient]="false">
+                    </lib-patientinfo-search>
+                </div>
+            </div>
+
+            <!-- Radio Buttons -->
+            <!--  <div class="col-md-12 col-sm-12 col-xl-3 mt-2">
+                <div class="position-relative form-group">
+                    <mat-radio-group formControlName="patientType" class="d-flex">
+                        <mat-radio-button value="IPD" class="mr-2" (change)="radioChange('IPD')"
+                            [checked]="item.patientType && item.patientType == 'IPD'">
+                            <label translate>Pharmacy.IPD</label>
+                        </mat-radio-button>
+                        <mat-radio-button value="OPD" (change)="radioChange('OPD')"
+                            [checked]="item.patientType && item.patientType == 'OPD'">
+                            <label translate>Pharmacy.OPD</label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div> -->
+
+            <div class="col-md-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <gc-mat-select cssClass="form-control" id="visitTypeId" [canDisable]="!item.patientId"
+                        [fControl]="formGroup.controls['VisitTypeId']" #visitTypeId [selected]="item.visitTypeId"
+                        (selectionChange)="selectVisitType($event)" [dataSource]="visitTypeData" value="id"
+                        title="displayName" name="visitTypeId" [showSelectOption]=true
+                        [lableinputmask]="'PatientOrder.VisitType'" name="PatientOrder_VisitType" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+
+            <div class="col-md-12 col-xl-2">
+                <div class="position-relative form-group">
+                    <gc-mat-select #VisitNumberComponent cssClass="form-control" id="visitNumberId"
+                        [canDisable]="!item.visitTypeId" [fControl]="formGroup.controls['visitNumber']"
+                        (selectionChange)="selectvisitNumber($event)" value="id" [dataSource]="visitTypeCodes"
+                        title="displayName" name="visitNumberId" [showSelectOption]=true
+                        [lableinputmask]="'Common.VisitNumber'" name="Common_VisitNumber" [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+
+
+            <!-- Action Buttons -->
+            <div class="col-md-12 col-sm-12 col-xl-5 mt-2 mb-2">
+                <div class="wpaer-btn" style="float: right;">
+
+                    <button class="btn btn-add professional-btn ml-2" (click)="onPreviousReport()">
+                        <label translate>Common.PreviousReport</label>
+                    </button>
+
+                    <gc-button-dropdown mainBtnText="Common.Save" [optionBtn]="optionArray"
+                        className="btn btn-add professional-btn" (OutClickChange)="CallBackOptionBtnClick($event)">
+                    </gc-button-dropdown>
+
+                    <button class="btn btn-add professional-btn ml-2" (click)="onClearSelect()">
+                        <label translate>Common.Clear</label>
+                    </button>
+
+
+                    <button class="btn btn-add professional-btn ml-2" (click)="onBackClick()">
+                        <label translate>Common.Close</label>
+                    </button>
+                    <!--  <gc-general-cancel-button class="ml-2" [formGroup]="formGroup" [label]="'Close'"
+                        (onCancelSelect)="onBackClick()">
+                    </gc-general-cancel-button> -->
+                </div>
+            </div>
+        </div>
+        <div class="main-card mb-3 card certificate-section mb-4">
+            <div class="card-body">
+                <div class="row mb-1">
+                    <!-- Left Panel: Sub Type List -->
+                    <div class="col-md-3">
+                        <gc-mat-select #CertificateType cssClass="form-control"
+                            [fControl]="formGroup.controls['certificateType']" [selected]="selectedCertificateType"
+                            [dataSource]="certificateTypeData" [isRequired]="false"
+                            (selectionChange)="onFilterValueChange($event)" value="value" title="display"
+                            [showSelectOption]="true" [lableinputmask]="'CertificateMaster.CertificateType'"
+                            [canDisable]="!item.patientId">
+                        </gc-mat-select>
+                        <div style="max-height: 450px; overflow-y: auto;">
+                            <ul class="list-group">
+                                <li *ngFor="let certificateName of certificatenameArray"
+                                    class="list-group-item list-group-item-action"
+                                    (click)="selectSubType(certificateName?.certificateName)"
+                                    [class.active]="certificateName?.certificateName === selectedCertificateTypeName">
+                                    {{certificateName?.certificateName ?
+                                    (certificateName?.certificateName.charAt(0).toUpperCase() +
+                                    certificateName?.certificateName.slice(1)) : '' }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Right Panel: Rich Text Editor -->
+                    <div class="col-md-9">
+                        <div class="form-group">
+                            <angular-editor [ngModelOptions]="{ standalone: true }"
+                                [(ngModel)]="itemCertificate.templateEditor" name="htmlBody" [config]="config">
+                            </angular-editor>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+    <!--   <div id="pdfContent" [innerHTML]="itemCertificate.templateEditor" style="padding: 20px; display: none;"></div> -->
+</div>
+
+
+<div class="container-fluid">
+    <form *ngIf="!showPreview" [formGroup]="formGroup" class="needs-validation requisitions-detail-section">
+    </form>
+
+    <!-- Preview Modal Layout (Visible when Preview is Active) -->
+    <div *ngIf="showPreview" class="modal d-block print-preview-modal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content" style="min-height: 90vh; display: flex; flex-direction: row;">
+
+                <!-- Left: Print Content -->
+                <div id="printContent" class="flex-grow-1 p-4 border-end overflow-auto">
+                    <!-- Letterhead Layout Optional -->
+                    <!-- Optional Header: Only for Plain Paper -->
+                    <div *ngIf="letterType === 'plain'" class="print-header mb-3">
+
+                        <!-- Logo Section -->
+                        <div *ngIf="facilityImage" class="print-logo mb-2">
+                            <img [src]="facilityImage" alt="Facility Logo" />
+                        </div>
+
+                        <!-- Text Info Fallback -->
+                        <div *ngIf="!facilityImage" class="facility-details-text">
+                            <div class="facility-name">{{ facilityPrintRecord.displayName }}</div>
+                            <div class="facility-address">
+                                <span *ngIf="facilityPrintRecord.facilityAddress['addressLine1']">
+                                    {{ facilityPrintRecord.facilityAddress['addressLine1'] }}
+                                    {{ facilityPrintRecord.facilityAddress['addressLine2'] }}
+                                    {{ facilityPrintRecord.city | titlecase }}, {{ facilityPrintRecord.state }},
+                                    {{ facilityPrintRecord.country }}
+                                </span><br />
+                                <span>
+                                    Phone: {{ facilityPrintRecord.facilityAddress['phoneNumber1'] }},
+                                    Email: {{ facilityPrintRecord.facilityAddress['emailId'] }}
+                                </span>
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <!-- Certificate Content -->
+                    <div class="print-content" [innerHTML]="itemCertificate.templateEditor"></div>
+                    <hr />
+                    <div class="text-center text-muted small">---------- End Of Report ----------</div>
+                </div>
+
+                <!-- Right: Control Panel -->
+                <div class="p-3" style="width: 300px; background: #f9f9f9;">
+                    <h5><b>Print</b></h5>
+                    <mat-radio-group [(ngModel)]="printType">
+                        <mat-radio-button value="print"><label class="form-details button-margin" translate>
+                                DWB.Print
+                            </label>
+                        </mat-radio-button><br />
+                        <mat-radio-button value="download">
+                            <label class="form-details button-margin" translate>
+                                Common.Download
+                            </label>
+                        </mat-radio-button><br />
+                    </mat-radio-group>
+                    <hr />
+
+                    <h5><b>Letter Type</b></h5>
+                    <mat-radio-group [(ngModel)]="letterType">
+                        <mat-radio-button value="letterhead">
+                            <label class="form-details button-margin" translate>
+                                Common.Latterhead
+                            </label> </mat-radio-button><br />
+                        <mat-radio-button value="plain">
+                            <label class="form-details button-margin" translate>
+                                Common.Plainpaper
+                            </label>
+                        </mat-radio-button>
+                    </mat-radio-group>
+
+                    <div class="button-actions">
+                        <button mat-raised-button color="primary" (click)="handlePrint()" translate>DWB.Print</button>
+                        <button mat-stroked-button color="primary" (click)="closePreview()"
+                            translate>Common.Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

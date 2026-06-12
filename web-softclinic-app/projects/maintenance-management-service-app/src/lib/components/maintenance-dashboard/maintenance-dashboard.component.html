@@ -1,0 +1,209 @@
+<mat-card class="mb-3">
+  <mat-card-content>
+    <form [formGroup]="dashboardForm">
+      <div class="form-row">
+        <div class="col-md-4 col-sm-4 col-xl-3">
+          <div class="position-relative form-group">
+            <gc-mat-select-multiple [selected]="selectedService" [dataSource]="servicesData" value="id"
+              title="displayName" [lableinputmask]="'MaintenaneManagement.selectfacility'" name="services"
+              [fControl]="dashboardForm.controls['branch']" (selectionChange)="selecteBranch($event)"
+              [isRequired]="false">
+            </gc-mat-select-multiple>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4 col-xl-3">
+          <div class="position-relative form-group" style="line-height: 0.75;">
+            <label class="form-details" translate for="User.EmployeeList">MaintenaneManagement.Duration </label>
+            <ng-select formControlName="duration" [items]="durationOptions" bindLabel="display"
+              placeholder="Select Duration" name="duration" bindValue="value" cssClass="form-control"
+              (change)="onSelectionChange($event, 'duration')" [required]="false">
+            </ng-select>
+          </div>
+        </div>
+
+        <ng-container *ngIf="isCustomDatePicker">
+          <div class="col-md-4 col-sm-4 col-xl-3">
+            <gc-mask-date-input [fControl]="dashboardForm.controls['startDate']"
+              (onDateValueChange)="onDateSelect($event,'startDate')" [lableinputmask]="'MaintenaneManagement.startDate'"
+              name="StartDate" [isRequired]="false" [inputvalue]="selectedStartDate">
+            </gc-mask-date-input>
+          </div>
+          <div class="col-md-4 col-sm-4 col-xl-3">
+            <gc-mask-date-input [fControl]="dashboardForm.controls['endDate']"
+              (onDateValueChange)="onDateSelect($event,'endDate')" [lableinputmask]="'MaintenaneManagement.endDate'"
+              name="EndDate" [isRequired]="false" [inputvalue]="selectedEndDate">
+            </gc-mask-date-input>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="selectedDuration !== 'all' && selectedStartDate">
+          <div class="date-range-display filter-field">
+            <p class="date-range-text">
+              Date Range: <span>{{ selectedStartDate | date:'dd/MM/yyyy' }}</span><span *ngIf="selectedEndDate">
+                to {{
+                selectedEndDate | date:'dd/MM/yyyy' }}</span>
+            </p>
+          </div>
+        </ng-container>
+
+        <div class="col-xm-1">
+          <div class="pull-right ">
+            <button class="btn btn-add professional-btn mt-1" (click)="onSearch()">
+              <mat-icon class="btn-icon">search</mat-icon>
+              <span translate> Common.ApplyFilters</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+
+<div class="dashboard">
+  <div class="row g-3" cdkDropList [cdkDropListData]="widgets" (cdkDropListDropped)="onWidgetDrop($event)"
+    cdkDropListOrientation="horizontal">
+    <div class="col-md-4" *ngFor="let widget of widgets; let i = index" cdkDrag [cdkDragData]="widget">
+      <div class="appTiles">
+
+        <!-- Total Tasks Widget -->
+        <div *ngIf="widget?.id === 'total-tasks'">
+          <div class="title-box">
+            <h5 class="title-text">{{ widget?.title }}</h5>
+            <i class="fi fi-bs-expand icon-style" *ngIf="totalTasksData" (click)="maximizeWidget(widget.id)"></i>
+          </div>
+          <div *ngIf="widgetLoading['total-tasks']" class="spinner-container">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+          <div *ngIf="!totalTasksData && !widgetLoading['total-tasks']" class="no-data-message">
+            <p>No data available</p>
+          </div>
+          <div *ngIf="totalTasksData && !widgetLoading['total-tasks']">
+            <div class="counter-widget">
+              <div class="main-counter">
+                <div class="counter-value">{{totalTasksData?.totalTasks}}</div>
+                <div class="counter-label">Total Tasks</div>
+              </div>
+              <div class="status-grid">
+                <div *ngFor="let status of totalTasksData.statusCounts" class="status-card"
+                  [ngClass]="status.statusName.toLowerCase()">
+                  <div class="status-value">{{status?.count}}</div>
+                  <div class="status-label">{{status?.statusName}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task Breakdown Widget -->
+        <div *ngIf="widget?.id === 'task-breakdown'">
+          <div class="title-box">
+            <h5 class="title-text">{{ widget?.title }}</h5>
+            <i class="fi fi-bs-expand icon-style" *ngIf="taskTypeData && taskTypeData.length > 0"
+              (click)="maximizeWidget(widget.id)"></i>
+          </div>
+          <div *ngIf="widgetLoading['task-breakdown']" class="spinner-container">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+          <div *ngIf="(!taskTypeData || taskTypeData.length === 0) && !widgetLoading['task-breakdown']"
+            class="no-data-message">
+            <p>No task breakdown data available</p>
+          </div>
+          <div *ngIf="taskTypeData && taskTypeData.length > 0 && !widgetLoading['task-breakdown']">
+            <div class="pie-chart-container">
+              <ngx-charts-pie-chart class="pie-chart" [view]="[350, 250]" [scheme]="pieChartColorScheme"
+                [results]="taskTypeChartData" [legend]="showLegend" [labels]="showLabels">
+              </ngx-charts-pie-chart>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Overview Widget -->
+        <div *ngIf="widget?.id === 'status-overview'">
+          <div class="title-box">
+            <h5 class="title-text">{{ widget?.title }}</h5>
+            <i class="fi fi-bs-expand icon-style" *ngIf="statusData && statusData.length > 0"
+              (click)="maximizeWidget(widget.id)"></i>
+          </div>
+          <div *ngIf="widgetLoading['status-overview']" class="spinner-container">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+          <div *ngIf="(!statusData || statusData.length === 0) && !widgetLoading['status-overview']"
+            class="no-data-message">
+            <p>No status overview data available</p>
+          </div>
+          <div *ngIf="statusData && statusData.length > 0 && !widgetLoading['status-overview']">
+            <ngx-charts-bar-vertical [view]="[350, 250]" [scheme]="barChartColorScheme" [results]="statusChartData"
+              [legend]="showLegend" [xAxis]="showXAxis" [yAxis]="showYAxis" [showDataLabel]="true">
+            </ngx-charts-bar-vertical>
+          </div>
+        </div>
+
+        <!-- Schedule Due Widget -->
+        <div *ngIf="widget?.id === 'schedule-due'">
+          <div class="title-box">
+            <h5 class="title-text">{{ widget?.title }}</h5>
+            <i class="fi fi-bs-expand icon-style" *ngIf="scheduleDueData && scheduleDueData.length > 0"
+              (click)="maximizeWidget(widget.id)"></i>
+          </div>
+          <div *ngIf="widgetLoading['schedule-due']" class="spinner-container">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+          <div *ngIf="(!scheduleDueData || scheduleDueData.length === 0) && !widgetLoading['schedule-due']"
+            class="no-data-message">
+            <p>No scheduled maintenance tasks found</p>
+          </div>
+          <div *ngIf="scheduleDueData && scheduleDueData.length > 0 && !widgetLoading['schedule-due']">
+            <div class="table-container">
+              <mat-table [dataSource]="scheduleDueData" class="schedule-table">
+                <ng-container matColumnDef="vehicleName">
+                  <mat-header-cell *matHeaderCellDef>Equipment Name</mat-header-cell>
+                  <mat-cell *matCellDef="let task">{{task?.equipmentName}}</mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="taskName">
+                  <mat-header-cell *matHeaderCellDef>Task Name</mat-header-cell>
+                  <mat-cell *matCellDef="let task">{{task.taskName}}</mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="dueDate">
+                  <mat-header-cell *matHeaderCellDef>Due Date</mat-header-cell>
+                  <mat-cell *matCellDef="let task">{{task.dueDate | date:'MMM dd, yyyy'}}</mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="status">
+                  <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+                  <mat-cell *matCellDef="let task">
+                    <span class="status-chip" [ngClass]="getStatusChipClass(task.statusName)">{{task.statusName ||
+                      'N/A'}}</span>
+                  </mat-cell>
+                </ng-container>
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns" class="table-row"></mat-row>
+              </mat-table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task Detail Widget -->
+        <div *ngIf="widget?.id === 'task-detail'">
+          <div class="title-box">
+            <h5 class="title-text">{{ widget?.title }}</h5>
+            <i class="fi fi-bs-expand icon-style" *ngIf="taskDetailData && taskDetailData.length > 0"
+              (click)="maximizeWidget(widget.id)"></i>
+          </div>
+          <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="taskDetailSpinner"
+            [fullScreen]="false" bdColor="transparent" *ngIf="widgetLoading['task-detail']"></ngx-spinner>
+          <div *ngIf="(!taskDetailData || taskDetailData.length === 0) && !widgetLoading['task-detail']"
+            class="no-data-message">
+            <p>No task detail data available</p>
+          </div>
+          <div *ngIf="taskDetailData && taskDetailData.length > 0 && !widgetLoading['task-detail']">
+            <ngx-charts-bar-horizontal-stacked [view]="[350, 250]" [scheme]="barChartColorScheme"
+              [results]="taskDetailChartData" [legend]="showLegend" [xAxis]="showXAxis" [yAxis]="showYAxis"
+              [showDataLabel]="true">
+            </ngx-charts-bar-horizontal-stacked>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

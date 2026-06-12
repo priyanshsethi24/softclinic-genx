@@ -1,0 +1,104 @@
+<form [formGroup]="refferealDetailFormGroup" *ngIf="item">
+  <div class="form-row mt-15">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group" #div>
+        <label for="referredBy" translate>PatientReffereal.ReferredBy</label>
+        <gc-general-ng-select [items]="referredByData" [selected]="item.referredBy"
+          (selectionChange)="oneferredBySelection($event)" (addNewClick)="addCustomUser($event)"
+          [fControl]="refferealDetailFormGroup.controls['referredBy']">
+        </gc-general-ng-select>
+        <button id="btnopen" class="btn btn-primary hide" (click)="openLarge(content)"></button>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="referredFrom" translate>ReferralDetails.ReferredFrom</label>
+        <br>
+        <mat-radio-group [(ngModel)]="item.referredFrom" name="item_referredFrom" formControlName="ReferredFrom">
+          <mat-radio-button value="hospital" (change)="onReferredFromChange($event)">
+            {{ translationService.translate("ReferralDetails.Hospital") }}
+          </mat-radio-button>&nbsp;&nbsp;
+          <mat-radio-button value="doctor" [checked]="true" (change)="onReferredFromChange($event)">
+            {{ translationService.translate("Common.Doctor") }}
+          </mat-radio-button>&nbsp;&nbsp;
+          <mat-radio-button value="other" (change)="onReferredFromChange($event)">
+            {{ translationService.translate("Common.Other") }}
+
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+
+
+
+    <div class="card-body">
+      <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+          <label class="modal-title" translate>PatientReffereal.ReferralDetail</label>
+          <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- <perfect-scrollbar  [config]="config"> -->
+          <perfect-scrollbar class="centre_padding">
+            <cmn-referralss-detail [isVisibleTitle]="false" [referredname]="ReferredByName"
+              (onSaveClick)="onSave($event)" (onCancelClick)="onCancel($event)">
+            </cmn-referralss-detail>
+          </perfect-scrollbar>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-11 ">
+      <div class="position-relative form-group">
+        <label for="referralReason" translate>PatientReffereal.ReferralReason</label>
+        <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3" cdkAutosizeMaxRows="10"
+          [ngModelOptions]="{standalone: true}" maxlength="500" type="text"
+          class="form-control border-top-1 referral-border-top-1" id="referralReason" [(ngModel)]="item.referralReason"
+          name="item_referralReason"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlReferringDate [inputvalue]="item.referringDate"
+          [fControl]="refferealDetailFormGroup.controls['ReferringDate']" [showError]="submitted"
+          (onDateValueChange)="onDateChange($event,'ReferringDate')" [lableinputmask]="'PatientReffereal.ReferringDate'"
+          name="PatientReffereal_ReferringDate" [isRequired]="true">
+        </gc-mask-date-input>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group">
+        <label for="referredToId" class="mg-refferal-top" translate>PatientReffereal.ReferredTo</label>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <mat-radio-group [(ngModel)]="item.referredToType" #radioGroup="matRadioGroup" name="item_referredToType"
+          [ngModelOptions]="{ standalone: true }">
+          <mat-radio-button value="Department" [checked]="true" (change)="onreferredtoChange($event)">
+            {{translationService.translate("PatientReffereal.Department")}} </mat-radio-button>&nbsp;&nbsp;
+          <mat-radio-button value="Doctor" (change)="onreferredtoChange($event)">
+            {{translationService.translate("Common.Doctor")}}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select #referredToId [selected]="item.referredToId"
+          [fControl]="refferealDetailFormGroup.controls['ReferredTo']" [dataSource]="referredToData" value="id"
+          title="name" (selectionChange)="onreferredToDataSelection($event)" cssClass="form-control"
+          [lableinputmask]="'PatientReffereal.ReferredTo'" name="PatientReffereal_ReferredTo" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+</form>

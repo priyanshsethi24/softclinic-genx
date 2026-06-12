@@ -1,0 +1,155 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="OPDDetailstransaction" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="form-row">
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mat-select #FacilityName [selected]="item.facilityId" value="id" title="displayName"
+                    (selectionChange)="selectChangeHandler($event)" cssClass="form-control" [showSelectOption]="false"
+                    [fControl]="formGroup.controls['FacilityName']" [lableinputmask]="'Facility.FacilityName'"
+                    [isRequired]="true">
+                </gc-mat-select>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+                        [fControl]="formGroup.controls['FromDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event,'FromDate')" [lableinputmask]="'Pharmacy.FromDate'"
+                        name="BillingMain_FromDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlToDate [inputvalue]="item.toDate"
+                        [fControl]="formGroup.controls['ToDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event,'ToDate')" [lableinputmask]="'Pharmacy.ToDate'"
+                        name="BillingMain_ToDate" [isRequired]="true">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group" style="line-height: 0.75;">
+                    <!--    <gc-mat-select #ConsultentName [selected]="item.doctorname" value="id" title="displayName"
+                (selectionChange)="selectdoctorname($event)" cssClass="form-control"
+                [fControl]="formGroup.controls['ConsultentName']" [showError]="submitted" [dataSource]="doctorData"
+                [lableinputmask]="'Pharmacy.DoctorName'" name="CurrencyConversationRate_ConsultantName"
+                [isRequired]="false">
+            </gc-mat-select> -->
+
+                    <label class="form-details" translate for="User.EmployeeList">Pharmacy.DoctorName
+                    </label><span class="required-asterisk">*</span>
+                    <ng-select formControlName="ConsultentName" #ConsultentName [items]="doctorData"
+                        [(ngModel)]="item.doctorname" bindLabel="displayName" placeholder="Select Doctor" name="doctor"
+                        bindValue="id" cssClass="form-control" (change)="selectdoctorname($event)" [required]="true">
+                    </ng-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-mat-select #Company cssClass="form-control" [selected]="organisationid"
+                    [fControl]="formGroup.controls['OrganisationName']" (selectionChange)="selecAdmittingDoctor($event)"
+                    value="id" title="name" [isRequired]="false" [showSelectOption]=true
+                    [lableinputmask]="'CreditCompanyWiseAdmissionList.CompanyName'">
+                </gc-mat-select>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mat-select value="id" title="name" cssClass="form-control" [dataSource]="filterValueData"
+                    (selectionChange)="onfilterChange($event)" [selected]="filterby"
+                    [fControl]="formGroup.controls['filterby']" [isRequired]="true" [showError]="false"
+                    [lableinputmask]="'Insurance.filterby'" name="Ratepaln_filterby">
+                </gc-mat-select>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <label class="form-details" translate for="EmployeeServiceGroup.ServiceGroupName">
+                    EmployeeServiceGroup.ServiceGroupName</label>
+                <ng-multiselect-dropdown name="ServiceGroup" [ngModelOptions]="{standalone: true}"
+                    id="serviceGroupSelect" [data]="serviceGrouplist" [settings]="dropdownSettings"
+                    (onSelect)="onItemSelect($event, true)" (onDeSelect)="onDeSelect($event)"
+                    [(ngModel)]="selectedServices">
+                </ng-multiselect-dropdown>
+            </div>
+            <div class="col-md-12 col-xm-12 col-xl-4" style="display: flex;">
+                <button class="btn btn-add professional-btn mt-3 mr-1" (click)="searchOPD()">
+                    <mat-icon>search</mat-icon>
+                    <span translate> Common.Search</span>
+                </button>
+
+                <button class="btn btn-add professional-btn mt-3" (click)="clearOPD()">
+                    <mat-icon>clear</mat-icon>
+                    <span translate> Common.Clear</span>
+                </button>
+
+                <general-page-title class="mobile-title-head mt-3" heading="mainBilling.Title" [exportButton]="true"
+                    (onExportClick)="ExportCSV($event)" [createButton]="false">
+                </general-page-title>
+
+            </div>
+
+        </div>
+    </mat-card-content>
+</mat-card>
+<div>
+
+    <gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+
+        <gc-text-column column-title="Pharmacy.PatientCRNO" bind="crno">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.PatientName" bind="patientName">
+        </gc-text-column>
+
+        <gc-text-column column-title="Patient.Age" bind="age">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.Gender" bind="gender">
+        </gc-text-column>
+
+        <gc-text-column column-title="Serviceslist.MobileNo" bind="mobileNo">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.Address" bind="address">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.DoctorName" bind="doctorName">
+        </gc-text-column>
+
+        <gc-text-column column-title="Receiptlist.BillNo" bind="billNo">
+        </gc-text-column>
+
+        <gc-text-column column-title="Claim.BillDate" bind="billDate">
+        </gc-text-column>
+
+        <gc-text-column column-title="Service.ServiceName" bind="serviceName">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.serviceAmount" bind="serviceAmount">
+        </gc-text-column>
+
+        <gc-text-column column-title="DWB.createByUser" bind="createByUserName">
+        </gc-text-column>
+
+        <gc-text-column column-title="DWB.createDateandTime" bind="createDateTime">
+        </gc-text-column>
+
+    </gc-mat-table>
+
+</div>
+
+<ng-template #OPDDetailstransaction let-modalContext="modalContext" let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <!-- <label class="modal-title" translate>IPOPReceipts.Title</label> -->
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <acc-opdbilling (closeModal)="OnModalClose($event)" [opdfilterdata]="opdfilterdata">
+            </acc-opdbilling>
+        </perfect-scrollbar>
+    </div>
+</ng-template>

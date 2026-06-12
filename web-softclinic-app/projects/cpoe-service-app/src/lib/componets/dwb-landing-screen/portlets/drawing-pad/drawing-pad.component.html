@@ -1,0 +1,65 @@
+<div class="row">
+    <div class="col-md-12">
+        <form>
+            <div class="main-card mb-3 mt-3 card review-system-search-section" cpoeMaximize
+                #cpoeMaximize="cpoeMaximize">
+                <perfect-scrollbar>
+                    <div class="card-body">
+                        <button (click)="cpoeMaximize.check ? cpoeMaximize.minimize() : cpoeMaximize.maximize()"
+                            id="thick">{{cpoeMaximize.check ? "Minimize Screen" : "Full Screen"}}</button>
+                        <gc-mat-select [canDisable]="false" [dataSource]="durationData" value="displayName" title="name"
+                            (selectionChange)="onTextValueChange($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['thickness']" [isRequired]="false"
+                            [lableinputmask]="'DWB.Thickness'" name="ProblemDetail_Duration" id="thickbtn">
+                        </gc-mat-select>
+                        <div id="imgContent">
+                            <label for="deePhoto" class="btn-add professional-btn custom-file-upload"
+                                translate>Common.Upload</label>
+                            <input #photovariable class="form-control" (change)="photographPicked($event,'photo')"
+                                id="deePhoto" type="file" name="photograph" accept="image/*" multiple />
+                        </div>
+
+                        <!-- <table border="2" id="imgGrid">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Images Added</th>
+                                    <th>Image Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of filesData">
+                                    <td><input type="radio" name="files" /></td>
+                                    <td><img src="{{data.imageBase64}}" width="50" height="50" /></td>
+                                    <td>A</td>
+                                </tr>
+                            </tbody>
+                        </table> -->
+
+                        <div class="form-row">
+                            <canvas-whiteboard #canvasWhiteboard id="canvas" [options]="canvasOptions"
+                                (onSave)="saveData($event)" (onClear)="clear()"
+                                [ngStyle]="{display:'block', width:widthVal, height: heightVal}"
+                                (onBatchUpdate)="onCanvasDraw($event)" (onUndo)="onUndo($event)" [lineWidth]="data"
+                                [imageUrl]="imgdata">
+                            </canvas-whiteboard>
+                        </div>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+            <!-- <div class="card" cpoeMaximize #cpoeMaximize="cpoeMaximize">
+                <button class="min-button" (click)="cpoeMaximize.minimize()">min
+                </button>
+                <button class="max-button" (click)="cpoeMaximize.maximize()">max
+                </button>
+                <p>kkkk</p>
+            </div> -->
+            <!-- <div class="col-md-12">
+                <gc-footer-button (saveCloseClick)="save($event)" [saveButtonLbl]=true [saveCloseLbl]=false
+                    [saveCloseButton]=true [saveAddButton]=false (cancelClick)="onCancel(true)"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=true (saveAndNextClick)="save($event,true)">
+                </gc-footer-button>
+            </div> -->
+        </form>
+    </div>
+</div>

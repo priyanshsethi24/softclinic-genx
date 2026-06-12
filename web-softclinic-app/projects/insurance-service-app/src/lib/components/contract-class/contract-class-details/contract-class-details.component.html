@@ -1,0 +1,44 @@
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="col-md-12 col-md-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-md-12 col-xl-9">
+                <div class="form-row">
+                    <div class="col-md-12 col-md-12 col-xl-8">
+                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                            [submitted]="submitted" serviceName="insuranceServiceUrl"
+                            (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                            [lableinputmask]="'Insurance.ClassCode'" name="Class_Code">
+                        </gc-maskinput>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-md-12 col-xl-8">
+                        <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                            [fieldValue]="item.name" [lableinputmask]="'Insurance.ClassName'" name="Class_Name"
+                            [maxLength]="50" [isRequired]="false" (onTextValueChange)="onTextValueChange($event)">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <div class="col-md-12 col-sm-12 col-xl-8 mt-2">
+                    <gc-status name="status" *ngIf="item.status" [selected]="item.status" [disbleForm]="false"
+                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)">
+                    </gc-status>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                        (click)="saveClass()">
+                        <label translate> Common.Save</label>
+                    </button>
+                    <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onClosePopUp()">
+                    </gc-general-cancel-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

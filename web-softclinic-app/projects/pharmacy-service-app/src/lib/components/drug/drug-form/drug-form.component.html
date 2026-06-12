@@ -1,0 +1,198 @@
+<form [formGroup]="drugfromformGroup" class="needs-validation" *ngIf="item">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!--  <label for="code" class="asterisk_input" translate>Common.Code</label>
+               <input formControlName="Code" id="code" [(ngModel)]="item.code" type="text" class="form-control"name="item_code" type="text" class="form-control"
+                    [formGroup]="drugfromformGroup" disabled /> -->
+                <!-- <gc-maskinput [module]="module" [code]="item.code" [formGroup]="drugfromformGroup"
+                    [submitted]="submitted" serviceName="pharmacyserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                    controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput> -->
+
+                <gc-mat-textbox [fControl]="drugfromformGroup.controls['Code']" [fieldText]="'code'"
+                    [fieldValue]="item.code" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Common.Code'" name="Common_Code" [maxLength]="50" [canDisable]="true">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="Pull-left">
+                <!--<label for="status" translate>Drug.Status</label> -->
+                <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="drugfromformGroup"
+                    (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="drugfromformGroup.controls['name']" [fieldText]="'name'"
+                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Drug.name'" name="Drug_name" [maxLength]="200" [canDisable]="true">
+                </gc-mat-textbox>
+
+                <!-- <label for="name" class="asterisk_input" translate>Drug.name</label>
+                <input formControlName="name" name="name" id="name" [(ngModel)]="item.name"name="item_name"
+                    [ngClass]="{ 'is-invalid': submitted &&  f.name.errors }" type="text" class="form-control"
+                    placeholder="{{translationService.translate('Drug.name')}}" maxlength="150" disabled />
+                <div *ngIf="submitted && f.name.errors" class="invalid-feedback">
+                    <div *ngIf="f.name.errors.required">
+                        <label translate> Drug.nameRequired </label>
+                    </div>
+                </div>
+                <div *ngIf="drugfromformGroup.get('name').errors?.serverError" class="invalid-feedback">
+                    <label>{{translationService.translate(drugfromformGroup.get("name").errors?.serverError)}}</label>
+                </div> -->
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="drugfromode" class="asterisk_input" translate>DrugForm.name</label> -->
+                <!-- <gc-mat-select #DrugFormDataDDL [selected]="item.formCode" value="id" title="displayName"
+                    (selectionChange)="onDrugFormDataSelection($event)" cssClass="form-control"
+                    [fControl]="drugfromformGroup.controls['drugfromcode']" [showError]="submitted"
+                    [lableinputmask]="'DrugForm.name'" name="DrugForm_name">
+                </gc-mat-select> -->
+                <label for="drugForm" translate>DrugForm.name</label>
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <input #instance="ngbTypeahead" formControlName="drugfromcode" placeholder="{{
+                                            translationService.translate('DrugForm.name')
+                                          }}" (focus)="focus$.next($event.target.value)"
+                    (click)="click$.next($event.target.value)" type="text" class="form-control" id="drugForm"
+                    [ngbTypeahead]="searchDrugForm" [(ngModel)]="drugfromNameDisplay" [inputFormatter]="formatter"
+                    [resultTemplate]="rt" maxlength="500" (selectItem)="onDrugFormDataSelection($event)" />
+
+
+                <!-- <div *ngIf="submitted && drugfromformGroup.controls['drugfromcode'].errors"
+                    class="invalid-feedback showerror">
+                    <div *ngIf="drugfromformGroup.controls['drugfromcode'].errors.required">
+                        <label translate> AllergenMaster.AllergytypeReq</label>
+                    </div>
+                </div>
+                <div *ngIf="submitted && drugfromformGroup.controls['drugfromcode'].errors?.serverError"
+                    class="invalid-feedback showerror">
+                    {{translationService.translate(drugfromformGroup.controls["drugfromcode"].errors?.serverError)
+                    }}
+                </div> -->
+
+                <!-- <div *ngIf="submitted && f.controls['drugfromcode'].errors?.required"
+                    class="invalid-feedback showerror">
+                    <label translate> DrugForm.DrugFormRequired </label>
+                </div>
+                <div *ngIf="submitted && f.controls['drugfromcode'].errors?.serverError"
+                    class="invalid-feedback showerror">
+                    {{ drugfromformGroup.controls["drugfromcode"].errors?.serverError }}
+                </div> -->
+
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="drugstrength" translate>Drug.DrugStrength</label>
+                <input formControlName="drugstrength" type="text" class="form-control" id="drugstrength" disabled /> -->
+
+                <gc-mat-textbox [fControl]="drugfromformGroup.controls['drugstrength']"
+                    [fieldValue]="item.drugGenericStrenghName" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Drug.DrugStrength'" name="Drug_DrugStrength" [canDisable]="true">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <!-- <label for="Strength" translate>DrugGeneric.UOM</label> -->
+                <gc-mat-select #StrengthUOMDDL id="Strengthuom" [selected]="item.drugGenericStrenghUom" value="id"
+                    [fControl]="drugfromformGroup.controls['Strengthuom']" title="name" [canDisable]="true"
+                    cssClass="form-control" [lableinputmask]="'DrugGeneric.UOM'" name="DrugGeneric_UOM"
+                    [isRequired]="false">
+                </gc-mat-select>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="drugfromformGroup.controls['requestingUnitNumber']"
+                    [fieldText]="'requestingUnitNumber'" [fieldValue]="item.requestingUnitNumber"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Drug.RequestingUnitNumber'"
+                    name="Drug_RequestingUnitNumber" [inputType]="'number'">
+                </gc-mat-textbox>
+
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group drug-input mt-3">
+                <!-- <gc-mat-select #ReqUOMDDL [selected]="item.requestingUom" value="id" title="displayName" -->
+                <!-- (selectionChange)="onReqUOMSelection($event)" cssClass="form-control" -->
+                <!-- [fControl]="drugfromformGroup.controls['RequestingUom']" [showError]="submitted" -->
+                <!-- [lableinputmask]="'Drug.RequestingUom'" name="Drug_RequestingUom"> -->
+                <!-- </gc-mat-select> -->
+
+                <label for="drugForm" translate>Drug.RequestingUom</label>
+
+                <ng-template #rt let-r="result" let-t="term">
+                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                </ng-template>
+                <input #instance="ngbTypeahead" formControlName="RequestingUom" placeholder="{{
+                            translationService.translate('Drug.RequestingUom')
+                          }}" (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                    type="text" class="form-control" id="requestingUomName" [ngbTypeahead]="search"
+                    [ngClass]="{'is-invalid': submitted && f.RequestingUom.errors }" [(ngModel)]="selectedUOMName"
+                    [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="500"
+                    (selectItem)="onReqUOMSelection($event)" />
+                <div *ngIf="submitted && f.RequestingUom.errors" class="invalid-feedback">
+                    <div *ngIf="f.RequestingUom.errors.required">
+                        <label translate> Drug.RequestingUomreq </label>
+                    </div>
+                    <div *ngIf="f.RequestingUom.errors.mustMatch">
+                        <label translate> Drug.RequestingUomreq </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <label for="Additive" translate></label>
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="Additive" class="custom-control-input"
+                        (change)="ondruggenericStatusChange(item,'Additive')" [checked]="item.additive" /><label
+                        for="Additive" class="custom-control-label form-check-label" translate>Drug.Additive</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <label for="CombinationDrug" translate></label>
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="combinationDrug" class="custom-control-input"
+                        (change)="ondruggenericStatusChange(item,'CombinationDrug')"
+                        [checked]="item.combinationDrug" /><label for="combinationDrug"
+                        class="custom-control-label form-check-label" translate>Drug.CombinationDrug</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <label for="Mixture" translate></label>
+                <div class="custom-checkbox custom-control form-group form-check">
+                    <input type="checkbox" id="Mixture" class="custom-control-input"
+                        (change)="ondruggenericStatusChange(item,'Mixture')" [checked]="item.mixture" /><label
+                        for="Mixture" class="custom-control-label form-check-label" translate>Drug.PreparedDrug</label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>

@@ -1,0 +1,155 @@
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="regFeesDiffForRegtype" class="custom-control-input"
+                                    (change)="onRegistrationFeesChange(item)"
+                                    [checked]="item.regFeesDiffForRegtype" /><label for="regFeesDiffForRegtype"
+                                    class="custom-control-label form-check-label"
+                                    translate>RegistrationType.ReprintregistrationFeesDifferent</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <div class="position-relative form-group">
+                            <label for="ValidityPeriod" translate>RegistrationType.ReprintvalidityPeriod</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <input type="number" class="form-control" id="ValidityPeriod" [(ngModel)]="item.validityPeriod"
+                            name="item_validityPeriod" [disabled]="!item.regFeesDiffForRegtype" />
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <gc-mat-inline-editable-table #FeeTable [createButton]="true" (onCreateClick)="addFeeitem()">
+                            <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.Reprintservice"
+                                bind="serviceId" [columnWidth]="common.inlineLargeWidth">
+                                <ng-template let-row="row" let-editMode="editMode">
+                                    <span *ngIf="!editMode">{{getServiceFeeName(row.serviceId)}} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.serviceId" name="row_serviceId">
+                                            <mat-option *ngFor="let Service of serviceFeeData" [value]="Service.id">
+                                                {{Service.name}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="renewalFeesDiffForRegtype" class="custom-control-input"
+                                    (change)="onRegistrationRenewalChange(item)"
+                                    [checked]="item.renewalFeesDiffForRegtype" /><label for="renewalFeesDiffForRegtype"
+                                    class="custom-control-label form-check-label"
+                                    translate>RegistrationType.ReprintrenewalFeesDifference</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-8">
+                        <div class="position-relative form-group">
+                            <label for="RenewalDays" translate>RegistrationType.ReprintrenewalWithDays</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <input type="number" class="form-control" id="RenewalDays" [(ngModel)]="item.renewalDays"
+                            name="item_renewalDays" [disabled]="!item.renewalFeesDiffForRegtype" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <gc-mat-inline-editable-table #RenewalTable [createButton]="true"
+                            (onCreateClick)="addRenewalitem()">
+                            <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.Reprintservice"
+                                bind="serviceId" [columnWidth]="common.inlineLargeWidth">
+                                <ng-template let-row="row" let-editMode="editMode">
+                                    <span *ngIf="!editMode">{{getServiceFeeName(row.serviceId)}} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.serviceId" name="row_serviceId">
+                                            <mat-option *ngFor="let Service of serviceFeeData" [value]="Service.id">
+                                                {{Service.name}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="position-relative form-group">
+                            <div class="custom-checkbox custom-control form-group form-check">
+                                <input type="checkbox" id="cardReprintFeesDiffForRegtype" class="custom-control-input"
+                                    (change)="onRegistrationRePrintChange(item)"
+                                    [checked]="item.cardReprintFeesDiffForRegtype" /><label
+                                    for="cardReprintFeesDiffForRegtype" class="custom-control-label form-check-label"
+                                    translate>RegistrationType.ReprintcardRePrintFees</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="col-md-12 col-sm-12 col-xl-8">
+                                <div class="position-relative form-group">
+                                    <label for="RenewalDays" translate></label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <gc-mat-inline-editable-table #ReprintTable [createButton]="true"
+                            (onCreateClick)="addReprintitem()">
+                            <gc-mat-inline-editable-table-custom-column column-title="RegistrationType.Reprintservice"
+                                bind="serviceId" [columnWidth]="common.inlineLargeWidth">
+                                <ng-template let-row="row" let-editMode="editMode">
+                                    <span *ngIf="!editMode">{{getServiceFeeName(row.serviceId)}} </span>
+
+                                    <mat-form-field appearance="outline" *ngIf="editMode">
+                                        <mat-select [(ngModel)]="row.serviceId" name="row_serviceId">
+                                            <mat-option *ngFor="let Service of serviceFeeData" [value]="Service.id">
+                                                {{Service.name}} </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

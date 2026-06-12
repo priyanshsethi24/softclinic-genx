@@ -1,0 +1,106 @@
+trigger:
+- UI_Testing
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '14.x'
+  displayName: 'Install Node.js'
+
+- script: |
+    echo "Installing Angular CLI..."
+    npm install -g @angular/cli@11.0.6
+  displayName: 'Install Angular CLI'
+
+- task: DownloadBuildArtifacts@0
+  inputs:
+    buildType: 'specific'
+    project: 'a4d16a07-a388-4ee0-b7ef-5ada32ff5184'
+    pipeline: '99'
+    buildVersionToDownload: 'latest'
+    downloadType: 'single'
+    artifactName: 'npm-packages'
+    downloadPath: '$(Build.ArtifactStagingDirectory)'
+  displayName: 'Download npm packages'
+
+- script: |
+    mkdir -p ../packages/npm
+    cp $(Build.ArtifactStagingDirectory)/npm-packages/*.tgz ../packages/npm/
+    ls -R ../packages/npm/
+  displayName: 'Move npm packages to local folder'
+
+- script: |
+    echo "Checking Angular CLI path and permissions..."
+    ngPath=$(which ng)
+    echo "Angular CLI path: $ngPath"
+    chmod +x $ngPath
+    echo "Permissions set for Angular CLI."
+  displayName: 'Set Angular CLI Permissions'
+
+- script: |
+    echo "Echoing Build Sources Directory for diagnostics..."
+    echo $(Build.SourcesDirectory)
+  displayName: 'Echo Build Sources Directory'
+
+- script: |
+    echo "Listing tarball contents..."
+    ls -la $(Build.SourcesDirectory)
+  displayName: 'List Package Directory Contents'
+
+- script: |
+    echo "Checking integrity of npm package tarballs in each project..."
+    root_directory="$(Build.SourcesDirectory)/projects"
+    for project_dir in "$root_directory"/*; do
+      if [ -d "$project_dir/packages/npm" ]; then
+        echo "Checking tarballs in $project_dir/packages/npm..."
+        for tarball in "$project_dir/packages/npm"/*.tgz; do
+          if [ -f "$tarball" ] && ! tar -tzf "$tarball" > /dev/null; then
+            echo "Error in tarball $tarball. Check file integrity!"
+            exit 1
+          fi
+        done
+      else
+        echo "No tarballs directory found in $project_dir"
+      fi
+    done
+  displayName: 'Verify npm package tarballs in projects'
+
+- script: |
+    echo "Installing project dependencies..."
+    rm -rf dist
+    rm -rf package-lock.json
+    rm -rf node_modules
+    npm install --force
+    sh build-modules.sh
+  displayName: 'Install npm dependencies with legacy peer dependencies'
+
+- script: |
+    echo "Building the project..."
+    ng build --configuration=staging
+  displayName: 'Build Angular project'
+
+- script: |
+    chmod +x ./build/check-no-dev-leaks.sh
+    ./build/check-no-dev-leaks.sh
+  displayName: 'Guard: fail build on leaked dev hosts in dist/ (Task #5577)'
+
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: 'dist/web-softclinic-app'
+    Contents: '**'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)/dist'
+  displayName: 'Copy built files'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)/dist'
+    artifactName: 'web-softclinic-build'
+  displayName: 'Publish build artifact'
+
+- script: |
+    echo "Build completed successfully."
+  condition: succeeded()
+  displayName: 'Post-build step'

@@ -1,0 +1,162 @@
+<div id="generalcontent">
+  <!-- <cpoe-doctor-info #DoctorInfoComponent [item]="doctorItem"></cpoe-doctor-info> -->
+  <cpoe-nurse-info></cpoe-nurse-info>
+  <mat-card class="mb-3">
+    <mat-card-content>
+      <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="form-row">
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+              <gc-mat-select #hospitallist cssClass="form-control" id="hospital"
+                [fControl]="formGroup.controls['Hospital']" #hospital [showError]="submitted"
+                [selected]="item.facilityId" [lableinputmask]="'DWB.Hospital'" name="DWB_Hospital"
+                (selectionChange)="selectChangeHospital($event)" value="id" title="name" name="hospital"
+                [showSelectOption]="false" [isRequired]="false">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+              <gc-mat-select #departmentlist cssClass="form-control" id="department" [lableinputmask]="'DWB.Department'"
+                name="DWB_Department" [fControl]="formGroup.controls['Department']" #department [showError]="submitted"
+                [selected]="item.departmentId" (selectionChange)="selectChangeDepartment($event)" value="id"
+                title="name" name="department" [showSelectOption]="true" [isRequired]="false">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+              <gc-mat-select #clinclist cssClass="form-control" [selected]="item.clinicId"
+                [fControl]="formGroup.controls['Clinic']" (selectionChange)="selectChangeclinic($event)"
+                value="clinicId" title="name" [showSelectOption]="true"
+                [lableinputmask]="'AppointmentOutPatient.clinicId'" name="name" [isRequired]="true">
+              </gc-mat-select>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group" style="line-height: 0.75">
+              <!--   <gc-mat-select #doctorComponent autofocus cssClass="form-control" [selected]="item.doctorId"
+                        [canDisable]="false" [fControl]="formGroup.controls['Doctor']"
+                        (selectionChange)="selectChangeDoctor($event)" [dataSource]="doctorComponent" value="id"
+                        title="name" name="doctor" [showSelectOption]=true [isRequired]="false"
+                        [lableinputmask]="'Common.Doctor'" name="Common_Doctor">
+                    </gc-mat-select> -->
+              <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName </label><span
+                class="required-asterisk">*</span>
+
+              <ng-select #doctorComponent [items]="doctorData" [(ngModel)]="item.doctorId" bindLabel="displayName"
+                placeholder="Select Doctor" name="primary" bindValue="id" cssClass="form-control"
+                (ngModelChange)="selectChangeDoctor($event)" [required]="true" [ngModelOptions]="{standalone: true}">
+              </ng-select>
+            </div>
+          </div>
+        </div>
+        <div class="form-row mt-22-m Patient-input-visibil">
+          <ng-template #rt let-r="result" let-t="term">
+            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+          </ng-template>
+          <div class="col-md-12 col-sm-12 col-xl-3 patient-20">
+            <div class="position-relative form-group">
+              <psa-patientinfo-search [item]="item" [IsVisibilitySelectPatient]="false" [IsVisibilityCRVisit]="false"
+                [text]="text" [IsDisabledVisitTypeId]="false" [IsDisabledvisitNumberId]="false" [canDisable]="false"
+                [IsVisibilityVisit]="false" [IsLoadAppointmentList]="false" (ClearData)="clearSelection()"
+                [consultingdoctorData]="doctorData" [isAppointment]="isAppointment">
+              </psa-patientinfo-search>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+                [fControl]="formGroup.controls['FromDate']" [showError]="submitted"
+                (onDateValueChange)="onDateChange($event, 'FromDate')" [lableinputmask]="'BillingMain.FromDate'"
+                name="BillingMain_FromDate" [isRequired]="false">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+              <gc-mask-date-input #dateControlToDate [inputvalue]="item.toDate"
+                [fControl]="formGroup.controls['ToDate']" [showError]="submitted"
+                (onDateValueChange)="onDateChange($event, 'ToDate')" [lableinputmask]="'BillingMain.ToDate'"
+                name="BillingMain_ToDate" [isRequired]="false">
+              </gc-mask-date-input>
+            </div>
+          </div>
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group mt-8">
+              <button class="btn btn-add professional-btn" type="submit" (click)="searchAppointment(item)">
+                <mat-icon class="btn-icon">search</mat-icon>
+                <span translate> Common.Search</span>
+              </button>
+              <button class="btn btn-add professional-btn mt-l-10" type="button" (click)="clear()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <span translate> Common.Clear</span>
+              </button>
+              <button class="btn btn-add professional-btn mt-l-10" type="button" (click)="close()">
+                <mat-icon class="btn-icon">exit_to_app</mat-icon>
+                <span translate> Common.Close</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+<div class="main-card row">
+  <div class="card-body col-md-12 col-sm-12 col-xl-3 dwb-activities-1">
+    <div class="form-row">
+      <div class="col">
+        <div id="generalcontent">
+          <cpoe-nursing-activities #NursingActivites (OnSelectClick)="OnSelectClick($event)"></cpoe-nursing-activities>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 col-sm-12 col-xl-9 dwd-landing">
+    <div class="card-body">
+      <div [ngClass]="!hideSoapnote ? 'd-block' : 'd-none'">
+        <mat-card class="p-0 dwd-landing-page" id="generalcontent">
+          <mat-card-content>
+            <mat-tab-group class="demo-tab-group">
+              <mat-tab label="{{ soapnoteLable }}"> </mat-tab>
+            </mat-tab-group>
+          </mat-card-content>
+        </mat-card>
+        <div class="demo-tab-content mt-1">
+          <psa-appointment-list #appointmentList [isDoctorDashboard]="true" [ModuleName]="ModuleName"
+            (appointmentcount)="appointmentcount($event)" [DoctorId]="this.item.doctorId">
+          </psa-appointment-list>
+        </div>
+      </div>
+      <div [ngClass]="!hideAdmission ? 'd-block' : 'd-none'">
+        <mat-card class="p-0 dwd-landing-page" id="generalcontent">
+          <mat-card-content>
+            <mat-tab-group class="demo-tab-group">
+              <mat-tab label="{{ inPatientAdmission }}"> </mat-tab>
+            </mat-tab-group>
+          </mat-card-content>
+        </mat-card>
+        <div class="demo-tab-content">
+          <ipd-admission-list #admissionList *ngIf="item.doctorId" [isFilter]="false"
+            [actionColumns]="admissionactionColumns" [DoctorDashboardAdmissionChanges]="DoctorDashboardAdmissionChanges"
+            [DoctorId]="this.item.doctorId" [admissionStatus]="admissionStatus" [dwblanding]="true">
+          </ipd-admission-list>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="card-footer mt-10">
+    <div class="form-row saveButton">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div> -->

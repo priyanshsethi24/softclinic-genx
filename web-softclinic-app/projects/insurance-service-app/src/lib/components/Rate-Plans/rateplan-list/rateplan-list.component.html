@@ -1,0 +1,46 @@
+<form [formGroup]="rateplanListformGroup" class="needs-validation ">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-11">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <label class="title" translate>Insurance.ContractOrganizationRatePlan</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-1">
+                <general-page-title heading="Insurance.Addcontract" [createButton]="false"
+                    (onCreateClick)="addrateplan()">
+                </general-page-title>
+                <div class="form-row">
+                    <div class="col-md-11"></div>
+                    <button type="button" class=" btn btn-add professional-btn" (click)="addrateplan()">
+                        <mat-icon>add</mat-icon>
+                        <span class="font-weight-bold" class="mt-0 margin-bottom" translate>Common.AddNew</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <gc-mat-table #listTable [actionColumnsList]="actionColumns" class="col-md-12"
+            (onFilterSelected)="onFilterSelect($event)" [listName]="tableListName">
+            <gc-text-column column-title="Insurance.rateplanId" bind="code" orderBy="code"
+                serviceName="insuranceserviceodataurl" controllerRoute="/rateplans" [isDefaultColumn]=true
+                [visible]=true></gc-text-column>
+            <gc-text-column column-title="Insurance.ratePlanName" bind="displayName"
+                serviceName="insuranceserviceodataurl" controllerRoute="/rateplans" orderBy="name"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Package.EffectiveStartDate" bind="effectiveStartDate"
+                orderBy="effectiveStartDate" [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Insurance.effectiveEndDate" bind="endDate" orderBy="endDate"
+                [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="status" serviceName="insuranceserviceodataurl"
+                controllerRoute="/rateplans" orderBy="status" [isDefaultColumn]=true [visible]=true>
+            </gc-text-column>
+        </gc-mat-table>
+    </div>
+</form>

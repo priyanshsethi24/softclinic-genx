@@ -1,0 +1,51 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="form-group">
+        <div class="form-row">
+            <gc-mat-inline-editable-table #derivedResultList class="col-md-12" [createButton]="formulaCheckBox"
+                (onCreateClick)="additem()" (onRowEditClick)="Edititem($event)" (onRowEditBind)="editDataBind($event)"
+                (onRowDeleteClick)="onRowDelete($event)">
+                <gc-mat-inline-editable-table-text-column column-title="Investigation.SeqNo" bind="srNo" orderBy="srNo"
+                    [isEditable]=false [columnWidth]="customLowWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.InvestigationName"
+                    [fControl]="formGroup.controls['investigationName']" bind="invName"
+                    [columnWidth]="customMediumWidth">
+
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{ getInvestigationName(row.investigationName) }} </span>
+                        <div *ngIf="editMode">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                            </ng-template>
+                            <input #instance="ngbTypeahead" (focus)="focus$.next($event.target.value)"
+                                [formControl]="fControl" (click)="click$.next($event.target.value)" type="text"
+                                class="form-control" id="InvestigationId" [ngbTypeahead]="search"
+                                [(ngModel)]="row.investigationName"
+                                (selectItem)="onInvestigationNameSelection($event,row)" [inputFormatter]="formatter"
+                                [resultTemplate]="rt" maxlength="500" [formControl]="fControl" />
+                        </div>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.Derived" bind="isDerived"
+                    [fControl]="formGroup.controls['isDerived']" [columnWidth]="customLowWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.isDerived}} </span>
+                        <mat-checkbox class="ml-2" *ngIf="editMode" [(ngModel)]="row.isDerived" name="row_isDerived"
+                            [formControl]="fControl">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.Formula" bind="formulaDisplay"
+                    [fControl]="formGroup.controls['formula']" [columnWidth]="customLowWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.formulaDisplay}} </span>
+                        <textarea *ngIf="editMode" [(ngModel)]="row.formulaDisplay" [formControl]="fControl"
+                            name="row_formulaDisplay" [formControl]="fControl" disabled [maxLength]="1000"
+                            width="customMediumWidth">
+                        </textarea>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </div>
+</form>

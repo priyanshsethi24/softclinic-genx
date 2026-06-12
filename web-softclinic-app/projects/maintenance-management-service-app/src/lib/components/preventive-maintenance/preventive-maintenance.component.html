@@ -1,0 +1,57 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="position-relative form-group">
+      <div class="pl-2 w-68">
+        <form [formGroup]="formGroup">
+          <div class="col-md-12 col-sm-12 col-xl-3">
+            <div class="position-relative form-group">
+              <!-- <input formControlName="itemId" type="text" #instance="ngbTypeahead"
+                placeholder="{{translationService.translate('assetManagement.AssetName')}}"
+                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                class=" form-control" id="itemId" [ngbTypeahead]="search" [inputFormatter]="formatter" maxlength="50"
+                [resultTemplate]="rt" [(ngModel)]="invName" (selectItem)="onItemChange($event)" /> -->
+              <asset-info-search [assetDTO]="assetDTO" [assetId]="assetDTO.assetId"
+                (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+              </asset-info-search>
+            </div>
+            <ng-template #rt let-r="result" let-t="term">
+              <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+          </div>
+        </form>
+      </div>
+      <div>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onAddNewClick()">
+          <mat-icon class="btn-icon">add</mat-icon>
+          <span class="font-weight-bold" translate>Common.AddNew</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn" (click)="onClearClick()">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span translate>Common.Clear</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-md-12 col-sm-12 col-xl-12">
+  <gc-mat-table #listTable [showActionFilter]="false" [actionColumnsList]="actionColumns"
+    (onFilterSelected)="onFilterSelect($event)" tableMaxHeight="calc(100vh - 218px)" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" [visible]=true [isDefaultColumn]="true" orderBy="code"
+      isFilterAllowed="true" columnWidth="100px" serviceName="maintenanceManagementServiceODataUrl"
+      controllerRoute="/preventivemaintenanceschedules">
+    </gc-text-column>
+    <!-- <gc-text-column column-title="MaintenaneManagement.Manufacturer" bind="manufacturerName" [visible]=true
+      [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="150px">
+    </gc-text-column> -->
+    <gc-text-column column-title="MaintenaneManagement.Asset" bind="assetId" [visible]=true [isDefaultColumn]="true"
+      isFilterAllowed="false" columnWidth="200px" controllerRoute="/StaticGeneralMaster/basicinfofilter">
+    </gc-text-column>
+    <gc-text-column column-title="MaintenaneManagement.status" bind="maintenanceStatus" [visible]=true
+      [isDefaultColumn]="false" isFilterAllowed="false" columnWidth="100px">
+    </gc-text-column>
+    <gc-text-column column-title="MaintenaneManagement.Task" bind="maintenanceTaskId" [visible]=true
+      [isDefaultColumn]="true" isFilterAllowed="false" columnWidth="120px" serviceName="vehicleserviceurl"
+      controllerRoute="/Insurance/getpolicyno">
+    </gc-text-column>
+  </gc-mat-table>
+</div>

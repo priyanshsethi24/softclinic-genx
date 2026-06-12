@@ -1,0 +1,91 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="card-body mt-20-m">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-8">
+                <mat-radio-group #radioGroup="matRadioGroup" (change)="radioChange($event)" [(ngModel)]="item.entryType"
+                    name="item_entryType" formControlName="entryType">
+                    <label translate>Investigation.ResultEntryMode</label>
+                    &nbsp;
+                    <!-- <mat-radio-button value="DIRECTENTRY" [checked]="directEntrySelected">
+                        <label translate>Investigation.DirectEntry</label>
+                    </mat-radio-button>&nbsp;
+                    &nbsp; -->
+                    <mat-radio-button value="PARAMETERENTRY" [checked]="!directEntrySelected">
+                        <label translate>Investigation.ParameterEntry</label>
+                    </mat-radio-button>
+                </mat-radio-group>
+                <br /><br />
+            </div>
+        </div>
+        <!-- <div class="form-row" *ngIf="item.entryType == 'DIRECTENTRY' || item.entryType == ''">
+            <div class="col-md-4 col-sm-4 col-xl-4">
+                <gc-mat-select #resultTypeDDL [selected]="item.resultType" value="id" title="name"
+                    (selectionChange)="onResultTypeSelection($event)" [dataSource]="InvestigationResultTypeData"
+                    cssClass="form-control" [fControl]="formGroup.controls['resultType']" [showError]="submitted"
+                    [lableinputmask]="'Investigation.ResultType'" name="Investigation_ResultType">
+                </gc-mat-select>
+            </div>
+            <div class="col-md-4 col-sm-4 col-xl-4">
+                <gc-mat-select #uomDDL [selected]="item.uom" value="id" title="name"
+                    (selectionChange)="onUomSelection($event)" [dataSource]="UOMData" cssClass="form-control"
+                    [fControl]="formGroup.controls['uom']" [showError]="submitted" [lableinputmask]="'VitalMaster.UOM'"
+                    name="VitalMaster_UOM" [isRequired]="false">
+                </gc-mat-select>
+                <br /><br />
+            </div>
+        </div> -->
+    </div>
+
+    <div *ngIf="item.entryType == 'DIRECTENTRY' || item.entryType == ''">
+        <div *ngIf="item.resultType == 'CODEDELEMENT'" class="margin-custom">
+            <lab-result-entry-coded-element #ResultEntryCodedElementComponent [item]="item.resultEntryCodedElement"
+                [formGroup]="formGroup.controls['resultEntryCodedElement']" [disableAllFields]="false">
+            </lab-result-entry-coded-element>
+        </div>
+        <div *ngIf="item.resultType == 'NUMERIC'">
+            <lab-result-entry-reference-range #ResultEntryReferenceRangeComponent [item]="item" [formGroup]="formGroup"
+                [disableAllFields]="false">
+            </lab-result-entry-reference-range>
+        </div>
+        <div *ngIf="item.resultType == 'TEXT'" class="margin-custom">
+            <lab-result-entry-result-text #ResultEntryResultTextComponent [item]="item.resultEntryResultText"
+                [formGroup]="formGroup.controls['resultEntryResultText']"
+                [disableAllFields]="false"></lab-result-entry-result-text>
+        </div>
+
+        <div *ngIf="item.resultType == 'TEMPLATE'" class="margin-custom">
+            <lab-result-entry-template #ResultEntryTemplateComponent [item]="item.resultEntryTemplate"
+                [formGroup]="formGroup.controls['resultEntryTemplate']" [disableAllFields]="false">
+            </lab-result-entry-template>
+        </div>
+
+    </div>
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div *ngIf="item.entryType == 'PARAMETERENTRY'">
+                <lab-result-entry-parameter-configuration #ResultEntryParameterConfigurationComponent
+                    [item]="item.resultEntryParameter"
+                    [formGroup]="formGroup.controls['resultEntryParameterConfiguration']">
+                </lab-result-entry-parameter-configuration>
+                <!-- <div class="margin-parameter">
+                    <lab-result-entry-sub-parameter-configuration #ResultEntrySubParameterConfigurationComponent
+                        [item]="item.resultEntrySubParameter"
+                        [formGroup]="formGroup.controls['resultEntrySubParameterConfiguration']">
+                    </lab-result-entry-sub-parameter-configuration>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="form-row mt-2">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <label for="name" translate>Investigation.Freetext
+                </label>
+                <angular-editor formControlName="FreeText" name="freeText" [(ngModel)]="item.freeText"
+                    name="item_freeText" [config]="config">
+                </angular-editor>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,69 @@
+<form [formGroup]="serviceDetailsformGroup" class="needs-validation ">
+    <perfect-scrollbar class="h-150">
+        <div class="row">
+            <gc-mat-inline-editable-table id="serviceDetails" #listTable class="col-md-12" [deleteButton]="false"
+                [downloadButton]="false" rowHeight="40px" headerFontColor="#6666a7" headerBgColor="#eaf3f1"
+                footerFontColor="#46990F" footerBgColor="#EEFAE6" HeaderText="" [showFooterRow]="false"
+                headerFontSize="15px" [editButton]="false" [showActionColumn]="false">
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceCode"
+                    bind="code" orderBy="code" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceName"
+                    bind="serviceName" orderBy="name" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceGroup"
+                    bind="serviceGroup" orderBy="serviceGroup" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceType"
+                    bind="serviceType" orderBy="serviceType" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.AllowMinMaxAmount"
+                    bind="allowMinMaxAmount" [isEditable]=false>
+                    <ng-template let-row="row">
+                        <mat-checkbox [checked]="row.allowMinMaxAmount" 
+                            [disabled]="true">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" [columnWidth]="customLargeWidth"
+                    column-title="Insurance.MinimumRate" bind="mininumRate">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                        <!-- <span>{{row.ratePlanRate }} </span> -->
+                        <mat-form-field appearance="outline" [formGroup]="serviceDetailsformGroup">
+                            <input matInput name="minrate" [disabled]="!row.allowMinMaxAmount" maxlength="20"
+                                [(ngModel)]="row.minimumRate" [ngModelOptions]="{standalone: true}"
+                                (blur)="saveData(row)" (keydown)="numberOnly($event)">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" [columnWidth]="customLargeWidth"
+                    column-title="Insurance.MaximumRate" bind="maximumRate">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                        <!-- <span>{{row.ratePlanRate }} </span> -->
+                        <mat-form-field appearance="outline" [formGroup]="serviceDetailsformGroup">
+                            <input matInput name="maxrate" [disabled]="!row.allowMinMaxAmount" maxlength="20"
+                                [(ngModel)]="row.maximumRate" [ngModelOptions]="{standalone: true}"
+                                (blur)="saveData(row)" (keydown)="numberOnly($event)">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <!-- <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Insurance.DefaultRate"
+                    bind="defaultRate" orderBy="defaultRate" [isEditable]=false>
+                </gc-mat-inline-editable-table-text-column> -->
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" [columnWidth]="customLargeWidth"
+                    column-title="Insurance.DefaultRate" bind="defaultRate">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                        <!-- <span>{{row.ratePlanRate }} </span> -->
+                        <mat-form-field appearance="outline" [formGroup]="serviceDetailsformGroup">
+                            <input matInput name="codeDigit" maxlength="20" name="row_codeDigit"
+                                [(ngModel)]="row.defaultRate" [ngModelOptions]="{standalone: true}"
+                                (blur)="saveData(row)" (keydown)="numberOnly($event)">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+        <mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 30, 40, 50]">
+        </mat-paginator>
+    </perfect-scrollbar>
+</form>

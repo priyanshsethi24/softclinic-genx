@@ -1,0 +1,102 @@
+<form [formGroup]="rateplandefinitionformGroup" class="needs-validation ">
+    <div class="col-md-12 col-md-12 col-xl-12">
+        <div class="row">
+            <div class="col-md-12 col-md-12 col-xl-3">
+                <gc-maskinput id="code" [formGroup]="rateplandefinitionformGroup" [submitted]="false"
+                    [lableinputmask]="'Insurance.rateplanId'" serviceName="accountingserviceurl"
+                    controllerRoute="/tenantcodeconfiguraton" name="Ratepaln_rateplanId" aria-disabled="true">
+                </gc-maskinput>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xl-3 mr-5">
+                <div class="custom-checkbox form-group mt-3 ml-5">
+                    <input type="checkbox" id="active" checked="true">
+                    <label class="form-details ml-2" translate>Common.Active</label>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xl-5">
+                <div class="position-relative form-group">
+                    <div class="col-md-12 col-sm-12 col-xl-12 mt-2 ">
+                        <div class="row">
+                            <button class="btn btn-add  professional-btn mr-2 ml-2" type="submit">
+                                <label translate> Insurance.copyOtherRatePlan</label>
+                            </button>
+                            <button class="btn btn-add  professional-btn mr-2" type="submit" disabled>
+                                <label translate> Insurance.exporttoexcelfile</label>
+                            </button>
+                            <button class="btn btn-add  professional-btn mr-2" type="submit">
+                                <label translate> Insurance.importtoexcelfile</label>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-md-12 col-xl-6 mr-5">
+                <gc-mat-textbox [fControl]=" rateplandefinitionformGroup.controls['ratePlanName']"
+                    [fieldText]="'ratePlanName'" [lableinputmask]="'Insurance.ratePlanName'" [inputType]="'text'"
+                    name="ratePlanName'" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3 ml-5">
+                <gc-mat-select #facility id="facilityId" value="id" title="name" cssClass="form-control"
+                    [fControl]="rateplandefinitionformGroup.controls['facility']" [isRequired]="false"
+                    [showError]="false" [lableinputmask]="'Department.Facility'" name="Ratepaln_facility">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <gc-mask-date-input id="startDate" #dateControlstartDate [disabled]="false"
+                    [fControl]="rateplandefinitionformGroup.controls['startDate']" [showError]="false"
+                    [lableinputmask]="'Package.EffectiveStartDate'" name="Ratepaln_startDate" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3 mr-5">
+                <gc-mask-date-input id="endDate" #dateControlendDate [disabled]="false"
+                    [fControl]="rateplandefinitionformGroup.controls['endDate']" [showError]="false"
+                    [lableinputmask]="'EmployeeEducation.EndDate'" name="Ratepaln_endDate" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-5 ml-5">
+                <div class="position-relative form-group" style="width: 310px;">
+                    <gc-mask-date-input id="createdDate" #dateControlcreatedDate [disabled]="false"
+                        [fControl]="rateplandefinitionformGroup.controls['createdDate']" [showError]="false"
+                        [lableinputmask]="'Insurance.createdDate'" name="Ratepaln_createdDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <mat-tab-group class="multiline" [(selectedIndex)]="selectedtabIndex">
+            <mat-tab label="{{searchCriteria}}">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <acc-rate-plan-standard-criteria></acc-rate-plan-standard-criteria>
+                </div>
+            </mat-tab>
+            <mat-tab label="{{serviceDetails}}">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <acc-rateplan-standrad-service-details></acc-rateplan-standrad-service-details>
+                </div>
+            </mat-tab>
+            <mat-tab label="{{AuditInformation}}">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <acc-rateplan-standard-audit-information></acc-rateplan-standard-audit-information>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <button id="btnSaveId" style="margin-left: 82%;" class="btn btn-add professional-btn mr-2" type="submit">
+                <label translate> Common.Save</label>
+            </button>
+            <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit">
+                <label translate> Common.Cancel</label>
+            </button>
+            <gc-general-cancel-button [label]="'Close'" (click)="close()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,75 @@
+<button *ngIf="!HideVisibilityAddPatient" type="button" class="btn btn-primary"
+    (click)="addPatientOnClick(modalContentP)"><label translate> Appointmentdetail.AddPatient </label>
+</button>
+<div class="custom-loader-overlay" *ngIf="isApiInProgress">
+    <div class="custom-loader">
+        <div class="spinner"></div>
+        <p>Loading patients...</p>
+    </div>
+</div>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showLinkColumn]="true" [showActionColumn]="false"
+    (onItemSelected)="onItemSelect($event)" [listName]="tableListName">
+    <gc-text-column column-title="PatientRegistration.AddCrNO" bind="AddCrNo" orderBy="AddCrNo" isFilterAllowed="true"
+        [isDefaultColumn]="patientTypeBool" [visible]="patientTypeBool">
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.CrNumber" bind="code" orderBy="code" isFilterAllowed="true"
+        [isDefaultColumn]="true" [visible]="true" serviceName="patientserviceodataurl"
+        controllerRoute="/patientregistrations">
+    </gc-text-column>
+    <gc-text-column column-title="Common.PatientName" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]="false" [visible]="true" serviceName="patientserviceurl"
+        controllerRoute="/patientregistration/getencpatientlist"></gc-text-column>
+
+    <gc-text-column column-title="PatientRegistration.ContactNo" bind="contactNo" isFilterAllowed="true"
+        [isDefaultColumn]="false" [visible]="true" serviceName="patientserviceurl" filterFieldName="name"
+        controllerRoute="/patientregistration/getpatientcodename"></gc-text-column>
+
+    <gc-text-column column-title="PatientRegistration.AgeGender" bind="gender" serviceName="patientserviceurl"
+        [isDefaultColumn]=false>
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.Bed" bind="Bed" orderBy="Bed" isFilterAllowed="true"
+        [isDefaultColumn]="patientTypeBool" [visible]="patientTypeBool">
+    </gc-text-column>
+    <gc-text-column column-title="Common.City" bind="cityName" serviceName="patientserviceurl" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.RegistrationType" bind="registrationtype" [filterUrl]="filterUrl"
+        orderBy="registrationtype" isFilterAllowed="true" [isDefaultColumn]="false" [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.PatientType" bind="patientType" orderBy="patientType"
+        isFilterAllowed="true" [isDefaultColumn]="false" [visible]="true" serviceName="patientserviceodataurl"
+        filterFieldName="name" controllerRoute="/patientregistrations"></gc-text-column>
+    <gc-text-column column-title="PatientRegistration.RegistrationDate" bind="registrationDate"
+        orderBy="registrationDate" isFilterAllowed="true" [isDefaultColumn]="false" [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.Dob" bind="dob" orderBy="dob" isFilterAllowed="true"
+        [isDefaultColumn]="false" [visible]="true">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" isFilterAllowed="true"
+        [isDefaultColumn]="true" [visible]="true">
+    </gc-text-column>
+</gc-mat-table>
+<ng-template #modalContentP let-close="close" let-d="dismiss">
+    <div class="modal-header">
+        <h5 class="modal-title">Add New Patient</h5>
+        <button type="button" class="close close-ap-cross" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="centre_padding">
+            <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <!--  <lib-patientregistrations-detail [IsPopupPage]="true" [IsPatientModal]=true
+                        (CallBackOnSubmit)="CallBackOnSubmit($event)" (CallBackOnCancel)="CallBackOnCancel($event)">
+                    </lib-patientregistrations-detail>  -->
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+    </div>
+</ng-template>

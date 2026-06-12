@@ -1,0 +1,54 @@
+import { EntityModel } from "pck-general-components";
+
+export class PatregiModel extends EntityModel {
+  aliasName: string;
+  registrationDate: any;
+  validTill: Date;
+  registrationtypeId: string;
+  registrationtype: string;
+  regCategory: string;
+  patienttypeId: string;
+  patientType: string;
+  departmentId: string;
+  departmentType: string;
+  patientprefixId: string;
+  patientPrefixName: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  displayCode: string;
+  genderId: string;
+  gender: string;
+  dob: any;
+  newborn: boolean;
+  motherCrNo: string;
+  staffCode: string;
+  fromTime: string;
+  contactNo: string;
+  cityName: string;
+  cityId: string;
+  age: string;
+  language: string;
+  ageType: string;
+  bloodGroup: string;
+  facilityId: string;
+  visibleAcrossFacility: boolean = true
+  contactType: string;
+  residentType: string;
+  houseNumber: string;
+  street: string;
+  location: string;
+  city: string;
+  stateId: string;
+  state: string;
+  countryId: string;
+  country: string;
+  districtId: string;
+  district: string;
+  postOffice: string;
+  pincode: string;
+  emailId: string;
+  countryCode: string;
+  mobileNo: string;
+  isUnregistered: boolean;
+}

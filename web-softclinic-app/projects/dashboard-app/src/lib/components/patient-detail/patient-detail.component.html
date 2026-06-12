@@ -1,0 +1,25 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="patientdetailsSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner>
+
+<div>
+    <general-page-title class="mobile-title-head" heading="mainBilling.Title" [exportButton]="true"
+        (onExportClick)="ExportCSV($event)" [createButton]="false">
+    </general-page-title>
+</div>
+<perfect-scrollbar>
+    <gc-mat-table #listTable [showActionColumn]="false" [listName]="tableListName">
+
+        <gc-text-column column-title="Patient.RegistrationDate" bind="registrationDate">
+        </gc-text-column>
+
+        <gc-text-column column-title="Patient.PatientFullName" bind="patientFullName">
+        </gc-text-column>
+
+        <gc-text-column column-title="Patient.Gender" bind="gender">
+        </gc-text-column>
+
+        <gc-text-column column-title="Patient.Age" bind="age">
+        </gc-text-column>
+
+    </gc-mat-table>
+</perfect-scrollbar>

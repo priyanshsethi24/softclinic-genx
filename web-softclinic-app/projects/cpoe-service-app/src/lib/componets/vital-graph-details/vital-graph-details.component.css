@@ -1,0 +1,95 @@
+/* Container to export as PDF (html2canvas captures this area) */
+.vital-graph-export-area {
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  padding: 12px;
+  /* Contain floated .ngx-charts so export height includes the SVG (otherwise PDF can miss the graph). */
+  display: flow-root;
+  min-width: 0;
+}
+
+.vital-graph-chart-wrap {
+  min-height: 360px;
+  width: 100%;
+  position: relative;
+}
+
+.vital-graph-export-meta {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.vital-graph-export-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.3;
+}
+
+.vital-graph-export-date {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.vital-graph-legend-panel {
+  margin-bottom: 12px;
+}
+
+.vital-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.vital-legend-chip--on {
+  border-color: #adb5bd;
+  color: #212529;
+}
+
+.vital-legend-chip--off {
+  opacity: 0.45;
+  text-decoration: line-through;
+  border-style: dashed;
+}
+
+.vital-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.vital-legend-label {
+  max-width: 220px;
+  text-align: left;
+  white-space: normal;
+}
+
+/* PDF snapshot: only show vitals that remain selected (informative export for doctors) */
+.vital-graph-pdf-capture .vital-legend-chip--off {
+  display: none !important;
+}
+
+.vital-graph-pdf-capture .vital-graph-legend-hint {
+  display: none !important;
+}
+
+:host ::ng-deep .ngx-charts {
+  background: transparent;
+  /* Default library style floats the chart; that can collapse parent height for html2canvas. */
+  float: none !important;
+  display: block !important;
+}
+
+:host ::ng-deep .ngx-charts svg {
+  overflow: visible;
+}

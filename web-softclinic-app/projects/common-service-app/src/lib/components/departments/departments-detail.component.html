@@ -1,0 +1,121 @@
+<general-page-title class="mobile-title-head" heading="Department.Title" [formGroup]="fGroup" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+  <div class="col-md-12">
+    <div class="main-card mb-3 card">
+      <div class="card-body">
+        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['Code']" [fieldText]="'code'" [isRequired]="true"
+                  [fieldValue]="itemDepartment.code" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Common.Code'" [maxLength]="50" [inputType]="'text'" name="Common_Code'"
+                  [canDisable]="true">
+                </gc-mat-textbox>
+                <!-- <gc-maskinput [module]="module" [code]="itemDepartment.code" [formGroup]="fGroup"
+                  [submitted]="submitted" serviceName="commonserviceurl" (onCodeValueChange)="onCodeChange($event)"
+                  [lableinputmask]="'Common.Code'" name="Common_Code" controllerRoute="/tenantcodeconfiguraton">
+                </gc-maskinput> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+              </ng-template>
+              <div class="position-relative form-group">
+                <label for="name" translate>Department.DepartmentName</label>
+                <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                  formControlName="DepartmentName" placeholder="{{
+                translationService.translate('Department.DepartmentName')
+              }}" [ngClass]="{'is-invalid': submitted && DepartmentFormGroup.DepartmentName.errors }"
+                  (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                  class=" form-control" id="departmentName" [ngbTypeahead]="search" [ngModel]="selectedDepartmentName"
+                  [inputFormatter]="formatter" [resultTemplate]="rt" maxlength="50"
+                  (selectItem)="onDepartmentNamechange($event)" (blur)="onDepartmentNameBlur($event)" />
+                <div *ngIf="submitted && DepartmentFormGroup.DepartmentName.errors" class="invalid-feedback">
+                  <div *ngIf="DepartmentFormGroup.DepartmentName.errors.required">
+                    <label translate> Department.departmentNameRequired </label>
+                  </div>
+                  <div *ngIf="DepartmentFormGroup.DepartmentName.errors.mustMatch">
+                    <label translate> Department.ValidDepartmentName </label>
+                  </div>
+                </div>
+                <div *ngIf="fGroup.get('DepartmentName').errors?.serverError" class="invalid-feedback">
+                  <label>{{translationService.translate(fGroup.get("DepartmentName").errors?.serverError)}}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+
+                <gc-mat-select #FacilityList [selected]="itemDepartment.facilityId" value="id" title="name"
+                  (selectionChange)="onfacilityIdSelection($event)" cssClass="form-control"
+                  [fControl]="fGroup.controls['FacilityId']" [showError]="submitted" [canDisable]="disabledFacility"
+                  [lableinputmask]="'Department.Facility'" name="Department_Facility">
+                </gc-mat-select>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select #TypeList [selected]="itemDepartment.type" value="id" title="name"
+                  (selectionChange)="onTypelistSelection($event)" cssClass="form-control"
+                  [fControl]="fGroup.controls['Type']" [showError]="submitted" [lableinputmask]="'Department.Type'"
+                  name="Department_Type">
+                </gc-mat-select>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <div class="position-relative form-group">
+                <gc-mat-select #designationDDL [fControl]="fGroup.controls['Head']" [selected]="itemDepartment.head"
+                  value="id" title="name" (selectionChange)="onheadSelection($event)" cssClass="form-control"
+                  [dataSource]="designationList" [lableinputmask]="'Department.Head'" name="Department_Head"
+                  [isRequired]="false">
+                </gc-mat-select>
+
+                <!-- <gc-mat-textbox [fControl]="fGroup.controls['Head']" [isRequired]="false" [fieldText]="'head'"
+                  [fieldValue]="itemDepartment.head" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Department.Head'" [maxLength]="15" [inputType]="'text'" name="Department_Head'" [maxLength]="15" [inputType]="'text">
+                </gc-mat-textbox> -->
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <gc-status name="status" *ngIf="itemDepartment.status" [selected]="itemDepartment.status"
+                [formGroup]="fGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+              </gc-status>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="form-row">
+              <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                  <label translate> Common.Save</label>
+                </button>
+                <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+                </gc-general-cancel-button>
+
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

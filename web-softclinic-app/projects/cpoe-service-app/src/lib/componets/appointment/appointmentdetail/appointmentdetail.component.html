@@ -1,0 +1,327 @@
+<form [formGroup]="appointmentDetailformGroup" class="needs-validation h-60" *ngIf="item">
+  <div class="form-row" [hidden]="true">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label class="asterisk_input" for="hospital" translate>AppointmentOutPatient.hospital</label>
+        <gc-mat-select #hospitallist cssClass="form-control" id="hospital"
+          [fControl]="appointmentDetailformGroup.controls['hospital']" #hospital [showError]="submitted"
+          [selected]="item.facilityId" (selectionChange)="selecthospitalData($event)" value="id" title="name"
+          name="hospital" [showSelectOption]=true [canDisable]="IsDisabled" [isRequired]="false">
+        </gc-mat-select>
+        <div *ngIf="submitted && appointmentDetailformGroup.controls['hospital'].errors"
+          class="invalid-feedback showerror">
+          <div *ngIf="appointmentDetailformGroup.controls['hospital'].errors.required">
+            <label translate>Common.Required</label>
+          </div>
+        </div>
+        <div *ngIf="appointmentDetailformGroup.get('hospital').errors?.serverError" class="invalid-feedback showerror">
+          <label>{{translationService.translate(appointmentDetailformGroup.get("hospital").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label class="asterisk_input" for="clinicId" translate>AppointmentOutPatient.clinicId</label>
+        <gc-mat-select #clinclist cssClass="form-control" id="clinicId"
+          [fControl]="appointmentDetailformGroup.controls['clinic']" #clinicId [showError]="submitted"
+          [selected]="item.clinicId" (selectionChange)="selectclinicId($event)" value="id" title="name" name="clinicId"
+          [showSelectOption]=true [canDisable]="IsDisabled" [isRequired]="false">
+        </gc-mat-select>
+        <div *ngIf="submitted && appointmentDetailformGroup.controls['clinic'].errors"
+          class="invalid-feedback showerror">
+          <div *ngIf="appointmentDetailformGroup.controls['clinic'].errors.required">
+            <label translate>Common.Required</label>
+          </div>
+        </div>
+        <div *ngIf="appointmentDetailformGroup.get('clinic').errors?.serverError" class="invalid-feedback showerror">
+          <label>{{translationService.translate(appointmentDetailformGroup.get("clinic").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row" [hidden]="true">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="departmentId" class="asterisk_input" translate>AppointmentOutPatient.departmentId</label>
+        <gc-mat-select #departmentlist cssClass="form-control" id="departmentId"
+          [fControl]="appointmentDetailformGroup.controls['department']" #departmentId [showError]="submitted"
+          [selected]="item.departmentId" (selectionChange)="selectdepartment($event)" value="id" title="name"
+          name="departmentId" [showSelectOption]=true [canDisable]="IsDisabled" [isRequired]="false">
+        </gc-mat-select>
+        <div *ngIf="submitted && appointmentDetailformGroup.controls['department'].errors"
+          class="invalid-feedback showerror">
+          <div *ngIf="appointmentDetailformGroup.controls['department'].errors.required">
+            <label translate>Common.Required</label>
+          </div>
+        </div>
+        <div *ngIf="appointmentDetailformGroup.get('department').errors?.serverError"
+          class="invalid-feedback showerror">
+          <label>{{translationService.translate(appointmentDetailformGroup.get("department").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <label for="primary" class="asterisk_input" translate>AppointmentOutPatient.primaryConsultant</label>
+        <gc-mat-select cssClass="form-control" id="primary"
+          [fControl]="appointmentDetailformGroup.controls['primaryConsultant']" #primary [showError]="submitted"
+          [selected]="item.doctorId" (selectionChange)="selectdoctorIds($event)" [dataSource]="primaryConsultantData"
+          value="id" title="name" name="primary" [showSelectOption]=true [canDisable]="IsDisabled" [isRequired]="false">
+        </gc-mat-select>
+        <div *ngIf="submitted && appointmentDetailformGroup.controls['primaryConsultant'].errors"
+          class="invalid-feedback showerror">
+          <div *ngIf="appointmentDetailformGroup.controls['primaryConsultant'].errors.required">
+            <label translate>Common.Required</label>
+          </div>
+        </div>
+        <div *ngIf="appointmentDetailformGroup.get('primaryConsultant').errors?.serverError"
+          class="invalid-feedback showerror">
+          <label>{{translationService.translate(appointmentDetailformGroup.get("primaryConsultant").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mask-date-input #dateControlappointmentDate [inputvalue]="item.appointmentDate"
+          [fControl]="appointmentDetailformGroup.controls['appointmentDate']" [showError]="submitted"
+          (onDateValueChange)="onDateChange($event,'appointmentDate')" [disabled]="isAppointmentDateDisabled"
+          [lableinputmask]="'Appointmentdetail.AppointmentDate'" name="Appointmentdetail_AppointmentDate"
+          [isRequired]="true">
+        </gc-mask-date-input>
+      </div>
+    </div>
+    <div *ngIf="item.appointmentConcept == 'OPEN'" class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group appointment-box-time">
+        <gc-mat-time [fControl]="appointmentDetailformGroup.controls['appointmentTime']" [fieldText]="'startTime'"
+          [fieldValue]="item.startTime" (onTimeValueChange)="onTimeValueChange($event)"
+          [lableinputmask]="'Appointmentdetail.AppointmentTime'" name="Appointmentdetail_AppointmentTime"
+          [isRequired]="true">
+        </gc-mat-time>
+      </div>
+    </div>
+    <div *ngIf="item.appointmentConcept == 'SLOT'" class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group appointment-box-time">
+        <gc-mat-time [fControl]="appointmentDetailformGroup.controls['appointmentTime']" [fieldText]="'startTime'"
+          [fieldValue]="item.startTime" (onTimeValueChange)="onTimeValueChange($event)"
+          [lableinputmask]="'Appointmentdetail.AppointmentTime'" name="Appointmentdetail_AppointmentTime"
+          [isRequired]="true">
+        </gc-mat-time>
+      </div>
+    </div>
+    <div *ngIf="item.appointmentConcept == 'SLOT'" class="col-md-12 col-sm-12 col-xl-2">
+      <div class="position-relative form-group appointment-box-time">
+        <button class="btn btn-primary" (click)="openSlots(slotDetailModalContent)"
+          [disabled]="isAppointmentDateDisabled">Slots</button>
+      </div>
+    </div>
+    <ng-template #slotDetailModalContent let-c="close" let-d="dismiss">
+      <div class="modal-header">
+        <label class="modal-title" translate>PatientRegistration.SlotDetail</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <perfect-scrollbar class="centre_padding">
+          <cpoe-appointment-slot-detail *ngIf="item" [item]="item"
+            (OnModalClose)="onModalClose($event)"></cpoe-appointment-slot-detail>
+        </perfect-scrollbar>
+      </div>
+    </ng-template>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <!-- <div class="position-relative form-group">
+               <gc-mat-select cssClass="form-control" id="appointmentCategory"
+                    [fControl]="appointmentDetailformGroup.controls['appointmentCategory']" #appointmentCategory
+                    [showError]="submitted" [selected]="item.appointmentCategoryId"
+                    (selectionChange)="selectsappointmentCategory($event)" [dataSource]="appointmentCategoryData"
+                    value="id" title="name" name="appointmentCategory" [showSelectOption]=true [canDisable]="IsDisabled"
+                    [lableinputmask]="'Appointmentdetail.AppointmentCategory'"
+                    name="Appointmentdetail_AppointmentCategory" [isRequired]="false">
+                </gc-mat-select> 
+            </div>-->
+      <div class="position-relative form-group appointment-category">
+        <label for="appointmentCategory" translate>Appointmentdetail.AppointmentCategory</label>
+        <ng-select formControlName="appointmentCategory" [items]="appointmentCategoryData" bindLabel="name"
+          [(ngModel)]="item.appointmentCategoryId" bindValue="id" name="appointmentCategory"
+          (change)="selectsappointmentCategory($event)"
+          [ngClass]="{'is-invalid': submitted && appointmentDetailformGroup.controls['appointmentCategory'].errors}">
+        </ng-select>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" id="appointmentStatus"
+          [fControl]="appointmentDetailformGroup.controls['appointmentStatus']" #appointmentStatus
+          [showError]="submitted" [selected]="item.appointmentStatus"
+          (selectionChange)="selectappointmentStatus($event)" [dataSource]="appointmentStatusData" value="id"
+          title="name" name="appointmentStatus" [showSelectOption]=true
+          [lableinputmask]="'Appointmentdetail.AppointmentStatus'" name="Appointmentdetail_AppointmentStatus"
+          [canDisable]="isCancel">
+        </gc-mat-select>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <!-- <div class="position-relative form-group">
+                <gc-mat-select cssClass="form-control" id="serviceId"
+                    [fControl]="appointmentDetailformGroup.controls['service']" #serviceIdDDL [showError]="submitted"
+                    [selected]="item.serviceId" (selectionChange)="selectChangeserviceId($event)"
+                    [dataSource]="serviceData" value="id" title="name" name="serviceId" [showSelectOption]=true
+                    [canDisable]="IsDisabled" [lableinputmask]="'Appointmentdetail.service'"
+                    name="Appointmentdetail_service">
+                </gc-mat-select>
+            </div> -->
+
+      <div class="position-relative form-group appointmentdetail-service" style="margin-top:2px ;">
+        <label for="serviceId" [ngClass]="{'asterisk_input': true}" translate>Appointmentdetail.service</label>
+        <ng-select formControlName="service" [items]="serviceData" bindLabel="serviceTenantName"
+          [(ngModel)]="item.serviceId" bindValue="id" name="serviceId" (change)="selectChangeserviceId($event)"
+          [required]="true"
+          [ngClass]="{'is-invalid': submitted && appointmentDetailformGroup.controls['service'].errors}">
+        </ng-select>
+        <div *ngIf="submitted && appointmentDetailformGroup.controls['service'].errors"
+          class="invalid-feedback showerror">
+          <div *ngIf="appointmentDetailformGroup.controls['service'].errors.required">
+            <label translate>Common.Required</label>
+          </div>
+        </div>
+        <div *ngIf="appointmentDetailformGroup.get('service').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(appointmentDetailformGroup.get("service").errors?.serverError)}}</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" id="patientCondition"
+          [fControl]="appointmentDetailformGroup.controls['patientCondition']" #patientCondition [showError]="submitted"
+          [selected]="item.patientCondition" (selectionChange)="selectpatientCondition($event)"
+          [dataSource]="patientConditionData" value="id" title="name" name="patientCondition" [showSelectOption]=true
+          [canDisable]="IsDisabled" [lableinputmask]="'Appointmentdetail.PatientCondition'"
+          name="Appointmentdetail_PatientCondition" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <gc-mat-select cssClass="form-control" id="patientTracking"
+          [fControl]="appointmentDetailformGroup.controls['patientTracking']" #patientTracking [showError]="submitted"
+          [selected]="item.patientTrackingId" (selectionChange)="selectpatientTracking($event)"
+          [dataSource]="patientTrackingData" value="id" title="name" name="patientTracking" [showSelectOption]=true
+          [canDisable]="isCancel" [lableinputmask]="'Appointmentdetail.PatientTracking'"
+          name="Appointmentdetail_PatientTracking" [isRequired]="false">
+        </gc-mat-select>
+      </div>
+    </div>
+
+    <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="item?.isReferralPatient">
+
+      <div class="position-relative form-group" style="width: 100%;">
+        <gc-general-ng-select #ngSelectDDL [items]="item.referralDetailsModel.referredByData"
+          [isRequiredAddFuntion]="item.isReferralPatient == true" (selectionChange)="selectReferredBData($event)"
+          [selected]="item.referralDetailsModel.referredByName" (addNewClick)="addCustomUser($event)"
+          [fControl]="appointmentDetailformGroup.controls['ReferredByName']" [showError]="submitted"
+          [lableinputmask]="'ReferralDetails.ReferredbyName'" name="ReferralDetails_ReferredbyName">
+        </gc-general-ng-select>
+        <button id="btnopen" class="btn btn-primary hide" (click)="openfunction(modalContent)"></button>
+      </div>
+
+
+      <ng-template #modalContent let-c="close" let-d="dismiss">
+        <div class="modal-header">
+          <label class="modal-title" translate>PatientReffereal.ReferralDetail</label>
+          <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <perfect-scrollbar class="centre_padding">
+            <cmn-referralss-detail [isVisibleTitle]="false" [referredname]="ReferredByName" [referredBy]="ReferredBy"
+              (onSaveClick)="onSave($event)" (onCancelClick)="onCancel()" (CallBackOnSubmit)="CallBackOnSubmit($event)"
+              (CallBackOnCancel)="CallBackOnCancel($event)">
+            </cmn-referralss-detail>
+          </perfect-scrollbar>
+        </div>
+      </ng-template>
+    </div>
+
+
+
+    <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="item?.isReferralPatient">
+      <div class="position-relative form-group">
+        <label class="asterisk_input" for="referredFrom" translate>ReferralDetails.ReferredFrom</label>
+        <br /><br />
+        <mat-radio-group [(ngModel)]="item.referralDetailsModel.referredFrom" name="item_referredFrom"
+          formControlName="ReferredFrom">
+          <mat-radio-button value="1" [checked]="item.referralDetailsModel.referredFrom === 1"
+            (change)="onReferredFromChange($event)">
+            {{ translationService.translate("ReferralDetails.Hospital") }}
+          </mat-radio-button>&nbsp;&nbsp;
+          <mat-radio-button value="2" [checked]="item.referralDetailsModel.referredFrom === 2"
+            (change)="onReferredFromChange($event)">
+            {{ translationService.translate("Common.Doctor") }}
+          </mat-radio-button>&nbsp;&nbsp;
+          <mat-radio-button value="3" [checked]="item.referralDetailsModel.referredFrom === 3"
+            (change)="onReferredFromChange($event)">
+            {{ translationService.translate("Common.Other") }}
+
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+
+
+  </div>
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-4">
+      <div class="position-relative">
+        <div class="custom-checkbox custom-control form-check">
+          <input type="checkbox" id="referralPatient" class="custom-control-input" (change)="onReferralPatient(item)"
+            [(ngModel)]="item.isReferralPatient" formControlName="IsReferralPatient" /><label for="referralPatient"
+            class="custom-control-label form-check-label" translate>Appointmentdetail.ReferralPatient</label>
+        </div>
+
+        <div class="custom-checkbox custom-control form-check">
+          <input type="checkbox" id="isRecurrence" class="custom-control-input" (change)="onisRecurrence(item)"
+            [checked]="item.isRecurrence" formControlName="IsRecurrence" /><label for="isRecurrence"
+            class="custom-control-label form-check-label" translate>Appointmentdetail.Recurrence</label>
+        </div>
+      </div>
+
+
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-4" *ngIf="item?.isReferralPatient">
+      <div class="position-relative">
+        <gc-mat-textarea [fControl]="appointmentDetailformGroup.controls['ReferralReasonRemarks']"
+          [fieldText]="'referralReasonRemarks'" [fieldValue]="item.referralDetailsModel.referralReasonRemarks"
+          (onTextValueChange)="onTextAreaValueChange($event)" [lableinputmask]="'ReferralDetails.ReferralReasonRemarks'"
+          name="referralDetails_ReferralReasonRemarks" [maxLength]="1000" [isRequired]="false">
+        </gc-mat-textarea>
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+
+  <div class="form-row">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+      <div class="position-relative form-group">
+        <gc-mat-textarea [fControl]="appointmentDetailformGroup.controls['PatientComplaint']"
+          [fieldText]="'patientComplaint'" [fieldValue]="item.patientComplaint"
+          (onTextValueChange)="onTextAreaValueChange($event)" [lableinputmask]="'Appointmentdetail.PatientComplaint'"
+          name="Appointmentdetail_PatientComplaint" [maxLength]="1000" [isRequired]="false">
+        </gc-mat-textarea>
+      </div>
+    </div>
+  </div>
+</form>

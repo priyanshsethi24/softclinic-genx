@@ -1,0 +1,60 @@
+<form>
+    <gc-mat-inline-editable-table #PerformingLocation [createButton]="true" (onCreateClick)="additem()">
+        <gc-mat-inline-editable-table-custom-column column-title="ServicePerformingLocation.FacilityName"
+            bind="facilityId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getFacilityName(row.facilityId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.facilityId"
+                        name="row_facilityId">
+                        <mat-option *ngFor="let data of facilityData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="ServicePerformingLocation.DepartmentName"
+            bind="departmentId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getDepartmentName(row.departmentId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.departmentId"
+                        name="row_departmentId">
+                        <mat-option *ngFor="let data of DepartmentData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="ServicePerformingLocation.ServiceCenterType"
+            bind="serviceCenterId">
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{getserviceCenterName(row.serviceCenterId)}} </span>
+
+                <mat-form-field appearance="outline" *ngIf="editMode">
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.serviceCenterId"
+                        name="row_serviceCenterId">
+                        <mat-option *ngFor="let data of serviceCenterData" [value]="data.id">
+                            {{data.displayName}} </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+        <gc-mat-inline-editable-table-custom-column column-title="Common.Status" bind="isActive">
+            <!-- <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{row.checked}} </span>
+
+                <mat-checkbox *ngIf="editMode" [(ngModel)]="row.checked"name="row_checked">Is Active </mat-checkbox>
+            </ng-template> -->
+
+            <ng-template let-row="row" let-editMode="editMode">
+                <span *ngIf="!editMode">{{row.isActive}} </span>
+                <mat-checkbox *ngIf="editMode" [checked]="row.isActive" (change)="row.isActive = !row.isActive">Is
+                    Active
+                </mat-checkbox>
+            </ng-template>
+        </gc-mat-inline-editable-table-custom-column>
+    </gc-mat-inline-editable-table>
+</form>

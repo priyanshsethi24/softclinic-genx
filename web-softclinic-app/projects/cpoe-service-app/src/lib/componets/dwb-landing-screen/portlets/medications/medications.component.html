@@ -1,0 +1,53 @@
+<div class="app-page-title">
+    <div class="portlet">
+        <div class="page-title-wrapper title-border">
+            <div class="page-title-heading">
+                <div>
+                    <h6><label translate>DWB.Medications</label> </h6>
+                </div>
+            </div>
+            <div class="page-title-actions">
+                <!-- <a *ngIf="cancelBtn" (click)="onCancel($event)"><i class="material-icons" cursor: pointer;">cancel
+                </i></a>
+            <a (click)="openContent(content,true)"><i class="material-icons" cursor: pointer;">launch</i></a> -->
+                <!-- <a (click)="hideTextArea()"><i class="material-icons" cursor: pointer;">minimize</i></a> -->
+            </div>
+        </div>
+        <div class="col-md-12 h-130" [style.display]="hideTxt ? 'block' : 'none'">
+            <perfect-scrollbar class="h-60">
+                <div class="row">
+                    <ul *ngFor="let medical of medicationdetails">
+                        <li><b>{{medical.displayMedication}}</b>({{ medical.freeTextSig }})</li>
+                    </ul>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+</div>
+
+<!-- <ng-template #content>
+    <div class="app-page-title">
+        <div class="page-title-wrapper" border: 1px solid;">
+            <div class="page-title-heading">
+                <div>
+                    <h6><label translate>DWB.Medications</label> </h6>
+                </div>
+            </div>
+            <div class="page-title-actions">
+                <a><i class="material-icons" cursor: pointer;">refresh</i></a>
+                <a (click)="openContent(content,false)"><i class="material-icons"
+                        cursor: pointer;">launch</i></a>
+            </div>
+        </div>
+        <div class="col-md-12" [style.display]="hideTxt ? 'block' : 'none'"
+            border: 1px solid; height: 80vh !important;">
+            <perfect-scrollbar class="h-60">
+                <div class="row">
+                    <ul *ngFor="let medical of medicationdetails">
+                        <li><b>{{medical.displayMedication}}</b>({{ medical.freeTextSig }})</li>
+                    </ul>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+</ng-template> -->

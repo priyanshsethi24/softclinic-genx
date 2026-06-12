@@ -1,0 +1,318 @@
+<ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="dynemicPortletSpinner" [fullScreen]="false"
+	bdColor="transparent"></ngx-spinner>
+<div class="row">
+	<div class="col-md-12 dynamic-porlet">
+		<form>
+			<div class="main-card mb-3 mt-3 card dynemic-portlet-section">
+				<div *ngFor="let qa of questionAnswerData;let i = index">
+					<div *ngIf="hideAction == false">
+						<button *ngIf=" qa.notesQuestionnaire[0].responseType !='DRAWINGPAD' ||
+                        qa.notesQuestionnaire[0].responseType!='DRAWINGPADSMALL' ||
+                        qa.notesQuestionnaire[0].responseType!='DRAWINGPADMEDIUM' ||
+                        qa.notesQuestionnaire[0].responseType!='DRAWINGPADLARGE'" class=" btn btn-primary"
+							title="View Previous Data" id="hisbtns" type="submit" (click)="DynemicClick()">
+							<i class="fa fa-history" title="View Previous Data" aria-hidden="true"></i>
+						</button>
+					</div>
+					<button *ngIf="isViewEnable === false" [matMenuTriggerFor]="menu" id="printbtns"
+						[matTooltip]="'Drop-Down'" ngbDropdown>
+						<mat-icon>arrow_drop_down</mat-icon></button>
+					<mat-menu #menu="matMenu">
+						<div mat-menu-item *ngFor="let item of sections">
+							<button (click)="onSelectItemClick(item)" id="dropbtn"
+								style="width: inline-block;border:none">{{item.displayName}}</button>
+						</div>
+					</mat-menu>
+				</div>
+				<perfect-scrollbar class="h-345 h-55vh">
+					<div class="col-md-12">
+						<!-- <mat-form-field appearance="fill">
+                            <mat-label>Select Date and Time</mat-label>
+                            <input matInput [matDatetimepicker]="datetimePicker" placeholder="Choose date and time"
+                                [(ngModel)]="selectedDate">
+                            <mat-datetimepicker-toggle matSuffix [for]="datetimePicker"></mat-datetimepicker-toggle>
+                            <mat-datetimepicker #datetimePicker type="datetime"></mat-datetimepicker>
+                        </mat-form-field> -->
+
+					</div>
+					<!-- <div class="col-md-12">
+                        <div class="col-md-8"> </div>
+                        <div class="col-md-4" *ngIf="isDoctor">
+                            <gc-mat-select #employeelist cssClass="form-control" #primaryDDL
+                                [selected]="portletDetails.specialityId"
+                                (selectionChange)="selecprimaryConsultant($event)"
+                                [fControl]="formGroup.controls['SpecialityId']" value="id" title="name" name="primary"
+                                [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.Dcotor'"
+                                name="AppointmentOutPatient_Dcotor">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-4" *ngIf="isEmplyee">
+                            <gc-mat-select #employeelist cssClass="form-control" #primaryDDL
+                                [selected]="portletDetails.specialityId"
+                                (selectionChange)="selecprimaryConsultant($event)"
+                                [fControl]="formGroup.controls['SpecialityId']" value="id" title="name" name="primary"
+                                [showSelectOption]=true [lableinputmask]="'SubMenu.Employee'"
+                                name="AppointmentOutPatient_Dcotor">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-4" *ngIf="isService">
+                            <gc-mat-select #employeelist cssClass="form-control" #primaryDDL
+                                [selected]="portletDetails.specialityId"
+                                (selectionChange)="selecprimaryConsultant($event)"
+                                [fControl]="formGroup.controls['SpecialityId']" value="id" title="name" name="primary"
+                                [showSelectOption]=true [lableinputmask]="'AuditLog.services'">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-4" *ngIf="isItem">
+                            <gc-mat-select #employeelist cssClass="form-control" #primaryDDL
+                                [selected]="portletDetails.specialityId"
+                                (selectionChange)="selecprimaryConsultant($event)"
+                                [fControl]="formGroup.controls['SpecialityId']" value="id" title="name" name="primary"
+                                [showSelectOption]=true [lableinputmask]="'SubMenu.Item'"
+                                name="AppointmentOutPatient_Dcotor">
+                            </gc-mat-select>
+                        </div>
+                    </div> -->
+					<ng-container *ngFor="let qa of questionAnswerData;let i = index">
+						<div class="card-body">
+							<div class="form-row" *ngIf=" qa.notesQuestionnaire[0].responseType=='LISTOFVALUES'">
+								<!-- <div class="col-md-8">
+                                    <div class="position-relative form-group">
+                                        <mat-form-field>
+                                            <mat-select *ngIf="doctorvalue" name="qa.notesQuestionnaire[0].displayName"
+                                                [(ngModel)]="qa.answer" name="qa_answer"
+                                                placeholder="{{qa.notesQuestionnaire[0].displayName}}">
+                                                <mat-option *ngFor="let val of doctorvalue" [value]="val">{{
+                                                    val }}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div> -->
+								<!-- <div class="col-md-8" *ngIf="displayValues"> -->
+								<div class="col-md-8">
+									<div class="position-relative form-group">
+										<mat-form-field>
+											<mat-select name="qa_answer_{{ i }}" [(ngModel)]="qa.answer"
+												name="qa_answer" placeholder="{{qa.notesQuestionnaire[0].displayName}}">
+												<mat-option *ngFor="let val of qa.sentenceToAppears" [value]="val">{{
+													val }}
+												</mat-option>
+											</mat-select>
+										</mat-form-field>
+									</div>
+								</div>
+							</div>
+							<div class="form-row" *ngIf="qa.notesQuestionnaire[0].responseType=='TEXT'">
+								<div class="col-md-12">
+									<div class="position-relative form-group">
+										<label
+											for={{qa.notesQuestionnaire[0].displayName}}>{{qa.notesQuestionnaire[0].displayName}}</label>
+										<button *ngIf="isEditDataFound" class="float-right border-0"
+											(click)="OnClearSelect(qa, text)"
+											[disabled]="!qa.answer || qa.answer.length == 0" [matTooltip]="'Clear'">
+											<fa-icon [icon]="faEraser"></fa-icon>
+										</button>
+										<textarea #text [ngModelOptions]="{standalone: true}" class="form-control"
+											name="qa.notesQuestionnaire[0].displayName" [ngModel]="qa.answer"
+											(change)="onTextareaValueChange($event, qa)" name="qa_answer"
+											placeholder="{{qa.notesQuestionnaire[0].displayName}}"></textarea>
+									</div>
+								</div>
+							</div>
+							<div>
+								<div class="form-row" *ngIf="qa.notesQuestionnaire[0].responseType=='MULTIPLEANSWERS'">
+									<div class="col-md-12">
+										<div class="position-relative form-group">
+											<section class="clinical-note-section">
+												<div class="container">
+													<label
+														class="label-ques">{{qa.notesQuestionnaire[0].displayName}}</label>
+													<div class="dev">
+														<div class="col-xs-12">
+															<ng-container
+																*ngFor="let answer of qa.sentenceToAppears;let i = index">
+																<div class="button-group-pills">
+																	<ul class="ks-cboxtags">
+																		<li><input type="checkbox"
+																				id="{{answer.answerOrResponse}}-{{i}}-{{answer.id}}"
+																				name="{{answer.answerOrResponse}}-{{i}}-{{answer.id}}"
+																				value="{{answer.answerOrResponse}}"
+																				(change)="answer.checked=onChangeAnswer(answer.answerOrResponse,$event)"
+																				[checked]="answer.checked">
+																			<label
+																				id="{{answer.answerOrResponse}}-{{i}}-{{answer.id}}"
+																				for="{{answer.answerOrResponse}}-{{i}}-{{answer.id}}">{{answer.answerOrResponse}}</label>
+																		</li>
+																	</ul>
+																</div>
+																<ng-container
+																	*ngIf="answer?.sentenceToAppearChildren?.length>0">
+																	<div class="button-group-pills-1"
+																		*ngIf="answer.checked">
+																		<label
+																			class="label-ques">{{answer.answerOrResponse}}</label>
+																		<div class="button-group-pills">
+																			<ul class="ks-cboxtags">
+																				<li
+																					*ngFor="let subAns of answer.sentenceToAppearChildren;let j = index">
+																					<ng-container
+																						[ngSwitch]="subAns?.responseType">
+																						<ng-container
+																							*ngSwitchCase="'MULTIPLEANSWERS'">
+																							<input type="checkbox"
+																								id="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																								name="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																								value={{subAns.answerOrResponse}}
+																								(change)="subAns.checked=onChangeSubAnswer($event)"
+																								[checked]="subAns.checked">
+																							<label
+																								id="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																								for="{{subAns.answerOrResponse}}_{{i}}_{{j}}">{{subAns.answerOrResponse}}</label>
+																							<ng-container
+																								*ngIf="subAns.checked">
+																								<div class="col-sm-12">
+																									<span
+																										class="sub-titel">{{subAns.answerOrResponse}}</span>
+																				<li
+																					*ngFor="let multipleAns of subAns?.multipleAnswers;let k = index">
+																					<input type="checkbox"
+																						id="{{multipleAns}}_{{i}}_{{j}}_{{k}}"
+																						name="{{multipleAns}}_{{i}}_{{j}}_{{k}}"
+																						value={{multipleAns?.answer}}
+																						(change)="multipleAns.checked=onChangeSubAnswer($event)"
+																						[checked]="multipleAns.checked">
+																					<label
+																						id="{{multipleAns}}_{{i}}_{{j}}_{{k}}"
+																						for="{{multipleAns}}_{{i}}_{{j}}_{{k}}">{{multipleAns?.answer}}</label>
+																				</li>
+																		</div>
+																</ng-container>
+																<!-- Logic for MULTIPLEANSWERS  -->
+															</ng-container>
+															<ng-container *ngSwitchCase="'TEXT'">
+																<!-- <div class="col-md-12"> -->
+																<!-- <div class="position-relative form-group"> -->
+																<!-- <label
+																				for="{{subAns.answerOrResponse}}_{{i}}_{{j}}">{{subAns.answerOrResponse}}</label> -->
+																<input #textInput type="text"
+																	id="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	class="form-control"
+																	name="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	[ngModel]="subAns.answer"
+																	(change)="onTextareaValueChange($event, subAns)"
+																	[ngModelOptions]="{standalone: true}"
+																	placeholder="{{subAns.answerOrResponse}}">
+																<!-- </div> -->
+																<!-- </div> -->
+															</ng-container>
+															<!-- <ng-container *ngSwitchCase="'CALENDAR'">
+																<input type="date"
+																	id="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	class="form-control"
+																	name="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	[(ngModel)]="subAns.answer"
+																	[ngModelOptions]="{standalone: true}">
+															</ng-container> -->
+															<ng-container *ngSwitchDefault>
+																<input type="checkbox"
+																	id="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	name="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	value={{subAns.answerOrResponse}}
+																	(change)="subAns.checked=onChangeSubAnswer($event)"
+																	[checked]="subAns.checked">
+																<label id="{{subAns.answerOrResponse}}_{{i}}_{{j}}"
+																	for="{{subAns.answerOrResponse}}_{{i}}_{{j}}">{{subAns.answerOrResponse}}</label>
+															</ng-container>
+					</ng-container>
+					</li>
+					</ul>
+			</div>
+	</div>
+	</ng-container>
+	</ng-container>
+</div>
+</div>
+</div>
+</section>
+<!-- <label for={{qa.notesQuestionnaire[0].displayName}}
+                                                class="asterisk_input">{{qa.notesQuestionnaire[0].displayName}}</label>
+                                            <ng-multiselect-dropdown name={{qa.notesQuestionnaire[0].displayName}}
+                                                id={{qa.notesQuestionnaire[0].displayName}} [(ngModel)]="qa.answer"name="qa_answer"
+                                                [settings]="dropdownSettings" [data]="qa.sentenceToAppears">
+                                            </ng-multiselect-dropdown> -->
+</div>
+</div>
+</div>
+</div>
+<div class="form-row" id="CALENDAR_{{i}}" *ngIf="qa.notesQuestionnaire[0].responseType=='CALENDAR'">
+	<div class="col-md-12" id="CALENDAR_div_{{i}}">
+		<div class="position-relative form-group">
+			<label for={{qa.notesQuestionnaire[0].displayName}} id="myLabel"
+				class="asterisk_input">{{qa.notesQuestionnaire[0].displayName}}</label>
+			<!-- <gc-mask-date-input id="date_{{i}}" [inputvalue]="questionAnswerData[i].answer"
+                                            [fControl]="formGroup.controls['Calender']" [showError]="false"
+                                            (onDateValueChange)="onDateValueChange($event, i)" [isRequired]="false">
+                                        </gc-mask-date-input> -->
+			<input matInput type="date" id="date_{{i}}" [(ngModel)]="qa.answer" [ngModelOptions]="{standalone: true}" />
+		</div>
+	</div>
+</div>
+<div>
+	<div class=" form-row"
+		*ngIf="qa.notesQuestionnaire[0].responseType && qa.notesQuestionnaire[0].responseType=='DRAWINGPAD'  || qa.notesQuestionnaire[0].responseType=='DRAWINGPADSMALL' || qa.notesQuestionnaire[0].responseType=='DRAWINGPADMEDIUM' || qa.notesQuestionnaire[0].responseType=='DRAWINGPADLARGE'">
+		<div class="col-md-12">
+			<div class="position-relative form-group">
+				<label for={{qa.notesQuestionnaire[0].displayName}}
+					class="asterisk_input">{{qa.notesQuestionnaire[0].displayName}}</label>
+				<cpoe-drawing-pad [item]="qa"></cpoe-drawing-pad>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="form-row" *ngIf="qa.notesQuestionnaire[0].responseType=='DATEANDTIME'">
+	<div class="col-md-12">
+		<div class="position-relative form-group">
+			<label for={{qa.notesQuestionnaire[0].displayName}}
+				class="asterisk_input">{{qa.notesQuestionnaire[0].displayName}}</label>
+			<input type="datetime-local" matInput name="qa_answer" [(ngModel)]="qa.answer"
+				[ngModelOptions]="{standalone: true}" />
+		</div>
+	</div>
+</div>
+<div class="form-row" *ngIf="qa.notesQuestionnaire[0].responseType=='TABLE'">
+	<div class="col-md-12">
+		<div class="position-relative form-group">
+			<label for={{qa.notesQuestionnaire[0].displayName}}
+				class="asterisk_input">{{qa.notesQuestionnaire[0].displayName}}</label>
+			<cpoe-dynemic-table-detail (dynemicData)="dynemicTableSave($event)" [item]="qa"></cpoe-dynemic-table-detail>
+		</div>
+	</div>
+</div>
+</div>
+</ng-container>
+</perfect-scrollbar>
+</div>
+
+<div class="col-md-12" *ngIf="isViewEnable === false">
+	<gc-footer-button (saveCloseClick)="save($event)" [formGroup]="formGroup" [saveButtonLbl]=false [saveCloseLbl]=false
+		[saveCloseButton]=false [saveAddButton]=false (cancelClick)="onCancel(true)"
+		[cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=true (saveAndNextClick)="save($event,true)"
+		[viewButton]="shouldShowViewButton()" (viewClick)="onViewClick(true,  $event)">
+	</gc-footer-button>
+</div>
+<div class="col-md-12" *ngIf="isViewEnable === true">
+	<gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false" [viewButton]=false
+		[saveCloseLbl]="false" (cancelClick)="onCancel(true)" [formGroup]="formGroup"
+		[cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false (viewClick)="onViewClick(true, $event)">
+	</gc-footer-button>
+</div>
+</form>
+</div>
+</div>
+
+<ng-template #dynemicView let-close="close">
+	<cpoe-dynemic-portlet-view [questionAnswerData]="questionAnswerData" [patientId]="this.item.patientId"
+		(closeModal)="OnModalContentClose()">
+	</cpoe-dynemic-portlet-view>
+</ng-template>

@@ -1,0 +1,78 @@
+<div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-xl-12 appointmentdashboard">
+
+            <div class="card-dashboard ">
+                <div class="mb-3 card">
+                    <!--<div class="card-header-tab card-header">
+                        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                            <i class="header-icon lnr-calendar-full icon-gradient bg-happy-itmeo"> </i>
+                            <label class="font-weight-bold" translate>OperationTheatre.OperationTitle</label>
+                        </div>
+                    </div>-->
+                    <div class=" pt-0 pb-0 card-body appointment-calendar-form">
+                        <ipd-operation-calendar [dashboard]="true"
+                            (childComponentRefresh)="childComponentRefresh($event)"
+                            (filterChange)="onFilterChange($event)"
+                            (exportCSV)="onExportCSV($event)"
+                            [dashboardOperationChanges]="dashboardOperationChanges"></ipd-operation-calendar>
+                        <!--<psa-appointment-out-patient-detail [dashboardAppointmentChanges]="dashboardAppointmentChanges"
+                            (childComponentRefresh)="childComponentRefresh($event)" [dashboard]="true">
+                        </psa-appointment-out-patient-detail>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-xl-12">
+            <div class="card-dashboard">
+                <div class="">
+                    <div class="card-header-tab card-header">
+                        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                            <i class="header-icon lnr-list icon-gradient bg-happy-itmeo"> </i>
+                            <label class="font-weight-bold" translate>OperationTheatre.OperationList</label>
+                        </div>
+                    </div>
+                    <div class="p-0 card-body">
+                        <ipd-operation-list #operationList [dashboardOperationChanges]="dashboardOperationChanges"
+                            [selectedHospitalId]="filterData.hospitalId"
+                            [selectedDepartmentId]="filterData.departmentId"
+                            [selectedClinicId]="filterData.clinicId"
+                            [selectedDoctorId]="filterData.doctorId"
+                            [operationFromDate]="filterData.fromDate"
+                            [operationToDate]="filterData.toDate"
+                            [operationStatus]="filterData.operationStatus"
+                            class="dashboard-patient-list"></ipd-operation-list>
+                        <!--<psa-appointment-list class="dashboard-patient-list" [isDashboard]="true"
+                            [dashboardAppointmentChanges]="dashboardAppointmentChanges">
+                        </psa-appointment-list>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--
+<ng-template #modalContent let-close="close">
+    <div class="modal-header">
+        <label class="font-weight-bold" translate>Appointmentdetail.AddNewPatient</label>
+        <button type="button" class="close" (click)="modalClose('appointmentsection','cancel')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-60">
+            <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <psa-patientregistrations-detail [IsModal]=true (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                        (CallBackOnCancel)="CallBackOnCancel($event)"></psa-patientregistrations-detail>
+                </div>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+    </div>
+</ng-template>-->

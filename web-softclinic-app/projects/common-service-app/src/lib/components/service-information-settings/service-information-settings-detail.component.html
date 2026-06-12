@@ -1,0 +1,155 @@
+<form [formGroup]="ServiceInfoSettingformGroup" class="needs-validation" novalidate>
+  <div class="form-row">
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="appointmentRequired" translate>ServiceInformation.AppointmentRequired</label> -->
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input type="checkbox" id="appointmentRequired" class="custom-control-input" (change)="
+              isAppointmentRequiredChanged(itemServiceInformationSetting, 'appointmentRequired')
+            " [checked]="
+            itemServiceInformationSetting.appointmentRequired
+            " /><label for="appointmentRequired" translate
+            class="custom-control-label formWeekDaysListdisabled-check-label">ServiceInformation.AppointmentRequired</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="appointmentRestrictions" translate>ServiceInformation.AppointmentRestrictions</label> -->
+        <gc-mat-select [canDisable]="!AppointmentRestrictionsdisabled" #AppointmentRestrictionsList
+          [selected]="itemServiceInformationSetting.appointmentRestrictionsId" value="id" title="name"
+          [lableinputmask]="'ServiceInformation.AppointmentRestrictions'"
+          name="ServiceInformation_AppointmentRestrictions"
+          (selectionChange)="onAppointmentRestrictionsSelection($event)" cssClass="form-control"
+          [fControl]="ServiceInfoSettingformGroup.controls['AppointmentRestrictions']" [isRequired]="false"
+          [showError]="submitted">
+        </gc-mat-select>
+
+        <!-- <div *ngIf="submitted && ServiceInfoSettingformGroup.controls['AppointmentRestrictions'].errors"
+          class="invalid-feedback">
+          <div *ngIf="ServiceInfoSettingformGroup.controls['AppointmentRestrictions'].errors.required">
+            <label translate>ServiceInformation.AppointmentRestrictionsReq</label>
+          </div>
+        </div> -->
+        <!-- <div *ngIf="submitted && ServiceInfoSettingformGroup.controls['AppointmentRestrictions'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ ServiceInfoSettingformGroup.controls["AppointmentRestrictions"].errors?.serverError }}
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <div class="custom-checkbox custom-control form-group form-check">
+          <input type="checkbox" id="consentRequired" class="custom-control-input"
+            (change)="isConsentRequiredChanged(itemServiceInformationSetting, 'consentRequired')"
+            [checked]="itemServiceInformationSetting.consentRequired" required /><label for="consentRequired" translate
+            class="custom-control-label form-check-label">ServiceInformation.Consentrequired</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="consentForm" translate>ServiceInformation.ConsentForm</label> -->
+        <gc-mat-select [canDisable]="!ConsentFormdisabled" #consentFormIdList
+          [selected]="itemServiceInformationSetting.consentFormId" value="id" title="name"
+          (selectionChange)="onConsentFormSelection($event)" cssClass="form-control"
+          [lableinputmask]="'ServiceInformation.ConsentForm'" name="ServiceInformation_ConsentForm"
+          [isRequired]="ConsentFormdisabled" [fControl]="ServiceInfoSettingformGroup.controls['ConsentForm']"
+          [showError]="submitted">
+        </gc-mat-select>
+        <!-- 
+        <div *ngIf="submitted && ServiceInfoSettingformGroup.controls['ConsentForm'].errors" class="invalid-feedback">
+          <div *ngIf="ServiceInfoSettingformGroup.controls['ConsentForm'].errors.required">
+            <label translate>ServiceInformation.ConsentFormReq</label>
+          </div>
+        </div>
+        <div *ngIf="submitted && ServiceInfoSettingformGroup.controls['ConsentForm'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ ServiceInfoSettingformGroup.controls["ConsentForm"].errors?.serverError }}
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="reorderDuration" translate>ServiceInformation.ReorderDuration</label>
+        <input formControlName="ReorderDuration" type="number" class="form-control" id="reorderDuration"
+          [(ngModel)]="itemServiceInformationSetting.reorderDuration" [ngClass]="name="itemServiceInformationSetting_reorderDuration" [ngClass]="{
+            'is-invalid': submitted && f.ReorderDuration.errors
+          }" placeholder="{{translationService.translate('ServiceInformation.ReorderDurationPH')}}" />
+
+        <div *ngIf="ServiceInfoSettingformGroup.get('ReorderDuration').errors?.serverError" class="invalid-feedback">
+          <label>{{translationService.translate(ServiceInfoSettingformGroup.get("ReorderDuration").errors?.serverError)}}</label>
+        </div> -->
+        <gc-mat-textbox [fControl]="ServiceInfoSettingformGroup.get('ReorderDuration')" [isRequired]="false"
+          [fieldText]="'reorderDuration'" [fieldValue]="itemServiceInformationSetting.reorderDuration"
+          (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ServiceInformation.ReorderDuration'"
+          name="ServiceInformation_ReorderDuration" [maxLength]="15" [inputType]="'number'">
+        </gc-mat-textbox>
+      </div>
+    </div>
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <!-- <label for="durationUom" translate>ServiceInformation.DurationUom
+        </label> -->
+        <gc-mat-select #DurationUomIdList [selected]="itemServiceInformationSetting.durationUomId"
+          [lableinputmask]="'ServiceInformation.DurationUom'" name="ServiceInformation_DurationUom" value="id"
+          title="name" (selectionChange)="ondurationUomSelection($event)" cssClass="form-control" [isRequired]="false"
+          [fControl]="ServiceInfoSettingformGroup.controls['DurationUomId']" [showError]="submitted">
+        </gc-mat-select>
+
+        <!-- 
+        <div *ngIf="submitted && ServiceInfoSettingformGroup.controls['DurationUomId'].errors" class="invalid-feedback">
+          <div *ngIf="ServiceInfoSettingformGroup.controls['DurationUomId'].errors.required">
+            <label translate>ServiceInformation.ConsentFormReq</label>
+          </div>
+        </div>
+        <div *ngIf="submitted && ServiceInfoSettingformGroup.controls['DurationUomId'].errors?.serverError"
+          class="invalid-feedback showerror">
+          {{ ServiceInfoSettingformGroup.controls["DurationUomId"].errors?.serverError }}
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-sm-12 col-sm-12 col-xl-4">
+      <div class="position-relative form-group">
+        <div>
+          <div class="custom-checkbox custom-control">
+            <input (change)="
+                IsPerformedOnSpecificDaysChanged(
+                  itemServiceInformationSetting,
+                  'isPerformedOnSpecificDays'
+                )
+              " [checked]="
+              itemServiceInformationSetting
+                  .isPerformedOnSpecificDays
+              " type="checkbox" id="isPerformedOnSpecificDays" class="custom-control-input" /><label
+              for="isPerformedOnSpecificDays" class="custom-control-label"
+              translate>ServiceInformation.PerformedOnSpecificDay</label>
+          </div>
+        </div>
+      </div>
+      <div class="position-relative form-group">
+        <mat-selection-list formControlName="WeekDaysList"
+          [ngClass]="{'is-invalid': submitted && f.WeekDaysList.errors}" #days
+          [(ngModel)]="itemServiceInformationSetting.weekDaysList" name="itemServiceInformationSetting_weekDaysList"
+          (selectionChange)="onSelection($event, days.selectedOptions)">
+          <mat-list-option [disabled]="!WeekDaysListdisabled ? '' : null" *ngFor="let day of weekdayslist" id="weekdays"
+            [value]="day">
+            {{ day }}
+          </mat-list-option>
+        </mat-selection-list>
+        <mat-error *ngIf="WeekDaysListdisabled">
+          <label translate>ServiceInformation.WeekDaysListReq</label>
+        </mat-error>
+      </div>
+    </div>
+  </div>
+</form>

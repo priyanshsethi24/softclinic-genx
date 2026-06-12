@@ -1,0 +1,81 @@
+<div class="daily-summary-container">
+    <div class="summary-card">
+        <!-- Header Section -->
+        <div class="summary-header">
+            <div class="header-content">
+                <div class="header-title">
+                    <h2 class="title-text">{{translationService.translate("DailySummary.DailySummary")}}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <mat-icon>filter_list</mat-icon>
+                    <span>Date Range Filter</span>
+                </div>
+                <div class="filter-controls">
+                    <div class="date-input-group">
+                        <gc-mask-date-input [inputvalue]="fromDate" [fControl]="formGroup.controls['FromDate']"
+                            [showError]="submitted" (onDateValueChange)="onDateChange($event,'FromDate')"
+                            [lableinputmask]="'Common.FormDate'" name="Appointmentdetail_FormDate" [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                    <div class="date-input-group">
+                        <gc-mask-date-input [inputvalue]="toDate" [fControl]="formGroup.controls['ToDate']"
+                            [showError]="submitted" (onDateValueChange)="onDateChange($event,'ToDate')"
+                            [lableinputmask]="'Common.ToDate'" name="Appointmentdetail_ToDate" [isRequired]="true">
+                        </gc-mask-date-input>
+                    </div>
+                    <div class="search-button-group">
+                        <button type="submit" class="btn btn-add professional-btn" (click)="search()">
+                            <mat-icon>search</mat-icon>
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Summary Cards Grid -->
+        <div class="summary-grid">
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemTotalTenant">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemUser">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemPateint">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemAppoinment">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemCounsultation">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemBilling">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemTotalInActiveTenant">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemActiveTenants">
+                </user-daily-summary>
+            </div>
+            <div class="summary-item">
+                <user-daily-summary [currentDate]="currentDate" [endDate]="endDate" [item]="itemLoginUsers">
+                </user-daily-summary>
+            </div>
+        </div>
+    </div>
+</div>

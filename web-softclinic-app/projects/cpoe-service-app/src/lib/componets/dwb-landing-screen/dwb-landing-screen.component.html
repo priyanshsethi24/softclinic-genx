@@ -1,0 +1,339 @@
+<div id="generalcontent">
+    <cpoe-doctor-info #DoctorInfoComponent [item]="doctorItem"></cpoe-doctor-info>
+    <!-- <div id="generalcontent"> -->
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #hospitallist cssClass="form-control" id="hospital"
+                        [fControl]="formGroup.controls['Hospital']" #hospital [showError]="submitted"
+                        [selected]="item.facilityId" [lableinputmask]="'DWB.Hospital'" name="DWB_Hospital"
+                        (selectionChange)="selectChangehospital($event)" value="id" title="name" name="hospital"
+                        [showSelectOption]=false [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #departmentlist cssClass="form-control" id="department"
+                        [lableinputmask]="'DWB.Department'" name="DWB_Department"
+                        [fControl]="formGroup.controls['Department']" #department [showError]="submitted"
+                        [selected]="item.departmentId" (selectionChange)="selectChangeDepartmentId($event)" value="id"
+                        title="name" name="department" [showSelectOption]=true [isRequired]="false">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mat-select #clinclist cssClass="form-control" [selected]="item.clinicId"
+                        [fControl]="formGroup.controls['Clinic']" (selectionChange)="selectChangeclinicId($event)"
+                        value="clinicId" title="name" [showSelectOption]=true
+                        [lableinputmask]="'AppointmentOutPatient.clinicId'" name="name" [isRequired]="true">
+                    </gc-mat-select>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group" style="line-height: 0.75;">
+                    <!--  <gc-mat-select #doctorComponent autofocus cssClass="form-control" [selected]="item.doctorId"
+                        [canDisable]="false" [fControl]="formGroup.controls['Doctor']"
+                        (selectionChange)="selectDoctorData($event)" [dataSource]="primaryConsultantData" value="id"
+                        title="name" name="doctor" [showSelectOption]=true [isRequired]="false"
+                        [lableinputmask]="'Common.Doctor'" name="Common_Doctor">
+                    </gc-mat-select> -->
+                    <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName
+                    </label><span class="required-asterisk">*</span>
+
+                    <ng-select formControlName="Doctor" #doctorComponent [items]="primaryConsultantData"
+                        [(ngModel)]="item.doctorId" bindLabel="displayName" placeholder="Select Doctor" name="doctor"
+                        bindValue="id" cssClass="form-control" (change)="selectDoctorData($event)" [required]="true">
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+        <div class="form-row mt-22-m Patient-input-visibil">
+            <ng-template #rt let-r="result" let-t="term">
+                <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+            </ng-template>
+            <div class="col-md-12 col-sm-12 col-xl-3 patient-20">
+                <div class="position-relative form-group">
+                    <div class="form-row">
+                        <div class="col">
+                            <div id="generalcontent">
+                                <cpoe-dwb-activities #dwbActivites
+                                    (OnSelectClick)="OnSelectClick($event)"></cpoe-dwb-activities>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <label for="patientName" translate>Common.PatientName</label> -->
+
+                    <!-- Patient Search Removed for DWB optimization -->
+
+                    <!-- <psa-patientinfo-search [item]="item" [IsVisibilitySelectPatient]="false"
+                        [IsVisibilityCRVisit]="false" (CallBackPatientInfo)="CallBackPatientInfo($event)" [text]="text"
+                        [IsDisabledVisitTypeId]="false" [IsDisabledvisitNumberId]="false" [canDisable]="false"
+                        [IsVisibilityVisit]="false" [IsLoadAppointmentList]="false" (ClearData)="clearSelection()">
+                    </psa-patientinfo-search> -->
+                    <!-- <input autofocus #instance="ngbTypeahead" formControlName="PatientName"
+                    [ngClass]="{'is-invalid': submitted && f.PatientName.errors }"
+                    (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)" type="text"
+                    class=" form-control" id="patientName" [ngbTypeahead]="search" [(ngModel)]="item.patientName"name="item_patientName"
+                    [inputFormatter]="formatter" [resultTemplate]="rt" (selectItem)="onselectpatient($event)" (dblclick)="openContact(content)"/>
+                <div *ngIf="formGroup.get('PatientName').errors?.serverError" class="invalid-feedback">
+                    <label>{{translationService.translate(formGroup.get("PatientName").errors?.serverError)}}</label>
+                </div> -->
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlFromDate [inputvalue]="item.fromDate"
+                        [fControl]="formGroup.controls['FromDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event,'FromDate')" [lableinputmask]="'BillingMain.FromDate'"
+                        name="BillingMain_FromDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group">
+                    <gc-mask-date-input #dateControlToDate [inputvalue]="item.toDate"
+                        [fControl]="formGroup.controls['ToDate']" [showError]="submitted"
+                        (onDateValueChange)="onDateChange($event,'ToDate')" [lableinputmask]="'BillingMain.ToDate'"
+                        name="BillingMain_ToDate" [isRequired]="false">
+                    </gc-mask-date-input>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-3">
+                <div class="position-relative form-group mt-8">
+                    <button class="btn btn-add professional-btn mr-1" type="submit" (click)="searchAppointment(item)">
+                        <mat-icon class="btn-icon">search</mat-icon>
+                        <span translate> Common.Search</span>
+                    </button>
+                    <button class="btn btn-add professional-btn mr-1" type="button" (click)="clear()">
+                        <mat-icon class="btn-icon">clear</mat-icon>
+                        <span translate> Common.Clear</span>
+                    </button>
+                    <button class="btn btn-add professional-btn" type="button" (click)="close()">
+                        <mat-icon class="btn-icon">exit_to_app</mat-icon>
+                        <span translate> Common.Close</span>
+                    </button>
+                </div>
+            </div>
+            <!-- <div class="col-md-3">
+            <div class="position-relative form-group mt-8" >
+                <button class="btn btn-primary" type="submit" (click)="searchAppointment(item)">
+                    <label translate> Common.Search</label>
+                </button>
+            </div>
+            <button class="btn btn-primary mt-l-8"  type="button" (click)="clear()">
+                <label translate> Common.Clear</label>
+            </button>
+            <button class="btn btn-primary mt-l-8"  type="button" (click)="close()">
+                <label translate> Common.Close</label>
+            </button>
+        </div> -->
+        </div>
+    </form>
+</div>
+<div class="main-card row">
+    <!-- <div class="card-body col-md-12 col-sm-12 col-xl-3 dwb-activities-1">
+        <div class="form-row">
+            <div class="col">
+                <div id="generalcontent">
+                    <cpoe-dwb-activities #dwbActivites (OnSelectClick)="OnSelectClick($event)"></cpoe-dwb-activities>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <div class="col-md-12 col-sm-12 col-xl-12 dwd-landing">
+        <div class="card-body">
+            <!-- Queue Management Panel -->
+            <div class="row no-gutters mb-2" *ngIf="!hideAppointment">
+                <div class="col-md-12">
+                    <div class="card" [ngClass]="{'border-primary': currentToken}" style="border: 1px solid #dee2e6;">
+                        <div class="card-body py-2 px-3">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                <div class="d-flex align-items-center" *ngIf="currentToken">
+                                    <span class="font-weight-bold mr-2" style="font-size: 1.1rem;">{{currentToken.tokenNumber}}</span>
+                                    <span class="mr-2">{{currentToken.patientName}}</span>
+                                    <span class="badge badge-primary mr-2">{{currentToken.tokenStatus}}</span>
+                                    <span class="text-muted small" *ngIf="currentToken.patientCrNumber">CR: {{currentToken.patientCrNumber}}</span>
+                                </div>
+                                <div *ngIf="!currentToken">
+                                    <span class="text-muted">No patient currently called.</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge badge-warning mr-2">{{getWaitingCount()}} waiting</span>
+                                    <button class="btn btn-add professional-btn btn-sm mr-1" [disabled]="queueActionInProgress" (click)="queueCallNext()">
+                                        <i class="pe-7s-next-2"></i> Call Next
+                                    </button>
+                                    <button class="btn btn-add professional-btn btn-sm" [disabled]="!currentToken || queueActionInProgress" (click)="queueRecall()">
+                                        <i class="pe-7s-repeat2"></i> Recall
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Queue Management Panel -->
+            <div [ngClass]="!hideAppointment ? 'd-block' : 'd-none'">
+                <mat-card class="p-0 dwd-landing-page" id="generalcontent">
+                    <mat-card-content>
+                        <mat-tab-group class="demo-tab-group">
+                            <mat-tab label={{outPatientHeader}}>
+                            </mat-tab>
+                            <!-- <mat-tab label={{admittedPatientHeader}} disabled>
+                        <div class="demo-tab-content">
+                        </div>
+                    </mat-tab>
+                    <mat-tab label={{dayCarePatientHeader}} disabled>
+                        <div class="demo-tab-content">
+                        </div>
+                    </mat-tab> -->
+                        </mat-tab-group>
+                    </mat-card-content>
+                </mat-card>
+                <div class="demo-tab-content mt-1">
+                    <!-- My Appointments -->
+                    <psa-appointment-list #appointmentList *ngIf="!hideAppointment" [isDoctorDashboard]="true"
+                        [DoctorDashboardAppointmentChanges]="DoctorDashboardAppointmentChanges"
+                        (appointmentcount)="appointmentcount($event)" [DoctorId]="this.item.doctorId"
+                        [facilityId]="item.facilityId">
+                    </psa-appointment-list>
+                </div>
+            </div>
+            <div [ngClass]="!hideAdmission ? 'd-block' : 'd-none'">
+                <mat-card class="p-0 dwd-landing-page" id="generalcontent">
+                    <mat-card-content>
+                        <mat-tab-group class="demo-tab-group">
+                            <mat-tab label={{inPatientAdmission}}>
+                            </mat-tab>
+                        </mat-tab-group>
+                    </mat-card-content>
+                </mat-card>
+                <div class="demo-tab-content">
+                    <ipd-admission-list #admissionList *ngIf="!hideAdmission && hideDischargeSummary" [isFilter]='false'
+                        [actionColumns]="admissionactionColumns" [isDisable]="isDisable"
+                        [DoctorDashboardAdmissionChanges]="DoctorDashboardAdmissionChanges"
+                        [DoctorId]="this.item.doctorId" [admissionStatus]="admissionStatus" [dwblanding]="true">
+                    </ipd-admission-list>
+
+                    <ipd-admission-list #dischargePatientList *ngIf="!hideDischargeSummary" [isFilter]='false'
+                        [actionColumns]="admissionactionColumns" [isDisable]="isDisable"
+                        [DoctorDashboardAdmissionChanges]="DoctorDashboardAdmissionChanges"
+                        [DoctorId]="this.item.doctorId" [dischargePatient]="dischargePatient" [dwblanding]="true">
+                    </ipd-admission-list>
+                </div>
+            </div>
+            <div [ngClass]="!hideUnsign ? 'd-block' : 'd-none'">
+                <ng-container>
+                    <div class="col-md-12">
+                        <p> {{doctorName}} </p>
+                    </div>
+                </ng-container>
+                <gc-mat-table #listTableUnsign [showActionFilter]="false" [actionColumnsList]="actionColumns"
+                    [listName]="tableListName">
+                    <gc-text-column column-title="BillingMain.CRNO" bind="CrNo" [isDefaultColumn]=true [visible]=true
+                        [columnWidth]="common.lowWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title=" Common.VisitNumber" bind="visitNumberId" [isDefaultColumn]=true
+                        [visible]=true [columnWidth]="common.maxWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title="Common.PatientName" bind="name" [isDefaultColumn]=true [visible]=true
+                        [columnWidth]="common.maxWidth">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="BillingMain.Age" bind="ageCalculation" [isDefaultColumn]=true
+                        [visible]=true [columnWidth]="common.mediumWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title="DWB.ForwardedDate" bind="forwardCreartedAtDisplay"
+                        [isDefaultColumn]=true [visible]=true [columnWidth]="common.mediumWidth">
+                    </gc-text-column>
+                    <!-- <gc-text-column column-title="Common.Gender" bind="gender" [isDefaultColumn]=true [visible]=true
+                    [columnWidth]="common.lowWidth">
+                </gc-text-column> -->
+                    <gc-text-column column-title="DWB.Remark" bind="message" [isDefaultColumn]=true [visible]=true
+                        [columnWidth]="common.mediumWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title="DWB.PreparedBy" bind="forwardDoctorId" [isDefaultColumn]=true
+                        [visible]=true [columnWidth]="common.mediumWidth">
+                    </gc-text-column>
+                    <gc-text-column column-title="DWB.Facility" bind="facilityName" [isDefaultColumn]=true
+                        [visible]=true [columnWidth]="common.mediumWidth">
+                    </gc-text-column>
+
+                    <gc-text-column column-title="DWB.SoapNoteDate" bind="soapNotesDateDisplay" [isDefaultColumn]=true
+                        [visible]=true [columnWidth]="common.mediumWidth">
+                    </gc-text-column>
+
+                    <!-- <gc-text-column column-title="DWB.DiagnosisDetail" bind="diagnosisDetail"
+                    [isDefaultColumn]=true [visible]=true [isDetailColumn]=true
+                    detailColumnClass="col-md-12">
+                </gc-text-column> -->
+                    <!-- <gc-text-column column-title="DWB.DiagnosisDetail" bind="diagnosisDetail"
+                    [isDefaultColumn]=true [visible]=true [columnWidth]="common.maxWidth">
+                </gc-text-column> -->
+                    <!-- <gc-text-column column-title="DWB.Lab" bind="lab" [isDefaultColumn]=true [visible]=true
+                    [columnWidth]="common.mediumWidth">
+                </gc-text-column>
+                <gc-text-column column-title="DWB.Radiology" bind="Radiology" [isDefaultColumn]=true
+                    [visible]=true [columnWidth]="common.lowWidth">
+                </gc-text-column>
+                <gc-text-column column-title="DWB.Procedure" bind="procedure" [isDefaultColumn]=true
+                    [visible]=true [columnWidth]="common.lowWidth">
+                </gc-text-column> -->
+                </gc-mat-table>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- <div #printelement class="hide">
+    <cpoe-summary-report #SummaryReportComponent></cpoe-summary-report>
+</div> -->
+
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+
+
+<div class="hide card-body h-90vh">
+    <ng-template #report let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>DWB.SoapNoteReport</label>
+            <button class="btn-add professional-btnmt-l-869" type="button" (click)="onPreviewSelect($event)">
+                <label translate>Common.Print</label>
+            </button>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <div class="h-90vh">
+                    <cpoe-summary-report #SummaryReportComponent></cpoe-summary-report>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>
+
+<div class="hide">
+    <cpoe-patient-order-print *ngIf="contentdata" #patientorderPrint [medicationDataVisibility]="true"
+        [consumableDataVisibility]="false" [laboratoryDataVisibility]="false">
+    </cpoe-patient-order-print>
+</div>
+<psa-appointment-calendar #appointmentCalendar [calendarVisibility]="false" [callBackRequired]="true"
+    [isDoctorDashboard]="true" (childComponentRefresh)="ChildComponentRefresh()">
+</psa-appointment-calendar>
+
+<gc-printpreview id="printviewdatacontent" *ngIf="contentdata" [ToUserMail]="ToUserMail" [fileNameOfPdf]="fileNameOfPdf"
+    [content]="contentdata" [header]="htmlHeaderData">
+</gc-printpreview>
+<!-- </div> -->

@@ -1,0 +1,45 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <div class="position-relative form-group d-flex justify-content-between align-items-center">
+            <div class="pl-2 flex-grow-1">
+                <asset-info-search [assetDTO]="assetDTO" (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+                </asset-info-search>
+            </div>
+            <div class="d-flex align-items-center flex-shrink-0">
+                <button id="new" class="btn btn-add professional-btn mr-2" type="button" (click)="AddGroup()">
+                    <mat-icon class="btn-icon">add</mat-icon>
+                    <span translate>Common.AddNew</span>
+                </button>
+                <button class="btn btn-add professional-btn mr-2" type="button" (click)="clearForm()">
+                    <mat-icon class="btn-icon">clear</mat-icon>
+                    <span translate>Common.Clear</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+            [showPagination]="true" [showActionFilter]="false" [showActionColumn]="true"
+            tableMaxHeight="calc(100vh - 210px)" [listName]="tableListName">
+            <gc-text-column column-title="AMCDetails.srNo" bind="srNo" isFilterAllowed="false" [visible]="true"
+                columnWidth="80px"></gc-text-column>
+            <gc-text-column column-title="AMCDetails.assetId" bind="assetCode" isFilterAllowed="false" [visible]="true"
+                columnWidth="120px"></gc-text-column>
+            <gc-text-column column-title="AMCDetails.assetName" bind="assetName" isFilterAllowed="false"
+                [visible]="true" columnWidth="200px"></gc-text-column>
+            <gc-text-column column-title="AMCDetails.startDate" bind="amcStartDate" orderBy="amcStartDate"
+                isFilterAllowed="false" [visible]="true" columnWidth="130px"></gc-text-column>
+            <gc-text-column column-title="AMCDetails.endDate" bind="amcEndDate" orderBy="amcEndDate"
+                isFilterAllowed="false" [visible]="true" columnWidth="130px"></gc-text-column>
+            <gc-text-column column-title="AMCDetails.amcType" bind="amcTypeId" orderBy="amcTypeId"
+                isFilterAllowed="false" [visible]="true" columnWidth="150px"></gc-text-column>
+            <gc-text-column column-title="AMCDetails.amcAmount" bind="visitCharges" orderBy="visitCharges"
+                isFilterAllowed="false" [visible]="true" columnWidth="120px"></gc-text-column>
+            <!-- <gc-text-column column-title="AMCDetails.authorizedByName" bind="authorizedByName" orderBy="authorizedByName"
+                [visible]="true" columnWidth="150px"></gc-text-column> -->
+        </gc-mat-table>
+    </div>
+</form>

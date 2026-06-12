@@ -1,0 +1,362 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label translate>GoodsReceipt.ItemDetails</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="col-md-12 mt-15">
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <input formControlName="itemName" type="text"
+                                [ngClass]="{'is-invalid': submitted && f.itemName.errors }" #instance="ngbTypeahead"
+                                placeholder="{{translationService.translate('Item.ItemName')}}"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                class=" form-control" id="itemName" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                                maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                                (selectItem)="onItemCheck($event)" />
+
+                            <div *ngIf="submitted && f.itemName.errors" class="mat-error">
+                                <div *ngIf="f.itemName.errors.required">
+                                    <label translate>OpeningStock.ItemNameRequired</label>
+                                </div>
+                                <div *ngIf="f.itemName.errors.incorrect">
+                                    <label translate>OpeningStock.ItemNameInvalid</label>
+                                </div>
+                            </div>
+                        </div>
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-2">
+                        <button *ngIf="itemStock.itemId" class="btn btn-secondary" type="button"
+                            (click)="openLastPurchaseReceipts()">
+                            Purchase History
+                        </button>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <mat-checkbox (change)="onGroupCheck($event)" [checked]="itemStock.freeOfCharge">
+                                <label for="group" translate>GoodsReceipt.ISFreeCharge</label>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                    <div *ngIf="itemStock.freeOfCharge" class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [dataSource]="itemFreeOnList" [selected]="itemStock.itemFreeOnId"
+                                value="itemId" title="displayItemName" [lableinputmask]="'GoodsReceipt.itemFreeOn'"
+                                name="AppointmentOutPatient_Hospital" (selectionChange)="itemFreeOnChange($event)"
+                                cssClass="form-control" [isRequired]="true"
+                                [fControl]="formGroup.controls['itemFreeOn']">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['receivedQty']" [fieldText]="'receivedQty'"
+                                [fieldValue]="itemStock.receivedQty" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'PurchaseOrder.PurchaseReqQty'" [inputType]="'number'"
+                                [isRequired]="true" name="GoodsReceipt_ReceivedQuantity" [maxLength]="12"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['purchaseRate']" [fieldText]="'purchaseRate'"
+                                [fieldValue]="itemStock.purchaseRate" (onTextValueChange)="onRateValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.PurchaseRate'" [inputType]="'number'"
+                                [isRequired]="true" name="GoodsReceipt_ReceivedQuantity" [maxLength]="12"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['itemMrp']" [fieldText]="'itemMrp'"
+                                [fieldValue]="itemStock.itemMrp" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.MRP'" [inputType]="'number'" [isRequired]="false"
+                                name="GoodsReceipt_AcceptedQuantity" [maxLength]="12"
+                                [patternValidationMsg]="'Common.OnlyNumeric'" [canDisable]="true"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['purchaseAmount']"
+                                [fieldText]="'purchaseAmount'" [fieldValue]="itemStock.purchaseAmount"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.PurchaseAmount'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_PurchaseAmount" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'" [canDisable]="true"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['netAmount']"
+                                [fieldText]="'displayNetAmount'" [fieldValue]="itemStock.displayNetAmount"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.DisplayNetAmount'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DisplayNetAmount" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'" [canDisable]="true"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['itemCategoryName']"
+                                [fieldText]="'itemCategoryName'" [fieldValue]="itemStock.itemCategoryName"
+                                (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'ItemCategory.Title'"
+                                [isRequired]="false" name="GoodsReceipt_itemCategoryName" [canDisable]="true">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['uomName']" [fieldText]="'uomName'"
+                                [fieldValue]="itemStock.uomName" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'DrugGeneric.UOM'" [isRequired]="false" name="GoodsReceipt_uomName"
+                                [canDisable]="true">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [dataSource]="taxData" [selected]="itemStock.taxStructure" value="id"
+                                title="name" [lableinputmask]="'GoodsReceipt.TaxStructure'"
+                                name="AppointmentOutPatient_Hospital" [canDisable]="true"
+                                (selectionChange)="onTaxChange($event)" cssClass="form-control" [isRequired]="true"
+                                [fControl]="formGroup.controls['taxStructure']">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['taxAmount']" [fieldText]="'taxAmount'"
+                                [fieldValue]="itemStock.taxPercentage" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.TaxPercentage'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_TaxAmount" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'" [canDisable]="true"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['taxAmount']" [fieldText]="'taxAmount'"
+                                [fieldValue]="itemStock.taxAmtValue" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.TaxAmount'" [inputType]="'number'" [isRequired]="false"
+                                name="GoodsReceipt_TaxAmount" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'" [canDisable]="true"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+
+
+                </div>
+                <!-- <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountPer']" [fieldText]="'discountPer'"
+                                [fieldValue]="itemStock.discountPer" (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'GoodsReceipt.DiscountPer'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DiscountPer"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['discountAmount']"
+                                [fieldText]="'discountAmount'" [fieldValue]="itemStock.discountAmount"
+                                (onTextValueChange)="onTextValueChange($event)"
+                                [lableinputmask]="'Cancellation.DiscountAmount'" [inputType]="'number'"
+                                [isRequired]="false" name="GoodsReceipt_DiscountAmount" [maxLength]="10"
+                                [patternValidationMsg]="'Common.OnlyNumeric'"
+                                [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="form-row mat-card p-2">
+                    <div class="col-md-12 col-md-12 col-xl-12">
+                        <div class="form-row " style="margin-left:1px;">
+                            <span translate>GoodsReceipt.DiscountOne</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['discountPer']"
+                                        [fieldText]="'discountPer'" [fieldValue]="itemStock.discountPer"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'GoodsReceipt.DiscountPer'" [inputType]="'number'"
+                                        [isRequired]="false" name="GoodsReceipt_DiscountPer"
+                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                        [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['discountAmount']"
+                                        [fieldText]="'discountAmount'" [fieldValue]="itemStock.discountAmount"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'Cancellation.DiscountAmount'" [inputType]="'number'"
+                                        [isRequired]="false" name="GoodsReceipt_DiscountAmount" [maxLength]="10"
+                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                        [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row mat-card p-2">
+                    <div class="col-md-12 col-md-12 col-xl-12">
+                        <div class="form-row " style="margin-left:1px;">
+                            <span translate>GoodsReceipt.DiscountTwo</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['discountPerTwo']"
+                                        [fieldText]="'discountPerTwo'" [fieldValue]="itemStock.discountPerTwo"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'GoodsReceipt.DiscountPer'" [inputType]="'number'"
+                                        [isRequired]="false" name="GoodsReceipt_DiscountPerTwo"
+                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                        [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="formGroup.controls['discountAmountTwo']"
+                                        [fieldText]="'discountAmountTwo'" [fieldValue]="itemStock.discountAmountTwo"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'Cancellation.DiscountAmount'" [inputType]="'number'"
+                                        [isRequired]="false" name="GoodsReceipt_DiscountAmountTwo" [maxLength]="10"
+                                        [patternValidationMsg]="'Common.OnlyNumeric'"
+                                        [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<ng-template #modalContent let-close="close">
+    <invt-goods-item-tax [item]="itemStock" [backdata]="itemcheck" (onGetdata)="getItemNew($event)"
+        (closeModal)="OnModalContentClose($event)">
+    </invt-goods-item-tax>
+</ng-template>
+
+<ng-template #lastPurchaseModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">Purchase Receipts</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div *ngIf="showLastPurchaseModal && lastPurchaseData.length > 0">
+            <perfect-scrollbar class="h-530">
+                <div style="overflow-x: auto;">
+                    <table class="align-middle mb-0 table table-borderless table-striped table-hover"
+                        style="min-width: 1500px;">
+                        <thead>
+                            <tr>
+                                <th translate>GoodsReceipt.ReceiptNo</th>
+                                <th translate>GoodsReceipt.ReceiptDate</th>
+                                <th translate>AccSupplierItems.SupplierName</th>
+                                <th translate>Item.HSNCode</th>
+                                <th translate>Item.PRODUCTNAME</th>
+                                <th translate>GoodsReceipt.BatchNo</th>
+                                <th translate>GoodsReceipt.ExpiryDate</th>
+                                <th translate>GoodsReceipt.Quantity</th>
+                                <th translate>GoodsReceipt.MRP</th>
+                                <th translate>GoodsReceipt.Discount</th>
+                                <th translate>GoodsReceipt.PTRate</th>
+                                <th translate>GoodsReceipt.Margin</th>
+                                <th translate>GoodsReceipt.LandingPrice</th>
+                                <th translate>GoodsReceipt.GST</th>
+                                <th translate>GoodsReceipt.TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of lastPurchaseData">
+                                <td>{{item.receiptNo}}</td>
+                                <td>{{item.receiptDate}}</td>
+                                <td>{{item.supplierName}}</td>
+                                <td>{{item.hsnCode}}</td>
+                                <td>{{item.productName}}</td>
+                                <td>{{item.batchNo}}</td>
+                                <td>{{item.expiryDate}}</td>
+                                <td>{{item.qty}}</td>
+                                <td>{{item.mrp}}</td>
+                                <td>{{item.discount}}</td>
+                                <td>{{item.ptr}}</td>
+                                <td>{{item.margin}}</td>
+                                <td>{{item.landingPrice}}</td>
+                                <td>{{item.gst}}</td>
+                                <td>{{item.total}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div *ngIf="showLastPurchaseModal && lastPurchaseData.length === 0">
+            <p class="text-center">No purchase receipts found.</p>
+        </div>
+    </div>
+</ng-template>
+
+
+
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="savenew($event)" *ngIf="!itemStock.id">
+                <label translate>Common.AddNew</label>
+            </button>
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="update()" *ngIf="itemStock.id">
+                <label translate>Common.Update</label>
+            </button>
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="onBackClick()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div>
+</div>

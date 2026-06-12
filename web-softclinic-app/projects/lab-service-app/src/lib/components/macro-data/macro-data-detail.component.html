@@ -1,0 +1,140 @@
+<general-page-title class="mobile-title-head" heading="MacroData.Title" [formGroup]="formGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate *ngIf="item">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="code" class="asterisk_input" translate>Common.Code</label> -->
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="labserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="macroDetail" class="asterisk_input" translate>MacroData.MacroDetail</label>
+                                <textarea autofocus formControlName="MacroDetail" maxlength="1000" type="text"
+                                    class="form-control" id="macroDetail" [ngClass]="{
+                                  'is-invalid': submitted && f.MacroDetail.errors
+                                }" [(ngModel)]="item.name" name="item_name"
+                                    placeholder="{{translationService.translate('MacroData.MacroDetail')}}"></textarea>
+                                <div *ngIf="submitted && f.MacroDetail.errors" class="invalid-feedback">
+                                    <div *ngIf="f.MacroDetail.errors.required">
+                                        <label translate> MacroData.MacroDetailReq</label>
+                                    </div>
+                                    <div *ngIf="f.MacroDetail.errors.pattern">
+                                        <label translate> Common.OnlyAlphaNumeric</label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('MacroDetail').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("MacroDetail").errors?.serverError)}}</label>
+                                </div>
+                                <!-- <gc-mat-textarea [fControl]="formGroup.controls['MacroDetail']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [patternValidationMsg]="'Common.OnlyAlphaNumeric'"
+                                    [lableinputmask]="'MacroData.MacroDetail'" name="MacroData_MacroDetail" [maxLength]="1000" [isRequired]="true">
+                                </gc-mat-textarea>-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label class="asterisk_input" for="applicableDepartment"
+                                    translate>MacroData.ApplicableDepartment</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <div *ngFor="let data of ApplicableDepartmentData">
+                                    <div class="custom-checkbox custom-control">
+                                        <input [ngModelOptions]="{standalone: true}" type="checkbox"
+                                            id="applicableDepartment{{data.id}}" class="custom-control-input"
+                                            [(ngModel)]="data.Selected" [checked]="data.Selected" name="data.Selected"
+                                            (change)="onCheckedImte(data)" /><label
+                                            for="applicableDepartment{{data.id}}"
+                                            class="custom-control-label form-check-label">
+                                            {{ data.displayName || data.DisplayName || data.name }}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <!-- <div class="position-relative form-group">
+                                <label for="status" translate>Common.Status</label> -->
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <div class="custom-checkbox custom-control form-group form-check">
+                                    <input type="checkbox" formControlName="ApplicableToSpecific"
+                                        id="applicableToSpecific" class="custom-control-input"
+                                        (change)="onApplicableToSpecificChange(item,'applicableToSpecific')"
+                                        [checked]="item.applicableToSpecific" [ngClass]="{
+                                'is-invalid': submitted && f.ApplicableToSpecific.errors
+                              }" /><label for="applicableToSpecific" class="custom-control-label form-check-label"
+                                        translate>MacroData.ApplicableToSpecific</label>
+                                </div>
+                                <div *ngIf="formGroup.get('ApplicableToSpecific').errors?.serverError"
+                                    class="invalid-feedback" translate>
+                                    {{ this.formGroup.get("ApplicableToSpecific").errors?.serverError }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <!-- <label for="serviceCenter" translate>MacroData.ServiceCenter</label> -->
+                                <gc-mat-select #ApplicableDepartmentDDL [canDisable]="isApplicableToSpecificdisabled"
+                                    [selected]="item.serviceCenter" value="id" title="name"
+                                    (selectionChange)="onApplicableDepartmentSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ServiceCenter']" [showError]="submitted"
+                                    [lableinputmask]="'MacroData.ServiceCenter'" name="MacroData_ServiceCenter"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                                <!-- <div *ngIf="submitted && formGroup.controls['ServiceCenter'].errors?.serverError"
+                                    class="invalid-feedback showerror">
+                                    {{ formGroup.controls["ServiceCenter"].errors?.serverError }}
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+<mat-card class="dashboard-widget" [class.maximized]="maximized">
+    <mat-card-header>
+        <mat-card-title>{{ title }}</mat-card-title>
+        <div class="widget-actions">
+            <button mat-icon-button (click)="onMaximize()" *ngIf="!maximized" matTooltip="Maximize">
+                <mat-icon>fullscreen</mat-icon>
+            </button>
+            <button mat-icon-button (click)="onMinimize()" *ngIf="maximized" matTooltip="Minimize">
+                <mat-icon>fullscreen_exit</mat-icon>
+            </button>
+        </div>
+    </mat-card-header>
+
+    <mat-card-content>
+        <div *ngIf="loading" class="widget-loading">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+
+        <div *ngIf="!loading" class="widget-content">
+            <ng-content></ng-content>
+        </div>
+    </mat-card-content>
+</mat-card>

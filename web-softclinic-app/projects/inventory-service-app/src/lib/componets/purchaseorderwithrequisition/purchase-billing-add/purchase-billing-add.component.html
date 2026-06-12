@@ -1,0 +1,161 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label translate>GoodsReceipt.BillingDetails</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <div class="col-md-12 mt-15">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['description']" [fieldText]="'description'"
+                            [fieldValue]="billStock.description" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'Common.Description'" name="Common_Description" [maxLength]="1000"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-8">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['formula']" [fieldText]="'formula'"
+                            [fieldValue]="billStock.formula" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'Investigation.Formula'" name="Investigation_Formula" [maxLength]="1000"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+
+                        <gc-mat-select [selected]="billStock.currencyId" id="currencyId" value="id" title="name"
+                            name="Facility_FacilityName" cssClass="form-control" (selectionChange)="onadvcurr($event)"
+                            [fControl]="formGroup.controls['currencyId']" [dataSource]="currencyData"
+                            [isRequired]="false" [canDisable]="true" [lableinputmask]="'SubMenu.Currency'">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['amount']" [fieldText]="'amount'"
+                            [fieldValue]="billStock.amount" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'CommissionDetail.Amount'" [isRequired]="false"
+                            name="GoodsReceipt_amount">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['exchangeRate']" [fieldText]="'exchangeRate'"
+                            [fieldValue]="billStock.exchangeRate" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'PurchaseOrder.ExchangeRate'" [isRequired]="false"
+                            name="GoodsReceipt_exchangeRate">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['creditAmount']" [fieldText]="'creditAmount'"
+                            [fieldValue]="billStock.creditAmount" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'PurchaseOrder.CreditAmount'" [inputType]="'number'" [isRequired]="false"
+                            name="GoodsReceipt_ReceivedQuantity" [maxLength]="10"
+                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                            [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['debitAmount']" [fieldText]="'debitAmount'"
+                            [fieldValue]="billStock.debitAmount" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'PurchaseOrder.DebitAmount'" [inputType]="'number'" [isRequired]="false"
+                            name="GoodsReceipt_AcceptedQuantity" [maxLength]="10"
+                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                            [MaxLengthValidationMsg]="'OpeningStock.QuantityValidate'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="billStock.formRequired" [dataSource]="formData" value="id" title="id"
+                            (selectionChange)="onFormSelection($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['formRequired']"
+                            [lableinputmask]="'PurchaseOrder.FormRequired'" name="PurchaseOrder_FormRequired"
+                            [isRequired]="false">
+                        </gc-mat-select>
+                        <!--<gc-mat-textbox [fControl]="formGroup.controls['formRequired']" [fieldText]="'formRequired'"
+                            [fieldValue]="billStock.formRequired" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'PurchaseOrder.FormRequired'" [isRequired]="false"
+                            name="PurchaseOrder_FormRequired">
+                        </gc-mat-textbox>-->
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['formName']" [fieldText]="'formName'"
+                            [fieldValue]="billStock.formName" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'PurchaseOrder.FormName'" [isRequired]="false"
+                            name="PurchaseOrder_FormName" [canDisable]="frmreq">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['formReceived']" [fieldText]="'formReceived'"
+                            [fieldValue]="billStock.formReceived" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'PurchaseOrder.FormReceived'" [isRequired]="false"
+                            name="PurchaseOrder_formReceived" [canDisable]="frmreq">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onGroupCheck($event)" [checked]="billStock.isPrint">
+                            <label for="group" translate>Common.Print</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <mat-checkbox (change)="onStockCheck($event)" [checked]="billStock.isAddToStock">
+                            <label for="group" translate>PurchaseOrder.AddToStock</label>
+                        </mat-checkbox>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <!--<button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>-->
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="savenew($event)">
+                <label translate> Common.AndAndNew</label>
+            </button>
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="onBackClick()">
+                <label translate> Common.Close</label>
+            </button>
+        </div>
+    </div>
+</div>

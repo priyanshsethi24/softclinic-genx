@@ -1,0 +1,82 @@
+<general-page-title heading="PendingMachineResults.Title" [createButton]="false"></general-page-title>
+
+<div class="pmr-stats" *ngIf="stats">
+  <div class="pmr-stat">
+    <div class="pmr-stat-label" translate>PendingMachineResults.Stats.Pending</div>
+    <div class="pmr-stat-value">{{ stats.pendingReview }}</div>
+  </div>
+  <div class="pmr-stat">
+    <div class="pmr-stat-label" translate>PendingMachineResults.Stats.UniqueCodes</div>
+    <div class="pmr-stat-value">{{ stats.totalUniqueCodes }}</div>
+  </div>
+  <div class="pmr-stat">
+    <div class="pmr-stat-label" translate>PendingMachineResults.Stats.Coverage</div>
+    <div class="pmr-stat-value">{{ stats.coveragePercent | number:'1.0-1' }}%</div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3 mt-2 flex-wrap gap-2">
+  <input type="search"
+         class="form-control pmr-search"
+         [value]="filterText"
+         (input)="onFilterChange($any($event.target).value)"
+         placeholder="{{ translationService.translate('PendingMachineResults.FilterPlaceholder') }}" />
+  <button type="button" class="btn btn-add professional-btn"
+          (click)="refresh()" [disabled]="loading">
+    <mat-icon class="btn-icon">refresh</mat-icon>
+    <span class="font-weight-bold" translate>Common.Refresh</span>
+  </button>
+</div>
+
+<div class="pmr-table-wrap">
+  <table class="table pmr-list-table">
+    <thead>
+      <tr>
+        <th translate>PendingMachineResults.Columns.Sample</th>
+        <th translate>PendingMachineResults.Columns.Machine</th>
+        <th translate>PendingMachineResults.Columns.MappedOfTotal</th>
+        <th translate>Common.Status</th>
+        <th translate>PendingMachineResults.Columns.Created</th>
+        <th translate>Common.Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of dataSource.filteredData" class="pmr-row" (click)="open(row)">
+        <td>{{ row.sampleId }}</td>
+        <td>{{ row.machineName || '—' }}</td>
+        <td>
+          <span [class.pmr-fully]="row.mappedLines === row.totalLines"
+                [class.pmr-partial]="row.mappedLines > 0 && row.mappedLines < row.totalLines"
+                [class.pmr-none]="row.mappedLines === 0">
+            {{ row.mappedLines }} / {{ row.totalLines }}
+          </span>
+        </td>
+        <td><span class="pmr-status pmr-{{ (row.status || '').toLowerCase() }}">{{ row.status }}</span></td>
+        <td>{{ row.createdAt | date:'medium' }}</td>
+        <td>
+          <button type="button" class="btn btn-sm btn-outline-primary" (click)="open(row); $event.stopPropagation()">
+            <mat-icon class="btn-icon">visibility</mat-icon>
+            <span class="font-weight-bold" translate>PendingMachineResults.Review</span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pmr-empty" *ngIf="!loading && dataSource.filteredData.length === 0">
+    <mat-icon>inbox</mat-icon>
+    <p translate>PendingMachineResults.Empty</p>
+  </div>
+  <div class="pmr-empty" *ngIf="loading">
+    <mat-icon class="pmr-spinning">cached</mat-icon>
+    <p translate>Common.Loading</p>
+  </div>
+</div>
+
+<ng-template #detailModal>
+  <lab-pending-machine-result-detail
+    *ngIf="selected"
+    [record]="selected"
+    (closed)="closeDetail($event)">
+  </lab-pending-machine-result-detail>
+</ng-template>

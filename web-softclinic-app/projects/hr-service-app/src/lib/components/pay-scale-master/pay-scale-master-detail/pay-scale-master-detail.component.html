@@ -1,0 +1,204 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("PayScaleMaster.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-body pb-0 mt-10">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation">
+                    <mat-tab-group disablePagination="true" class="multiline" [(selectedIndex)]="selectedtabIndex">
+                        <mat-tab label="Pay Scale Details">
+                            <br />
+                            <div class="form-row mt-2">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                            [submitted]="submitted" serviceName="hrserviceurl"
+                                            (onCodeValueChange)="onCodeChange($event)"
+                                            controllerRoute="/tenantcodeconfiguraton" [lableinputmask]="'Common.Code'"
+                                            name="Common_Code">
+                                        </gc-maskinput>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-2">
+                                    <gc-status name="status" *ngIf="item?.status" [selected]="item?.status"
+                                        [formGroup]="formGroup" (statusChange)="onStatusChange($event)"
+                                        [disbleForm]="false">
+                                    </gc-status>
+                                </div>
+                            </div>
+                            <div class="form-row mt-2">
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['payScaleName']"
+                                            [fieldText]="'payScaleName'" [fieldValue]="item?.payScaleName"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.PayScaleName'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['basicSalary']"
+                                            [fieldText]="'basicSalary'" [fieldValue]="item?.basicSalary"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.BasicSalary'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)" (OnInput)="calculateSalaryTotals()">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row mt-2">
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['totalMonthlySalary']"
+                                            [fieldText]="'totalMonthlySalary'" [fieldValue]="item?.totalMonthlySalary"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.TotalMontlySalary'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)" canDisable="istotalMonthlySalary">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['totalAnnualSalary']"
+                                            [fieldText]="'totalAnnualSalary'" [fieldValue]="item?.totalAnnualSalary"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.TotalAnnualSalary'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)" canDisable="istotalAnnualSalary">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-select [selected]="item?.deductProfessionTaxFlag" value="id"
+                                            title="displayName" name="deductProfessionTaxFlag" cssClass="form-control"
+                                            (selectionChange)="onSelectionChange($event,'deductProfessionTaxFlag')"
+                                            [fControl]="formGroup.controls['deductProfessionTaxFlag']"
+                                            [lableinputmask]="'PayScaleMaster.DeducatPFTax'"
+                                            [dataSource]="deductProfessionTaxOptions" [isRequired]="false">
+                                        </gc-mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['deductProfessionTaxAmount']"
+                                            [fieldText]="'deductProfessionTaxAmount'"
+                                            [fieldValue]="item?.deductProfessionTaxAmount"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.PFTaxAmount'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row mt-2">
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['totalAnnualTaxableAmount']"
+                                            [fieldText]="'totalAnnualTaxableAmount'"
+                                            [fieldValue]="item?.totalAnnualTaxableAmount"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.TotalAnnualTaxableAmount'"
+                                            [maxLength]="50" [inputType]="'text'" name="Common_Name'"
+                                            [isRequired]="true" (keypress)="allowOnlyNumbers($event)"
+                                            canDisable="isTotalAnnualTaxableAmount">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['totalTdsAmount']"
+                                            [fieldText]="'totalTdsAmount'" [fieldValue]="item?.totalTdsAmount"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.TotalTdsAmount'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)" canDisable="istotalTdsAmount">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['monthlyTdsAmount']"
+                                            [fieldText]="'monthlyTdsAmount'" [fieldValue]="item?.monthlyTdsAmount"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.MonthlyTdsAmount'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)" canDisable="ismonthlyTdsAmount">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xl-3">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textbox [fControl]="formGroup.controls['totalTakehomeAmount']"
+                                            [fieldText]="'totalTakehomeAmount'" [fieldValue]="item?.totalTakehomeAmount"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.TotalTakehomeAmount'" [maxLength]="50"
+                                            [inputType]="'text'" name="Common_Name'" [isRequired]="true"
+                                            (keypress)="allowOnlyNumbers($event)" canDisable="istotalTakehomeAmount">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row mt-2">
+                                <div class="col-md-12 col-sm-12 col-xl-12">
+                                    <div class="position-relative form-group">
+                                        <gc-mat-textarea [fControl]="formGroup.controls['remarks']"
+                                            [fieldText]="'remarks'" [fieldValue]="item?.remarks"
+                                            (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="'PayScaleMaster.Remarks'" name="remarks"
+                                            [isRequired]="false">
+                                        </gc-mat-textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </mat-tab>
+
+                        <mat-tab label="Salary Calculation">
+                            <div class="row mx-auto">
+                                <div class="col-md-12">
+                                    <hr-pay-scale-master-salary-calculation #payScaleMasterSalaryCalculation
+                                        *ngIf="item && item.payScaleMasterSalaryCalculation"
+                                        [data]="item.payScaleMasterSalaryCalculation"
+                                        [item]="item.payScaleMasterSalaryCalculation"
+                                        [basicSalary]="formGroup.controls['basicSalary'].value"
+                                        (salaryChanged)="calculateSalaryTotals()"></hr-pay-scale-master-salary-calculation>
+                                </div>
+                            </div>
+                        </mat-tab>
+
+                    </mat-tab-group>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

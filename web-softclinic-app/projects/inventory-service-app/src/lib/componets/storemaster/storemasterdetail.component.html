@@ -1,0 +1,317 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("StoreMaster.Title")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-body pb-0">
+    <form [formGroup]="formGroup" class="needs-validation" novalidate>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-12" style="margin-top:10px;margin-bottom:50px;">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['Code']" [fieldText]="'code'"
+                                [isRequired]="true" [fieldValue]="item.code" (onTextValueChange)="onCodeChange($event)"
+                                [lableinputmask]="'Common.Code'" [maxLength]="50" [inputType]="'text'"
+                                name="Common_Code'" [canDisable]="true">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <mat-checkbox (change)="onGroupCheck($event)" [checked]="item.storeGroup">
+                                <label for="group" translate>StoreMaster.Group</label>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <div class="position-relative form-group">
+                            <label for="name" translate>StoreMaster.Name</label>
+                            <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                                formControlName="StoreName" placeholder="{{
+                        translationService.translate('StoreMaster.StoreName')
+                      }}" [ngClass]="{'is-invalid': submitted && StoreFormGroup.StoreName.errors }"
+                                (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                                type="text" class=" form-control" id="storeName" [ngbTypeahead]="search"
+                                [ngModel]="selectedStoreName" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                maxlength="50" (selectItem)="onStoreNamechange($event)"
+                                (blur)="onStoreNameBlur($event)" />
+                            <div *ngIf="submitted && StoreFormGroup.StoreName.errors" class="invalid-feedback">
+                                <div *ngIf="StoreFormGroup.StoreName.errors.required">
+                                    <label translate> StoreMaster.StoreNameRequired </label>
+                                </div>
+                                <div *ngIf="StoreFormGroup.StoreName.errors.mustMatch">
+                                    <label translate> StoreMaster.ValidstoreName </label>
+                                </div>
+                            </div>
+                            <div *ngIf="formGroup.get('StoreName').errors?.serverError" class="invalid-feedback">
+                                <label>{{translationService.translate(formGroup.get("StoreName").errors?.serverError)}}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-select #ParentStoreList [selected]="item.parentStoreId" value="id" title="name"
+                                (selectionChange)="onParentStoreSelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['ParentStore']"
+                                [lableinputmask]="'StoreMaster.ParentStore'" [canDisable]="disabledFacility"
+                                [isRequired]="false">
+                            </gc-mat-select>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-select #FacilityList [selected]="item.facilityId" value="id" title="name"
+                                (selectionChange)="onfacilityIdSelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['facilityId']" [showError]="submitted"
+                                [canDisable]="disabledFacility" [lableinputmask]="'StoreMaster.Facility'"
+                                name="Department_Facility">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label for="AccountCode" translate>ManufactureVendor.AccountCode</label>
+                                    <ng-select formControlName="AccountCode" [items]="AccountCodeData"
+                                        bindLabel="displayName" [(ngModel)]="item.accountCode" name="accountCode"
+                                        bindValue="id" (change)="onaccountCodeSelection($event)" [required]="false"
+                                        [ngClass]="{'is-invalid': submitted && formGroup.controls['AccountCode'].errors}">
+                                    </ng-select>
+                                    <!-- <div *ngIf="submitted && formGroup.controls['AccountCode'].errors"
+                                        class="invalid-feedback showerror">
+                                        <div *ngIf="formGroup.controls['AccountCode'].errors.required">
+                                            <label translate>Common.Required</label>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="formGroup.get('AccountCode').errors?.serverError"
+                                        class="invalid-feedback">
+                                        <label>{{translationService.translate(formGroup.get("AccountCode").errors?.serverError)}}</label>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['GSTNo']" [fieldValue]="item.gstNumber"
+                                [fieldText]="'gstNumber'" (onTextValueChange)="onTextDataValueChange($event)"
+                                [lableinputmask]="'StoreMaster.GSTNo'" [inputType]="'text'" [isRequired]="false">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-textbox [fControl]="formGroup.controls['DLNo']" [fieldValue]="item.dlNumber"
+                                [fieldText]="'dlNumber'" (onTextValueChange)="onTextDataValueChange($event)"
+                                [lableinputmask]="'StoreMaster.DLNo'" [inputType]="'text'" [isRequired]="false">
+                            </gc-mat-textbox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <gc-mat-textarea [fControl]="formGroup.controls['StoreDescription']" [fieldText]="'name'"
+                                [fieldValue]="item.storeDescription" (onTextValueChange)="onTextAreaValueChange($event)"
+                                [lableinputmask]="'StoreMaster.StoreDescription'" name="Common_Name"
+                                [isRequired]="false">
+                            </gc-mat-textarea>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [dataSource]="storeTypeList" [selected]="item.storeType" value="id"
+                                title="name" (selectionChange)="onstoreTypeSelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['StoreType']" [showError]="submitted"
+                                [lableinputmask]="'StoreMaster.StoreType'" name="Department_Type">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-6">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [dataSource]="storeStatusList" [selected]="item.storeStatus" value="id"
+                                title="name" (selectionChange)="onstoreStatusSelection($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['StoreStatus']" [showError]="submitted"
+                                [lableinputmask]="'StoreMaster.StoreStatus'" name="Department_Type">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <label for="In" translate>StoreMaster.Allow</label> &nbsp; &nbsp;
+                            <mat-checkbox (change)="oncheckInClick($event)" [checked]="item.allowInFlag">
+                                <label for="In" translate>StoreMaster.In</label>
+                            </mat-checkbox> &nbsp; &nbsp;
+                            <mat-checkbox (change)="oncheckOutClick($event)" [checked]="item.allowOutFlag">
+                                <label for="Out" translate>StoreMaster.Out</label>
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                    <div class="col-md-4" *ngIf="enableLink">
+                        <a href="javascript:void(0);" id="blockReason" (click)="linkClick()">
+                            Block In/Active Reason </a>
+                    </div>
+                    <div *ngIf="linkDisable">
+                        <gc-mat-textbox [fControl]="formGroup.controls['BlockInactiveReason']"
+                            [fieldText]="'blockInactiveReason'" [lableinputmask]="'StoreMaster.BlockReason'"
+                            [fieldValue]="item.blockInactiveReason"
+                            (onTextValueChange)="onBlockInactiveReasonChange($event)"
+                            [patternValidationMsg]="'Common.OnlyNumeric'"
+                            [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                        </gc-mat-textbox>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4 d-inline-flex">
+                        <label class="asterisk_input mt-1" translate>StoreMaster.IpCreditIssue</label>&nbsp; &nbsp;
+                        <div class="position-relative form-group">
+                            <mat-radio-group #radioGroup="matRadioGroup" formControlName="IpCreditIssue"
+                                (change)="onIpCreditIssueChange($event)">
+                                <mat-radio-button value=false [checked]="true">
+                                    <label for="ipCreditIssue" translate>Common.No</label>
+                                </mat-radio-button>&nbsp;
+                                <mat-radio-button value=true
+                                    [checked]="item.ipCreditIssue != undefined && item.ipCreditIssue == true">
+                                    <label for="ipCreditIssue" translate>Common.Yes</label>
+                                </mat-radio-button>
+                                &nbsp;
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" *ngIf="item.ipCreditIssue == true">
+                    <div class=" col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [selected]="item.serviceTypeId" [dataSource]="Servicedata" value="id"
+                                title="name" (selectionChange)="onserviceIdSelection($event)" cssClass="form-control"
+                                [lableinputmask]="'EmployeeServiceGroup.serviceId'" name="Service_serviceId"
+                                [fControl]="formGroup.controls['ServiceId']" [showError]="submitted">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select [selected]="item.serviceGroupId" value="id" title="name"
+                                [dataSource]="ServiceGroupdata" (selectionChange)="onserviceGroupIdSelection($event)"
+                                cssClass="form-control" [fControl]="formGroup.controls['ServiceGroupId']"
+                                [showError]="submitted" [lableinputmask]="'Service.ServiceGroup'" [canDisable]="true"
+                                [isRequired]="false" name="Service_ServiceGroup">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+                <label class="lbl_store" translate>StoreMaster.StoreDimension</label>
+                <div class="dimension_border">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Length']" [fieldValue]="item.length"
+                                    [fieldText]="'length'" (onTextValueChange)="onTextValueLengthChange($event)"
+                                    [lableinputmask]="'StoreMaster.Length'" [inputType]="'text'"
+                                    [patternValidationMsg]="'Common.OnlyNumeric'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Width']" [fieldValue]="item.width"
+                                    [fieldText]="'width'" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'StoreMaster.Width'" [inputType]="'text'"
+                                    [patternValidationMsg]="'Common.OnlyNumeric'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Height']" [fieldValue]="item.height"
+                                    [fieldText]="'height'" (onTextValueChange)="onTextValueHeightChange($event)"
+                                    [lableinputmask]="'StoreMaster.Height'" [inputType]="'text'"
+                                    [patternValidationMsg]="'Common.OnlyNumeric'" [isRequired]="false"
+                                    [CustomErrorValidationMsg]="'Common.maxvalidation'">
+                                </gc-mat-textbox>
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-4 col-xl-6">
+                            <div class="position-relative form-group">
+                                <div class="form-serch form-serch-tap">
+                                    <label class="" translate>StoreMaster.UOM</label>
+
+                                    <input formControlName="UOM" type="text"
+                                        [ngClass]="{'is-invalid': submitted && f.UOM.errors }" #instance="ngbTypeahead"
+                                        placeholder="{{translationService.translate('StoreMaster.UOM')}}"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" class=" form-control" id="UOM"
+                                        [ngbTypeahead]="uomSearch" [inputFormatter]="formatter" maxlength="50"
+                                        [resultTemplate]="rt2" [(ngModel)]="UOMName"
+                                        (selectItem)="onUomSelection($event)" />
+
+                                    <ng-template #rt2 let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t">
+                                        </ngb-highlight>
+                                    </ng-template>
+                                </div>
+                            </div>
+                            <!--<gc-mat-select [selected]="item.uom" value="id" title="name"
+                                (selectionChange)="onUomSelection($event)" [dataSource]="UOMData"
+                                cssClass="form-control" [fControl]="formGroup.controls['UOM']" [showError]="submitted"
+                                [lableinputmask]="'StoreMaster.UOM'" [isRequired]="false">
+                            </gc-mat-select>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

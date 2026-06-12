@@ -1,0 +1,160 @@
+<form [formGroup]="patientinsuranceDetailFormGroup">
+    <div class="form-row mt-15">
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #organizationNameDDL
+                    [fControl]="patientinsuranceDetailFormGroup.controls['OrganizationName']" value="id" title="name"
+                    (selectionChange)="organizationNameSelection($event)" cssClass="form-control"
+                    [selected]="patInsuranceDetails.organizationName" [dataSource]="organizationsTypeData"
+                    [lableinputmask]="'PatientInsurance.OrganizationName'" name="PatientInsurance_OrganizationName"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #sponsorTypeDDL [fControl]="patientinsuranceDetailFormGroup.controls['SponsorType']"
+                    value="displayName" title="name" [selected]="patInsuranceDetails.sponsorType"
+                    (selectionChange)="sponsorTypeSelection($event)" cssClass="form-control"
+                    [lableinputmask]="'PatientInsurance.SponsorType'" name="PatientInsurance_SponsorType"
+                    [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #organizationNameDDL
+                    [fControl]="patientinsuranceDetailFormGroup.controls['PatientOrganizationName']" value="id"
+                    title="name" (selectionChange)="patientOrganizationNameSelection($event)" cssClass="form-control"
+                    [selected]="patInsuranceDetails.patientOrganizationName" [dataSource]="patientOrganizationsTypeData"
+                    [lableinputmask]="'PatientInsurance.PatientOrganizationName'"
+                    name="PatientInsurance_PatientOrganizationName" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="patientinsuranceDetailFormGroup.controls['EmployeeNo']"
+                    [fieldText]="'employeeNo'" [fieldValue]="patInsuranceDetails.employeeNo"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PatientInsurance.EmployeeNo'"
+                    name="item_EmployeeNo" [maxLength]="25" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="patientinsuranceDetailFormGroup.controls['PolicyNo']"
+                    [fieldText]="'policyNo'" [fieldValue]="patInsuranceDetails.policyNo"
+                    (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'PatientInsurance.PolicyNo'"
+                    name="item_PolicyNo" [maxLength]="25" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlDate [inputvalue]="patInsuranceDetails.startDate"
+                    [fControl]="patientinsuranceDetailFormGroup.controls['StartDate']"
+                    (onDateValueChange)="onDateChange($event,'StartDate')"
+                    [lableinputmask]="'PatientInsurance.StartDate'" name="PatientInsurance_StartDate"
+                    [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlDate [inputvalue]="patInsuranceDetails.endDate"
+                    [fControl]="patientinsuranceDetailFormGroup.controls['EndDate']"
+                    (onDateValueChange)="onDateChange($event,'EndDate')" [lableinputmask]="'PatientInsurance.EndDate'"
+                    name="PatientInsurance_EndDate" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="patientinsuranceDetailFormGroup.controls['PolicyHolderName']"
+                    [fieldText]="'policyHolderName'" [fieldValue]="patInsuranceDetails.policyHolderName"
+                    (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PatientInsurance.PolicyHolderName'" name="item_policyHolderName" [maxLength]="25"
+                    [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select #policyHolderRelationDDL [selected]="patInsuranceDetails.policyHolderRelation" value="id"
+                    title="name" (selectionChange)="policyHolderRelationSelection($event)" cssClass="form-control"
+                    [fControl]="patientinsuranceDetailFormGroup.controls['PolicyHolderRelation']"
+                    [showError]="submitted" [lableinputmask]="'PatientInsurance.policyHolderRelation'"
+                    name="PatientInsurance_policyHolderRelation" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-md-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="patientinsuranceDetailFormGroup.controls['CertificateNumber']"
+                    [fieldText]="'certificateNumber'" [fieldValue]="patInsuranceDetails.certificateNumber"
+                    (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PatientInsurance.CertificateNumber'" name="item_certificateNumber"
+                    [maxLength]="25" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <mat-radio-group #radiostyleGroup="matRadioGroup" name="modification-style">
+                <div class="form-row ml-2">
+                    <div class="col-md-12 col-sm-12 col-xl-5">
+                        <mat-radio-button (change)="radioChangeService('Active')" value="Active"
+                            [checked]="organisationSearch.status == 'Active'">
+                            <label class="form-details button-margin" translate>
+                                Insurance.Active
+                            </label>
+                        </mat-radio-button>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-5">
+                        <mat-radio-button (change)="radioChangeService('InActive')" value="InActive"
+                            [checked]="organisationSearch.status == 'InActive'">
+                            <label class="form-details button-margin" translate>
+                                Insurance.InActive
+                            </label>
+                        </mat-radio-button>
+                    </div>
+                </div>
+            </mat-radio-group>
+        </div>
+    </div>
+    <div id="generalcontent">
+        <general-page-title class="mobile-title-head" [importButton]="false" [exportButton]="false"
+            heading="PatientRegistration.Title" [createButton]="true" (onCreateClick)="AddPatientInsuranceDetails()">
+        </general-page-title>
+        <gc-mat-table #listTable [actionColumnsList]="actionColumns" [actionalign]="'center'"
+            [listName]="tableListName">
+            <gc-text-column column-title="Common.SrNo" bind="srNo" isFilterAllowed="false" [isDefaultColumn]="false"
+                [visible]="true" [columnWidth]="common.lowWidth">
+            </gc-text-column>
+            <gc-text-column column-title="PatientInsurance.OrganizationName" bind="orgName" isFilterAllowed="false"
+                [columnWidth]="common.maxWidth" [isDefaultColumn]=false [visible]="true">
+            </gc-text-column>
+            <gc-text-column column-title="PatientInsurance.SponsorType" bind="sponsorType" isFilterAllowed="false"
+                [isDefaultColumn]="false" [visible]="true" [columnWidth]="common.nameWidth">
+            </gc-text-column>
+            <gc-text-column column-title="Common.Status" bind="status" isFilterAllowed="false"
+                [columnWidth]="common.lowWidth" [isDefaultColumn]="false" [visible]="true">
+            </gc-text-column>
+            <gc-text-column class="col-md-1" column-title="PatientInsurance.EmployeeNo" bind="employeeNo"
+                [columnWidth]="common.width">
+            </gc-text-column>
+            <gc-text-column class="col-md-1" column-title="PatientInsurance.PolicyNo" bind="policyNo"
+                [columnWidth]="common.nameWidth">
+            </gc-text-column>
+            <gc-text-column class="col-md-1" column-title="PatientInsurance.PolicyHolderName" bind="policyHolderName"
+                [columnWidth]="common.nameWidth">
+            </gc-text-column>
+            <gc-text-column class="col-md-1" column-title="PatientInsurance.StartDate" bind="startDateDisplay"
+                [columnWidth]="common.nameWidth">
+            </gc-text-column>
+            <gc-text-column class="col-md-1" column-title="PatientInsurance.EndDate" bind="endDateDisplay"
+                [columnWidth]="common.nameWidth">
+            </gc-text-column>
+        </gc-mat-table>
+    </div>
+</form>

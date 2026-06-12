@@ -1,0 +1,120 @@
+<div class="main-card mb-3 card">
+<div class="card-body">
+  <h2 class="pfm-page-title">Patient 360 View</h2>
+
+  <!-- Search -->
+  <div class="pfm-search-row mb-3">
+    <input class="form-control pfm-search-input" [(ngModel)]="searchId" placeholder="Enter Patient ID (UUID)" (keyup.enter)="search()" />
+    <button class="btn btn-add professional-btn ml-2" (click)="search()" [disabled]="!searchId.trim() || isLoading">
+      <mat-icon class="btn-icon">search</mat-icon> Load
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-4">Loading patient data...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="data && !isLoading">
+
+    <!-- Summary Cards -->
+    <div class="pfm-360-summary mb-3">
+      <div class="pfm-360-card">
+        <div class="pfm-360-card-title">Communication</div>
+        <div class="pfm-360-card-value">{{ optedInChannels }}</div>
+        <div class="pfm-360-card-label">Opted-in channels</div>
+      </div>
+      <div class="pfm-360-card">
+        <div class="pfm-360-card-title">Satisfaction</div>
+        <div class="pfm-360-card-value">{{ avgSatisfaction }}</div>
+        <div class="pfm-360-card-label">Avg. score</div>
+      </div>
+      <div class="pfm-360-card">
+        <div class="pfm-360-card-title">Complaints</div>
+        <div class="pfm-360-card-value">{{ data.complaintSummary?.totalComplaints || 0 }}</div>
+        <div class="pfm-360-card-label">{{ data.complaintSummary?.openComplaints || 0 }} open</div>
+      </div>
+      <div class="pfm-360-card">
+        <div class="pfm-360-card-title">Interactions</div>
+        <div class="pfm-360-card-value">{{ data.recentInteractions?.length || 0 }}</div>
+        <div class="pfm-360-card-label">Recent</div>
+      </div>
+    </div>
+
+    <!-- Communication Preferences -->
+    <div class="pfm-360-section" *ngIf="data.communicationPreferences?.length">
+      <h3 class="pfm-section-title">Communication Preferences</h3>
+      <table class="pfm-table">
+        <thead><tr><th>Channel</th><th>Category</th><th>Opted In</th><th>Language</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let p of data.communicationPreferences">
+            <td>{{ p.channel }}</td>
+            <td>{{ p.category }}</td>
+            <td><span [class]="p.isOptedIn ? 'text-success' : 'text-danger'">{{ p.isOptedIn ? 'Yes' : 'No' }}</span></td>
+            <td>{{ p.preferredLanguage || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Recent Feedback -->
+    <div class="pfm-360-section" *ngIf="data.recentFeedback?.length">
+      <h3 class="pfm-section-title">Recent Feedback</h3>
+      <table class="pfm-table">
+        <thead><tr><th>Form</th><th>NPS</th><th>Visit Type</th><th>Submitted</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let f of data.recentFeedback">
+            <td>{{ f.formName || '—' }}</td>
+            <td>{{ f.npsScore != null ? f.npsScore : '—' }}</td>
+            <td>{{ f.visitType || '—' }}</td>
+            <td>{{ f.submittedAt | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Complaint Summary -->
+    <div class="pfm-360-section" *ngIf="data.complaintSummary">
+      <h3 class="pfm-section-title">Complaint Summary</h3>
+      <div class="pfm-detail-grid">
+        <div><strong>Total:</strong> {{ data.complaintSummary.totalComplaints }}</div>
+        <div><strong>Open:</strong> {{ data.complaintSummary.openComplaints }}</div>
+        <div><strong>Resolved:</strong> {{ data.complaintSummary.resolvedComplaints }}</div>
+        <div><strong>Closed:</strong> {{ data.complaintSummary.closedComplaints }}</div>
+      </div>
+    </div>
+
+    <!-- Recent Interactions -->
+    <div class="pfm-360-section" *ngIf="data.recentInteractions?.length">
+      <h3 class="pfm-section-title">Recent Interactions</h3>
+      <table class="pfm-table">
+        <thead><tr><th>Date</th><th>Channel</th><th>Type</th><th>Direction</th><th>Subject</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let i of data.recentInteractions">
+            <td>{{ i.interactionAt | date:'short' }}</td>
+            <td>{{ i.channel }}</td>
+            <td>{{ i.interactionType }}</td>
+            <td>{{ i.direction }}</td>
+            <td>{{ i.subject || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Leads -->
+    <div class="pfm-360-section" *ngIf="data.leads?.length">
+      <h3 class="pfm-section-title">Lead History</h3>
+      <table class="pfm-table">
+        <thead><tr><th>Source</th><th>Stage</th><th>Priority</th><th>Converted</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let l of data.leads">
+            <td>{{ l.leadSource }}</td>
+            <td>{{ l.leadStage }}</td>
+            <td>{{ l.priority }}</td>
+            <td>{{ l.convertedAt | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+</div>

@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-end align-items-center mb-3">
+  <div class="d-flex align-items-center" style="gap: 10px;">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+      <mat-icon>add</mat-icon>
+      <span translate>Common.AddNew</span>
+    </button>
+    <general-page-title class="mobile-title-head" heading="Service.Title" [createButton]="false"
+      (onCreateClick)="create()" [exportButton]="true" [ImportHeading]="'ServiceMaster'" [importButton]="true"
+      (onExportClick)="ExportCSV($event)">
+    </general-page-title>
+  </div>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [listName]="tableListName">
+  <gc-text-column column-title="Service.ServiceCode" bind="code" orderBy="code" isFilterAllowed="true"
+    serviceName="commonserviceodataurl" filterExtraCondition="type eq 'service'" controllerRoute="/services"
+    [isDefaultColumn]=true [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="Service.ServiceName" bind="serviceName" isFilterAllowed="true" orderBy="displayName"
+    filterFieldName="displayName" serviceName="commonserviceodataurl" controllerRoute="/services"
+    [filterExtraCondition]="serviceNameFilterCondition" [isDefaultColumn]=true [visible]=true>
+  </gc-text-column>
+  <gc-text-column column-title="Service.ServiceGroup" bind="serviceGroup" isFilterAllowed="true"
+    orderBy="serviceGroupId" [isDefaultColumn]=true [visible]=true></gc-text-column>
+  <gc-text-column column-title="Service.ServiceType" isFilterAllowed="true" bind="serviceType" orderBy="serviceTypeId"
+    [isDefaultColumn]=false [visible]=true></gc-text-column>
+  <gc-text-column column-title="ServiceInformation.ApplicableVisitType" bind="applicableVisitType" orderBy="displayName"
+    [isDefaultColumn]=false [visible]=true></gc-text-column>
+  <gc-text-column column-title="ServiceTariff.StandardTariff" bind="standardTariff"
+    [visible]="checkColumnVisibility('standardTariff')" [isDefaultColumn]=false></gc-text-column>
+  <gc-text-column column-title="Service.SACCode" bind="sacCode" [visible]="checkColumnVisibility('sacCode')"
+    [isDefaultColumn]=false></gc-text-column>
+  <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true
+    [visible]=true></gc-text-column>
+  <!-- <gc-text-column column-title="ServiceInformation.ApplicableGender" bind="applicablegender" orderBy="displayName"
+    [isDefaultColumn]=false [visible]=true></gc-text-column> -->
+  <!-- <gc-text-column column-title="Service.ServiceSynonymName" isFilterAllowed="true" bind="serviceSynonymName"
+    orderBy="serviceSynonymName" [isDefaultColumn]=false [visible]=true></gc-text-column> -->
+</gc-mat-table>
+<ng-template #modalContent let-close="close">
+  <cmn-services-detail [item]="item" (closeModal)="OnModalContentClose()"></cmn-services-detail>
+</ng-template>

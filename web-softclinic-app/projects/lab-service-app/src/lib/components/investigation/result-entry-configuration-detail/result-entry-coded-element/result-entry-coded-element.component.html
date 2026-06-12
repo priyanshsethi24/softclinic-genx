@@ -1,0 +1,63 @@
+<form [formGroup]="formGroup" class="needs-validation " novalidate>
+    <div class="form-group">
+        <div class="form-row" [style.visibility]="
+        Vendorgrid ? 'visible' : 'hidden'
+      " [style.display]="Vendorgrid ? 'block' : 'none'">
+            <gc-mat-inline-editable-table #referenceRangeCodedTable class="col-md-12 result-entry-section"
+                [createButton]="!disableAllFields" (onCreateClick)="additem()" [showActionColumn]="!disableAllFields">
+                <gc-mat-inline-editable-table-custom-column column-title="Common.SrNo" bind="seqNo"
+                    [fControl]="formGroup.controls['sequence']" [columnWidth]="common.lowWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                        let-fControl="fControl">
+                        <span *ngIf="!editMode">{{ row.seqNo }} </span>
+                        <div *ngIf="editMode">
+                            <mat-form-field appearance="outline">
+                                <input matInput name="sequence" [(ngModel)]="row.seqNo" type="number" name="row_seqNo"
+                                    type="number" [formControl]="fControl">
+                            </mat-form-field>
+                            <div *ngIf="formGroup.controls['sequence'].errors?.required"
+                                class="invalid-feedback showerror">
+                                <label translate> Common.Required </label>
+                            </div>
+                        </div>
+                        <!-- <span class="invalid-feedback showerror"
+                        translate>{{geterror(rowNumber,'sequence')}}</span> -->
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <!-- <gc-mat-inline-editable-table-text-column column-title="Investigation.SeqNo" bind="seqNo"
+                    orderBy="seqNo" [isEditable]=false [columnWidth]="customLowWidth">
+                </gc-mat-inline-editable-table-text-column> -->
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.CodedElement"
+                    [fControl]="formGroup.controls['codedElement']" bind="codedElement"
+                    [columnWidth]="customLargeWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                        let-fControl="fControl">
+                        <span *ngIf="!editMode">{{ getCodedElement(row.codedElement) }} </span>
+                        <mat-form-field appearance="outline" *ngIf="editMode" class="uomWidth">
+                            <mat-select [(ngModel)]="row.codedElement" [disabled]="false" [formControl]="fControl"
+                                name="row_codedElement" [disabled]="false" [formControl]="fControl">
+                                <mat-option *ngFor="let data of CodedDataList" [value]="data.id">
+                                    {{data.displayName}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <div *ngIf="formGroup.controls['codedElement'].errors?.required && !row.codedElement"
+                            class="invalid-feedback showerror">
+                            <label translate> Common.Required </label>
+                        </div>
+                        <span>{{geterror(rowNumber,'codedElement')}}</span>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Investigation.IsDefault" bind="isDefault"
+                    [fControl]="formGroup.controls['isDefault']" [columnWidth]="customMediumWidth">
+                    <ng-template let-row="row" let-editMode="editMode" let-fControl="fControl">
+                        <span *ngIf="!editMode">{{row.isDefault}} </span>
+                        <mat-checkbox class="ml-2" *ngIf="editMode" [(ngModel)]="row.isDefault" name="row_isDefault"
+                            [formControl]="fControl">
+                        </mat-checkbox>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,14 @@
+<general-page-title heading="ServiceConfigSetupMaster.Title" [createButton]="true" (onCreateClick)="create()">
+</general-page-title>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+    [actionColumnsList]="actionColumns" [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" serviceName="commonserviceodataurl"
+        controllerRoute="/serviceconfigsetupmasters" [isDefaultColumn]=true [visible]=true></gc-text-column>
+    <gc-text-column column-title="Common.Name" bind="displayName" serviceName="commonserviceodataurl"
+        controllerRoute="/serviceconfigsetupmasters" orderBy="displayName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="statusString" orderBy="status" [isDefaultColumn]=true
+        [visible]=true></gc-text-column>
+
+</gc-mat-table>

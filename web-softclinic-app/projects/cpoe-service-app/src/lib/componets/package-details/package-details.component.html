@@ -1,0 +1,70 @@
+<!-- <button (click)="additem()">
+    add new
+</button> -->
+
+<gc-mat-inline-editable-table #patientPackageDetail class="col-md-12" [createButton]="true" (onCreateClick)="additem()">
+
+    <gc-mat-inline-editable-table-custom-column column-title="PatientPackageDetail.Selected" bind="isdefault">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{row.isSelected}} </span>
+
+            <mat-checkbox *ngIf="editMode" [(ngModel)]="row.isSelected" name="row_isSelected">Is Selected
+            </mat-checkbox>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="PatientPackageDetail.packageType" bind="packageTypeId">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.packageTypeId }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="packageTypeId" [(ngModel)]="row.packageTypeId" name="row_packageTypeId"
+                    [ngModelOptions]="{standalone: true}" maxlength="50">
+            </mat-form-field>
+
+            <span>{{geterror(rowNumber,'PackageTypeId')}}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PatientPackageDetail.PackageCode" bind="packageCode">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.packageCode }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="packageCode" [(ngModel)]="row.packageCode" [ngModelOptions]="{standalone: true}"
+                    name="row_packageCode" [ngModelOptions]="{standalone: true}" maxlength="50">
+            </mat-form-field>
+
+            <span>{{geterror(rowNumber,'PackageCode')}}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PatientPackageDetail.PackageName" bind="packageName">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.packageName }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput name="packageName" [(ngModel)]="row.packageName" [ngModelOptions]="{standalone: true}"
+                    name="row_packageName" [ngModelOptions]="{standalone: true}" maxlength="50">
+            </mat-form-field>
+
+            <span>{{geterror(rowNumber,'PackageCode')}}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="PatientPackageDetail.OrderDate" bind="orderDate">
+        <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+
+            <span *ngIf="!editMode">{{ row.orderDate }} </span>
+
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <input matInput type="date" id="orderDate" [ngModel]="row.orderDate | date: 'yyyy-MM-dd'"
+                    [(ngModel)]="row.orderDate" [ngModelOptions]="{standalone: true}" name="row_orderDate" />
+            </mat-form-field>
+
+            <span>{{geterror(rowNumber,'RegistrationDate')}}</span>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

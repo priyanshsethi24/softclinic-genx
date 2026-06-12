@@ -1,0 +1,19 @@
+<!-- <button type="button" class="btn btn-primary" (click)="addDiagnosisOnClick(modalContent)">
+    Add Diagnosis
+</button> -->
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="false"
+    [showActionColumn]="false" [showLinkColumn]="true" (onItemSelected)="onItemSelect($event) "
+    [listName]="tableListName">
+    <!-- (onProblemSelected)="onProblemSelect($event)" -->
+    <gc-text-column column-title="Diagnosissearch.Term" bind="description" orderBy="description"
+        [isDefaultColumn]="true" serviceName="cpoeserviceodataurl" [visible]=true controllerRoute="/diagnosiss">
+    </gc-text-column>
+    <gc-text-column column-title=" Common.Code" bind="code" [isDefaultColumn]="false" orderBy="code"
+        controllerRoute="/diagnosiss" serviceName="cpoeserviceodataurl">
+    </gc-text-column>
+    <gc-text-column column-title="Diagnosissearch.Terminology" bind="terminologyName" orderBy="terminologyId"
+        serviceName="commonserviceodataurl" controllerRoute="/terminologycodificationsmasters" [isDefaultColumn]=true
+        filterFieldName="displayName">
+    </gc-text-column>
+</gc-mat-table>

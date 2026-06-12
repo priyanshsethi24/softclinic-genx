@@ -1,0 +1,96 @@
+import { Time } from "@angular/common";
+import { PatienteligibilitydetailModel } from "./patienteligibilitydetail-model";
+import { OtherDetailsModel } from "./other-details-model";
+import { PackageDetailsModel } from "./package-details-model";
+import { PreviousAppointmentsModel } from "./previous-appointments-model";
+import { ReferralDetailsModel } from "./referral-details-model";
+import { PatientInfo } from "patient-service-app";
+
+export class AppointmentdetailModel extends PatientInfo {
+  id: string;
+  lastName: string;
+  displayCode: string;
+  code: string;
+  visitType: string = "OUTPATIENT";
+  episodNumber: string;
+  externalPatient: boolean = false;
+  isReferralPatient: boolean = false;
+  isPatientServiceCheck: boolean = false;
+  isRecurrence: boolean = false;
+  appointmentCategoryId: string = "";
+  patientCondition: string = "";
+  // mandatoryapplicable: boolean = true;
+  name: string;
+  clinicId: string;
+  serviceId: string = "";
+  serviceName: string;
+  appointmentDate: any;
+  startTime: any;
+  endTime: any;
+  appointmentStatus: string = "BOOKED";
+  rowColor: string = "booked";
+  appointmentStatusDisplay: string;
+  patientComplaint: string;
+  departmentId: string;
+  status: string;
+  patienteligibilitydetailModel: PatienteligibilitydetailModel;
+  referralDetailsModel: ReferralDetailsModel;
+  packageDetailsModel: PackageDetailsModel[];
+  previousAppointmentsModel: PreviousAppointmentsModel[];
+  otherDetailsModel: OtherDetailsModel;
+  appointmentRecursive: AppointmentRecursive;
+  appoitmentFullDate: string;
+  cityName: string;
+  villageName: string;
+  patientTypee: string;
+  AgeCalculate: string;
+  age: string;
+  appoitmentTime: string;
+  actionName: string = "";
+  statusChange: string = "";
+  crNumber: string;
+  userid: string;
+  billingStatus: string;
+  patientTrackingId: string;
+  patientTrackingName: string;
+  patientTrackingDisplay: string;
+  patientIdentificationName: string;
+  patientIdentificationNo: any;
+  patientIdentification: any;
+  fileNo: string;
+  entryFrom: string = "SOFTCLINICGENX";
+  appointmentConcept: string = "OPEN";
+  originalClinicId: string;
+  colorCode: string;
+  // fileNo: string;
+  lastModifiedAt: string;
+  referedBy: string;
+  visitType2: string;
+  originalFacilityId?: string;
+  organisationName: string;
+  isUnregistered: boolean;
+  tokenNumber: string;
+  queueTokenId: string = '';
+  queueTokenStatus: string = '';
+}
+
+export class AppointmentRecursive {
+  id: string;
+  AppointmentId: string;
+  startDate: any;
+  endDate: any;
+  startTime: any;
+  endTime: any;
+  recurrenceType: string = "weekly";
+  repeatOnDay: any;
+  repeatEvery: number;
+  recurrencestartdate: Date;
+  recurrenceenddate: Date;
+  occurrence: number;
+}
+export class AppointmentRCDetails {
+  startDate: any;
+  endDate: any;
+  startTime: any;
+  endTime: any;
+}

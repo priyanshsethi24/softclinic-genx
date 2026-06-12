@@ -1,0 +1,124 @@
+<div class="row">
+    <div class="col-md-12 psa-file-manager-section">
+        <div class="main-card mb-3 card mt-3">
+            <perfect-scrollbar class="h-328 h-55vh">
+                <div class="card-body">
+                    <form>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 mt-2">
+                                <ngx-dropzone class="form-group" (change)="picked($event)">
+                                    <ngx-dropzone-label translate>Common.ClickDragFiles
+                                    </ngx-dropzone-label>
+                                    <ngx-dropzone-preview *ngFor="let f of files" [removable]="true"
+                                        (removed)="onRemove(f)">
+                                        <ngx-dropzone-label class="word-break">{{ f.name }}
+                                            ({{ f.type }})
+                                        </ngx-dropzone-label>
+                                    </ngx-dropzone-preview>
+                                </ngx-dropzone>
+                            </div>
+                        </div>
+                        <div class="form-row mt-2">
+                            <div class="col-md-12 col-sm-12 col-xl-4 upload-documentgroup-select-file-manager">
+                                <div class="position-relative form-group">
+                                    <label for="group" translate>Common.Group</label>
+                                    <ng-select [ngModelOptions]="{standalone: true}" [items]="folderGroup" class="mb-0"
+                                        bindLabel="name" [(ngModel)]="item.group" name="item_group" bindValue="name">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 upload-document">
+                                <div class="position-relative form-group">
+                                    <button mat-stroked-button (click)="fileUpload()"
+                                        class="topAdd-node btn-shadow d-inline-flex align-items-center btn btn-primary ng-star-inserted">
+                                        <label translate>Common.UploadDocument </label>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div [style.visibility]="showGrid ? 'visible' : 'hidden'"
+                        [style.display]="showGrid ? 'block' : 'none'">
+                        <gc-mat-inline-editable-table #stateTable [downloadButton]="true" [editButton]="false"
+                            (onRowDeleteClick)="onRowDelete($event)" (onDownloadClick)="onDownloadClick($event)"
+                            [viewButton]="true" (onViewClick)="onViewClick($event)">
+                            <!-- <gc-mat-inline-editable-table-text-column column-title="Common.Date" bind="createdAt"
+                                [isEditable]=false [columnWidth]="'100px'">
+                            </gc-mat-inline-editable-table-text-column> -->
+
+                            <gc-mat-inline-editable-table-text-column column-title="Common.FileName" bind="fileName"
+                                [isEditable]=false>
+                            </gc-mat-inline-editable-table-text-column>
+
+                            <gc-mat-inline-editable-table-text-column column-title="Common.Type" bind="fileType"
+                                [isEditable]=false [columnWidth]="'100px'">
+                            </gc-mat-inline-editable-table-text-column>
+
+                            <gc-mat-inline-editable-table-text-column column-title="Common.FileSize" bind="fileSize"
+                                [isEditable]=false [columnWidth]="'100px'">
+                            </gc-mat-inline-editable-table-text-column>
+
+                            <!-- <gc-mat-inline-editable-table-custom-column column-title="Common.Description"
+                                bind="description">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                                    <span *ngIf="!editMode">{{row.description}} </span>
+                                    <mat-form-field [formGroup]="editFormGroup" class="needs-validation" novalidate
+                                        appearance="outline" *ngIf="editMode">
+                                        <textarea matInput formControlName="Description" name="description"
+                                            [(ngModel)]="row.description" maxlength="300" name="row_description"
+                                            [ngClass]="{ 'is-invalid': submitted && ef.Description.errors }">
+                                        </textarea>
+                                    </mat-form-field>
+                                    <span>{{geterror(rowNumber,'description')}}</span>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column> -->
+
+                            <gc-mat-inline-editable-table-custom-column column-title="Common.Group" bind="group"
+                                [fControl]="editFormGroup.controls['Group']" [columnWidth]="common.nameWidth">
+                                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                    let-fControl="fControl">
+                                    <span *ngIf="!editMode">{{ getGroup(row.group) }} </span>
+                                    <div *ngIf="editMode">
+                                        <mat-form-field appearance="outline">
+                                            <mat-select [(ngModel)]="row.group" [formControl]="fControl"
+                                                name="row_group" [formControl]="fControl">
+                                                <mat-option *ngFor="let data of folderGroup" [value]="data.name">
+                                                    {{data.name}}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </ng-template>
+                            </gc-mat-inline-editable-table-custom-column>
+                        </gc-mat-inline-editable-table>
+                    </div>
+                    <mat-paginator #paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20, 25, 30, 35, 40]">
+                    </mat-paginator>
+                </div>
+
+            </perfect-scrollbar>
+        </div>
+
+    </div>
+    <div [style.visibility]="showFooter ? 'visible' : 'hidden'" *ngIf="isViewEnable === false">
+        <gc-footer-button *ngIf="!showCard" [saveCloseButton]=false [saveAddButton]=false [saveAndNextButton]=true
+            (saveAndNextClick)="fileUpload(true)" (cancelClick)="onBackClick()">
+        </gc-footer-button>
+    </div>
+    <div class="col-md-12" *ngIf="isViewEnable === true">
+        <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+            [saveCloseLbl]="false" (cancelClick)="onBackClick()" [formGroup]="formGroup"
+            [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false>
+        </gc-footer-button>
+    </div>
+</div>
+
+<div class="card-body">
+    <ng-template #content>
+        <div class="modal-body">
+            <perfect-scrollbar>
+                <hr-file-viewer [base64String]="filebase64" [fileType]="viewer"></hr-file-viewer>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>

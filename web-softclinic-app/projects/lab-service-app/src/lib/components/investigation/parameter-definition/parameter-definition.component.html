@@ -1,0 +1,52 @@
+<form [formGroup]="formGroup" class="needs-validation" novalidate>
+    <div class="form-row">
+        <div class="col-md-4 col-sm-4 col-xl-4">
+            <gc-mat-select #resultTypeDDL [selected]="item.resultType" value="id" title="name"
+                (selectionChange)="onResultTypeSelection($event)" cssClass="form-control"
+                [dataSource]="InvestigationResultTypeDataSource" [fControl]="formGroup.controls['resultType']"
+                [lableinputmask]="'Investigation.ResultType'" name="Investigation_ResultType">
+            </gc-mat-select>
+        </div>
+        <div class="col-md-4 col-sm-4 col-xl-4">
+            <gc-mat-select #uomDDL [selected]="item.uom" (selectionChange)="onUomSelection($event)" value="id"
+                title="name" cssClass="form-control" [lableinputmask]="'VitalMaster.UOM'"
+                [fControl]="formGroup.controls['uom']" [dataSource]="UOMData" name="VitalMaster_UOM"
+                [isRequired]="false">
+            </gc-mat-select>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-8">
+            <div class="position-relative form-group">
+                <gc-mat-textarea [fControl]="formGroup.controls['Method']" [fieldText]="'Method'"
+                    [fieldValue]="item.method" (onTextValueChange)="onTextAreaValueChange($event)"
+                    [lableinputmask]="'InvestigationResult.Method'" name="InvestigationResult_Method" [maxLength]="500"
+                    [isRequired]="false">
+                </gc-mat-textarea>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div *ngIf="item.resultType == 'NUMERIC'">
+            <lab-result-entry-reference-range #ResultEntryReferenceRangeComponent [item]="item" [formGroup]="formGroup"
+                [disableAllFields]="false">
+            </lab-result-entry-reference-range>
+        </div>
+        <div *ngIf="item.resultType == 'TEXT' || item.resultType == 'CODEDELEMENT' || item.resultType == 'TEMPLATE' || item.resultType == 'TEMPLATECANNEDFILE' || item.resultType == 'TEXTFILE'"
+            class="margin-custom">
+            <lab-result-entry-result-text #ResultEntryResultTextComponent [item]="item.resultEntryResultText"
+                [formGroup]="formGroup.controls['resultEntryResultText']"
+                [disableAllFields]="false"></lab-result-entry-result-text>
+        </div>
+        <div *ngIf="item.resultType == 'CODEDELEMENT'" class="margin-custom">
+            <lab-result-entry-coded-element #ResultEntryCodedElementComponent [item]="item.resultEntryCodedElement"
+                [formGroup]="formGroup.controls['resultEntryCodedElement']" [disableAllFields]="false">
+            </lab-result-entry-coded-element>
+        </div>
+        <div *ngIf="item.resultType == 'TEMPLATE'" class="margin-custom">
+            <lab-result-entry-template #ResultEntryTemplateComponent [item]="item.resultEntryTemplate"
+                [formGroup]="formGroup.controls['resultEntryTemplate']" [disableAllFields]="false">
+            </lab-result-entry-template>
+        </div>
+    </div>
+</form>

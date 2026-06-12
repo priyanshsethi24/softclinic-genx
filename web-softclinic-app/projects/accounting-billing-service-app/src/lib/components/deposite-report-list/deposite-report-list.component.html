@@ -1,0 +1,111 @@
+<form [formGroup]="formGroup">
+    <!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="DepositReportSpinner" [fullScreen]="false"
+        bdColor="transparent"></ngx-spinner> -->
+
+    <div class="form-row">
+
+        <div class="col-md-12 col-sm-12 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mat-select value="id" title="displayName" [selected]="facilityId" cssClass="form-control"
+                    [fControl]="formGroup.controls['FacilityName']" [showSelectOption]="false"
+                    (selectionChange)="selectFacilityChangeHandler($event)" [dataSource]="facilityData"
+                    [lableinputmask]="'Facility.FacilityName'" name="Facility_Name" [isRequired]="true">
+                </gc-mat-select>
+            </div>
+        </div>
+
+        <div class="col-md-2 column1-5 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlFromDate [fControl]="formGroup.controls['FromDate']"
+                    [lableinputmask]="'BillingMain.FromDatePOS'" [inputvalue]="fromDate"
+                    (onDateValueChange)="onDateChange($event,'FromDate')" [isRequired]="false"
+                    name="BillingMain_FromDate">
+                </gc-mask-date-input>
+            </div>
+        </div>
+
+        <div class="col-md-2 column1-5 col-xl-2">
+            <div class="position-relative form-group">
+                <gc-mask-date-input #dateControlToDate [fControl]="formGroup.controls['ToDate']"
+                    [lableinputmask]="'BillingMain.ToDatePOS'" [inputvalue]="toDate" name="BillingMain_ToDate"
+                    (onDateValueChange)="onDateChange($event,'ToDate')" [isRequired]="false">
+                </gc-mask-date-input>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-5 col-md-12 col-sm-12 d-flex justify-content-end gap-2">
+            <button class="btn btn-add professional-btn mr-1" type="button" (click)="search()">
+                <mat-icon class="btn-icon">search</mat-icon>
+                <span translate>Common.Search</span>
+            </button>
+            <button class="btn btn-add professional-btn" type="button" (click)="clearData()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <span translate>Common.Clear</span>
+            </button>
+            <general-page-title class="mobile-title-head" heading="Deposit Report" [exportButton]="true"
+                (onExportClick)="ExportCSV($event)" [createButton]="false">
+            </general-page-title>
+        </div>
+    </div>
+    <br><br>
+
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="true"
+        [showActionColumn]="true" [actionColumnsList]="actionColumns" [actionalign]="'right'"
+        [listName]="tableListName">
+
+        <gc-text-column column-title="DisposeDetails.date" bind="date" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+
+        <gc-text-column column-title="BillingMain.BillNo" bind="billNo" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true">
+        </gc-text-column>
+
+        <gc-text-column column-title="BillingMain.VisitType" bind="visitType" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true">
+        </gc-text-column>
+
+        <gc-text-column column-title="BillingMain.CRNO" bind="crNo" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="patientserviceurl"
+            filterFieldName="code" controllerRoute="/patientregistration/getpatientcodename">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.patientname" bind="patientName" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="patientserviceurl"
+            filterFieldName="name" controllerRoute="/patientregistration/getencpatientlist">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.mobileNo" bind="mobile" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="patientserviceurl"
+            filterFieldName="mobileNo" controllerRoute="/patientregistration/getpatientcodename">
+        </gc-text-column>
+
+        <gc-text-column column-title="mainBilling.doctorName" bind="consultant" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="hrserviceodataurl"
+            filterFieldName="displayName" controllerRoute="/employeemasters">
+        </gc-text-column>
+
+        <gc-text-column column-title="Deposit.DepositType" bind="depositeType" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true">
+        </gc-text-column>
+
+        <gc-text-column column-title="ModeOfPayment.ModeOfPayment" bind="paymentMode"
+            [columnWidth]="commonmethod.maxWidth" [isDefaultColumn]=true [visible]=true isFilterAllowed="true">
+        </gc-text-column>
+
+        <gc-text-column column-title="AuditHistory.UserName" bind="userName" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true isFilterAllowed="true" serviceName="userserviceurl"
+            filterFieldName="displayName" controllerRoute="/users/getalluserlist">
+        </gc-text-column>
+
+        <gc-text-column column-title="Deposit.DepositAmount" bind="depositeAmount" [columnWidth]="commonmethod.maxWidth"
+            [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+
+
+        <gc-text-column column-title="BillAdjustmentDeposit.RemainingAmount" bind="remainingAmount"
+            [columnWidth]="commonmethod.maxWidth" [isDefaultColumn]=true [visible]=true>
+        </gc-text-column>
+
+    </gc-mat-table>
+</form>

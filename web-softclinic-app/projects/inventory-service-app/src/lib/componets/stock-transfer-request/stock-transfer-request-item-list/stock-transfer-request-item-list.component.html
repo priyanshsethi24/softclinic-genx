@@ -1,0 +1,102 @@
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row" style="margin-top:15px;">
+                <div class="col-md-12 col-sm-12 col-xl-3">
+                    <div class="position-relative form-group">
+                        <input formControlName="itemId" type="text"
+                            [ngClass]="{'is-invalid': submitted && f.itemId.errors }" #instance="ngbTypeahead"
+                            placeholder="{{translationService.translate('Item.ItemName')}}"
+                            (focus)="focus$.next($event.target.value)" (click)="click$.next($event.target.value)"
+                            class=" form-control" id="itemId" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                            maxlength="50" [resultTemplate]="rt" [(ngModel)]="invName"
+                            (selectItem)="onItemChange($event)" autofocus />
+
+                        <div *ngIf="submitted && f.itemId.errors" class="mat-error">
+                            <div *ngIf="f.itemId.errors.required">
+                                <label translate>OpeningStock.ItemNameRequired</label>
+                            </div>
+                            <div *ngIf="f.itemId.errors.incorrect">
+                                <label translate>OpeningStock.ItemNameInvalid</label>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['itemName']" [fieldText]="'itemName'"
+                            [fieldValue]="itemInfo.itemName" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'Item.ItemName'" [isRequired]="false" name="OpeningStock_BatchNumber"
+                            [canDisable]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['transferRequestQty']"
+                            [fieldText]="'transferRequestQty'" [fieldValue]="itemInfo.transferRequestQty"
+                            (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'StockTransfer.TransferQty'" [isRequired]="true" name="transferRequestQty"
+                            [maxLength]="4" [minLength]="0" [MaxLengthValidationMsg]="'OpeningStock.InvalidAmount'"
+                            [inputType]="'number'" [canDisable]="isEdit">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div *ngIf="isEdit" class="col-md-12 col-sm-12 col-xl-2">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox id="approvedQty" [fControl]="formGroup.controls['approvedQty']"
+                            [fieldText]="'transferApprovedQty'" (onTextValueChange)="onTextValueChange($event)"
+                            [fieldValue]="itemInfo.transferApprovedQty" name="approvedQty"
+                            [lableinputmask]="'StockConsumptionRequest.ApprovedQty'" [maxLength]="50"
+                            [isRequired]="true" [inputType]="'number'">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-1" style="text-align: right;">
+                    <div class="position-relative form-group">
+                        <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                            (click)="save($event)">
+                            <mat-icon class="btn-icon">add</mat-icon>
+                            <label translate> Common.Add</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-5">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['reason']" [fieldText]="'reason'"
+                            [fieldValue]="itemInfo.reason" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.reason'" name="StockAdjustment_Reason"
+                            [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row" *ngIf="isEdit || isApprovedQuantityVisible">
+    <div class="form-inline">
+        <input [style.background]="'#f96767'" class="Confirmed ml-2 mr-2" [disabled]="true" />
+        <label for="favcolor" translate>StockConsumptionRequest.Rejected</label>
+    </div>
+</div>
+<div id="generalcontent" class="mb-40">
+    <gc-mat-table #listTable [showPagination]="false" [actionColumnsList]="actionColumns" [listName]="tableListName">
+        <gc-text-column column-title="Item.Code" bind="itemCode" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="Item.ItemName" bind="itemName" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="DrugGeneric.UOM" bind="uomName" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockTransfer.TransferQty" bind="transferRequestQty" [visible]=true>
+        </gc-text-column>
+        <gc-text-column column-title="StockConsumptionRequest.ApprovedQty" bind="transferApprovedQty"
+            [isDefaultColumn]='false' [visible]="isEdit || isApprovedQuantityVisible">
+        </gc-text-column>
+    </gc-mat-table>
+</div>

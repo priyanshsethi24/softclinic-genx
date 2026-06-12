@@ -1,0 +1,30 @@
+<form>
+    <div class="position-relative form-group">
+        <gc-mat-inline-editable-table #serviceTerminology [createButton]="true" (onCreateClick)="additem()">
+            <gc-mat-inline-editable-table-custom-column column-title="ServiceTerminologyArea.TerminologyType"
+                bind="terminologyTypeId">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <span *ngIf="!editMode">{{getTerminologyName(row.terminologyTypeId)}} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.terminologyTypeId"
+                            name="row_terminologyTypeId">
+                            <mat-option *ngFor="let data of TerminologyTypeData" [value]="data.id">
+                                {{data.name}} </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+            <gc-mat-inline-editable-table-custom-column column-title="ServiceTerminologyArea.Terminology"
+                bind="terminology">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.terminology}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input [ngModelOptions]="{standalone: true}" class="form-control" *ngIf="editMode" type="text"
+                            [(ngModel)]="row.terminology" name="row_terminology">
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+        </gc-mat-inline-editable-table>
+    </div>
+</form>

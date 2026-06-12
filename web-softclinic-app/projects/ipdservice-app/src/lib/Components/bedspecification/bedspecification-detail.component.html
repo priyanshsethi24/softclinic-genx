@@ -1,0 +1,75 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BedMaster.Title")}}</label>
+        <div class="float-right">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- <ngx-spinner size="medium" color="#161B7F" type="ball-clip-rotate" name="bedSpecificationSpinner" [fullScreen]="false"
+    bdColor="transparent"></ngx-spinner> -->
+<div class="modal-body pb-0">
+    <div class="col-sm-12 col-xl-12" style="margin-top:10px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                            [submitted]="submitted" serviceName="ipdServiceurl"
+                            (onCodeValueChange)="onCodeChange($event)" [lableinputmask]="'Common.Code'"
+                            name="Common_Code" controllerRoute="/tenantcodeconfiguraton">
+                        </gc-maskinput>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="form-row">
+                        <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="formGroup"
+                            (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                        </gc-status>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                            [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'BedMaster.BedSpecification'" [maxLength]="250" [inputType]="'text'"
+                            name="'BedMaster_BedSpecification'" [maxLength]="250" [isRequired]="true">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #bedSpecificationType value="id" [selected]="item.bedSpecificationType"
+                            title="name"
+                            (selectionChange)="selectChangeHandler($event)" cssClass="form-control"
+                            [fControl]="formGroup.controls['BedSpecificationType']" [showError]="submitted"
+                            [lableinputmask]="'BedMaster.BedSpecificationType'" name="BedMaster_BedSpecificationType"
+                            [isRequired]="true">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <!-- <button class="btn btn-secondary" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button> -->
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="dissmissModal()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

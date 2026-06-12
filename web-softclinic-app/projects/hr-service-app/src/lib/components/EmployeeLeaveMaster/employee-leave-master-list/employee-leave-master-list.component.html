@@ -1,0 +1,39 @@
+<general-page-title class="mobile-title-head" heading="EmployeeLeaveMaster.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true" [listName]="tableListName">
+
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" [isDefaultColumn]=true [visible]=true
+        serviceName="hrserviceodataurl" controllerRoute="/employeeleavemaster" isFilterAllowed="true"
+        filterFieldName="code"></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveMaster.LeaveStartFrom" bind="leaveStartDate" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveMaster.LeaveEndFrom" bind="leaveEndDate" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveMaster.EmployeeName" bind="employeeName" orderBy="employeeName"
+        [isDefaultColumn]=true [visible]=true serviceName="hrserviceodataurl" controllerRoute="/employeemasters"
+        filterFieldName="name" isFilterAllowed="true">
+    </gc-text-column>
+
+    <gc-text-column column-title="EmployeeLeaveMaster.TotalLeave" bind="totalLeave" [isDefaultColumn]=false
+        [visible]=true></gc-text-column>
+
+</gc-mat-table>
+
+
+<ng-template #modalContent let-close="close">
+    <hr-employee-leave-master [item]="item" (closeModal)="OnModalContentClose()">
+    </hr-employee-leave-master>
+</ng-template>

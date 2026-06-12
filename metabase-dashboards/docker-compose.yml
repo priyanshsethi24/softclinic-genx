@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  metabase_1:
+    image: metabase/metabase:latest
+    container_name: metabase_1
+    volumes:
+      - metabase_1_data:/metabase-data
+    environment:
+      - MB_DB_FILE=/metabase-data/metabase.db
+    restart: always
+    ports:
+      - "16055:3000"
+
+  metabase_2:
+    image: metabase/metabase:latest
+    container_name: metabase_2
+    volumes:
+      - metabase_2_data:/metabase-data
+    environment:
+      - MB_DB_FILE=/metabase-data/metabase.db1
+    restart: always
+    ports:
+      - "16071:3000"
+
+volumes:
+  metabase_1_data:
+  metabase_2_data:

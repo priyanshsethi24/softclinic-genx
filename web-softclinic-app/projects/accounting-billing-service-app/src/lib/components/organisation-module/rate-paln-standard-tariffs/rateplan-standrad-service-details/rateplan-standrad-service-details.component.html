@@ -1,0 +1,35 @@
+<form [formGroup]="serviceDetailsformGroup" class="needs-validation ">
+    <perfect-scrollbar class="h-150">
+        <div class="row">
+            <gc-mat-inline-editable-table id="serviceDetails" #listTable class="col-md-12" [deleteButton]="false"
+                [showActionColumn]="false" [editButton]="false" [downloadButton]="false" rowHeight="24px"
+                headerFontColor="#6666a7" headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                [showActionColumn]=false HeaderText="" [showFooterRow]="true" headerFontSize="15px">
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceCode"
+                    bind="servicecode" orderBy="servicecode" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceName"
+                    bind="serviceName" orderBy="serviceName" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceGroup"
+                    bind="servicegroup" orderBy="servicegroup" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceType"
+                    bind="serviceType" orderBy="serviceType" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Insurance.basePrice"
+                    bind="basePrice" orderBy="basePrice" [isEditable]=false>
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.rateplanRate" bind="planRate"
+                    [columnWidth]="customLargeWidth" [isEditable]=true>
+                    <ng-template let-row="row" let-editMode="editMode">
+                        <mat-form-field appearance="outline" style="width:100px !important;">
+                            <input type="number" style="text-align: right !important;" matInput name="row_planRate"
+                                maxlength="2">
+                        </mat-form-field>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </perfect-scrollbar>
+</form>

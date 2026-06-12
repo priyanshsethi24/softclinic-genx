@@ -1,0 +1,33 @@
+<general-page-title heading="Drug.Title">
+</general-page-title>
+<button class="btn btn-add professional-btn mr-2" type="submit" (click)="create()">
+    <label translate>DrugGeneric.Synchronous</label>
+</button>
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [listName]="tableListName">
+    <gc-text-column column-title="Common.Code" bind="code" orderBy="code" isFilterAllowed="true" [isDefaultColumn]=true
+        [visible]=true serviceName="pharmacyserviceodataurl" [columnWidth]="common.nameWidth" controllerRoute="/drugs">
+    </gc-text-column>
+    <gc-text-column column-title="Drug.name" bind="displayName" orderBy="displayName" isFilterAllowed="true"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="common.nameWidth" serviceName="pharmacyserviceodataurl"
+        controllerRoute="/drugs">
+    </gc-text-column>
+    <gc-text-column column-title="DrugGeneric.Title" bind="drugGenericName" [isDefaultColumn]=true [visible]=true
+        serviceName="pharmacyserviceodataurl" [columnWidth]="common.maxWidth"></gc-text-column>
+    <gc-text-column column-title="Drug.DrugStrength" bind="drugGenericStrenghName" [isDefaultColumn]=true [visible]=true
+        serviceName="pharmacyserviceodataurl" [columnWidth]="common.mediumWidth"></gc-text-column>
+    <gc-text-column column-title="DrugForm.Title" bind="drugFormname" [visible]=true [columnWidth]="common.width"
+        serviceName="pharmacyserviceodataurl">
+    </gc-text-column>
+    <gc-text-column column-title="DrugGeneric.UOM" bind="drugGenericStrenghUom" [visible]=true [isDefaultColumn]=false
+        serviceName="pharmacyserviceodataurl" [columnWidth]="common.lowWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true
+        [columnWidth]="common.mediumWidth" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Drug.Mapped" bind="isMapped" orderBy="isMapped" [isDefaultColumn]=true
+        [columnWidth]="common.mediumWidth" [visible]=true>
+    </gc-text-column>
+
+
+</gc-mat-table>

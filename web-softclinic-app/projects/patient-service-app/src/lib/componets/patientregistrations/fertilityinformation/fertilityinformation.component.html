@@ -1,0 +1,200 @@
+<form [formGroup]="patientfertilityinformationformGroup" class="needs-validation " *ngIf="item">
+    <div class="row">
+        <div class="col-md-12 mt-15">
+            <div class="mb-3">
+                <div class="">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select id="PatientprefixId" #PatientprefixIdDDL
+                                    [selected]="item.patientprefixId" value="id" title="name"
+                                    (selectionChange)="onPatientPrefixSelectedChange($event)" cssClass="form-control"
+                                    [fControl]="patientfertilityinformationformGroup.controls['PatientprefixId']"
+                                    [lableinputmask]="'PatientRegistration.PatientprefixId'"
+                                    name="PatientRegistration_PatientprefixId" [isRequired]="true"
+                                    [showError]="submitted">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select id="Gender" #GenderDDL [selected]="item.gender" value="id" title="name"
+                                    (selectionChange)="onGenderSelectedChange($event)" cssClass="form-control"
+                                    [fControl]="patientfertilityinformationformGroup.controls['Gender']"
+                                    [lableinputmask]="'Common.Gender'" name="Common_Gender" [isRequired]="true"
+                                    [showError]="submitted">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-select id="TypeValue" [selected]="item.typeValue" value="value" title="display"
+                                    (selectionChange)="onSelectionChange($event, 'typeValue')" cssClass="form-control"
+                                    [fControl]="patientfertilityinformationformGroup.controls['TypeValue']"
+                                    [lableinputmask]="'Common.TypeValue'" name="typeValue" [isRequired]="true"
+                                    [dataSource]="typeValueOptions" [showError]="submitted">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="FirstName"
+                                    [fControl]="patientfertilityinformationformGroup.controls['FirstName']"
+                                    [fieldText]="'firstName'" [fieldValue]="item.firstName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientRegistration.FirstName'"
+                                    name="PatientRegistration_FirstName" [maxLength]="50" [isRequired]="true"
+                                    [showError]="submitted">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="MiddleName"
+                                    [fControl]="patientfertilityinformationformGroup.controls['MiddleName']"
+                                    [fieldText]="'middleName'" [fieldValue]="item.middleName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientRegistration.MiddleName'"
+                                    name="PatientRegistration_MiddleName" [maxLength]="50" [isRequired]="false"
+                                    [showError]="submitted">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="LastName"
+                                    [fControl]="patientfertilityinformationformGroup.controls['LastName']"
+                                    [fieldText]="'lastName'" [fieldValue]="item.lastName"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientRegistration.LastName'"
+                                    name="PatientRegistration_LastName" [maxLength]="50" [isRequired]="true"
+                                    [showError]="submitted">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-mask-date-input id="dob" #dateControldob [inputvalue]="item.dob"
+                                    [fControl]="patientfertilityinformationformGroup.controls['dob']"
+                                    (onDateValueChange)="onDateChange($event,'dob')" (blur)="calculateage()"
+                                    [lableinputmask]="'PatientRegistration.Dob'" name="PatientRegistration_Dob"
+                                    [isRequired]="true" [showError]="submitted">
+                                </gc-mask-date-input>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="Year" #Year
+                                    [fControl]="patientfertilityinformationformGroup.controls['Year']" [maxLength]="3"
+                                    [fieldText]="'ageyear'" [fieldValue]="ageyear" (onTextValueChange)="setdob($event)"
+                                    [showError]="submitted" [CustomErrorValidationMsg]="'Common.maxvalidation'"
+                                    [lableinputmask]="'PatientRegistration.Year'" name="PatientRegistration_Year"
+                                    [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="Month" #Month
+                                    [fControl]="patientfertilityinformationformGroup.controls['Month']"
+                                    [fieldText]="'agemonth'" (onTextValueChange)="setMonth($event)"
+                                    [fieldValue]="agemonth" [lableinputmask]="'PatientRegistration.Month'"
+                                    name="PatientRegistration_Month" [canDisable]="dayMonthDisable">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="Day" #Day
+                                    [fControl]="patientfertilityinformationformGroup.controls['Day']"
+                                    [fieldText]="'ageday'" [fieldValue]="ageday"
+                                    [lableinputmask]="'PatientRegistration.Days'" name="PatientRegistration_Days"
+                                    (onTextValueChange)="setDay($event)" [canDisable]="dayMonthDisable">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="AgeType" #AgeType
+                                    [fControl]="patientfertilityinformationformGroup.controls['AgeType']"
+                                    [fieldText]="'ageType'" [fieldValue]="item.ageType"
+                                    [lableinputmask]="'PatientRegistration.AgeType'" name="PatientRegistration_AgeType"
+                                    [canDisable]="dayMonthDisable">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-3">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="mt-22-m Patient-input-visibil">
+                                <div formGroupName="patientfertilityinformationformGroup">
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                    </ng-template>
+                                    <label class="asterisk_input" for="CountryCode" translate>Country.Code</label>
+                                    <input #instance="ngbTypeahead" placeholder="{{
+                                                                            translationService.translate('Country.Code')
+                                                                          }}"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                        id="countryCode" [ngbTypeahead]="search"
+                                        [formControl]="patientfertilityinformationformGroup.controls['CountryCode']"
+                                        [inputFormatter]="formatter" maxlength="500" [resultTemplate]="rt"
+                                        [(ngModel)]="countryData" (selectItem)="ontelephonecodeSelection($event)"
+                                        [value]="item.countryCode" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group" formGroupName="patientfertilityinformationDetail">
+                                <gc-mat-textbox id="MobileNo"
+                                    [fControl]="patientfertilityinformationformGroup.controls['MobileNo']"
+                                    [fieldText]="'mobileNo'" [fieldValue]="item.mobileNo"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Referrals.MobilePhone'"
+                                    [patternValidationMsg]="'Common.InvalidMobileNo'" name="'Referrals.MobilePhone'"
+                                    [MinLengthValidationMsg]="'Common.InvalidMin6MobileNo'"
+                                    [MaxLengthValidationMsg]="'Common.InvalidMaxMobileNo'" [isRequired]="true">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group" formGroupName="patientfertilityinformationDetail">
+                                <gc-mat-textbox id="EmailId"
+                                    [fControl]="patientfertilityinformationformGroup.controls['EmailId']"
+                                    [fieldText]="'emailId'" [fieldValue]="item.emailId"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'Referrals.EmailAddress'" name="Referrals_EmailAddress"
+                                    [maxLength]="50" [isRequired]="false" [inputType]="'email'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox id="FileNo"
+                                    [fControl]="patientfertilityinformationformGroup.controls['FileNo']"
+                                    [fieldText]="'fileNo'" [fieldValue]="item.fileNo"
+                                    (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'PatientRegistration.FileNo'" (input)="onFileNoInput($event)"
+                                    name="PatientRegistration_FileNo" [maxLength]="15" [isRequired]="true"
+                                    [showError]="submitted" [patternValidationMsg]="'Common.OnlyAlphaNumeric'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

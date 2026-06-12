@@ -1,0 +1,98 @@
+<form [formGroup]="ReferralDetailformGroup" class="needs-validation" *ngIf="item">
+    <div class="row mb-20">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body" style="padding: 20px; margin: 20px; height: 420px; overflow-y: auto;">
+
+                    <!-- Appointment Referral and Referred From in the same row -->
+                    <div class="form-row mb-3">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="position-relative form-group">
+                                <label for="referredToId" translate>ReferralDetails.AppointmentReferral</label>
+                                <br /><br />
+                                <mat-radio-group [(ngModel)]="item.appointmentType" #radioGroup="matRadioGroup"
+                                    name="item_appointmentType" formControlName="AppointmentType">
+                                    <mat-radio-button [value]="1" [checked]="true"
+                                        (change)="onAppointmentTypeChange($event)">
+                                        {{translationService.translate("ReferralDetails.Internal")}}
+                                    </mat-radio-button>&nbsp;&nbsp;
+                                    <mat-radio-button [value]="2" (change)="onAppointmentTypeChange($event)">
+                                        {{translationService.translate("ReferralDetails.External")}}
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                                <br />
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="position-relative form-group">
+                                <label for="referredFrom" translate>ReferralDetails.ReferredFrom</label>
+                                <br /><br />
+                                <mat-radio-group [(ngModel)]="item.referredFrom" name="item_referredFrom"
+                                    formControlName="ReferredFrom">
+                                    <mat-radio-button [value]="1" (change)="onReferredFromChange($event)">
+                                        {{ translationService.translate("ReferralDetails.Hospital") }}
+                                    </mat-radio-button>&nbsp;&nbsp;
+                                    <mat-radio-button [value]="2" (change)="onReferredFromChange($event)">
+                                        {{ translationService.translate("Common.Doctor") }}
+                                    </mat-radio-button>&nbsp;&nbsp;
+                                    <mat-radio-button [value]="3" (change)="onReferredFromChange($event)">
+                                        {{ translationService.translate("Common.Other") }}
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="position-relative form-group" style="width: 50%;"> <!-- Adjusted width -->
+                                <gc-general-ng-select #ngSelectDDL [items]="ReferredBData" [isRequiredAddFuntion]="true"
+                                    [selected]="item.referredByName" (addNewClick)="addCustomUser($event)"
+                                    cssClass="form-control" (selectionChange)="selectReferredBData($event)"
+                                    [fControl]="ReferralDetailformGroup.controls['ReferredByName']"
+                                    [showError]="submitted" [lableinputmask]="'ReferralDetails.ReferredbyName'"
+                                    name="ReferralDetails_ReferredbyName">
+                                </gc-general-ng-select>
+                                <button id="btnopen" class="btn btn-primary hide"
+                                    (click)="openfunction(modalContent)"></button>
+                            </div>
+
+                            <ng-template #modalContent let-c="close" let-d="dismiss">
+                                <div class="modal-header">
+                                    <label class="modal-title" translate>PatientReffereal.ReferralDetail</label>
+                                    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <perfect-scrollbar class="centre_padding">
+                                        <cmn-referralss-detail [isVisibleTitle]="false" [referredname]="ReferredByName"
+                                            [referredBy]="ReferredBy" (onSaveClick)="onSave($event)"
+                                            (onCancelClick)="onCancel()" (CallBackOnSubmit)="CallBackOnSubmit($event)"
+                                            (CallBackOnCancel)="CallBackOnCancel($event)">
+                                        </cmn-referralss-detail>
+                                    </perfect-scrollbar>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="col-md-12">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="ReferralDetailformGroup.controls['ReferralReasonRemarks']"
+                                    [fieldText]="'referralReasonRemarks'" [fieldValue]="item.referralReasonRemarks"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'ReferralDetails.ReferralReasonRemarks'"
+                                    name="ReferralDetails_ReferralReasonRemarks" [maxLength]="1000"
+                                    [isRequired]="false">
+                                </gc-mat-textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

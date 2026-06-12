@@ -1,0 +1,108 @@
+<!-- <general-page-title heading="" [formGroup]="formGroup" [backButton]="true" (onBackClick)="onBackClick()">
+</general-page-title> -->
+<form [formGroup]="formGroup" class="needs-validation requisitions-detail-section" id="mainform" novalidate>
+    <div class="form-row labrequisitions-section">
+        <div class="col-md-12">
+            <div class="form-row">
+                <div class="col-md-12 col-md-12 col-xl-8">
+                    <div class="row">
+                        <div class="position-relative form-group col-md-12 col-md-12 col-xl-3">
+                            <gc-mat-select #hospitallist cssClass="form-control" id="hospital"
+                                [fControl]="formGroup.controls['hospital']" [selected]="item.facilityId"
+                                [dataSource]="hospitalData" (selectionChange)="selecthospitalData($event)" value="id"
+                                title="name" name="hospital" [showSelectOption]=true [isRequired]="true"
+                                [lableinputmask]="'ApplicationConfigurations.Facility'"
+                                name="AppointmentOutPatient_hospital">
+                            </gc-mat-select>
+                        </div>
+                        <div class="position-relative form-group col-md-12 col-md-12 col-xl-3">
+                            <gc-mat-select #departmentlist cssClass="form-control" id="departmentId"
+                                [fControl]="formGroup.controls['department']" #departmentId
+                                [selected]="item.departmentId" (selectionChange)="selectdepartment($event)" value="id"
+                                title="name" name="departmentId" [showSelectOption]=true [isRequired]="true"
+                                [lableinputmask]="'AppointmentOutPatient.departmentId'"
+                                name="AppointmentOutPatient_departmentId">
+                            </gc-mat-select>
+                        </div>
+                        <div class="position-relative form-group col-md-12 col-md-12 col-xl-3">
+                            <gc-mat-select #clinclist cssClass="form-control" [selected]="item.clinicId"
+                                [fControl]="formGroup.controls['clinic']" (selectionChange)="selectclinicId($event)"
+                                value="id" title="name" [showSelectOption]=true
+                                [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                                name="AppointmentOutPatient_clinicId" [isRequired]=true>
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-md-12 col-xl-4">
+                    <div class="wpaer-btn pull-right">
+                        <gc-button-dropdown mainBtnText="Common.Save" [optionBtn]="optionArray" className="btn-primary"
+                            (OutClickChange)="CallBackOptionBtnClick($event)">
+                        </gc-button-dropdown>
+                        <button class="btn btn-secondary" (click)="onClearSelect()">
+                            <label translate> Common.Clear</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="formGroup" [label]="'Close'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+            <gc-patient-info [item]="item.patregiDetails">
+            </gc-patient-info>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="form-row">
+            <div class="col-xl-6 m-border">
+                <lab-requisition-setting [item]="item" [labrequisitionsetting]="formGroup" [submitted]="submitted">
+                </lab-requisition-setting>
+            </div>
+            <div class="col-xl-6 m-border">
+                <lab-investigation-order-detail #investigationOrderDetail (setItemPaymentValue)="setCollectedPrice()"
+                    [item]="item.requisitionorderEntryDtl" (setItemPayment)="setCollectedPriceByServiceList($event)"
+                    (changesInOrder)="changesInOrder($event)" [investigationArray]="investigationArray"
+                    (getPayment)="getPayment($event)" [hideLabinvestgation]="hideLabinvestgation"
+                    (allData)="fetchData($event)">
+                </lab-investigation-order-detail>
+            </div>
+        </div>
+    </div>
+    <div class="form-row" id="patientOrder">
+        <div class="col-md-12">
+            <!-- <gc-payment-mode #paymentModeComponent [item]="item.invoicePaymentDetails"
+                [invoicePayment]="item.invoicePayment" (OnAddBank)="OnAddBankfun($event,bankcontent)">
+            </gc-payment-mode> -->
+            <gc-paymentwith-option #paymentComponent [item]="item" [formGroup]="formGroup"
+                (OnAddBank)="OnAddBankfun($event,bankcontent)" (onDiscountTypeChange)="discountTypeChange($event)">
+            </gc-paymentwith-option>
+        </div>
+    </div>
+</form>
+
+<ng-template #bankcontent let-c="close" id="mainform" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+        <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <acc-bank-detail [bankName]="bankName" (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+        </acc-bank-detail>
+    </div>
+</ng-template>
+
+<div class="hide">
+    <acc-invoice-print [jsonvalue]="jsonvalue" [consultant]="false" #printinvoiceorder></acc-invoice-print>
+</div>
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>
+<!--
+<gc-printpreview id="printviewdatacontent" #printcomponent *ngIf="contentdata && is64string"
+    [base64String]="pdfFileName" [content]="contentdata" [header]="htmlHeaderData" [fileNameOfPdf]="fileNameOfPdf">
+</gc-printpreview>-->

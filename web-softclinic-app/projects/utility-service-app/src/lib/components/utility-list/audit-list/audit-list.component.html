@@ -1,0 +1,165 @@
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-mask-date-input [fControl]="formGroup.controls['fromdate']"
+                    (onDateValueChange)="onDateChange($event , 'FromDate')" [inputvalue]="fromdate"
+                    [lableinputmask]="'ResourceCalendar.fromDate'" [showError]="false" name="patientList_fromdate"
+                    [isRequired]="true">
+                </gc-mask-date-input>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-mask-date-input id="todate" [fControl]="formGroup.controls['todate']"
+                    (onDateValueChange)="onDateChange($event , 'ToDate')" [inputvalue]="todate"
+                    [lableinputmask]="'ResourceCalendar.toDate'" [showError]="false" name="patientList_todate"
+                    [isRequired]="true">
+                </gc-mask-date-input>
+
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-xl-2">
+                <gc-mat-select #user cssClass="form-control" [fControl]="formGroup.controls['UserId']"
+                    [isRequired]="false" (selectionChange)="selectChangeUser($event)" value="id" title="name"
+                    [showSelectOption]="true" [lableinputmask]="'ApplicationConfiguration.UserName'"
+                    [dataSource]="UsersData" name="name" [selected]="UserId">
+                </gc-mat-select>
+            </div>
+
+            <button type="button" class="btn btn-add professional-btn mt-2 mr-1" (click)="searchAuditLog()">
+                <mat-icon class="btn-icon">search</mat-icon>
+                <span translate> Common.Search</span>
+            </button>
+            <button type="button" class="btn btn-add professional-btn mt-2" (click)="clearData()">
+                <mat-icon class="btn-icon">clear</mat-icon>
+                <span translate> Common.Clear</span>
+            </button>
+            <general-page-title class="mobile-title-head mt-2" heading="mainBilling.Title" [exportButton]="true"
+                (onExportClick)="ExportCSV($event)">
+            </general-page-title>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="false"
+    [showActionColumn]="isHistroy" [actionColumnsList]="actionColumns" [listName]="tableListName">
+    <gc-text-column column-title="Common.Date" bind="createdAt" orderBy="createdAt" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="common.maxWidth">
+    </gc-text-column>
+    <gc-text-column column-title="Notification.UserName" bind="userName" orderBy="userId" [isDefaultColumn]=true
+        [visible]=true>
+        <!-- serviceName="userserviceurl" controllerRoute="/users/basicinfofiltername" -->
+    </gc-text-column>
+    <gc-text-column column-title="UserRole.ModuleName" bind="tableName" orderBy="tableName" [isDefaultColumn]=true
+        [visible]=true serviceName="utilityserviceurl" controllerRoute="/general/enumsbytype/TableName">
+    </gc-text-column>
+    <gc-text-column column-title=" Common.Name" bind="name" orderBy="name" [isDefaultColumn]=true [visible]=true
+        serviceName="utilityserviceurl" controllerRoute="/audithistory/basicinfo">
+    </gc-text-column>
+    <gc-text-column column-title="AuditHistory.Operation" bind="action" orderBy="action" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true [visible]=true
+        [columnWidth]="common.maxWidth">
+    </gc-text-column>
+</gc-mat-table>
+<div class="card-body">
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>AuditHistory.Title</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <p class="font-18">
+                    <label *ngIf="history.userName" translate> AuditHistory.UserName</label>{{history.userName}}
+                    &nbsp;&nbsp;
+                    <label *ngIf="history.tableName" translate> AuditHistory.ObjectName</label>{{history.tableName}}
+                    &nbsp;&nbsp;
+                    <label *ngIf="history.name" translate> AuditHistory.Name</label>{{history.name}}
+                </p>
+                <table border="0" cellpadding="5" cellspacing="5" width="100%" class="responsive-table table-new">
+                    <tr audit-list>
+                        <th class="font-18" translate>AuditHistory.Key</th>
+                        <th class="font-18" translate>AuditHistory.Old</th>
+                        <th class="font-18" translate>Common.New</th>
+                    </tr>
+                    <tr *ngFor="let objAudit of auditModel">
+                        <td class="font-18" style="word-break: break-all; width: 200px;">{{objAudit.key}}</td>
+                        <td class="font-18" style="word-break: break-all;">{{objAudit.oldValue}}</td>
+                        <td class="font-18" style="word-break: break-all;">{{objAudit.newValue}}</td>
+                    </tr>
+
+                    <!-- <tr>
+                        <td>
+                            <div class="fl-left width-20">
+                                <table width="100%" border="0" cellspacing="0" class="font-18" cellpadding="3">
+                                    <tr>
+                                        <td align="left" width="20%" valign="middle">
+                                            <p class="font-18">Key</p>
+                                            <hr class="hr-4">
+                                            <div *ngFor="let changesKey of changesKey">
+                                                <p class="font-18"><b>{{changesKey}}:</b></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="fl-left width-40">
+                                <table width="100%" border="0" cellspacing="0" class="font-18" cellpadding="3">
+                                    <tr>
+                                        <td align="left" width="50%" valign="middle">
+                                            <p class="font-18">New</p>
+                                            <hr class="hr-4">
+                                            <div *ngFor="let new of changesNewValue">
+                                                <p class="font-18">
+                                                    {{new}}
+                                                </p>
+                                                 <li align="left" sclass="font-18">{{new.value}}</li> 
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="fl-left width-40">
+                                <table width="100%" border="0" cellspacing="0" class="font-18" cellpadding="3">
+                                    <tr>
+                                        <td align="left" width="50%" valign="middle">
+                                            <p class="font-18">New</p>
+                                            <hr class="hr-4">
+                                            <div *ngFor="let new of changesNewValue">
+                                                <p class="font-18">
+                                                    {{new}}
+                                                </p>
+                                                <li align="left" sclass="font-18">{{new.value}}</li>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr> -->
+
+                </table>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>
+<div class="card-body" [style.visibility]="
+showHistroy ? 'visible' : 'hidden'
+" [style.display]="showHistroy ? 'block' : 'none'">
+    <ng-template #histroyContent let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>AuditHistory.History</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+                <lib-audit-list [selectedHistroyId]="selectedHistroyId" [isHistroy]="false"></lib-audit-list>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>

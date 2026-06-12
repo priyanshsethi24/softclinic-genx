@@ -1,0 +1,95 @@
+<div class="form-group">
+    <div class="form-row">
+        <gc-mat-inline-editable-table #listOfValueTable class="col-md-12" [deleteButton]=false>
+            <gc-mat-inline-editable-table-text-column column-title="Common.SrNo" bind="srno" orderBy="srno"
+                [isEditable]=false [columnWidth]="common.maxWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.AnswerOrResponse"
+                bind="answerOrResponse" [isEditable]=false>
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.answerOrResponse}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.answerOrResponse"
+                            name="row_answerOrResponse">
+                    </div>
+                    <!-- <span>{{geterror(rowNumber,'answerOrResponse')}}</span> -->
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.BeforeResponse"
+                bind="beforeResponse" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.beforeResponse}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.beforeResponse"
+                            name="row_beforeResponse" (blur)="generateSentence(row)">
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.AfterResponse"
+                bind="afterResponse" [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.afterResponse}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.afterResponse"
+                            name="row_afterResponse" (blur)="generateSentence(row)">
+                    </div>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.Sentence" bind="sentence"
+                [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber">
+                    <span *ngIf="!editMode">{{row.sentence}} </span>
+                    <div appearance="outline" *ngIf="editMode">
+                        <input class="form-control" *ngIf="editMode" type="text" [(ngModel)]="row.sentence"
+                            name="row_sentence">
+                    </div>
+                    <!-- <span>{{geterror(rowNumber,'sentence')}}</span> -->
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+
+            <gc-mat-inline-editable-table-custom-column column-title="SentenceBuilder.HasChildResponse"
+                bind="hasChildResponse" [isEditable]=false [columnWidth]="common.maxWidth">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <span *ngIf="!editMode">{{row.hasChildResponse}} </span>
+                    <mat-checkbox *ngIf="editMode" [(ngModel)]="row.hasChildResponse" name="row_hasChildResponse">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column
+                column-title="SentenceBuilder.DefineSentenceBuildingForChildResponse" bind="childResponse">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <button [disabled]="!row.hasChildResponse" class="btn btn-add  professional-btn mr-2" type="button"
+                        (click)="openContact(content,sentenceToAppearChildren,row)">
+                        <label translate> SentenceBuilder.ChildResponse</label>
+                    </button>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+        </gc-mat-inline-editable-table>
+    </div>
+</div>
+
+<div class="card-body">
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>SentenceBuilder.DefineSentenceBuildingForChildResponse</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <perfect-scrollbar class="h-60">
+
+                <cpoe-sentense-to-appear-child #childResponseDetailTableComponent
+                    (onCloseModel)="onCloseModelPopup($event)" [data]="sentenceToAppearChildren"
+                    [textBefore]="this.textBefore" [textAfter]="this.textAfter">
+                </cpoe-sentense-to-appear-child>
+            </perfect-scrollbar>
+        </div>
+    </ng-template>
+</div>

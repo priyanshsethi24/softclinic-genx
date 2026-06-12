@@ -1,0 +1,122 @@
+<div class="row diagnosis-tree-section">
+    <div class="col-md-12 col-sm-12 col-xl-5">
+        <div class="card main-card mb-3 overflow-auto">
+            <div class="card-header diagnosis-tree">
+                <div class="col-sm-9">
+                    <label translate>Diagnosis.DiagnosisHierachicalView</label>
+                </div>
+                <div class="col-sm-3">
+                    <div class="pull-right">
+                        <button mat-stroked-button [attr.disabled]="colvisibility ? '' : null"
+                            class="btn btn-add professional-btn" type="button" (click)="AddNewNode()">
+                            <label translate>ItemCategory.CreateNew</label>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body diagnosis-tree-2 overflow-y h-460">
+                <div class=" form-row">
+                    <div class="col">
+                        <mat-tree class="col-md-12 col-sm-12 col-xl-6" [dataSource]="nestedDataSource"
+                            [treeControl]="nestedTreeControl" class="example-tree mat-tree-position">
+                            <mat-tree-node *matTreeNodeDef="let node">
+                                <li class="mat-tree-node">
+                                    <div *ngIf="node.hasChild === true">
+                                        <button mat-icon-button matTreeNodeToggle
+                                            [attr.aria-label]="'toggle ' + node.name" (click)="changeState(node)">
+                                            <mat-icon class="mat-icon-rtl-mirror">
+                                                {{!node.hasChild ? 'expand_more' : 'chevron_right'}}
+                                            </mat-icon>
+                                        </button>
+                                    </div>
+                                    <div *ngIf="node.hasChild === false">
+                                        <button mat-icon-button disabled></button>
+                                    </div>
+                                    {{node.terminologyName?node.terminologyName:node.description}}
+                                    <div class="d-inline-block" ngbDropdown>
+                                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                                            <mat-icon>more_vert</mat-icon>
+                                        </button>
+                                        <mat-menu #menu="matMenu">
+
+                                            <mat-divider></mat-divider>
+                                            <button class="mat-menu-item" (click)="AddNewNode(node)">
+                                                <mat-icon>add</mat-icon>
+                                                <span> <label translate>Common.Add</label>
+                                                </span>
+                                            </button>
+                                            <mat-divider></mat-divider>
+                                            <button class="mat-menu-item" (click)="EditNewNode(node)">
+                                                <mat-icon>edit</mat-icon>
+                                                <span> <label translate>Common.Edit</label>
+                                                </span>
+                                            </button>
+                                            <mat-divider></mat-divider>
+
+                                        </mat-menu>
+                                    </div>
+                                </li>
+                            </mat-tree-node>
+
+                            <mat-nested-tree-node *matTreeNodeDef="let node; when: hasNestedChild">
+                                <li>
+                                    <div class="mat-tree-node">
+                                        <button mat-icon-button matTreeNodeToggle
+                                            [attr.aria-label]="'toggle ' + node.name" (click)="changeState(node)">
+                                            <mat-icon class="mat-icon-rtl-mirror">
+                                                {{node.expanded ? 'expand_more' : 'chevron_right'}}
+
+                                            </mat-icon>
+                                        </button>
+                                        {{node.terminologyName?node.terminologyName:node.description}}
+
+                                        <div class="d-inline-block display" ngbDropdown>
+                                            <button mat-icon-button [matMenuTriggerFor]="menu">
+                                                <mat-icon>more_vert</mat-icon>
+                                            </button>
+                                            <mat-menu #menu="matMenu">
+
+                                                <mat-divider></mat-divider>
+                                                <button class="mat-menu-item" (click)="AddNewNode(node)">
+                                                    <mat-icon>add</mat-icon>
+                                                    <span> <label translate>Common.Add</label>
+                                                    </span>
+                                                </button>
+                                                <mat-divider></mat-divider>
+                                                <button class="mat-menu-item" (click)="EditNewNode(node)">
+                                                    <mat-icon>edit</mat-icon>
+                                                    <span> <label translate>Common.Edit</label>
+                                                    </span>
+                                                </button>
+                                                <mat-divider></mat-divider>
+                                                <button *ngIf="node.hasChild === false" class="mat-menu-item"
+                                                    (click)="deleteNode(node)">
+                                                    <mat-icon>delete</mat-icon>
+                                                    <span> <label translate>Common.Delete</label>
+                                                    </span>
+                                                </button>
+                                            </mat-menu>
+                                        </div>
+                                    </div>
+                                    <mat-progress-bar *ngIf="node.isLoading" mode="indeterminate"
+                                        class="example-tree-progress-bar">
+                                    </mat-progress-bar>
+                                    <ul [class.example-tree-invisible]="!node.hasChild">
+                                        <ng-container matTreeNodeOutlet></ng-container>
+                                    </ul>
+                                </li>
+                            </mat-nested-tree-node>
+                        </mat-tree>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12 col-xl-7">
+        <div id="divCard" *ngIf="colvisibility && currentNode">
+            <cpoe-diagnosis-detail #DiagnosisDetail (addedNode)="addChildNode($event)"
+                (addedParentNode)="AddParentNode($event)" (edittedNode)="editNode($event)" (cancelNode)="cancelNode()"
+                [item]="currentNode" [formGroup]="formGroup" [submitted]="submitted"></cpoe-diagnosis-detail>
+        </div>
+    </div>
+</div>

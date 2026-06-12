@@ -1,0 +1,26 @@
+<general-page-title class="mobile-title-head" heading="NotesQuestionnaire.Title" [createButton]="false"
+    (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+        <mat-icon class="btn-icon">add</mat-icon>
+        <span class="font-weight-bold" translate>Common.AddNew</span>
+    </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+    [showActionFilter]="true">
+    <gc-text-column column-title="NotesQuestionnaire.Code" bind="code" serviceName="cpoeserviceodataurl"
+        controllerRoute="/notesquestionnaires" orderBy="code" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="NotesQuestionnaire.Name" bind="displayName" serviceName="cpoeserviceodataurl"
+        controllerRoute="/notesquestionnaires" orderBy="displayName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="NotesQuestionnaire.Gender" bind="applicableGender" serviceName="cpoeserviceurl"
+        controllerRoute="/general/enumsbytype/AppointmentGender" orderBy="applicableGender" [isDefaultColumn]=true
+        [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.Status" bind="status" orderBy="status" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+</gc-mat-table>

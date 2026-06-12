@@ -1,0 +1,82 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("EmployeeLeaveMaster.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-body pb-0 mt-10">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation">
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="hrserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'Common.Code'" name="Common_Code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <gc-status name="status" *ngIf="item?.status" [selected]="item?.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                    <div class="form-row mt-2">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <ng-template #Staffrt let-r="result" let-t="term">
+                                    <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                </ng-template>
+                                <label class="staffcode-css asterisk_input" for="staffCode" translate>User.EmployeeName</label>
+                                <input #staffinstance="ngbTypeahead" formControlName="employeeName"
+                                    placeholder="{{translationService.translate('User.EmployeeName')}}"
+                                    (focus)="focus$.next($event.target.value)" name="employeeName"
+                                    (click)="click$.next($event.target.value)" type="text" class="form-control"
+                                    id="employeeName" [ngbTypeahead]="searchemployeename" (blur)="clearEmployeeName()"
+                                    [(ngModel)]="employeeName" [inputFormatter]="formatter" [resultTemplate]="Staffrt"
+                                    maxlength="50" (selectItem)="onEmployeeChange($event)"
+                                    [ngClass]="{'is-invalid': submitted && formGroup.controls['employeeName'].errors}"
+                                    [disabled]="isDisableEmployeeName" />
+                                <div *ngIf="submitted && formGroup.controls['employeeName'].errors" class="invalid-feedback">
+                                    <div *ngIf="formGroup.controls['employeeName'].errors.required">
+                                        <label translate>Common.Required</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mx-auto">
+                        <div class="col-md-12 mt-4">
+                            <hr-employee-leave-master-details #employeeLeaveMasterDetails
+                                *ngIf="item && item.employeeLeaveMasterDetails" [data]="item.employeeLeaveMasterDetails"
+                                [item]="item.employeeLeaveMasterDetails">
+                            </hr-employee-leave-master-details>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+
+<div class="modal-footer">
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                <label translate> Common.Save</label>
+            </button>
+            <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

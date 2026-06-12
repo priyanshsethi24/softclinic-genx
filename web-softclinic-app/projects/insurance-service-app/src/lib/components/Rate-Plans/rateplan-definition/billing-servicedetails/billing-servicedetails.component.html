@@ -1,0 +1,44 @@
+<form [formGroup]="BillingClassDetailsformGroup" class="needs-validation ">
+    <perfect-scrollbar class="h-150">
+        <div class="row">
+            <gc-mat-inline-editable-table id="serviceDetails" #listTable class="col-md-12" [deleteButton]="false"
+                [showActionColumn]="false" [editButton]="false" [downloadButton]="false" rowHeight="24px"
+                headerFontColor="#6666a7" headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6"
+                [showActionColumn]=false HeaderText="" [showFooterRow]="true" headerFontSize="15px">
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceCode"
+                    bind="servicecode" orderBy="servicecode" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Service.ServiceName"
+                    bind="serviceName" orderBy="serviceName" [isEditable]=false [columnWidth]="'850px'">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Insurance.StdPriceOPD"
+                    bind="StdPriceOPD" orderBy="StdPriceOPD" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column class="col-md-1" column-title="Insurance.DebtorPriceOPD"
+                    bind="DebtorPriceOPD" orderBy="DebtorPriceOPD" [isEditable]=false [columnWidth]="customLargeWidth">
+                    <ng-template let-row="row" let-rowNumber="rowNumber">
+                        <div appearance="outline">
+                            <input type="text" class="form-control" type="text" (keydown)="numberOnly($event)"
+                                name="row_DebtorPriceOPD" />
+                        </div>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Insurance.StdGeneral"
+                    bind="StdGeneral" orderBy="StdGeneral" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+                <gc-mat-inline-editable-table-custom-column column-title="Insurance.DebtorGeneral" bind="DebtorGeneral"
+                    [columnWidth]="customLargeWidth" [isEditable]=true>
+                    <ng-template let-row="row" let-rowNumber="rowNumber">
+                        <div appearance="outline">
+                            <input type="text" class="form-control" type="text" (keydown)="numberOnly($event)"
+                                name="row_DebtorGeneral" />
+                        </div>
+                    </ng-template>
+                </gc-mat-inline-editable-table-custom-column>
+                <gc-mat-inline-editable-table-text-column class="col-md-1" column-title="Insurance.StdTwinSharing"
+                    bind="StdTwinSharing" orderBy="StdTwinSharing" [isEditable]=false [columnWidth]="customLargeWidth">
+                </gc-mat-inline-editable-table-text-column>
+            </gc-mat-inline-editable-table>
+        </div>
+    </perfect-scrollbar>
+</form>

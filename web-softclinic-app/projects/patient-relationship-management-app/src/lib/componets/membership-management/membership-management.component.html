@@ -1,0 +1,163 @@
+<div class="main-card mb-3 card">
+<div class="card-body">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="pfm-page-title mb-0">Membership Management</h2>
+    <button type="button" class="btn btn-add professional-btn" (click)="openCreate()" *ngIf="activeTab === 'plans'">
+      <mat-icon class="btn-icon">add</mat-icon> New Plan
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link" [class.active]="activeTab === 'plans'" (click)="switchTab('plans')" href="javascript:void(0)">Membership Plans</a></li>
+    <li class="nav-item"><a class="nav-link" [class.active]="activeTab === 'enrollments'" (click)="switchTab('enrollments')" href="javascript:void(0)">Patient Memberships</a></li>
+  </ul>
+
+  <!-- Plans Tab -->
+  <div *ngIf="activeTab === 'plans'">
+    <!-- Filters -->
+    <div class="pfm-filters-row mb-3">
+      <div class="pfm-filter-group">
+        <gc-mat-select cssClass="form-control" [dataSource]="planTypeOptions" value="id" title="displayName"
+          [fControl]="filterForm.controls['PlanType']" [selected]="filterPlanType" [canSelectFirstOne]="true"
+          [showSelectOption]="false" [lableinputmask]="'Plan Type'" [isRequired]="false"
+          (selectionChange)="onPlanTypeChange($event)"></gc-mat-select>
+      </div>
+      <div class="pfm-filter-group">
+        <gc-mat-select cssClass="form-control" [dataSource]="statusOptions" value="id" title="displayName"
+          [fControl]="filterForm.controls['Status']" [selected]="filterStatus" [canSelectFirstOne]="true"
+          [showSelectOption]="false" [lableinputmask]="'Status'" [isRequired]="false"
+          (selectionChange)="onStatusChange($event)"></gc-mat-select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="pfm-table-wrap">
+      <table class="pfm-table" role="grid">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Plan Type</th>
+            <th>Price</th>
+            <th>Duration</th>
+            <th>Points/Visit</th>
+            <th>Discount %</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of plans" class="pfm-data-row">
+            <td>{{ item.name || '—' }}</td>
+            <td>{{ item.planType || '—' }}</td>
+            <td>{{ item.price || 0 }}</td>
+            <td>{{ item.durationMonths || 0 }} months</td>
+            <td>{{ item.loyaltyPointsPerVisit || 0 }}</td>
+            <td>{{ item.discountPercentage || 0 }}%</td>
+            <td><span class="badge" [ngClass]="item.isActive ? 'badge-success' : 'badge-secondary'">{{ item.isActive ? 'Yes' : 'No' }}</span></td>
+            <td class="pfm-actions-cell">
+              <button class="btn btn-sm btn-outline-primary mr-1" (click)="openEdit(item)" matTooltip="Edit"><mat-icon class="btn-icon-sm">edit</mat-icon></button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deletePlan(item.id!)" matTooltip="Delete"><mat-icon class="btn-icon-sm">delete</mat-icon></button>
+            </td>
+          </tr>
+          <tr *ngIf="plans.length === 0 && !isLoading"><td colspan="8" class="text-center">No membership plans found.</td></tr>
+          <tr *ngIf="isLoading"><td colspan="8" class="text-center">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pfm-pagination" *ngIf="totalCount > 0">
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="page <= 1" (click)="onPageChange(page - 1)">Prev</button>
+      <span class="mx-2">Page {{ page }} of {{ totalPages }} ({{ totalCount }} records)</span>
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="page >= totalPages" (click)="onPageChange(page + 1)">Next</button>
+    </div>
+  </div>
+
+  <!-- Patient Memberships Tab -->
+  <div *ngIf="activeTab === 'enrollments'">
+    <div class="pfm-table-wrap">
+      <table class="pfm-table" role="grid">
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Plan</th>
+            <th>Status</th>
+            <th>Points Balance</th>
+            <th>Enrolled Date</th>
+            <th>Expiry Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of patientMemberships" class="pfm-data-row">
+            <td>{{ item.patientName || '—' }}</td>
+            <td>{{ item.planName || '—' }}</td>
+            <td><span class="badge" [ngClass]="item.status === 'ACTIVE' ? 'badge-success' : 'badge-secondary'">{{ item.status || '—' }}</span></td>
+            <td>{{ item.pointsBalance || 0 }}</td>
+            <td>{{ item.enrolledAt | date:'mediumDate' }}</td>
+            <td>{{ item.expiresAt | date:'mediumDate' }}</td>
+            <td class="pfm-actions-cell">
+              <button class="btn btn-sm btn-outline-success mr-1" (click)="awardPoints(item)" matTooltip="Award Points"><mat-icon class="btn-icon-sm">add_circle</mat-icon></button>
+              <button class="btn btn-sm btn-outline-warning mr-1" (click)="redeemPoints(item)" matTooltip="Redeem Points"><mat-icon class="btn-icon-sm">redeem</mat-icon></button>
+              <button class="btn btn-sm btn-outline-primary" (click)="renewMembership(item)" matTooltip="Renew"><mat-icon class="btn-icon-sm">autorenew</mat-icon></button>
+            </td>
+          </tr>
+          <tr *ngIf="patientMemberships.length === 0 && !pmIsLoading"><td colspan="7" class="text-center">No patient memberships found.</td></tr>
+          <tr *ngIf="pmIsLoading"><td colspan="7" class="text-center">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pfm-pagination" *ngIf="pmTotalCount > 0">
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="pmPage <= 1" (click)="onPmPageChange(pmPage - 1)">Prev</button>
+      <span class="mx-2">Page {{ pmPage }} of {{ pmTotalPages }} ({{ pmTotalCount }} records)</span>
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="pmPage >= pmTotalPages" (click)="onPmPageChange(pmPage + 1)">Next</button>
+    </div>
+  </div>
+
+  <!-- Create/Edit Modal -->
+  <div class="cm-modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="cm-modal" (click)="$event.stopPropagation()">
+      <div class="cm-modal-header">
+        <h2 class="cm-modal-title">{{ editingId ? 'Edit' : 'New' }} Membership Plan</h2>
+        <button type="button" class="cm-modal-close" (click)="closeForm()">&times;</button>
+      </div>
+      <div class="cm-modal-body">
+        <div class="row">
+          <div class="col-6 form-group"><label>Name *</label><input class="form-control" [(ngModel)]="formData.name" /></div>
+          <div class="col-6 form-group"><label>Code</label><input class="form-control" [(ngModel)]="formData.code" /></div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Plan Type *</label>
+            <select class="form-control" [(ngModel)]="formData.planType">
+              <option *ngFor="let t of planTypeOptions" [value]="t.id">{{ t.displayName }}</option>
+            </select>
+          </div>
+          <div class="col-6 form-group"><label>Price</label><input class="form-control" type="number" [(ngModel)]="formData.price" /></div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Duration (Months)</label><input class="form-control" type="number" [(ngModel)]="formData.durationMonths" /></div>
+          <div class="col-6 form-group"><label>Loyalty Points/Visit</label><input class="form-control" type="number" [(ngModel)]="formData.loyaltyPointsPerVisit" /></div>
+        </div>
+        <div class="row">
+          <div class="col-6 form-group"><label>Discount %</label><input class="form-control" type="number" [(ngModel)]="formData.discountPercentage" /></div>
+          <div class="col-6 form-group d-flex align-items-end">
+            <label class="mr-2">Active</label>
+            <input type="checkbox" [(ngModel)]="formData.isActive" />
+          </div>
+        </div>
+        <div class="form-group"><label>Benefits</label><textarea class="form-control" rows="3" [(ngModel)]="formData.benefits" placeholder="Describe plan benefits..."></textarea></div>
+      </div>
+      <div class="cm-modal-footer">
+        <button class="btn btn-secondary professional-btn" (click)="closeForm()">Cancel</button>
+        <button class="btn btn-add professional-btn" (click)="savePlan()">Save</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>

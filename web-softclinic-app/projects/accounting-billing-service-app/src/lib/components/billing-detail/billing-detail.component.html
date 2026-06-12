@@ -1,0 +1,385 @@
+<div class="row" id="patientOrder">
+    <div class="col-md-12">
+        <div>
+            <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                <div class="form-row" [ngClass]="isFromBilling ? 'd-block' : 'd-none'">
+                    <div class="col-md-12">
+                        <div class="form-row billing-detail-section">
+                            <!-- <div"> -->
+                            <div class="col-md-12 col-sm-12 col-xl-6 order-1" [ngClass]="{'disabled-div': disabledDiv}"
+                                *ngIf="itemInvoice?.motherCrNo && itemInvoice?.patientId; else elseBlock">
+                                <psa-patientinfo-search [ngClass]="isRemoveInvioce?'disableDiv':''"
+                                    #patientInfoComponent [item]="itemInvoice" [consultingdoctorData]="DoctorItems"
+                                    [autoselectedvisitnumber]=!disabledpatientinfo [IsVisibilitySelectPatient]=true
+                                    [IsVisibilityCRVisit]="true" [HideVisibilityAddPatient]="false" [text]="text"
+                                    (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                                    [canDisable]="disabledpatientinfo" (ClearData)="clearSelection('clearCard')"
+                                    (CallBackGetCrNo)="CallBackGetCrNo($event)"
+                                    (CallBackGetPatientId)="onPatientSelectedForDefaultDoctor($event)"
+                                    (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                                    (orderNumberChange)="orderNumber = $event"
+                                    [IsLoadAppointmentList]="!itemInvoice.isCreateInvoice" [EmployeeId]="employeeId"
+                                    [isRemoveInvioce]="isRemoveInvioce" [IsDisabledVisitTypeId]="disabledpatientinfo"
+                                    [IsDisabledvisitNumberId]="disabledpatientinfo">
+                                </psa-patientinfo-search>
+                            </div>
+                            <ng-template #elseBlock>
+                                <div class="col-md-12 col-sm-12 col-xl-6 order-1"
+                                    [ngClass]="{'disabled-div': disabledDiv}">
+                                    <psa-patientinfo-search [ngClass]="isRemoveInvioce?'disableDiv':''"
+                                        #patientInfoComponent [item]="itemInvoice" [consultingdoctorData]="DoctorItems"
+                                        [autoselectedvisitnumber]=!disabledpatientinfo [IsVisibilitySelectPatient]=true
+                                        [IsVisibilityCRVisit]="true" [HideVisibilityAddPatient]="false" [text]="text"
+                                        (CallBackPatientInfo)="CallBackPatientInfo($event)"
+                                        [canDisable]="disabledpatientinfo" (ClearData)="clearSelection('clearCard')"
+                                        (CallBackGetCrNo)="CallBackGetCrNo($event)"
+                                        (CallBackGetPatientId)="onPatientSelectedForDefaultDoctor($event)"
+                                        (CallBackGetVisitNumber)="onVisitNumberchange($event)"
+                                        (orderNumberChange)="orderNumber = $event"
+                                        [IsLoadAppointmentList]="!itemInvoice.isCreateInvoice" [EmployeeId]="employeeId"
+                                        [isRemoveInvioce]="isRemoveInvioce"
+                                        [IsDisabledVisitTypeId]="disabledpatientinfo"
+                                        [IsDisabledvisitNumberId]="disabledpatientinfo">
+                                    </psa-patientinfo-search>
+                                </div>
+
+                            </ng-template>
+
+
+                            <div class="wpaer-btn" [ngClass]="{'disabled-div': disabledDiv}"
+                                class="col-md-12 col-sm-12 col-xl-1 order-2 pl-4">
+                                <button class="btn btn-add professional-btn" type="submit"
+                                    (click)="seteligibilityData()" [disabled]="!itemInvoice.patientId"
+                                    [disabled]="!itemInvoice.patientId" *ngIf="isTariff">
+                                    <label translate>Insurance.SelectEligibility</label>
+                                </button>
+                                <!-- <button class="btn btn-secondary" type="submit" (click)="OnLoadPreviousData()"
+                                    [disabled]="!itemInvoice.patientId">
+                                    <label translate>mainBilling.LoadOrders</label>
+                                </button> -->
+                            </div>
+
+                            <!-- </div> -->
+                            <!-- <div class="wpaer-btn" *ngIf="isCreateInvoice" class="col-md-12 col-sm-12 col-xl-1 order-3">
+
+                            </div> -->
+                            <div class="col-md-12 col-sm-12 col-xl-5 order-4">
+                                <div class="pull-right">
+                                    <button class="btn btn-add professional-btn" type="submit"
+                                        (click)="OnLoadPreviousData()" [disabled]="!itemInvoice.patientId">
+                                        <label translate>mainBilling.LoadOrders</label>
+                                    </button>
+                                    <gc-button-dropdown *ngIf="isServiceOrderWithInvoice"
+                                        [ngClass]="[isRemoveInvioce?'disableDiv':'',isOptionBtnDisable?'disableDiv':'']"
+                                        mainBtnText="Common.SaveandPrint" [optionBtn]="optionArray"
+                                        className="btn-primary btn-add professional-btn"
+                                        (OutClickChange)="CallBackOptionBtnClick($event)">
+                                    </gc-button-dropdown>
+                                    <button *ngIf="!isServiceOrderWithInvoice" class="btn btn-add professional-btn"
+                                        type="submit" (click)="saveOrder()" [disabled]="btnSaveDisable">
+                                        <label translate>Common.Save</label>
+                                    </button>
+                                    <!-- <button class="btn btn-secondary" type="button">
+                                        <label translate>PatientOrder.Preview</label>
+                                    </button> -->
+                                    <button [ngClass]="isRemoveInvioce?'disableDiv':''"
+                                        class="btn btn-add professional-btn mr-2 ml-1" (click)="onClearSelect()">
+                                        <label translate> Common.Clear</label>
+                                    </button>
+                                    <button class="btn btn-add professional-btn" *ngIf="CloseCancel"
+                                        [ngClass]="isRemoveInvioce?null:null" (click)="onBackClick()">
+                                        <label translate> Common.Cancel</label>
+                                    </button>
+
+                                    <button class="btn btn-add professional-btn" *ngIf="CloseButton"
+                                        [ngClass]="isRemoveInvioce?null:null" (click)="onCloseClick()">
+                                        <label translate> Common.Close</label>
+                                    </button>
+
+                                    <!-- <button class="btn btn-secondary" *ngIf="isSave"
+                                        [ngClass]="isRemoveInvioce?null:null">
+                                        <label translate> Common.CalDiscount</label>
+                                    </button> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row" [ngClass]="{'disabled-div': disabledDiv}">
+                            <ng-container *ngIf="isCreateInvoice">
+                                <div class="position-relative form-group col-md-12 col-md-12 col-xl-2">
+                                    <gc-mat-select #hospitallist cssClass="form-control" id="hospital"
+                                        [fControl]="formGroup.controls['hospital']" [selected]="itemInvoice.facilityId"
+                                        [dataSource]="hospitalData" (selectionChange)="selecthospitalData($event)"
+                                        value="id" title="name" name="hospital" [showSelectOption]=false
+                                        [lableinputmask]="'ApplicationConfigurations.Facility'"
+                                        [isRequired]="isCreateInvoice">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="position-relative form-group col-md-12 col-md-12 col-xl-2">
+                                    <gc-mat-select #departmentlist cssClass="form-control" id="departmentId"
+                                        [fControl]="formGroup.controls['department']" #departmentId
+                                        [dataSource]="departmentData" [selected]="itemInvoice.invoiceLocation"
+                                        (selectionChange)="selectdepartment($event)" value="id" title="name"
+                                        name="departmentId" [showSelectOption]=true
+                                        [lableinputmask]="'AppointmentOutPatient.departmentId'"
+                                        [isRequired]="isCreateInvoice">
+                                    </gc-mat-select>
+                                </div>
+                                <div class="position-relative form-group col-md-12 col-md-12 col-xl-2">
+                                    <gc-mat-select #clinclist cssClass="form-control" [selected]="itemInvoice.clinicId"
+                                        [fControl]="formGroup.controls['clinic']" [dataSource]="clinicData"
+                                        (selectionChange)="selectclinicId($event)" value="id" title="name"
+                                        [showSelectOption]=true [lableinputmask]="'AppointmentOutPatient.clinicId'"
+                                        name="AppointmentOutPatient_clinicId" [isRequired]="isCreateInvoice">
+                                    </gc-mat-select>
+                                </div>
+
+                                <div class="position-relative form-group col-md-12 col-md-12 col-xl-2"
+                                    style="line-height: 0.75;">
+                                    <!--     <gc-mat-select cssClass="form-control" id="primary"
+                                        [fControl]="formGroup.controls['primaryConsultant']" #primary
+                                        [showError]="submitted" [selected]="itemInvoice.doctorId"
+                                        (selectionChange)="selectdoctorIds($event)" [dataSource]="DoctorItems"
+                                        value="id" title="name" [showSelectOption]=true
+                                        [lableinputmask]="'AppointmentOutPatient.primaryConsultant'"
+                                        name="AppointmentOutPatient_primaryConsultant" [isRequired]="isCreateInvoice">
+                                    </gc-mat-select> -->
+                                    <label class="form-details" translate for="User.EmployeeList">AddServices.DoctorName
+                                    </label><span class="required-asterisk">*</span>
+                                    <ng-select formControlName="primaryConsultant" #primary [items]="DoctorItems"
+                                        [(ngModel)]="itemInvoice.doctorId" bindLabel="displayName"
+                                        placeholder="Select Doctor" name="doctor" bindValue="id" cssClass="form-control"
+                                        (change)="selectdoctorIds($event)" [required]="true">
+                                    </ng-select>
+                                </div>
+
+                                <div class="position-relative form-group col-md-12 col-md-12 col-xl-1">
+                                    <div class="custom-checkbox custom-control form-group form-check mt-2" ml-2>
+                                        <input type="checkbox" id="IsReferral" class="custom-control-input"
+                                            (change)="onselectReferralchange(itemInvoice)"
+                                            [checked]="itemInvoice.isReferral" />
+                                        <label for="IsReferral" class="custom-control-label form-check-label "
+                                            translate>Referrals.SelectReferral</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 col-xl-2 "
+                                    [ngClass]="itemInvoice.isReferral?'d-block':'d-none'">
+                                    <div class="position-relative form-group prtient-detail-referr">
+                                        <label class="asterisk_input" translate>Serviceslist.PrescribeDoctor</label>
+                                        <gc-general-ng-select [items]="referredByData" [isRequiredAddFuntion]="true"
+                                            [selected]="itemInvoice.referralId" (addNewClick)="addCustomUser($event)"
+                                            cssClass="form-control" (selectionChange)="onReferredBySelection($event)"
+                                            [fControl]="formGroup.controls['referredBy']"
+                                            name="Serviceslist_PrescribeDoctor">
+                                        </gc-general-ng-select>
+                                        <button id="btnopen" class="btn btn-primary hide"
+                                            (click)="openLarge(content)"></button>
+                                        <ng-template #content let-c="close" let-d="dismiss">
+                                            <div class="modal-header">
+                                                <label class="modal-title"
+                                                    translate>PatientReffereal.ReferralDetail</label>
+                                                <button type="button" class="close" aria-label="Close"
+                                                    (click)="d('Cross click')">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <perfect-scrollbar class="centre_padding">
+                                                    <cmn-referralss-detail [isVisibleTitle]="false"
+                                                        [referredname]="referredByName" (onSaveClick)="onSave($event)"
+                                                        (onCancelClick)="onCancel()">
+                                                    </cmn-referralss-detail>
+                                                </perfect-scrollbar>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <div class="col-md-12 col-sm-12 col-xl-2" *ngIf="isTariff">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select [dataSource]="opdBedClassData" [selected]="opdBedClassId" value="id"
+                                        title="name" [lableinputmask]="'Billing.OpdBedClass'" name="Billing_Doctor"
+                                        (selectionChange)="onOpdBedClassIdChanges($event)" cssClass="form-control"
+                                        [isRequired]="false" [fControl]="formGroup.controls['OpdBedClassId']">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <gc-patient-info *ngIf="itemInvoice" [item]="itemInvoice">
+                        </gc-patient-info>
+                    </div>
+                </div>
+
+                <div [hidden]="true">
+                    <gc-maskinput [hidden]="true" [module]="module" [code]="itemInvoice.code" [formGroup]="formGroup"
+                        [submitted]="submitted" serviceName="accountingserviceurl"
+                        (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton">
+                    </gc-maskinput>
+                </div>
+                <div class="form-row" [ngClass]="isRemoveInvioce?'disableDiv':''">
+                    <div class="col-md-12">
+                        <gc-invoice-service-group [hidden]="true" *ngIf="itemInvoice.invoiceServiceDetails"
+                            #invoiceServiceGroupComponent [PayVisibility]=true
+                            [item]="itemInvoice.invoiceServiceDetails" (addServicePayItem)="addServicePayItem($event)">
+                        </gc-invoice-service-group>
+                    </div>
+                </div>
+                <div class="form-row minus15" [ngClass]="isRemoveInvioce?'disableDiv':''">
+                    <div class="col-md-12 mb-3 heightset200">
+                        <div class="row pl-0">
+                            <div class="col-md-4">
+                                <div class="form-serch mt-3">
+
+                                    <ng-template #rt let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                                        <small *ngIf="r.serviceGroupName != null">&nbsp;- {{r.serviceGroupName}}</small>
+                                        <small *ngIf="r.serviceTypeName != null">&nbsp;- {{r.serviceTypeName}}</small>
+                                    </ng-template>
+                                    <input type="text" #instance="ngbTypeahead" #serviceNameInput
+                                        formControlName="investigationSearch"
+                                        placeholder="{{translationService.translate('Requisitions.ServiceName')}}"
+                                        (focus)="focus$.next($event.target.value)"
+                                        (click)="click$.next($event.target.value)" class="form-control"
+                                        id="investigationSearch" [ngbTypeahead]="search" [inputFormatter]="formatter"
+                                        maxlength="50" [resultTemplate]="rt" [(ngModel)]="serviceName"
+                                        (selectItem)="onServiceSelectChange($event)" container="body"
+                                        (keydown.enter)="onServiceNameEnter($event)" />
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-2  mt-3">
+                                <div class="position-relative form-group" style="line-height: 0.75;">
+                                    <label class="form-details" translate
+                                        for="User.EmployeeList">AddServices.DoctorName</label>
+
+                                    <ng-select formControlName="ShrDoctorId"
+                                        [items]="(doctorData && doctorData.length > 0) ? doctorData : DoctorItems"
+                                        [(ngModel)]="additem.doctorId" bindLabel="displayName"
+                                        placeholder="Select Doctor" name="serviceDoctor" bindValue="id"
+                                        cssClass="form-control" (change)="onDoctorOnChange($event)" [required]="false"
+                                        [clearable]="true">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <!-- <div class="col-md-12 col-sm-12 col-xl-1  mt-3" style="margin-top:10px;">
+                                <div class="position-relative form-group">
+                                    <button class="btn btn-add professional-btn mr-2" (click)="AddService()">
+                                        <label translate> Common.Add</label>
+                                    </button>
+                                </div>
+                            </div> -->
+                            <div class="col-md-4 mr-5" *ngIf="orderWithoutInvoiceEnable">
+                                <div class="form-serch mt-4">
+                                    <input type="radio" (click)="changeRadioButton($event.target.value)"
+                                        [checked]="isServiceOrderWithInvoice==true" value="true" name="chkvalue" />
+                                    Service Order With Invoice
+                                    <input type="radio" (click)="changeRadioButton($event.target.value)"
+                                        [checked]="isServiceOrderWithInvoice==false" value="false" name="chkvalue" />
+                                    Service Order With Out Invoice
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-1 mt-4" style="margin-top:10px;">
+                                <div class="position-relative form-group">
+                                    <button #addServiceBtn class="btn btn-add" (click)="AddService()"
+                                        [disabled]="btnAddDisable">
+                                        <!--   <mat-icon>add</mat-icon> -->
+                                        <span translate> Common.Add</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <acc-billing-item #billingItemComponent [item]="invoiceServiceItemList"
+                            (onDeleteService)="onDeleteService($event)" (onChangeQtyService)="onChangeQty($event)"
+                            [isLineWiseDiscount]="isLineWiseDiscount" (allData)="fetchData($event)"
+                            [isLineWiseDiscountWithPercentage]="isLineWiseDiscountWithPercentage"
+                            (onDiscountValueChange)="discountValueChange($event)"
+                            (onDoctorShareAmountChange)="onDoctorShareAmountChange($event)"
+                            [DiscountData]="itemInvoice.discountData" [invoiceItem]="itemInvoice" [roundOff]="roundOff"
+                            [DoctorItems]="DoctorItems">
+                        </acc-billing-item>
+
+                    </div>
+                </div>
+                <div class="form-row mt-3" [ngClass]="isServiceOrderWithInvoice ? 'd-block' : 'd-none'">
+                    <div class="col-md-12">
+                        <gc-paymentwith-option [item]="itemInvoice" #paymentComponent [formGroup]="formGroup"
+                            (OnAddBank)="OnAddBankfun($event)" (onDiscountTypeChange)="discountTypeChange($event)"
+                            (onDiscountValueChange)="headerDiscountValueChange($event)" [roundOff]="roundOff"
+                            (onDipositClose)="onDepositClose($event)">
+                        </gc-paymentwith-option>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div *ngIf="isViewEnable === false">
+            <div class="col-md-12" *ngIf="!isFromBilling ">
+                <gc-footer-button [formGroup]="formGroup" [optionButton]="!isViewMode" [saveCloseButton]=false
+                    [saveAddButton]=false (cancelClick)="onCancelBillingClick(true)"
+                    [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false
+                    (OptionBtnClick)="CallBackOptionBtnClick($event)" [optionArray]="optionArray">
+                </gc-footer-button>
+            </div>
+        </div>
+        <div class="col-md-12" *ngIf="isViewEnable === true">
+            <gc-footer-button [saveCloseButton]="false" [saveAddButton]="false" [saveButtonLbl]="false"
+                [saveCloseLbl]="false" (cancelClick)="onCancelBillingClick(true)" [formGroup]="formGroup"
+                [cancelBtnCss]="'btn btn-secondary'" [saveAndNextButton]=false>
+            </gc-footer-button>
+        </div>
+    </div>
+</div>
+
+<div class="card-body">
+    <ng-template #bankcontent let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>ModeOfPayment.BankDetail</label>
+            <button type="button" class="close" aria-label="Close" (click)="modalClose()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <acc-bank-detail [bankName]="bankName" (OnSubmitCancelClick)="OnBankSubmitCancelClick($event)">
+            </acc-bank-detail>
+        </div>
+    </ng-template>
+</div>
+
+<ng-template class="modal-content" #modalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>PatientRegistration.AccInsurance</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <acc-patienteligibility [item]="itemInvoice" (closeModal)="OnModalContentClose()"></acc-patienteligibility>
+        </perfect-scrollbar>
+    </div>
+
+</ng-template>
+
+<ng-template class="modal-content" #loadmodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>mainBilling.LoadOrders</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <acc-billing-load-requisition [item]="itemInvoice" (closeModal)="OnloadModalClose($event)"
+                [routType]="routType" [DoctorItems]="DoctorItems" [serviceTax]="serviceTax"
+                [InvoiceServiceItemData]="invoiceServiceItemData" [ServiceGroupItems]="ServiceGroupItems"
+                [opdBedClassId]="opdBedClassId"
+                [invoiceServiceItemList]="invoiceServiceItemList"></acc-billing-load-requisition>
+        </perfect-scrollbar>
+    </div>
+</ng-template>
+<div class="hide">
+    <acc-invoice-print #printinvoiceorder [jsonvalue]="jsonvalue" [DoctorItems]="DoctorItems"></acc-invoice-print>
+</div>
+
+<div *ngIf="pdfSrc">
+    <gc-pdf-viewer [pdfSrc]="pdfSrc" [fileNameOfPdf]="fileNameOfPdf"
+        (onCloseClick)="onCloseprintpreviewClick($event)"></gc-pdf-viewer>
+</div>

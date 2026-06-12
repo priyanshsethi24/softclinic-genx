@@ -1,0 +1,97 @@
+<div class="row">
+    <div class="col-md-12" style="margin-top: 15px;">
+        <form [formGroup]="formGroup" class="needs-validation" novalidate>
+
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-maskinput [module]="module" [code]="item?.code" [formGroup]="formGroup"
+                            [submitted]="submitted" serviceName="inventoryserviceurl"
+                            (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                            [lableinputmask]="'OpeningStock.DocumentNumber'" name="openingstock_DocumentNumber">
+                        </gc-maskinput>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mask-date-input id="documentDate" [disabled]="true" [inputvalue]="item.documentDate"
+                            [fControl]="formGroup.controls['documentDate']"
+                            (onDateValueChange)="onDateChange($event,'documentDate')"
+                            [lableinputmask]="'OpeningStock.DocumentDate'" name="OpeningStock_DocumentDate"
+                            [isRequired]="false">
+                        </gc-mask-date-input>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [selected]="item.documentStatus" #documentstatus value="id" title="name"
+                            id="documentStatus" cssClass="form-control" [lableinputmask]="'OpeningStock.DocumentStatus'"
+                            [isRequired]="true" [fControl]="formGroup.controls['documentStatus']"
+                            (selectionChange)="onStatus($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select #storelist [selected]="item.storeId" value="id" title="name" id="storeId"
+                            cssClass="form-control" [lableinputmask]="'GstReports.Store'" [isRequired]="true"
+                            [fControl]="formGroup.controls['storeId']" (selectionChange)="onStoreSelection($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-select [dataSource]="departmentData" [selected]="item.departmentId" value="id"
+                            title="name" id="departmentId" cssClass="form-control"
+                            [lableinputmask]="'StockConsumption.ConsumptionDepartment'" [isRequired]="true"
+                            [fControl]="formGroup.controls['departmentId']" (selectionChange)="onDepartChange($event)">
+                        </gc-mat-select>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textbox [canDisable]="true" [fControl]="formGroup.controls['consumptionBy']"
+                            [fieldText]="'consumptionBy'" [fieldValue]="item.consumptionByName"
+                            (onTextValueChange)="onTextValueChange($event)"
+                            [lableinputmask]="'StockConsumption.ConsumptionEntryBy'" [isRequired]="false"
+                            name="consumptionBy">
+                        </gc-mat-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <div class="position-relative form-group">
+                        <invt-stock-consumption-item #itemDetail [allitem]="item" [item]="item.stockConsumptionDetail">
+                        </invt-stock-consumption-item>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 col-sm-12 col-xl-4">
+                    <div class="position-relative form-group">
+                        <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                            [fieldValue]="item.remarks" (onTextValueChange)="onTextAreaValueChange($event)"
+                            [lableinputmask]="'StockAdjustment.remarks'" name="StockAdjustment_Remarks"
+                            [maxLength]="1000" [isRequired]="false">
+                        </gc-mat-textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal-footer modal-footer-fixed singlepage_footer">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button *ngIf="showSubmitButton" id="btnSaveId" class="btn btn-add professional-btn mr-2" type="submit"
+                (click)="save($event)">
+                <span translate> Common.Save</span>
+            </button>
+            <gc-general-cancel-button [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+            </gc-general-cancel-button>
+        </div>
+    </div>
+</div>

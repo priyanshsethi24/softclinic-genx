@@ -1,0 +1,61 @@
+<div class="scrollable-table-container">
+    <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="false" [showPagination]="false"
+        [actionalign]="'right'" tableMaxHeight={{maxTableHeight}}>
+        <gc-text-column column-title="Common.VisitNumber" bind="visitNumberId" [isDefaultColumn]=true [visible]=true
+            [columnWidth]="common.lowWidth">
+        </gc-text-column>
+        <gc-text-column column-title=" LabOrderdetails.OrderItem" bind="moduleName" serviceName="cpoeserviceodataurl"
+            [isDefaultColumn]=true [visible]=true [columnWidth]="common.phonewidth">
+        </gc-text-column>
+        <gc-text-column column-title="PatientCpoe.ReqNo" bind="code" [isDefaultColumn]=false
+            [columnWidth]="common.lowWidth">
+        </gc-text-column>
+        <gc-text-column column-title="PatientCpoe.ReqDate" bind="reqdate" [isDefaultColumn]=false
+            [columnWidth]="common.phonewidth">
+        </gc-text-column>
+        <gc-text-column column-title="PatientCpoe.Orderstatus" bind="orderStatus" [isDefaultColumn]=false
+            [columnWidth]="common.phonewidth">
+        </gc-text-column>
+        <gc-text-column column-title="LabOrderdetails.OrderDetail" bind="sigText" serviceName="cpoeserviceodataurl"
+            [isDefaultColumn]=true [visible]=true [columnWidth]="'130px'">
+        </gc-text-column>
+    </gc-mat-table>
+</div>
+
+<!--<table cellpadding="5px" class="datacontent datacontent-new">
+    <thead>
+        <tr>
+            <th class="border-1">
+                {{translationService.translate("PatientOrderHistory.Order")}} </th>
+            <th class="border-1">{{translationService.translate("PatientOrderHistory.OrderItem")}} </th>
+            <th class="border-1">{{translationService.translate("PatientOrderHistory.OrderStatus")}}</th>
+            <th class="border-1">{{translationService.translate("PatientOrderHistory.OrderedBy")}}</th>
+        </tr>
+    </thead>
+    <perfect-scrollbar [style.height]="inputModuleName === 'cpoe' ? '275px' : '200px'">
+        <tbody *ngFor="let visit of visitNumberRecord">
+            <tr class="border-top-1">
+                <td colspan="4">
+                    <div>Visit No : {{visit}}</div>
+                </td>
+            </tr>
+            <div *ngFor="let moduleName of module" class="display-contents">
+                <div *ngFor="let data of moduleNameList" class="display-contents">
+                    <tr *ngIf=" data.id === visit && data.moduleName === moduleName" class="bg-l">
+                        <td colspan="4">
+                            <div class="text-capitalize"> {{data.moduleName}}</div>
+                        </td>
+                    </tr>
+                </div>
+                <div *ngFor="let data of historyfilterData" class="display-contents">
+                    <tr *ngIf="data.visitNumberId === visit && data.mainmoduleName === moduleName">
+                        <td width="153" class="border-1">{{data.code}}</td>
+                        <td width="153" class="border-1">{{data.moduleName}}</td>
+                        <td class="border-1" class="border-1">{{data.doctorName}}</td>
+                    </tr>
+                </div>
+            </div>
+        </tbody>
+    </perfect-scrollbar>
+
+</table>-->

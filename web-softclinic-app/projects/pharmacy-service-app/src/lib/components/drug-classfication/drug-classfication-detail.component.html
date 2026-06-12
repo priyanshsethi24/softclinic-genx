@@ -1,0 +1,109 @@
+<!-- <label translate>DrugClassfication.DrugClassficationViewMaster</label> -->
+<div class="row" *ngIf="item && formGroup">
+    <input type="hidden" for="id" [(ngModel)]="item.id" name="item_id" />
+    <input type="hidden" for="parentId" [(ngModel)]="item.parentId" name="item_parentId" />
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <div class="mb-3">
+            <div class="card-header">
+                <label translate>DrugClassfication.DrugClassficationViewMaster</label>
+            </div>
+            <div class="card-body h-460 overflow-y">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <input id="IsReadOnly" formControlName="IsReadOnly" type="hidden" for="IsReadOnly"
+                        [(ngModel)]="item.IsReadOnly" name="item_IsReadOnly" />
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <gc-maskinput [module]="module" [code]="item.code" [formGroup]="formGroup"
+                                    [submitted]="submitted" serviceName="pharmacyserviceurl"
+                                    (onCodeValueChange)="onCodeChange($event)" controllerRoute="/tenantcodeconfiguraton"
+                                    [lableinputmask]="'DrugClassfication.code'" name="DrugClassfication_code">
+                                </gc-maskinput>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['Name']" [fieldText]="'name'"
+                                    [fieldValue]="item.name" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'DrugClassfication.name'" name="DrugClassfication_name"
+                                    [maxLength]="50" [patternValidationMsg]="'Common.OnlyAlpha'">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #rt let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <label for="name" translate>DrugClassfication.parentName</label>
+                                <input #instance="ngbTypeahead" [attr.disabled]="disable ?'':null"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" formControlName="DrugClassficationParent"
+                                    type="text" class=" form-control" id="DrugClassficationParent"
+                                    [ngbTypeahead]="search" [(ngModel)]="item.parentName" name="item_parentName"
+                                    placeholder="Parent Classfication" [inputFormatter]="formatter"
+                                    [resultTemplate]="rt" (selectItem)="selectItem($event)" />
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class=" form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group" *ngIf="classficationTypes">
+                                <gc-mat-select #DrugclassificationTypeDDL [selected]="item.classificationType"
+                                    [dataSource]="classficationTypes" value="id" title="name"
+                                    [canDisable]="disablefield"
+                                    (selectionChange)="onclassficationTypesSelection($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['DrugclassificationType']" [showError]="submitted"
+                                    [lableinputmask]="'DrugClassfication.ClassficationType'"
+                                    name="DrugClassfication_ClassficationType">
+                                </gc-mat-select>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-textarea [fControl]="formGroup.controls['DrugClassClassficationDescription']"
+                                    [fieldText]="'classificationDescription'"
+                                    [fieldValue]="item.classificationDescription"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'DrugClassfication.ClassficationDescription'"
+                                    name="DrugClassfication_ClassficationDescription"
+                                    [patternValidationMsg]="'Common.OnlyAlpha'" [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <gc-status name="status" *ngIf="item.status" [selected]="item.status"
+                                [formGroup]="formGroup" (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                            </gc-status>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-12 align-right">
+                                <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                                    <label translate> Common.Save</label>
+                                </button>
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="cancel()">
+                                </gc-general-cancel-button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

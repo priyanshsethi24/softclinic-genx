@@ -1,0 +1,189 @@
+@page {
+  size: A4;
+  margin: 10mm 10mm 40px 10mm !important;
+}
+
+@media print {
+
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+  }
+
+  /* --- GLOBAL FONT FOR PRINT --- */
+  #printDiv {
+    position: relative;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  /* ===== FIXED HEADER BLOCK – appears on every page ===== */
+  .print-header-block {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #ffffff;
+    padding-bottom: 20px;
+    /* border-bottom: 1px solid #ddd; */
+    margin-top: 20px;
+  }
+
+  .print-header {
+    margin-bottom: 20x;
+    margin-top: 20px;
+  }
+
+  .header-with-logo {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 5px;
+  }
+
+  .facility-logo {
+    width: 150px;
+    height: 100px;
+    margin-right: 20px;
+  }
+
+  .facility-info {
+    text-align: right;
+    flex: 1;
+  }
+
+  .facility-info h3 {
+    margin: 0;
+    font-size: 16pt;
+    font-weight: bold;
+  }
+
+  .facility-info p {
+    margin: 2px 0;
+    font-size: 12pt;
+  }
+
+  .facility-letterhead {
+    width: 100%;
+    height: 90px;
+  }
+
+  .patient-info {
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+    padding: 5px 7px;
+  }
+
+  .patient-details-table {
+    width: 100%;
+    margin: 14px 0;
+    font-size: 12px;
+  }
+
+  .patient-details-table td {
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+
+  .patient-details-table .label {
+    font-weight: bold;
+    width: 12%;
+    white-space: nowrap;
+  }
+
+  .patient-details-table .colon {
+    width: 2%;
+    text-align: center;
+  }
+
+  .patient-details-table .value {
+    width: 30%;
+    padding-left: 10px;
+  }
+
+
+  .info-row {
+    display: flex;
+    margin-bottom: 4px;
+  }
+
+  .info-item {
+    flex: 1;
+    font-size: 11pt;
+  }
+
+  .service-title {
+    text-align: center;
+    margin: 8px 0 0 0;
+    font-weight: bold;
+  }
+
+  /* CONTENT SHIFTED BELOW FIXED HEADER */
+  .report-content {
+    /* Yeh value header + patient + title ki combined height hai,
+       zarurat lage to 180–220 ke beech adjust kar sakte ho */
+    margin-top: 200px;
+    page-break-inside: auto;
+    orphans: 5;
+    widows: 5;
+  }
+
+  .report-end {
+    text-align: center;
+    margin: 20px 0;
+    font-weight: bold;
+  }
+
+  .signature-section {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .signature-img {
+    width: 150px;
+    height: 50px;
+  }
+
+  .doctor-info {
+    text-align: right;
+    font-size: 11pt;
+  }
+
+  /* ===== FIXED FOOTER – appears on every page ===== */
+  .printpage-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #ffffff;
+    text-align: center;
+    font-size: 10pt;
+    padding-top: 4px;
+    border-top: 1px solid #ddd;
+  }
+
+  .footer-img {
+    width: 100%;
+    height: 60px;
+    margin-top: 4px;
+  }
+
+  /* Prevent ugly breaks inside headings/tables etc. */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  table,
+  pre {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

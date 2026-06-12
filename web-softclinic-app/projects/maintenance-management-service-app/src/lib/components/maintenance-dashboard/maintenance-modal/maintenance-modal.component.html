@@ -1,0 +1,74 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{ widgetTitle }}</h4>
+  <button type="button" class="btn-close" (click)="closeModal()">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <!-- Total Tasks Modal Content -->
+  <div *ngIf="widgetId === 'total-tasks'">
+    <div class="counter-widget-modal">
+      <div class="main-counter">
+        <div class="counter-value">{{widgetData?.totalTasks}}</div>
+        <div class="counter-label">Total Tasks</div>
+      </div>
+      <div class="status-grid-modal">
+        <div *ngFor="let status of widgetData?.statusCounts" class="status-card-modal"
+          [ngClass]="status.statusName.toLowerCase()">
+          <div class="status-value">{{status?.count}}</div>
+          <div class="status-label">{{status?.statusName}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Breakdown Modal Content -->
+  <div *ngIf="widgetId === 'task-breakdown'">
+    <ngx-charts-pie-chart [view]="[600, 400]" [scheme]="colorScheme" [results]="chartData" [legend]="true"
+      [labels]="true">
+    </ngx-charts-pie-chart>
+  </div>
+
+  <!-- Status Overview Modal Content -->
+  <div *ngIf="widgetId === 'status-overview'">
+    <ngx-charts-bar-vertical [view]="[600, 400]" [scheme]="colorScheme" [results]="chartData" [legend]="true"
+      [xAxis]="true" [yAxis]="true" [showDataLabel]="true">
+    </ngx-charts-bar-vertical>
+  </div>
+
+  <!-- Schedule Due Modal Content -->
+  <div *ngIf="widgetId === 'schedule-due'">
+    <mat-table [dataSource]="widgetData" class="schedule-table-modal">
+      <ng-container matColumnDef="vehicleName">
+        <mat-header-cell *matHeaderCellDef>Equipment Name</mat-header-cell>
+        <mat-cell *matCellDef="let task">{{task?.equipmentName}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="taskName">
+        <mat-header-cell *matHeaderCellDef>Task Name</mat-header-cell>
+        <mat-cell *matCellDef="let task">{{task.taskName}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="dueDate">
+        <mat-header-cell *matHeaderCellDef>Due Date</mat-header-cell>
+        <mat-cell *matCellDef="let task">{{task.dueDate | date:'MMM dd, yyyy'}}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+        <mat-cell *matCellDef="let task">
+          <span class="status-chip" [ngClass]="getStatusChipClass(task.statusName)">{{task.statusName ||
+            'N/A'}}</span>
+          <!-- {{task.statusName}} -->
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="['vehicleName', 'taskName', 'dueDate', 'status']"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: ['vehicleName', 'taskName', 'dueDate', 'status']"></mat-row>
+    </mat-table>
+  </div>
+
+  <!-- Task Detail Modal Content -->
+  <div *ngIf="widgetId === 'task-detail'">
+    <ngx-charts-bar-horizontal-stacked [view]="[600, 400]" [scheme]="colorScheme" [results]="chartData" [legend]="true"
+      [xAxis]="true" [yAxis]="true" [showDataLabel]="true">
+    </ngx-charts-bar-horizontal-stacked>
+  </div>
+</div>

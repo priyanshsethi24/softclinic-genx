@@ -1,0 +1,225 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card card">
+            <perfect-scrollbar class="h-60 ">
+                <div class="card-body">
+                    <div [formGroup]="specimenInfoformGroup" class="needs-validation">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #SampleTypeDDL [selected]="itemspecimen.sampleType"
+                                        [dataSource]="SampleTypeData" value="id" title="name"
+                                        (selectionChange)="onsampleTypeSelection($event)" cssClass="form-control"
+                                        [fControl]="specimenInfoformGroup.controls['SampleType']"
+                                        [showError]="submitted" [lableinputmask]="'SpecimenInfo.SampleType'"
+                                        name="SpecimenInfo_SampleType" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #containerTypeDDL [selected]="itemspecimen.containerType" value="id"
+                                        title="name" (selectionChange)="oncontainerTypeSelection($event)"
+                                        cssClass="form-control"
+                                        [fControl]="specimenInfoformGroup.controls['ContainerType']"
+                                        [showError]="submitted" [lableinputmask]="'SpecimenInfo.ContainerType'"
+                                        name="SpecimenInfo_ContainerType" [isRequired]="false">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="specimenInfoformGroup.controls['VolumeRequired']"
+                                        [fieldText]="'volumeRequired'" [fieldValue]="itemspecimen.volumeRequired"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'SpecimenInfo.Volume'" [inputType]="'number'"
+                                        name="'SpecimenInfo_Volume'" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #VolumeUomDataDDL [selected]="itemspecimen.volumeUom"
+                                        [dataSource]="VolumeUomData" value="id" title="name"
+                                        (selectionChange)="onVolumeUomSelection($event)" cssClass="form-control"
+                                        [fControl]="specimenInfoformGroup.controls['Uom']" [showError]="submitted"
+                                        [lableinputmask]="'SpecimenInfo.UOM'" name="SpecimenInfo_UOM"
+                                        [canDisable]="volumerequireddisabled" [isRequired]="!volumerequireddisabled">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-textbox [fControl]="specimenInfoformGroup.controls['MinimumVolume']"
+                                        [fieldText]="'minimumVolume'" [fieldValue]="itemspecimen.minimumVolume"
+                                        (onTextValueChange)="onTextValueChange($event)"
+                                        [lableinputmask]="'SpecimenInfo.MinimumVolume'" [inputType]="'number'"
+                                        name="'SpecimenInfo_MinimumVolume'" [isRequired]="false">
+                                    </gc-mat-textbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <gc-mat-select #MinimumVolumeUomDDL [selected]="itemspecimen.minimumVolumeUom"
+                                        value="id" title="name" (selectionChange)="onMinimumVolumeUomSelection($event)"
+                                        cssClass="form-control"
+                                        [fControl]="specimenInfoformGroup.controls['MinimumVolumeUom']"
+                                        [showError]="submitted" [lableinputmask]="'SpecimenInfo.MinimumVolumeUom'"
+                                        name="SpecimenInfo_MinimumVolumeUom" [canDisable]="minimumVolumedisabled"
+                                        [isRequired]="!minimumVolumedisabled">
+                                    </gc-mat-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- // Below Two Block is commented after dicussion with Sunil Sir which is part of New Lab Flow Implementation -->
+                        <!-- <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <div class="custom-checkbox custom-control form-group form-check">
+                                        <input type="checkbox" id="anySubSample" class="custom-control-input"
+                                            (change)="onAnySubSampleChange(itemspecimen)"
+                                            [attr.disabled]="!itemspecimen.sampleType ? '' : null"
+                                            [checked]="itemspecimen.subSamples" /><label for="anySubSample"
+                                            class="custom-control-label form-check-label"
+                                            translate>SpecimenInfo.AnySubSample</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <!-- <div [style.visibility]="showSubSample ? 'visible' : 'hidden'"
+                            [style.display]="showSubSample ? 'block' : 'none'">
+                            <div class="form-row">
+                                <div class="col-md-12">
+                                    <gc-mat-inline-editable-table #SubSample [createButton]="true"
+                                        (onCreateClick)="additem()">
+                                        <gc-mat-inline-editable-table-custom-column
+                                            column-title="SpecimenInfo.ContainerType"
+                                            [fControl]="formGroup.controls['containerType']" bind="containerType"
+                                            [columnWidth]="common.nameWidth">
+                                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                                let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{ getContainerType(row.containerType)}} </span>
+                                                <div *ngIf="editMode">
+                                                    <mat-form-field appearance="outline">
+                                                        <mat-select [(ngModel)]="row.containerType"
+                                                            name="row_containerType" [formControl]="fControl">
+                                                            <mat-option *ngFor="let data of subContainerTypeData"
+                                                                [value]="data.id">{{data.displayName}}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+                                                    <div *ngIf="formGroup.controls['containerType'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+                                                <span
+                                                    class="invalid-feedback showerror">{{geterror(rowNumber,'containerType')}}</span>
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+
+                                        <gc-mat-inline-editable-table-custom-column
+                                            column-title="SpecimenInfo.VolumeRequired" bind="volumeRequired"
+                                            [fControl]="formGroup.controls['volumeRequired']"
+                                            [columnWidth]="common.nameWidth">
+                                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                                let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{ row.volumeRequired }} </span>
+                                                <div *ngIf="editMode">
+                                                    <mat-form-field appearance="outline">
+                                                        <input matInput name="volumeRequired"
+                                                            [(ngModel)]="row.volumeRequired" type="number"
+                                                            name="row_volumeRequired" [formControl]="fControl">
+                                                    </mat-form-field>
+                                                    <div *ngIf="formGroup.controls['volumeRequired'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+                                                <span class="invalid-feedback showerror"
+                                                    translate>{{geterror(rowNumber,'volumeRequired')}}</span>
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+
+                                        <gc-mat-inline-editable-table-custom-column column-title="SpecimenInfo.UOM"
+                                            [fControl]="formGroup.controls['volumeUom']" bind="volumeUom"
+                                            [columnWidth]="common.nameWidth">
+                                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                                let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{ getUom(row.volumeUom) }} </span>
+                                                <div *ngIf="editMode">
+                                                    <mat-form-field appearance="outline">
+                                                        <mat-select [(ngModel)]="row.volumeUom" [formControl]="fControl"
+                                                            name="row_volumeUom" [formControl]="fControl">
+                                                            <mat-option *ngFor="let data of VolumeUomData"
+                                                                [value]="data.id">{{data.displayName}}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+                                                    <div *ngIf="formGroup.controls['volumeUom'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+                                                <span
+                                                    class="invalid-feedback showerror">{{geterror(rowNumber,'volumeUom')}}</span>
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+
+                                        <gc-mat-inline-editable-table-custom-column
+                                            column-title="SpecimenInfo.SampleType"
+                                            [fControl]="formGroup.controls['sampleType']" bind="sampleType"
+                                            [columnWidth]="common.nameWidth">
+                                            <ng-template let-row="row" let-editMode="editMode" let-rowNumber="rowNumber"
+                                                let-fControl="fControl">
+                                                <span *ngIf="!editMode">{{ getSampleType(row.sampleType) }} </span>
+                                                <div *ngIf="editMode">
+                                                    <mat-form-field appearance="outline">
+                                                        <mat-select [(ngModel)]="row.sampleType"
+                                                            [formControl]="fControl" name="row_sampleType"
+                                                            [formControl]="fControl">
+                                                            <mat-option *ngFor="let data of SampleTypeData"
+                                                                [value]="data.id">{{data.displayName}}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+                                                    <div *ngIf="formGroup.controls['sampleType'].errors?.required"
+                                                        class="invalid-feedback showerror">
+                                                        <label translate> Common.Required </label>
+                                                    </div>
+                                                </div>
+                                                <span
+                                                    class="invalid-feedback showerror">{{geterror(rowNumber,'sampleType')}}</span>
+                                            </ng-template>
+                                        </gc-mat-inline-editable-table-custom-column>
+
+                                    </gc-mat-inline-editable-table>
+                                </div>
+                            </div>
+                            <br>
+                        </div> -->
+                    </div>
+
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="card-footer">
+            <div class="form-row">
+                <div class="col-md-12 align-right">
+                    <button class="btn btn-add  professional-btn mr-2" (click)="save($event)">
+                        <label translate> Common.Save</label>
+                    </button>
+                    <button class="btn btn-secondary professional-btn" (click)="onBackClick()">
+                        <label translate> Common.Cancel</label>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

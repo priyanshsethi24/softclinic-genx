@@ -1,0 +1,85 @@
+<div id="menuVisible" [class]="'app-sidebar ' + (config$ | async).sidebarTheme" (mouseover)="sidebarHoverIn()"
+  (mouseout)="sidebarHoverOut()">
+  <div class="app-header__logo">
+    <a (click)="reloadUrl()">
+      <div class="logo-src"></div>
+    </a>
+  </div>
+  <div class="app-sidebar-content" style="height: 100%;">
+    <div class="app-sidebar-scroll">
+      <perfect-scrollbar [autoPropagation]="true" [scrollIndicators]="true"
+        style="max-width: 600px; padding-top: 2rem; padding-bottom: 5rem;">
+        <div class="v-sidebar-menu vsm-default">
+          <div class="vsm-list">
+            <!-- Direct menu items (Home, Dashboard, InfoPanel) -->
+            <ng-container *ngFor="let menuitem of permissionMenu;let i = index">
+              <button *ngIf="menuitem.url != ''" class="vsm-link" routerLink="{{ menuitem.url }}"
+                [attr.aria-label]="getMenuAriaLabel(menuitem.title)">
+                <mat-icon class="vsm-icon" aria-hidden="true">{{ getModuleIcon(menuitem.title) }}</mat-icon>
+                <span class="vsm-title" translate>{{ menuitem.title }}</span>
+              </button>
+            </ng-container>
+
+            <!-- Accordion for expandable menus -->
+            <ngb-accordion closeOthers="true" (panelChange)="onPanelChange($event)">
+              <ng-container *ngFor="let menuitem of permissionMenu;let i = index">
+                <ngb-panel *ngIf="menuitem.url == ''" [id]="'panel-' + i">
+                  <ng-template ngbPanelHeader>
+                    <button ngbPanelToggle class="vsm-link"
+                      [attr.aria-label]="getMenuAriaLabel(menuitem.title)">
+                      <mat-icon class="vsm-icon" aria-hidden="true">{{ getModuleIcon(menuitem.title) }}</mat-icon>
+                      <span class="vsm-title" translate>{{menuitem.title}}</span>
+                      <i class="vsm-arrow" aria-hidden="true"></i>
+                    </button>
+                  </ng-template>
+                  <ng-template ngbPanelContent>
+                    <div class="vsm-dropdown">
+                      <div class="vsm-list">
+                        <div *ngFor="let submenu of permissionSubMenu">
+                          <div
+                            *ngIf="submenu.parentid === menuitem.parentid && submenu.url != '' && submenu.url != 'external'"
+                            class="vsm-item">
+                            <button routerLink="{{ submenu.url }}" class="vsm-link"
+                              [attr.aria-label]="getMenuAriaLabel(submenu.title)">
+                              <span class="vsm-title" translate>{{ submenu.title }}</span>
+                              <!-- <span *ngIf="submenu.badge" class="badge badge-pill badge-success ml-2">{{ submenu.badge }}</span> -->
+                            </button>
+                          </div>
+                          <div *ngIf="submenu.parentid === menuitem.parentid && submenu.url == 'external'"
+                            class="vsm-item">
+                            <button (click)="openExternalLink(submenu)" class="vsm-link"
+                              [attr.aria-label]="getMenuAriaLabel(submenu.title)">
+                              <span class="vsm-title" translate>{{ submenu.title }}</span>
+                            </button>
+                          </div>
+                          <div *ngIf="submenu.parentid === menuitem.parentid  && submenu.url == ''" class="vsm-item">
+                            <div class="vsm-link" (click)="submenu.expanded = !submenu.expanded"
+                              role="button" [attr.aria-label]="getMenuAriaLabel(submenu.title)"
+                              [attr.aria-expanded]="!!submenu.expanded">
+                              <span class="vsm-title" translate>{{submenu.title}}</span>
+                              <i class="vsm-arrow" aria-hidden="true" [class.vsm-arrow-open]="submenu.expanded"></i>
+                            </div>
+                            <div class="vsm-dropdown" [style.display]="submenu.expanded ? 'block' : 'none'">
+                              <div class="vsm-list">
+                                <div *ngFor="let aclmodule of submenu.Subcontrol">
+                                  <button routerLink="{{ aclmodule.url }}" class="vsm-link"
+                                    [attr.aria-label]="getMenuAriaLabel(aclmodule.title)">
+                                    <span class="vsm-title" translate>{{ aclmodule.title }}</span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </ngb-panel>
+              </ng-container>
+            </ngb-accordion>
+          </div>
+        </div>
+      </perfect-scrollbar>
+    </div>
+  </div>
+</div>

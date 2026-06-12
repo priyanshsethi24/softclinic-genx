@@ -1,0 +1,415 @@
+/**
+ * Queue public displays — same visual language as queue-dashboard & queue-display-board
+ * (SoftClinic shell: primary blue, soft cards, gc-mat-table / qm-table-shell blues for LED).
+ */
+
+.display-board-container {
+  padding: 0.5rem;
+}
+
+.display-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.display-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Allow badges / absolute children to show outside rounded card (TV hero, etc.) */
+.display-card.display-card--clip-visible {
+  overflow: visible;
+}
+
+.display-card .card-header.bg-primary {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+  border: none;
+  padding: 1rem 1.2rem;
+}
+
+.display-card .card-header.bg-primary h5,
+.display-card .card-header.bg-primary .h5 {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.display-card .card-header.bg-primary small {
+  opacity: 0.9;
+}
+
+.display-card .card-body {
+  padding: 1.5rem;
+}
+
+/* Parity with queue-dashboard.component.css token emphasis */
+.current-token .token-number,
+.token-number {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #007bff;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.patient-name {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.badge-lg {
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badge-outline-secondary {
+  border: 1.5px solid #6c757d;
+  color: #6c757d;
+  background: transparent;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* Queue-dashboard style strip header (card-header-tab look) for TV side panels */
+.display-strip-head {
+  padding: 0.65rem 1rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 700;
+  color: #333;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.qm-display-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.qm-display-nav__sep {
+  color: #adb5bd;
+  user-select: none;
+}
+
+.qm-display-nav__current {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* LED: token column emphasis; table chrome comes from queue-list-tables.css */
+.qm-led-table-wrap .qm-data-table thead th {
+  font-size: 0.95rem;
+}
+
+.qm-led-table-wrap .qm-data-table tbody td {
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.qm-led-token-cell {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #007bff;
+  letter-spacing: 0.05em;
+}
+
+.qm-led-token-cell .qm-led-patient {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: normal;
+}
+
+/* Public display boards — soft pulse on live token (HMS-style attention, not a new theme) */
+.qm-hms-token-pulse {
+  animation: qmHmsTokenPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qm-hms-token-pulse {
+    animation: none;
+  }
+}
+
+@keyframes qmHmsTokenPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* =============================================================================
+   Doctor-room + TV — CPOE / lab-style grid chrome (cpoe-medicationorder):
+   mat-header gradient #2A5298 → #5578C7, page #f5f5f5, row hover #f8f9fa.
+   ============================================================================= */
+
+.qm-gov-waiting-display.display-board-container {
+  --qm-grid-header-start: #2a5298;
+  --qm-grid-header-end: #5578c7;
+  --qm-grid-accent: #2a5298;
+
+  padding: 15px;
+  background-color: #f5f5f5;
+  border-top: 3px solid var(--qm-grid-accent);
+}
+
+.qm-gov-waiting-display .display-card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+}
+
+.qm-gov-waiting-display .display-card:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.qm-gov-waiting-display .display-card .card-header.bg-primary {
+  background: linear-gradient(135deg, var(--qm-grid-header-start) 0%, var(--qm-grid-header-end) 100%) !important;
+  border: none !important;
+  min-height: 48px;
+}
+
+.qm-gov-waiting-display .display-card .card-header.bg-primary small {
+  opacity: 0.95;
+  font-weight: 600;
+}
+
+.qm-gov-waiting-display .current-token .token-number,
+.qm-gov-waiting-display .token-number,
+.qm-gov-waiting-display .doctor-room-token {
+  color: var(--qm-grid-accent) !important;
+}
+
+.qm-gov-waiting-display .qm-tv-hero-token:not(.text-muted) {
+  color: var(--qm-grid-accent) !important;
+}
+
+.qm-gov-waiting-display.qm-tv-page.qm-tv-page--flash .qm-tv-hero-token:not(.text-muted) {
+  color: #1e3d6f !important;
+}
+
+.qm-gov-waiting-display .text-primary {
+  color: var(--qm-grid-accent) !important;
+}
+
+.qm-gov-waiting-display .patient-name,
+.qm-gov-waiting-display .qm-tv-patient-line {
+  color: #333 !important;
+  font-weight: 500;
+}
+
+.qm-gov-waiting-display .qm-tv-proceed,
+.qm-gov-waiting-display .qm-tv-meta-line {
+  color: #666 !important;
+}
+
+.qm-gov-board-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--qm-grid-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+}
+
+.qm-gov-board-label.qm-tv-meta-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2px;
+}
+
+.qm-gov-tv-subtitle {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #666 !important;
+}
+
+.qm-gov-hero-title {
+  color: var(--qm-grid-accent) !important;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+}
+
+/* Toolbar / filter strip — CPOE card panels */
+.qm-gov-waiting-display .qm-tv-chrome .card.mb-0,
+.qm-gov-waiting-display > .row .card.mb-0:not(.display-card) {
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.qm-gov-waiting-display .qm-tv-chrome .card.mb-0 .card-body,
+.qm-gov-waiting-display > .row .card.mb-0:not(.display-card) .card-body {
+  background: #ffffff;
+}
+
+.qm-gov-waiting-display .btn-outline-primary {
+  color: var(--qm-grid-accent);
+  border-color: var(--qm-grid-accent);
+  font-weight: 600;
+}
+
+.qm-gov-waiting-display .btn-outline-primary:hover {
+  background: var(--qm-grid-accent);
+  border-color: #1e3d6f;
+  color: #fff;
+}
+
+/* Side strips — same gradient as CPOE mat-header-row */
+.qm-gov-waiting-display .qm-gov-strip-head.display-strip-head {
+  background: linear-gradient(135deg, var(--qm-grid-header-start) 0%, var(--qm-grid-header-end) 100%) !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.qm-gov-waiting-display .qm-tv-logo-mark {
+  background: linear-gradient(135deg, var(--qm-grid-header-start) 0%, var(--qm-grid-header-end) 100%) !important;
+  border: none;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 6px rgba(42, 82, 152, 0.35);
+}
+
+.qm-gov-waiting-display .qm-tv-voice-badge.badge-secondary {
+  background: #f8f9fa !important;
+  color: var(--qm-grid-accent) !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 4px !important;
+  font-weight: 600;
+}
+
+.qm-gov-waiting-display .qm-gov-marquee.qm-tv-marquee {
+  background: #ffffff !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.qm-gov-waiting-display .qm-gov-marquee .qm-tv-marquee__item {
+  color: #000000;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.qm-gov-waiting-display .qm-gov-marquee .qm-tv-marquee__item::after {
+  color: var(--qm-grid-accent);
+}
+
+.qm-gov-waiting-display .qm-dr-hr {
+  border-top: 1px solid #e8e8e8 !important;
+}
+
+.qm-gov-waiting-display .qm-dr-footer.border-top {
+  border-top-color: #e8e8e8 !important;
+}
+
+.qm-gov-waiting-display .display-card hr {
+  border-top: 1px solid #e8e8e8;
+  opacity: 1;
+}
+
+.qm-gov-waiting-display .qm-voice-banner.alert-info {
+  background-color: #f8f9fa;
+  border-color: #e8e8e8;
+  color: #333;
+  border-left: 4px solid var(--qm-grid-accent);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.qm-gov-waiting-display .badge-outline-secondary {
+  border-color: #dee2e6;
+  color: var(--qm-grid-accent);
+  background: #f8f9fa;
+}
+
+.qm-gov-waiting-display .badge-pill.badge-info {
+  background: #f8f9fa !important;
+  color: var(--qm-grid-accent) !important;
+  border: 1px solid #dee2e6 !important;
+}
+
+.qm-gov-waiting-display .qm-hms-token-pulse {
+  animation: qmHmsTokenPulse 2.2s ease-in-out infinite;
+}
+
+/* TV flash — match CPOE accent (#2A5298) instead of Bootstrap #007bff */
+@keyframes qmGovTvFlash {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: inset 0 0 80px 12px rgba(42, 82, 152, 0.14);
+  }
+}
+
+.qm-gov-waiting-display.qm-tv-page--flash {
+  animation: qmGovTvFlash 0.6s ease-out 2;
+}
+
+/* Powered-by footer: see queue-display-powered-by.component.css (child encapsulation) */
+
+/* Voice unlock overlay */
+.qm-tv-voice-unlock {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+}
+.qm-tv-voice-unlock-box {
+  background: #1a1a1a;
+  border: 2px solid #f5a623;
+  border-radius: 12px;
+  padding: 40px 56px;
+  text-align: center;
+  max-width: 560px;
+  box-shadow: 0 0 32px rgba(245, 166, 35, 0.35);
+}
+.qm-tv-voice-unlock-box .pe-7s-volume {
+  font-size: 56px;
+  color: #f5a623;
+  display: block;
+  margin-bottom: 16px;
+}
+.qm-tv-voice-unlock-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f5a623;
+  margin-bottom: 8px;
+}
+.qm-tv-voice-unlock-sub {
+  font-size: 13px;
+  color: #bbb;
+  letter-spacing: 0.5px;
+}
+.qm-tv-voice-unlock:hover .qm-tv-voice-unlock-box {
+  background: #222;
+}

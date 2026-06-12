@@ -1,0 +1,237 @@
+<div class="row" id="generalcontent">
+    <div class="col-md-12">
+        <form class="needs-validation" novalidate [formGroup]="formGroup">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <gc-mat-select #hospitall [selected]="itemSearch.facilityId" value="id" title="name"
+                                [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                name="AppointmentOutPatient_Hospital" (selectionChange)="onFacilitySelection($event)"
+                                cssClass="form-control" [isRequired]="false" [showSelectOption]="false"
+                                [fControl]="formGroup.controls['facilityId']">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <gc-mask-date-input [inputvalue]="itemSearch.fromDate"
+                                [fControl]="formGroup.controls['fromDate']"
+                                (onDateValueChange)="onDateChange($event,'FromDate')"
+                                [lableinputmask]="'ResourceCalendar.fromDate'" name="ResourceCalendar_fromDate"
+                                [isRequired]="false">
+                            </gc-mask-date-input>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <gc-mask-date-input [inputvalue]="itemSearch.toDate"
+                                [fControl]="formGroup.controls['toDate']"
+                                (onDateValueChange)="onDateChange($event,'ToDate')"
+                                [lableinputmask]="'ResourceCalendar.toDate'" name="ResourceCalendar_toDate"
+                                [isRequired]="false">
+                            </gc-mask-date-input>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <gc-mat-select #requisitionStatus [selected]="itemSearch.requisitionStatus"
+                                [dataSource]="RequisitionStatus" value="id" title="displayName"
+                                (selectionChange)="requisitionStatusChangeHandler($event)" cssClass="form-control"
+                                [fControl]="formGroup.controls['RequisitionStatus']"
+                                [lableinputmask]="'Common.RequisitionStatus'" name="BillingMain_requisitionStatus"
+                                [isRequired]="false">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <ng-template #rt let-r="result" let-t="term">
+                            <ngb-highlight [result]="r.name" [term]="t"></ngb-highlight>
+                        </ng-template>
+                        <div class="col-md-12 col-sm-12 col-xl-3 patient-20 setPatinet Patient-input-visibil">
+                            <div class="position-relative form-group">
+                                <psa-patientinfo-search #patientInfoComponent [item]="patientInfo"
+                                    [IsVisibilitySelectPatient]="true"
+                                    (CallBackPatientInfo)="CallBackPatientInfo($event)" [IsVisibilityCRVisit]="true"
+                                    [HideVisibilityAddPatient]="true" [text]="text" [IsDisabledVisitTypeId]="false"
+                                    [IsDisabledvisitNumberId]="false" [canDisable]="false"
+                                    (ClearData)="clearSelection('clearCard')" [IsVisibilityVisit]="false"
+                                    [IsLoadAppointmentList]="true" [isAppointment]="isAppointment">
+                                </psa-patientinfo-search>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-9 fourbutton">
+                            <div>
+                                <button class="btn btn-add professional-btn mr-1 mt-2"
+                                    (click)="searchAdmission(itemSearch)">
+                                    <mat-icon>search</mat-icon>
+                                    <span translate> Common.Search</span>
+                                </button>
+                                <button class="btn btn-add professional-btn mr-1 mt-2" (click)="clear()">
+                                    <mat-icon>clear</mat-icon>
+                                    <span translate> Common.Clear</span>
+                                </button>
+                                <button class="btn btn-add professional-btn mt-2 create-invoice-btn"
+                                    (click)="createInvoice()">
+                                    <mat-icon>receipt</mat-icon>
+                                    <span translate> Common.CreateInvoice</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="generalcontent">
+    <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [showActionFilter]="!isDashboard"
+        [showActionColumn]="true" [showPagination]="isPagination" [actionalign]="'right'"
+        [actionColumnsList]="actionColumns" [showSrNoColumn]="false" [listName]="tableListName">
+
+        <gc-text-column column-title="AppointmentList.patientName" bind="patientName" orderBy="patientId"
+            isFilterAllowed="true" [isDefaultColumn]="true" [visible]="true" serviceName="patientserviceurl"
+            filterFieldName="name" [columnWidth]="common.maxWidth"
+            controllerRoute="/patientregistration/getencpatientlist">
+        </gc-text-column>
+
+        <gc-text-column column-title="AppointmentList.AgeGender" bind="AgeCalculate" isFilterAllowed="false"
+            [isDefaultColumn]=true [visible]=true [columnWidth]="common.mediumWidth">
+        </gc-text-column>
+        <gc-text-column column-title="LabReport.Investigation" bind="name" isFilterAllowed="false"
+            [isDefaultColumn]="false" [columnWidth]="common.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="PointOfSale.RequestedOn" bind="createdAt" isFilterAllowed="true"
+            [isDefaultColumn]="false" [columnWidth]="common.mediumWidth">
+        </gc-text-column>
+        <gc-text-column column-title="BillAdjustment.RequisitionNo" bind="code" isFilterAllowed="true"
+            [isDefaultColumn]="false" [columnWidth]="common.maxWidth">
+        </gc-text-column>
+        <gc-text-column column-title="PointOfSale.PrescribedBy" bind="doctorName" orderBy="doctorId"
+            isFilterAllowed="true" [isDefaultColumn]=true [visible]=true serviceName="hrserviceodataurl"
+            filterFieldName="displayName" controllerRoute="/employeemasters" [columnWidth]="common.maxWidth">
+        </gc-text-column>
+
+        <gc-text-column column-title="DWB.PreparedBy" bind="preparedBy" orderBy="createdBy" isFilterAllowed="true"
+            [isDefaultColumn]=true [visible]=true serviceName="userserviceurl" filterFieldName="displayName"
+            [columnWidth]="common.maxWidth" controllerRoute="/users/basicinfofiltername">
+        </gc-text-column>
+
+        <gc-text-column column-title="Common.RequisitionStatus" bind="radiologyStatus" isFilterAllowed="false"
+            [isDefaultColumn]=isVisibleColumn [visible]=isVisibleColumn [columnWidth]="common.maxWidth">
+        </gc-text-column>
+    </gc-mat-table>
+</div>
+
+<div class="card-body">
+    <ng-template #radiologycontent let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <label class="modal-title" translate>Serviceslist.Report</label>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <lab-radiology-requisition-report [item]="item" (closeModal)="OnModalContentClose()">
+            </lab-radiology-requisition-report>
+        </div>
+    </ng-template>
+</div>
+
+<ng-template #radiologyrequisitioncontent let-close="close" let-d="dismiss">
+    <div class="modal-header">
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div id="printDiv">
+        <!-- Header Section -->
+        <div class="print-header-block">
+            <div style="height: 35px; width: 100%;">
+            </div>
+            <div class="print-header">
+                <div *ngIf="!radiologyDataDetails.facilityImage" class="header-with-logo">
+                    <img [src]="facilityPrintRecord.facilityLogo" class="facility-logo" />
+                    <div class="facility-info">
+                        <h3>{{radiologyDataDetails.facility2}}</h3>
+                        <p>{{radiologyDataDetails.address1}}</p>
+                        <p>{{radiologyDataDetails.address2}}</p>
+                        <p>{{radiologyDataDetails.city2}}</p>
+                    </div>
+                </div>
+                <img *ngIf="radiologyDataDetails.facilityImage" [src]="radiologyDataDetails.facilityImage"
+                    class="facility-letterhead" />
+            </div>
+
+            <div style="height: 85px; width: 100%;">
+            </div>
+
+            <!-- Patient Information Section -->
+            <div class="patient-info">
+                <table class="patient-details-table">
+                    <tr>
+                        <td class="label"><strong>Patient Name</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{patientdetail.firstName}} {{patientdetail.middleName}}
+                            {{patientdetail.lastName}}</td>
+                        <td class="label"><strong>Registration on</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{radiologyDataDetails.registrationOn}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label"><strong>Age/Gender</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{radiologyDataDetails.age | titlecase}}</td>
+                        <td class="label"><strong>Approved on</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{radiologyDataDetails.approvedOn}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label"><strong>Requisition ID</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{radiologyDataDetails.visitNumberId}}</td>
+                        <td class="label"><strong>Printed on</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{radiologyDataDetails.curDate}}</td>
+                    </tr>
+                    <tr>
+                        <td class="label"><strong>Referred By</strong></td>
+                        <td class="colon">:</td>
+                        <td class="value">{{radiologyDataDetails.doctorName}}</td>
+                        <td colspan="3"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Service Title -->
+            <div class="service-title">
+                <h4>{{radiologyDataDetails.service}}</h4>
+            </div>
+        </div>
+
+        <!-- Dynamic Report Content -->
+        <div id="reportDataContainer" class="report-content"></div>
+
+        <!-- End of Report -->
+        <div class="report-end">
+            <p>---------- End Of Report ----------</p>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-section" *ngIf="radiologyDataDetails.doctorName">
+            <div class="signature-box" *ngIf="SignatureImageSing">
+                <img [src]="SignatureImageSing" class="signature-img" />
+            </div>
+            <div class="doctor-info">
+                <strong>{{radiologyDataDetails.doctorName}}</strong><br>
+                <span *ngIf="radiologyDataDetails.doctorDegree">{{radiologyDataDetails.doctorDegree}}</span><br>
+                <span *ngIf="radiologyDataDetails.specialityName">({{radiologyDataDetails.specialityName}})</span>
+                <span *ngIf="radiologyDataDetails.registration">({{radiologyDataDetails.registration}})</span>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="printpage-footer" *ngIf="facilityPrintRecord">
+            <p>Printed from SoftClinic GenX by {{radiologyDataDetails.printBy}} at {{radiologyDataDetails.currentdate}}
+            </p>
+            <img *ngIf="radiologyDataDetails.footerImage" [src]="radiologyDataDetails.footerImage" class="footer-img" />
+        </div>
+    </div>
+</ng-template>

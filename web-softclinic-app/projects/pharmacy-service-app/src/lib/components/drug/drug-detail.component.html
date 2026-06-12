@@ -1,0 +1,102 @@
+<general-page-title class="mobile-title-head" heading="Drug.Title" [formGroup]="drugfromformGroup" [backButton]="true"
+    (onBackClick)="onBackClick()">
+</general-page-title>
+<div class="row">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation drug-destail">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-12">
+                            <pharmacy-drug-form *ngIf="item" [item]="item" [drugfromformGroup]="drugfromformGroup"
+                                (drgugGenericEvent)="drugDetailEvent($event)" [submitted]="submitted"
+                                [drguFormEvent]="drguFormEvent">
+                            </pharmacy-drug-form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xl-12">
+                    <mat-accordion class="example-headers-align">
+                        <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    <span translate>DrugGeneric.Title</span>&nbsp; /&nbsp;
+                                    <span translate>RouteofAdministration.Title</span>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="col-md-12 col-sm-12 col-xl-9">
+                                        <strong translate>DrugGeneric.Title</strong>
+                                        <hr>
+                                        <pharmacy-drug-generic #drugGenericDetails *ngIf="item"
+                                            [data]="item.drugDetails" [submitted]="submitted"
+                                            (drgugGenericEvent)="drugDetailEvent($event)"
+                                            [drguMixtureEvent]="drguMixtureEvent" [item]="item">
+                                        </pharmacy-drug-generic>
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 col-xl-3 routeof-title">
+                                        <strong translate>RouteofAdministration.Title</strong>
+                                        <hr>
+                                        <pharmacy-drug-routeofadministraion-detail *ngIf="item" [item]="item"
+                                            [submitted]="submitted"
+                                            [drguRoutOfAdministratorEvent]="drguRoutOfAdministratorEvent">
+
+                                        </pharmacy-drug-routeofadministraion-detail>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="false">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title translate>
+                                    Drug.Mixture
+                                </mat-panel-title>
+
+                            </mat-expansion-panel-header>
+                            <div class="card-body">
+                                <pharmacy-drug-mixture-detail #drugMixtureDetails *ngIf="item"
+                                    [data]="item.drugMixtures" [submitted]="submitted"
+                                    (drgugMixtureEvent)="drugMixtureEvent($event)">
+                                </pharmacy-drug-mixture-detail>
+                            </div>
+                            <br>
+                            <mat-action-row>
+                                <button mat-button color="warn" (click)="prevStep()">
+                                    <label translate>Common.Previous</label>
+                                </button>
+                                <button mat-button color="primary" (click)="nextStep()">
+                                    <label translate>Common.Next</label>
+                                </button>
+                            </mat-action-row>
+                        </mat-expansion-panel>
+
+                    </mat-accordion>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12 align-right mb-3">
+                        <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save($event)">
+                            <label translate> Common.Save</label>
+                        </button>
+                        <gc-general-cancel-button [formGroup]="drugfromformGroup" [label]="'Cancel'"
+                            (onCancelSelect)="onBackClick()">
+                        </gc-general-cancel-button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

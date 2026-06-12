@@ -1,0 +1,65 @@
+<div class="Nurse-card">
+    <div class="row">
+        <div class="col-md-12">
+            <mat-accordion class="example-headers-align">
+                <mat-expansion-panel [expanded]="expand" hideToggle="false" (opened)="panelOpenState = true"
+                    (closed)="panelOpenState = false">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title class="mt-2">
+                            <h6 *ngIf="panelOpenState===true" class="accordian-lable title-dwd" translate>
+                                NursingWorkBench.NurseCard</h6>
+                            <h6 *ngIf="!panelOpenState && !item" class="accordian-lable title-dwd" translate>
+                                NursingWorkBench.SelectanyNurse</h6>
+                        </mat-panel-title>
+                        <mat-panel-title class="mt-2" *ngIf="panelOpenState===false">
+                            <div class="col-md-12 col-sm-12 col-xl-4 setPatinet ">
+                                <h6 class="accordian-lable">
+                                    <label class="title-dwd" translate>NursingWorkBench.NurseName </label>
+                                    {{item?.firstName | titlecase}}
+                                    {{item?.middleName}}
+                                    {{item?.lastName}}
+                                </h6>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 ">
+                                <h6 class="accordian-lable">
+                                    {{doctordataDisplay}}
+                                </h6>
+                            </div>
+
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="patient-body display-flex">
+                        <div class="col-md-12 col-sm-12 col-xl-5">
+                            <div class="cursor">
+                                <img [src]="item?.imagePath" />
+                            </div>
+                            <div class="dec-content">
+                                <p translate>NursingWorkBench.NurseName</p>
+                                <h6 class=" font-15"><b>{{item?.firstName | titlecase}}
+                                        {{item?.middleName}}
+                                        {{item?.lastName}}</b>
+                                </h6>
+                                <h6 class=" font-12">{{item?.gender | titlecase}}
+                                </h6>
+                                <h6 class=" font-12">{{item?.designationName | titlecase}}
+                                </h6>
+                                <h6 class=" font-12">{{item?.specialityName | titlecase}}
+                                </h6>
+                                <h6 class=" font-12">{{item?.degree }}
+                                </h6>
+                                <h6 class=" font-12" *ngIf="item?.experiencInYears && item?.experiencInYears > 0">
+                                    {{item?.experiencInYears }} <span
+                                        *ngIf="item?.experiencInYears && item?.experiencInYears > 0">Year Of
+                                        Experience</span>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <input id=" btnOpenFile" (change)="photographPicked($event)" class="hide" type="file"
+                        name="photograph" /> -->
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,201 @@
+<div class="dashboard-container">
+  <!-- Dashboard Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>{{ getTranslation('assetManagement.Dashboard') }}</h2>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="row mb-4">
+    <!-- Asset Status Chart -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">{{ getTranslation('assetManagement.AssetStatusDistribution') }}</h5>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas #assetStatusChart></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Trends Chart -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">{{ getTranslation('assetManagement.MonthlyTrends') }}</h5>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas #monthlyTrendsChart></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card stat-card bg-primary text-white" (click)="navigateToAssets()">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ dashboardData.totalAssets }}</h4>
+              <p class="mb-0">{{ getTranslation('assetManagement.TotalAssets') }}</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-boxes"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card stat-card bg-success text-white" (click)="navigateToAssets()">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ dashboardData.activeAssets }}</h4>
+              <p class="mb-0">{{ getTranslation('assetManagement.ActiveAssets') }}</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card stat-card bg-warning text-white" (click)="navigateToTransfers()">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ dashboardData.totalTransfers }}</h4>
+              <p class="mb-0">{{ getTranslation('assetManagement.TotalTransfers') }}</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-exchange-alt"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card stat-card bg-danger text-white" (click)="navigateToDisposals()">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h4>{{ dashboardData.disposedAssets }}</h4>
+              <p class="mb-0">{{ getTranslation('assetManagement.DisposedAssets') }}</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-trash-alt"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activities -->
+  <div class="row">
+    <!-- Recent Assets -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">{{ getTranslation('assetManagement.RecentAssets') }}</h5>
+          <button class="btn btn-sm btn-outline-primary" (click)="navigateToAssets()">
+            {{ getTranslation('Common.ViewAll') }}
+          </button>
+        </div>
+        <div class="card-body">
+          <div *ngIf="recentAssets.length === 0" class="text-center text-muted">
+            {{ getTranslation('Common.NoDataFound') }}
+          </div>
+          <div *ngFor="let asset of recentAssets" class="border-bottom py-2">
+            <div class="d-flex justify-content-between">
+              <div>
+                <strong>{{ asset.assetName || asset.name }}</strong>
+                <br>
+                <small class="text-muted">{{ asset.code }}</small>
+              </div>
+              <div class="text-right">
+                <span class="badge" [ngClass]="asset.status === 'ACTIVE' ? 'badge-success' : 'badge-secondary'">
+                  {{ asset.status }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Transfers -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">{{ getTranslation('assetManagement.RecentTransfers') }}</h5>
+          <button class="btn btn-sm btn-outline-primary" (click)="navigateToTransfers()">
+            {{ getTranslation('Common.ViewAll') }}
+          </button>
+        </div>
+        <div class="card-body">
+          <div *ngIf="recentTransfers.length === 0" class="text-center text-muted">
+            {{ getTranslation('Common.NoDataFound') }}
+          </div>
+          <div *ngFor="let transfer of recentTransfers" class="border-bottom py-2">
+            <div class="d-flex justify-content-between">
+              <div>
+                <strong>{{ transfer.name }}</strong>
+                <br>
+                <small class="text-muted">{{ transfer.transferDate | date:'short' }}</small>
+              </div>
+              <div class="text-right">
+                <span class="badge badge-info">{{ transfer.status }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Disposals -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">{{ getTranslation('assetManagement.RecentDisposals') }}</h5>
+          <button class="btn btn-sm btn-outline-primary" (click)="navigateToDisposals()">
+            {{ getTranslation('Common.ViewAll') }}
+          </button>
+        </div>
+        <div class="card-body">
+          <div *ngIf="recentDisposals.length === 0" class="text-center text-muted">
+            {{ getTranslation('Common.NoDataFound') }}
+          </div>
+          <div class="row">
+            <div *ngFor="let disposal of recentDisposals" class="col-md-4 mb-3">
+              <div class="card border-left-danger">
+                <div class="card-body">
+                  <strong>{{ disposal?.assetName }}</strong>
+                  <br>
+                  <small class="text-muted">{{ disposal.transactionDate | date:'short' }}</small>
+                  <br>
+                  <span class="badge badge-danger">{{ disposal.disposedFlag }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

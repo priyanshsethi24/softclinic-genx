@@ -1,0 +1,122 @@
+<div class="modal-header">
+    <div class="modal-title">
+        <label>{{translationService.translate("BillAdjustmentDiscount.Title")}}</label>
+        <div class="float-right popup-patientregistration">
+            <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+                <label class="modal-title">&times;</label>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="modal-body pb-0">
+    <perfect-scrollbar class="h-78">
+        <div class="row">
+            <div class="col-sm-12 col-xl-12">
+                <form [formGroup]="formGroup" class="needs-validation facilities-detail-section" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="currencyId"
+                                    [fControl]="formGroup.controls['DiscountType']" #DiscounttypeDDL
+                                    [showError]="submitted" [selected]="item.discountType"
+                                    (selectionChange)="ondiscounttypeidSelectedChange($event)" value="id" title="name"
+                                    name="currencyId" [showSelectOption]=true [dataSource]="DiscounttypeData"
+                                    [lableinputmask]="'BillAdjustmentDiscount.DiscountType'" name="discountType"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="discountMethod"
+                                    [fControl]="formGroup.controls['DiscountMethod']" #DiscountmethodDDL
+                                    [showError]="submitted" [selected]="item.discountMethod"
+                                    (selectionChange)="ondiscountMethodSelectedChange($event)" value="id" title="name"
+                                    name="discountMethod" [showSelectOption]=true [dataSource]="discountMethodData"
+                                    [lableinputmask]="'BillAdjustmentDiscount.DiscountMethod'" name="discountMethod"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DiscountValue']"
+                                    [fieldText]="'discountValue'" [fieldValue]="item.discountValue"
+                                    [canDisable]="disableDiscountField" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'BillAdjustmentDiscount.DiscountValue'" [inputType]="'number'"
+                                    name="discountValue'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-textbox [fControl]="formGroup.controls['DiscountAmount']"
+                                    [canDisable]="disableAmountField" [fieldText]="'discountAmount'"
+                                    [fieldValue]="item.discountAmount" (onTextValueChange)="onTextValueChange($event)"
+                                    [lableinputmask]="'BillAdjustmentDiscount.DiscountAmount'" [inputType]="'number'"
+                                    name="discountAmount'" [isRequired]="false">
+                                </gc-mat-textbox>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="recommendedBy"
+                                    [fControl]="formGroup.controls['RecommendedBy']" #recommendedbyDDL
+                                    [showError]="submitted" [selected]="item.recommendedBy"
+                                    (selectionChange)="ondRecommendedBySelectedChange($event)" value="id" title="name"
+                                    name="recommendedBy" [showSelectOption]=true [dataSource]="RecommendedByData"
+                                    [lableinputmask]="'BillAdjustmentDiscount.RecommendedBy'"
+                                    name="ModeOfPayment_RecommendedBy" [isRequired]="false">
+                                </gc-mat-select>
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-6">
+                            <div class="position-relative form-group">
+                                <gc-mat-select cssClass="form-control" id="authorizedBy"
+                                    [fControl]="formGroup.controls['AuthorizedBy']" #AuthorizedByDDL
+                                    [showError]="submitted" [selected]="item.authorizedBy"
+                                    (selectionChange)="ondAuthorizedBySelectedChange($event)" value="id" title="name"
+                                    name="authorizedBy" [showSelectOption]=true [dataSource]="RecommendedByData"
+                                    [lableinputmask]="'BillAdjustmentDiscount.AuthorizedBy'" name="authorizedBy"
+                                    [isRequired]="false">
+                                </gc-mat-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-8">
+                            <div class="position-relative form-group">
+                                <gc-mat-textarea [fControl]="formGroup.controls['DiscountReason']"
+                                    [fieldText]="'discountReason'" [fieldValue]="item.discountReason"
+                                    (onTextValueChange)="onTextAreaValueChange($event)"
+                                    [lableinputmask]="'BillAdjustmentDiscount.DiscountReason'" name="discountReason"
+                                    [maxLength]="1000" [isRequired]="false">
+                                </gc-mat-textarea>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </perfect-scrollbar>
+</div>
+<div class="modal-footer modal-footer-fixed ">
+    <div class="form-row">
+        <div class="col-md-12 align-right">
+            <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+                <label translate> Common.Apply</label>
+            </button>
+            <button class="btn btn-secondary professional-btn" type="button" (click)="onBackClick()">
+                <label translate> Common.Cancel</label>
+            </button>
+        </div>
+    </div>
+</div>

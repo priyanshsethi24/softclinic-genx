@@ -1,0 +1,46 @@
+<!-- <button (click)="additem()">
+    add new
+</button> -->
+<gc-mat-inline-editable-table #departmentClinicAreaList class="col-md-12" [createButton]="true"
+    (onCreateClick)="additem()" (onRowEditClick)="onDetailRowAdd($event)">
+    <gc-mat-inline-editable-table-custom-column column-title="EmployeeDeptClinicArea.facilityId" bind="facilityId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getfacilityName(row.facilityId)}}</span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.facilityId" (selectionChange)="getDertpment(row.facilityId)"
+                    name="row.facilityId">
+                    <mat-option *ngFor="let data of facilityData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+
+    <gc-mat-inline-editable-table-custom-column column-title="EmployeeDeptClinicArea.departmentId" bind="departmentId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getdepartmentName(row.departmentId)}}</span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.departmentId" (selectionChange)="getClinic(row.departmentId)"
+                    name="row.departmentId">
+                    <mat-option *ngFor="let data of departmentData" [value]="data.id">
+                        {{data.displayName}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+    <gc-mat-inline-editable-table-custom-column column-title="EmployeeDeptClinicArea.clinicunitId" bind="clinicunitId"
+        [columnWidth]="common.inlineMaxWidth">
+        <ng-template let-row="row" let-editMode="editMode">
+            <span *ngIf="!editMode">{{getclinicunitName(row.clinicunitId)}} </span>
+            <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-select [(ngModel)]="row.clinicunitId" name="row_clinicunitId">
+                    <mat-option *ngFor="let data of clinicunitData" [value]="data.id">
+                        {{data.displayName}} </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </ng-template>
+    </gc-mat-inline-editable-table-custom-column>
+</gc-mat-inline-editable-table>

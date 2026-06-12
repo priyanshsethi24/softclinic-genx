@@ -1,0 +1,153 @@
+<!-- <perfect-scrollbar class="h-150"> -->
+
+<form [formGroup]="ReportSettingformGroup" class="needs-validation">
+    <div class="row" [ngClass]="reportTableReadonly ? 'disableDiv' : null">
+        <gc-mat-inline-editable-table #listTable class="col-md-12" [deleteButton]="false" [showActionColumn]="true"
+            [editButton]="true" [downloadButton]="false" rowHeight="24px" headerFontColor="#6666a7"
+            headerBgColor="#eaf3f1" footerFontColor="#46990F" footerBgColor="#EEFAE6" HeaderText=""
+            [showFooterRow]="true" headerFontSize="15px" (onRowEditClick)="onRowEdit($event)"
+            (onRowEditBind)="editDataBind($event)">
+            <gc-mat-inline-editable-table-text-column class="col-md-1"
+                column-title="ApplicationConfigurations.ReportName" bind="reportName" orderBy="reportName"
+                [isEditable]=false [columnWidth]="customLargeWidth">
+            </gc-mat-inline-editable-table-text-column>
+            <gc-mat-inline-editable-table-custom-column column-title="ApplicationConfigurations.ReportTemplateVersion"
+                bind="reportId">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <span *ngIf="!editMode">{{row.reportId}} </span>
+
+                    <mat-form-field appearance="outline" *ngIf="editMode">
+                        <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="row.reportId"
+                            name="row_facilityId" (selectionChange)="onReportIdChange($event, row)">
+                            <mat-option *ngFor="let data of row.reportIds" [value]="data">
+                                {{data}} </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="ApplicationConfigurations.PeperSettingApplicable"
+                bind="peperSettingApplicable" [enableCheckBox]="false">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <mat-checkbox [checked]="row.peperSettingApplicable == true"
+                        (change)="onSelectFilterCheckbox($event,row)" [disabled]="!row._isEditing">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="ApplicationConfigurations.PeperSettingConfuration"
+                bind="pepersettingbtn">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <fa-icon [icon]="faCog" class="mr-2 fa-icon" style="color: #132e7d;"
+                        [class.disabled-icon]="checkIconDisabled(row)"
+                        [style.pointer-events]="checkIconDisabled(row) ? 'none' : 'auto'"
+                        (click)="!checkIconDisabled(row) && OnPeperSettingClick(row)" matTooltip="Config">
+                    </fa-icon>
+                    <!-- <button type="button" class="btn-add professional-btnml-5" (click)="OnPeperSettingClick()">
+                        <label translate>Common.Add</label>
+                         [ngClass]="{ 'disabled-icon': !editMode && row.peperSettingApplicable !== true  }" 
+                    </button> -->
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column column-title="ApplicationConfigurations.FooterApplicable"
+                bind="reportFooterApplicable" [enableCheckBox]="false">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <mat-checkbox [checked]="row.reportFooterApplicable == true"
+                        (change)="onSelectFooterApplicableCheckbox($event,row)" [disabled]="!row._isEditing">
+                    </mat-checkbox>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+            <gc-mat-inline-editable-table-custom-column
+                column-title="ApplicationConfigurations.ReportFooterConfiguration" bind="reportfootersettingbtn">
+                <ng-template let-row="row" let-editMode="editMode">
+                    <fa-icon [icon]="faCog" class="mr-2 fa-icon" style="color: #132e7d;"
+                        [class.disabled-icon]="checkFooterIconDisabled(row)"
+                        [style.pointer-events]="checkFooterIconDisabled(row) ? 'none' : 'auto'"
+                        (click)="!checkFooterIconDisabled(row) && OnReportFooterSettingClick(row)"
+                        matTooltip="Footer Config">
+                    </fa-icon>
+                </ng-template>
+            </gc-mat-inline-editable-table-custom-column>
+
+        </gc-mat-inline-editable-table>
+    </div>
+</form>
+
+<ng-template class="modal-content" #peperSettingmodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title">{{data.reportName}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="mb-3 pb-3 border-bottom paper-modal-doctor-row" *ngIf="paperModalShowsDoctorScope()">
+            <label class="d-block mb-1 font-weight-bold">{{translationService.translate('Common.Doctor')}}</label>
+            <div class="position-relative form-group mb-1">
+                <ng-select [items]="doctorDropdownData" bindLabel="displayName" bindValue="id"
+                    [formControl]="doctorFormControl" [compareWith]="comparePaperModalDoctorOption" [searchable]="true"
+                    [clearable]="true" appendTo="body" class="paper-modal-doctor-ng-select"
+                    (change)="onDoctorSelectionInPaperModal($event)" (clear)="onDoctorSelectionInPaperModal('')"
+                    name="ReportSetting_PaperModal_DoctorScope">
+                </ng-select>
+            </div>
+            <small class="text-muted">{{ getDoctorMarginHint() }}</small>
+        </div>
+        <perfect-scrollbar class="h-530">
+            <cmn-paper-setting #peperSetting [formGroup]="formGroup" [submitted]="submitted" [item]="data"
+                [PaperSettingformgroup]="PaperSettingformgroup"
+                (paperSettingsApply)="onPaperSettingsApply($event)">
+            </cmn-paper-setting>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button id="btnSaveId" class="btn btn-add professional-btn mr-2" type="button"
+                    (click)="peperSetting.applyPaperSettings()">
+                    <label translate>Common.Save</label>
+                </button>
+                <button class="btn btn-secondary professional-btn" type="button" (click)="onCancelEdit()">
+                    <label translate>Common.Cancel</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template class="modal-content" #reportFooterSettingmodalContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <label class="modal-title" translate>{{data.reportName}}</label>
+        <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <perfect-scrollbar class="h-530">
+            <!-- Add your footer setting component here -->
+            <div class="form-group">
+                <label>Report Footer Text : </label>
+                <!-- <textarea class="form-control" [(ngModel)]="data.reportFooter" rows="4"></textarea> -->
+                <angular-editor [ngModelOptions]="{ standalone: true }" [(ngModel)]="data.reportFooter" name="htmlBody"
+                    [config]="config">
+                </angular-editor>
+            </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="modal-footer">
+        <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-12">
+                <button class="btn btn-add professional-btn mr-2" type="button" (click)="saveFooterSettings()">
+                    <label translate>Common.Save</label>
+                </button>
+                <button class="btn btn-secondary professional-btn" type="button" (click)="onCancelFooterEdit()">
+                    <label translate>Common.Cancel</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- </perfect-scrollbar> -->

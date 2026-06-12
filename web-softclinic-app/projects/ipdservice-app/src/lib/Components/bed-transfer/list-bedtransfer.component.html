@@ -1,0 +1,121 @@
+<general-page-title heading="SubMenu.PatientTransferList" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+
+<mat-card class="mb-3">
+    <mat-card-content>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+                <div class="position-relative form-group">
+                    <psa-patientinfo-search class="patientInfo-search1" [item]="patregiModel"
+                        [IsVisibilityVisit]="false" (CallBackGetPatientId)="CallBackGetPatientId($event)"
+                        [IsVisibilitySelectPatient]="isVisibilitySelectPatient" [HideVisibilityAddPatient]="false"
+                        [text]="text" [consultingdoctorData]="doctorData" [patientType]="patientType">
+                    </psa-patientinfo-search>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-8">
+                <div class="left-btn">
+                    <button class="btn btn-add professional-btn mr-1" (click)="searchTransfer(itemSearch)">
+                        <mat-icon class="btn-icon">search</mat-icon>
+                        <span translate>Common.Search</span>
+                    </button>
+                    <button class="btn btn-add professional-btn mr-1" (click)="clearAll()">
+                        <mat-icon class="btn-icon">clear</mat-icon>
+                        <span translate>Common.Clear</span>
+                    </button>
+                    <button type="button" class="btn btn-add professional-btn" (click)="create()">
+                        <mat-icon class="btn-icon">add</mat-icon>
+                        <label class="font-weight-bold margin-bottom" translate>Common.AddNew</label>
+                    </button>
+                </div>
+            </div>
+
+            <!--<div class="col-md-12">
+        <form class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <gc-mat-select #hospital [selected]="itemSearch.facilityId" value="id" title="name"
+                                [lableinputmask]="'AppointmentOutPatient.hospital'"
+                                name="AppointmentOutPatient_Hospital" (selectionChange)="onFacilitySelection($event)"
+                                cssClass="form-control" [isRequired]="false"
+                                [fControl]="formGroup.controls['facilityId']">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <gc-mat-select [selected]="itemSearch.transferType" value="id" title="name"
+                                [lableinputmask]="'BedTransfer.TransferType'" [dataSource]="transferData"
+                                name="TransferType_TransferType" (selectionChange)="onTransferSelect($event)"
+                                cssClass="form-control" [isRequired]="false"
+                                [fControl]="formGroup.controls['transferType']">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <gc-mat-select [selected]="itemSearch.requestStatus" value="id" title="name"
+                                [lableinputmask]="'BedTransfer.RequestedStatus'" [dataSource]="statusData"
+                                name="TransferType_RequestedStatus" (selectionChange)="onTransferSelect($event)"
+                                cssClass="form-control" [isRequired]="false"
+                                [fControl]="formGroup.controls['requestStatus']">
+                            </gc-mat-select>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-3">
+                            <div class="left-btn">
+                                <button class="btn btn-primary mt-2" (click)="searchTransfer(itemSearch)">
+                                    <label translate> Common.Search</label>
+                                </button>&nbsp;&nbsp;
+                                <button class="btn btn-primary mt-2" (click)="clearAll()">
+                                    <label translate> Common.Clear</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>-->
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="true" [listName]="tableListName">
+    <gc-text-column column-title="AdmissionList.AdmissionNo" bind="admissionNo" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.width" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="PatientRegistration.Name" bind="motherCrNo" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.width" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="Common.PatientName" bind="patientName" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.width" [visible]=true>
+    </gc-text-column>
+
+    <gc-text-column column-title="PatientRegistration.AgeGender" bind="ageGender" [isDefaultColumn]=true
+        [columnWidth]="commonmethod.width" [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="BedTransfer.RequestedDate" bind="requestedDateTime" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+    <gc-text-column column-title="BedTransfer.RequestedStatus" [columnWidth]="commonmethod.nameWidth"
+        bind="transferStatusName" [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="AdmissionList.AdmittingConsultant" bind="addmittingConsultantName"
+        [isDefaultColumn]=true [visible]=true [columnWidth]="commonmethod.nameWidth">
+    </gc-text-column>
+
+    <gc-text-column column-title="BedTransfer.TransferType" bind="transferTypeName" [isDefaultColumn]=true
+        [visible]=true [columnWidth]="commonmethod.width">
+    </gc-text-column>
+    <gc-text-column column-title="BedTransfer.RequestedFrom" [columnWidth]="commonmethod.width" bind="requestedFrom"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+    <gc-text-column column-title="BedTransfer.RequestedTo" [columnWidth]="commonmethod.width" bind="requestedTo"
+        [isDefaultColumn]=true [visible]=true>
+    </gc-text-column>
+
+</gc-mat-table>
+
+<ng-template #modalContent let-close="close">
+    <ipd-bed-transfer-detail [item]="item" (closeModal)="OnModalContentClose()">
+    </ipd-bed-transfer-detail>
+</ng-template>

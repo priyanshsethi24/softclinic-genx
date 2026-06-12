@@ -1,0 +1,44 @@
+<div class="form-row">
+    <div class="col-md-12">
+        <div class="position-relative form-group d-flex justify-content-between ">
+            <div class="pl-2">
+                <asset-info-search [assetDTO]="assetDTO" (CallBackVehicleInfo)="CallBackVehicleInfo($event)">
+                </asset-info-search>
+            </div>
+            <div class="align-content-center">
+                <button id="new" class="btn btn-primary mr-2" type="button" (click)="AddGroup()">
+                    <label translate>Common.AddNew</label>
+                </button>
+                <button class="btn btn-primary" type="button" (click)="clearForm()">
+                    <label translate>Common.Clear</label>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form [formGroup]="formGroup" class="needs-validation">
+    <div class="col-md-12 col-sm-12 col-xl-12">
+        <gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+            [showPagination]="true" [showActionFilter]="false" [showActionColumn]="true"
+            [tableListName]="tableListName" tableMaxHeight="calc(100vh - 210px)">
+            <gc-text-column column-title="AssetFinancialTransaction.srNo" bind="srNo" isFilterAllowed="false"
+                [visible]="true" columnWidth="70px"></gc-text-column>
+            <gc-text-column column-title="AssetFinancialTransaction.financialTransactionCode" bind="code"
+                isFilterAllowed="false" orderBy="code" [visible]="true" columnWidth="180px"></gc-text-column>
+            <gc-text-column column-title="AssetFinancialTransaction.financialTransactionDate"
+                bind="financialTransactionDate" isFilterAllowed="false" [visible]="true"
+                columnWidth="150px"></gc-text-column>
+            <gc-text-column column-title="AssetFinancialTransaction.financialTransactionType"
+                bind="financialTransactionType" isFilterAllowed="false" [visible]="true"
+                columnWidth="170px"></gc-text-column>
+            <gc-text-column column-title="AssetFinancialTransaction.authorityDetails" bind="authorizeByUserName"
+                isFilterAllowed="false" [visible]="true" columnWidth="150px"></gc-text-column>
+            <gc-text-column column-title="AssetFinancialTransaction.sanctionAmount" bind="sanctionAmountInr"
+                orderBy="sanctionAmountInr" isFilterAllowed="false" [visible]="true"
+                columnWidth="150px"></gc-text-column>
+            <gc-text-column column-title="AssetFinancialTransaction.quotedAmount" bind="quotedAmount"
+                orderBy="quotedAmount" isFilterAllowed="false" [visible]="true" columnWidth="150px"></gc-text-column>
+        </gc-mat-table>
+    </div>
+</form>

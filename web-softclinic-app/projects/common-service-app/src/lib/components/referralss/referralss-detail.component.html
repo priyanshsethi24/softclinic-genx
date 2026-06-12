@@ -1,0 +1,226 @@
+<div *ngIf="!isModal" class="modal-header">
+  <div class="modal-title">
+    <label>{{translationService.translate("Referrals.Title")}}</label>
+    <div class="float-right popup-patientregistration">
+      <button type="button" class="close close-ap-cross" (click)="onBackClick()">
+        <label class="modal-title">&times;</label>
+      </button>
+    </div>
+  </div>
+</div>
+<!---<general-page-title *ngIf="isVisibleTitle" [formGroup]="fGroup" heading="Referrals.Title" [backButton]="true"
+  (onBackClick)="onBackClick()">
+</general-page-title>-->
+<div class="modal-body pb-0">
+  <perfect-scrollbar class="">
+    <div class="row">
+      <div class="col-sm-12 col-xl-12 mg-top">
+        <form [formGroup]="fGroup" class="needs-validation" novalidate>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['ReferredName']" [fieldText]="'referredName'"
+                  [fieldValue]="item.referredName" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="referredName" [maxLength]="50" [inputType]="'text'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6 emp_status">
+              <div class="position-relative form-group">
+                <gc-status name="status" *ngIf="item.status" [selected]="item.status" [formGroup]="fGroup"
+                  (statusChange)="onStatusChange($event)" [disbleForm]="false">
+                </gc-status>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12">
+              <div class="position-relative form-group">
+                <mat-radio-group [(ngModel)]="item.referredBy" #radioGroup="matRadioGroup" name="item_referredBy"
+                  [ngModelOptions]="{ standalone: true }">
+                  <mat-radio-button value="ReferredbyHospital" [checked]="true" (change)="onreferredtoChange($event)">
+                    <label for="referredName" translate>Referrals.ReferredbyName</label>
+                  </mat-radio-button>&nbsp;
+                  <mat-radio-button value="ReferredbyDoctor" [checked]="true" (change)="onreferredtoChange($event)">
+                    <label for="referredName" translate>Referrals.ReferredbyDoctor</label>
+                  </mat-radio-button>&nbsp;
+                  <mat-radio-button value="ReferredbyOther" [checked]="true" (change)="onreferredtoChange($event)">
+                    <label for="referredName" translate>Referrals.ReferredbyOther</label>
+                  </mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-4">
+              <label translate>Referrals.AreaType</label>: &nbsp;&nbsp;
+              <mat-radio-group [(ngModel)]="item.areaType" #radioGroup="matRadioGroup" name="item_areaType"
+                [ngModelOptions]="{ standalone: true }">
+                <mat-radio-button value="URBAN" [checked]="true" (change)="radioChange('URBAN')">
+                  <label translate>Common.Urban</label>
+
+                </mat-radio-button>&nbsp; &nbsp;
+                <mat-radio-button value="RURAL" (change)="radioChange('RURAL')">
+                  <label translate>Common.Rural</label>
+
+                </mat-radio-button>
+              </mat-radio-group>
+              <br />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-8">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['AddressLine1']" [fieldText]="'addressLine1'"
+                  [fieldValue]="item.addressLine1" (onTextValueChange)="onTextValueChange($event)" [isRequired]="false"
+                  [lableinputmask]="'Common.AddressLine1'" [maxLength]="100" [inputType]="'text'"
+                  name="Common_AddressLine1'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6" [style.visibility]="
+                IsVisiblestyleurban ? 'visible' : 'hidden'
+              " [style.display]="IsVisiblestyleurban ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['Street']" [fieldText]="'street'" [fieldValue]="item.street"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Referrals.Street'"
+                  name="Referrals_Street" [isRequired]="false" [maxLength]="50" [inputType]="'text'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6" [style.visibility]="
+                IsVisiblestylerular ? 'visible' : 'hidden'
+              " [style.display]="IsVisiblestylerular ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['Village']" [fieldText]="'village'"
+                  [fieldValue]="item.village" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Referrals.Village'" [isRequired]="false" [maxLength]="25" [inputType]="'text'"
+                  name="Referrals_Village'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6" [style.visibility]="
+                IsVisiblestyleurban ? 'visible' : 'hidden'
+              " [style.display]="IsVisiblestyleurban ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['Location']" [fieldText]="'location'"
+                  [fieldValue]="item.location" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Common.Location'" [isRequired]="false" [maxLength]="100" [inputType]="'text'"
+                  name="Common_Location'">
+                </gc-mat-textbox>
+
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6" [style.visibility]="
+                IsVisiblestylerular ? 'visible' : 'hidden'
+              " [style.display]="IsVisiblestylerular ? 'block' : 'none'">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['PostOffice']" [fieldText]="'postOffice'"
+                  [fieldValue]="item.postOffice" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Referrals.PostOffice'" [isRequired]="false" [maxLength]="10" [inputType]="'text'"
+                  name="Referrals_PostOffice'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <gc-mat-select id="countryID" [fControl]="fGroup.controls['CountryID']" [selected]="item.countryID"
+                  (selectionChange)="onCountrySelectedChange($event)" [isRequired]="false" [dataSource]="countrylist"
+                  value="id" title="name" name="countryID" [showSelectOption]=true
+                  [lableinputmask]="'Referrals.CountryName'" name="Referrals_CountryName">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <!-- <label class="asterisk_input" for="districtName" translate>Referrals.StateName</label> -->
+                <gc-mat-select #StateDDL [selected]="item.stateID" id="stateID" [dataSource]="statelist" value="id"
+                  title="name" (selectionChange)="onStateSelectedChange($event)" cssClass="form-control"
+                  [fControl]="fGroup.controls['StateID']" [isRequired]="false" [showError]="submitted"
+                  [lableinputmask]="'Referrals.StateName'" name="Referrals_StateName">
+                </gc-mat-select>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6" [style.display]="IsVisiblestylerular ? 'none' : 'block'">
+              <div class="position-relative form-group">
+                <gc-mat-select #CityDDL [selected]="item.cityID" id="cityID" [dataSource]="citylist" value="id"
+                  title="name" (selectionChange)="onCitySelectedChange($event)" cssClass="form-control"
+                  [fControl]="fGroup.controls['CityID']" [showError]="submitted" [lableinputmask]="'Referrals.CityName'"
+                  name="Referrals_CityName" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6" [style.display]="IsVisiblestyleurban ? 'none' : 'block'">
+              <div class="position-relative form-group">
+                <gc-mat-select [attr.disabled]="IsVisiblestyleurban ? '' : null" cssClass="form-control" id="districtID"
+                  [fControl]="fGroup.controls['DistrictID']" #districtDDL [showError]="submitted"
+                  [selected]="item.districtID" (selectionChange)="onDistrictSelectedChange($event)"
+                  [dataSource]="districtlist" value="id" title="name" name="districtID" [showSelectOption]=true
+                  [lableinputmask]="'Referrals.DistrictName'" name="Referrals_DistrictName" [isRequired]="false">
+                </gc-mat-select>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['PIN']" [fieldText]="'pin'" [fieldValue]="item.pin"
+                  (onTextValueChange)="onTextValueChange($event)" [lableinputmask]="'Referrals.PIN'"
+                  name="Referrals_PIN" [isRequired]="false" [maxLength]="6" [inputType]="'text'"
+                  [patternValidationMsg]="'Common.OnlyNumeric'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['HomePhone']" [fieldText]="'homePhone'"
+                  [fieldValue]="item.homePhone" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Referrals.HomePhone'" name="Referrals_HomePhone" [isRequired]="false"
+                  [maxLength]="10" [inputType]="'text'" [patternValidationMsg]="'Common.InvalidHomeNumber'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['MobilePhone']" [fieldText]="'mobilePhone'"
+                  [fieldValue]="item.mobilePhone" (onTextValueChange)="onTextValueChange($event)"
+                  [patternValidationMsg]="'Common.InvalidMobileNo'" [lableinputmask]="'Referrals.MobilePhone'"
+                  name="Referrals_MobilePhone" [isRequired]="true" [maxLength]="10" [inputType]="'text'">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="col-md-12 col-sm-12 col-xl-6">
+              <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="fGroup.controls['EmailAddress']" [fieldText]="'emailAddress'"
+                  [fieldValue]="item.emailAddress" (onTextValueChange)="onTextValueChange($event)"
+                  [lableinputmask]="'Referrals.EmailAddress'" [inputType]="'email'" name="'Referrals_EmailAddress'"
+                  [maxLength]="50" [isRequired]="false">
+                </gc-mat-textbox>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </perfect-scrollbar>
+</div>
+
+<div class="modal-footer modal-footer-fixed ">
+  <div class="form-row">
+    <div class="col-md-12 align-right">
+      <button class="btn btn-add professional-btn mr-2" type="submit" (click)="save()">
+        <label translate> Common.Save</label>
+      </button>
+      <gc-general-cancel-button [formGroup]="fGroup" [label]="'Cancel'" (onCancelSelect)="onBackClick()">
+      </gc-general-cancel-button>
+    </div>
+  </div>
+</div>

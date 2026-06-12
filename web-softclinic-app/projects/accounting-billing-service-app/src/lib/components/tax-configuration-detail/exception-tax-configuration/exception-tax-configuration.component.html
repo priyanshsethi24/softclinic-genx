@@ -1,0 +1,153 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-select #exceptionConfigurationLevel
+                                    [selected]="itemException.exceptionConfigurationLevel"
+                                    [dataSource]="exceptionConfigurationLevelData" value="id" title="name"
+                                    (selectionChange)="onExceptionConfLevalSelectedChange($event)"
+                                    cssClass="form-control" [fControl]="formGroup.controls['ExceptionConfLeval']"
+                                    [showError]="submitted" [lableinputmask]="'TaxConfiguration.ExceptionConfLeval'"
+                                    name="TaxConfiguration_ExceptionConfLeval" [isRequired]="true">
+                                </gc-mat-select>
+
+                                <!-- <label for="exceptionConfigurationLevel" class="asterisk_input"
+                                    translate>TaxConfiguration.ExceptionConfLeval</label>
+                                <select formControlName="ExceptionConfLeval" class="form-control"
+                                    id="exceptionConfigurationLevel" [ngClass]="{
+                      'is-invalid': submitted && f.ExceptionConfLeval.errors
+                    }" [(ngModel)]="itemException.exceptionConfigurationLevel"name="itemException_exceptionConfigurationLevel"
+                                    (ngModelChange)="onExceptionConfLevalSelectedChange($event)">
+                                    <option value="">--Select--</option>
+                                    <option *ngFor="let data of exceptionConfigurationLevelData"
+                                        [ngValue]="data.displayName">
+                                        {{ data.displayName }}</option>
+                                </select>
+                                <div *ngIf="submitted && f.ExceptionConfLeval.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ExceptionConfLeval.errors.required">
+                                        <label translate> TaxConfiguration.ExceptionConfLevalReq</label>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="formGroup.get('ExceptionConfLeval').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ExceptionConfLeval").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+
+                                <gc-mat-select #exceptionItem [selected]="itemException.exceptionItem"
+                                    [dataSource]="exceptionItemData" value="id" title="name"
+                                    (selectionChange)="onExceptionItemSelectedChange($event)" cssClass="form-control"
+                                    [fControl]="formGroup.controls['ExceptionItem']" [showError]="submitted"
+                                    [lableinputmask]="'TaxConfiguration.ExceptionItem'"
+                                    name="TaxConfiguration_ExceptionItem" [isRequired]="true">
+                                </gc-mat-select>
+
+
+                                <!-- <label for="exceptionItem" class="asterisk_input"
+                                    translate>TaxConfiguration.ExceptionItem</label>
+                                <select formControlName="ExceptionItem" class="form-control" id="exceptionItem"
+                                    [ngClass]="{
+                      'is-invalid': submitted && f.ExceptionItem.errors
+                    }" [(ngModel)]="itemException.exceptionItem"name="itemException_exceptionItem">
+                                    <option value="">--Select--</option>
+                                    <option *ngFor="let data of exceptionItemData" [ngValue]="data.id">
+                                        {{ data.displayName }}</option>
+                                </select>
+                                <div *ngIf="submitted && f.ExceptionItem.errors" class="invalid-feedback">
+                                    <div *ngIf="f.ExceptionItem.errors.required">
+                                        <label translate> TaxConfiguration.ExceptionItemReq</label>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="formGroup.get('ExceptionItem').errors?.serverError"
+                                    class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("ExceptionItem").errors?.serverError)}}</label>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="applicableDepartment"
+                                    translate>TaxConfiguration.ExceptionTaxConfiguration</label>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="applicableDepartment"
+                                    translate>TaxConfiguration.ExceptionTaxConfiguration</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-12">
+                            <div class="card-hover-shadow-2x mb-3 card pt-1">
+                                <table class="mb-0 table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Tax Components</th>
+                                            <th>Tax Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container>
+                                            <tr *ngFor="let taxData of itemException.taxConfigure;let i = index">
+                                                <td>
+                                                    <!-- <div
+                                                        *ngIf="taxData.parentId!='00000000-0000-0000-0000-000000000000'">
+                                                        -</div> -->
+                                                    {{taxData.taxComponentStandardTaxName}}
+                                                </td>
+                                                <td>
+                                                    <input [ngModelOptions]="{standalone: true}" type="number"
+                                                        maxlength="3" pattern="[0-9]*" class="form-control"
+                                                        name="taxComponentStandardTaxValue_{{i}}"
+                                                        (keyup)="checkValue($event,this.itemException.taxConfigure[i].taxComponentStandardTax)"
+                                                        [(ngModel)]="itemException.taxConfigure[i].taxComponentStandardTaxValue"
+                                                        name="itemException.taxConfigure[i]_taxComponentStandardTaxValue"
+                                                        placeholder="{{translationService.translate('TaxConfiguration.Tax')}}" />
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="form-row">
+                            <div class="col-md-12 align-right">
+                                <button class="btn btn-add  professional-btn mr-2" type="submit" (click)="save()">
+                                    <label translate> Common.Save</label>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div>
+                <gc-mat-table #listTable [actionColumnsList]="actionColumns" [showActionFilter]="false"
+                    [showActionColumn]="true" [showLinkColumn]="false" [listName]="tableListName">
+                    <gc-text-column column-title="TaxConfiguration.ExceptionConfLeval"
+                        bind="exceptionConfigurationLevel" orderBy="exceptionConfigurationLevel" [isDefaultColumn]=true
+                        [visible]=true></gc-text-column>
+                    <gc-text-column column-title="TaxConfiguration.ExceptionItem" bind="exceptionItemDisplay"
+                        orderBy="exceptionItemDisplay" [isDefaultColumn]=true [visible]=true> </gc-text-column>
+                    <gc-text-column column-title="TaxConfiguration.ExceptionItem" bind="taxComponentStandardTaxValue"
+                        orderBy="taxComponentStandardTaxValue" [isDefaultColumn]=true [visible]=true> </gc-text-column>
+
+                </gc-mat-table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+<general-page-title heading="UserRole.Title" [createButton]="false" (onCreateClick)="create()">
+</general-page-title>
+
+<div class="d-flex justify-content-end mb-3">
+  <button type="button" class="btn btn-add professional-btn" (click)="create()">
+    <mat-icon class="btn-icon">add</mat-icon>
+    <span class="font-weight-bold" translate>Common.AddNew</span>
+  </button>
+</div>
+
+<gc-mat-table #listTable (onFilterSelected)="onFilterSelect($event)" [actionColumnsList]="actionColumns"
+  [showActionFilter]="true" class="user-role-section" [listName]="tableListName">
+  <gc-text-column column-title="UserRole.RoleName" bind="name" orderBy="name" serviceName="userserviceurl"
+    controllerRoute="/roles/basicinfofiltername" [isDefaultColumn]=true [visible]=true></gc-text-column>
+</gc-mat-table>
+
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <label class="modal-title" translate>Common.ViewMember</label>
+    <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <perfect-scrollbar class="h-60">
+      <div class="form-row">
+        <div class="col-md-12">
+          <user-view-member-list [id]="id"></user-view-member-list>
+        </div>
+      </div>
+    </perfect-scrollbar>
+    <div class="card-footer">
+      <div class="form-row">
+        <div class="col-md-12 align-right">
+          <button class="btn btn-add  professional-btn mr-2" type="button" (click)="cancel()">
+            <label translate> Common.Cancel</label>
+          </button>
+          <!-- <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'" (onCancelSelect)="cancel()">
+            </gc-general-cancel-button> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

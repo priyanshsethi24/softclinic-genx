@@ -1,0 +1,67 @@
+<form class="needs-validation" [formGroup]="formGroup">
+
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-select [selected]="item?.bankId" value="id" title="name" name="bankId" cssClass="form-control"
+                    (selectionChange)="onBankChnageChange($event)" [fControl]="formGroup.controls['bankId']"
+                    [lableinputmask]="'BankDetails.BankName'" [dataSource]="bankData" [isRequired]="false">
+                </gc-mat-select>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['accountNo']" [fieldText]="'accountNo'"
+                    [fieldValue]="item.accountNo" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'BankDetails.AccountNo'" name="BankDetails_AccountNo" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['iFSCCode']" [fieldText]="'iFSCCode'"
+                    [fieldValue]="item.iFSCCode" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'BankDetails.IFSCCode'" name="iFSCCode" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['nEFTCode']" [fieldText]="'nEFTCode'"
+                    [fieldValue]="item.nEFTCode" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'BankDetails.NEFTCode'" name="nEFTCode" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xl-4">
+            <div class="position-relative form-group">
+                <gc-mat-textbox [fControl]="formGroup.controls['branch']" [fieldText]="'branch'"
+                    [fieldValue]="item.branch" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'BankDetails.Branch'" name="branch" [isRequired]="false">
+                </gc-mat-textbox>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <gc-mat-textarea [fControl]="formGroup.controls['address']" [fieldText]="'address'"
+                    [fieldValue]="item.address" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'Common.Address'" name="address" [isRequired]="false">
+                </gc-mat-textarea>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-12 col-sm-12 col-xl-12">
+            <div class="position-relative form-group">
+                <gc-mat-textarea [fControl]="formGroup.controls['remarks']" [fieldText]="'remarks'"
+                    [fieldValue]="item.remarks" (onTextValueChange)="onTextValueChange($event)"
+                    [lableinputmask]="'PayScaleMaster.Remarks'" name="Remarks" [isRequired]="false">
+                </gc-mat-textarea>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,252 @@
+<div class="row" id="discharge">
+    <div class="col-md-12">
+        <form [formGroup]="formGroup" class="needs-validation" appKeyboardNav novalidate>
+            <div class="form-row">
+                <div class="col-md-12">
+                    <div class="form-row billing-detail-section">
+                        <div class="col-md-12 col-sm-12 col-xl-4 order-1">
+                            <ng-template #rt let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.patientName" [term]="t"></ngb-highlight>
+                                <div class="gender-input">
+                                    <small *ngIf="r.dob">&nbsp; {{r.dob}} </small>
+                                    <small *ngIf="r.gender"> / {{r.gender}}</small>
+                                </div>
+                                <div class="code-input">
+                                    <small *ngIf="r.code">, {{r.pcode}}</small>
+                                    <small *ngIf="r.mobileNo">, {{r.mobileNo}}</small>
+                                </div>
+                            </ng-template>
+                            <div class="position-relative form-group">
+                                <input [attr.disabled]="isEnableName ? '' : null" #instance="ngbTypeahead"
+                                    formControlName="patientId"
+                                    placeholder="{{translationService.translate('PatientOrder.SelectPatient')}}"
+                                    (focus)="focus$.next($event.target.value)"
+                                    (click)="click$.next($event.target.value)" type="text" class=" form-control"
+                                    [ngbTypeahead]="search" [inputFormatter]="formatter" [resultTemplate]="rt"
+                                    maxlength="50" (selectItem)="onPatientChange($event)" />
+                                <div *ngIf="submitted && f.patientId.errors" class="invalid-feedback">
+                                    <div *ngIf="f.patientId.errors.required">
+                                        <label translate> Common.Required </label>
+                                    </div>
+                                </div>
+                                <div *ngIf="formGroup.get('patientId').errors?.serverError" class="invalid-feedback">
+                                    <label>{{translationService.translate(formGroup.get("patientId").errors?.serverError)}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-8 order-2">
+                            <div class="wpaer-btn">
+                                <button class="btn btn-add professional-btn mr-1" type="submit" (click)="save($event)">
+                                    <label translate>Common.Save</label>
+                                </button>
+
+                                <gc-general-cancel-button [formGroup]="formGroup" [label]="'Cancel'"
+                                    (onCancelSelect)="onBackClick()">
+                                </gc-general-cancel-button>
+
+                                <!-- <button class="Canel-button mt-left btn btn-secondary ng-star-inserted"
+                                    [disabled]="true">
+                                    <label translate> Common.Close</label>
+                                </button>
+                                <button class="Canel-button mt-left btn btn-secondary ng-star-inserted"
+                                    [disabled]="true">
+                                    <label translate> AdmissionList.PrintAdmission</label>
+                                </button> -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <gc-patient-info *ngIf="itemPatient" [item]="itemPatient">
+                    </gc-patient-info> -->
+                    <gc-patient-info [item]="item">
+                    </gc-patient-info>
+                </div>
+            </div>
+            <div class="main-section">
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-3">
+                        <div class="position-relative form-group">
+                            <!--<gc-maskinput [formGroup]="formGroup" [submitted]="submitted" serviceName="ipdServiceUrl"
+                                [lableinputmask]="'AdmissionList.AdmissionNumber'" name="AdmissionList_AdmissionNumber"
+                                controllerRoute="/tenantcodeconfiguraton">
+                            </gc-maskinput>-->
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <span
+                        class="mtextbox">{{translationService.translate("PatientDischarge.AdmissionInformation")}}</span>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="position-relative form-group">
+                            <ipd-admission-information [formGroup]="formGroup.controls['admissionInformation']"
+                                [isAdmissionPage]="false" [item]='item' *ngIf="item && item.admissionDate">
+                            </ipd-admission-information>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <span class="mtextbox">{{translationService.translate("PatientDischarge.DischargeDetail")}}</span>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mask-date-input id="dischargeDate"
+                                [inputvalue]="formGroup.controls['dischargeDate'].value"
+                                [fControl]="formGroup.controls['dischargeDate']"
+                                (onDateValueChange)="onDateChange($event,'dischargeDate')"
+                                [lableinputmask]="'PatientDischarge.DischargeDate'" [isRequired]="true">
+                            </gc-mask-date-input>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-time id="dischargeTime" [fieldText]="'dischargeTime'"
+                                [fControl]="formGroup.controls['dischargeTime']" [fieldValue]="item.dischargeTime"
+                                (onTimeValueChange)="onTimeValueChange($event)"
+                                [lableinputmask]="'PatientDischarge.DischargeTime'" [isRequired]="true">
+                            </gc-mat-time>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xl-4">
+                        <div class="position-relative form-group">
+                            <gc-mat-select #dischargeType value="id" id="dischargeType" [selected]="item.dischargeType"
+                                title="name" [fControl]="formGroup.controls['dischargeType']"
+                                [dataSource]="dischargeTypeData" (selectionChange)="selectChangeHandler($event)"
+                                cssClass="form-control" [lableinputmask]="'PatientDischarge.DischargeType'">
+                            </gc-mat-select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12">
+                        <div class="form-row no-gutters">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <span
+                                    class="mtextbox mat-label-center">{{translationService.translate("PatientDischarge.DischargeStages")}}</span>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <span
+                                    class="mtextbox mat-label-center">{{translationService.translate("PatientDischarge.DischargeDateTime")}}</span>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <span
+                                    class="mtextbox mat-label-center">{{translationService.translate("PatientDischarge.DischargeInitiatedBy")}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-md-12 col-sm-12 col-xl-12" *ngFor="let data of item.dischargeDetailModel">
+                        <div class="form-row">
+                            <div class="col-md-12 col-sm-12 col-xl-4">
+                                <div class="position-relative form-group">
+                                    <mat-checkbox (change)="onIsRequisonChange(data)" [checked]="data.isChecked">
+                                        <label>{{data.detailkeyId}}</label>
+                                    </mat-checkbox>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 mat-label-center">
+                                <div class="position-relative form-group">
+                                    <label class="mat-label">{{ data.dischagedisplayDatetime || '—' }}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12 col-xl-4 mat-label-center">
+                                <div class="position-relative form-group">
+                                    <label class="mat-label">{{ data.dischageInitiatedByName || '—' }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <perfect-scrollbar>
+                        <div class="row multilinenew">
+                            <div class="col-md-12 col-sm-12 col-xl-12">
+                                <mat-tab-group class="general-configurations-section1 directadmission"
+                                    disablePagination="true" [selectedIndex]="0">
+                                    <mat-tab label="{{dischargeremark}}">
+                                        <div class="row mx-auto" appKeyboardNav>
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("PatientDischarge.DischargeRemark")}}</span>
+                                                <ipd-discharge-remarks #ipdDischargeRemarks
+                                                    [formGroup]="formGroup.controls['dischargeRemarks']"
+                                                    [item]='item.dischargeRemarksModel'
+                                                    [isDischargeType]='isDischargeType'></ipd-discharge-remarks>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{document}}">
+                                        <div class="row mx-auto" appKeyboardNav>
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("AdmissionList.Documents")}}</span>
+                                                <psa-file-manager *ngIf="item.patientId" #fileManagerComponent
+                                                    [selectedPatientId]="item.patientId" [showFooter]='false'
+                                                    [showCard]="false" [showGrid]="true">
+                                                </psa-file-manager>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{deathdetail}}">
+                                        <div class="row mx-auto" appKeyboardNav>
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("PatientDischarge.DeathDischarge")}}</span>
+                                                <ipd-discharge-death #ipdDeath
+                                                    [formGroup]="formGroup.controls['deathDetails']"
+                                                    [item]="item.dischargeDeathDetailModel"
+                                                    [isExpiredDeath]="item.dischargeType === 'EXPIREDDEAD'">
+                                                </ipd-discharge-death>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab label="{{pharmacy}}">
+                                        <div class="row mx-auto" appKeyboardNav>
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("PatientDischarge.PharmacyServices")}}</span>
+                                                <ipd-discharge-pharmacy></ipd-discharge-pharmacy>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{billclearance}}">
+                                        <div class="row mx-auto" appKeyboardNav>
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("PatientDischarge.BillClearance")}}</span>
+                                                <ipd-discharge-clearance
+                                                    *ngIf="item && item.dischargeBillClearanceDetailModel"
+                                                    [formGroup]="formGroup.controls['dischargeBill']"
+                                                    [item]="item.dischargeBillClearanceDetailModel">
+                                                </ipd-discharge-clearance>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                    <mat-tab class="text-center" label="{{physicaldischarge}}">
+                                        <div class="row mx-auto" appKeyboardNav>
+                                            <div class="col-md-12 col-sm-12 col-xl-12 acc-lementgeneral">
+                                                <span
+                                                    class="mtextbox">{{translationService.translate("PatientDischarge.PhysicalDischarge")}}</span>
+                                                <ipd-discharge-physical
+                                                    [formGroup]="formGroup.controls['physicalDischargeDetails']"
+                                                    [item]="item.dischargePhysicalDischargeDetailModel">
+                                                </ipd-discharge-physical>
+                                            </div>
+                                        </div>
+                                    </mat-tab>
+                                </mat-tab-group>
+                            </div>
+                        </div>
+                    </perfect-scrollbar>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>

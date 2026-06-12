@@ -1,0 +1,49 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <form [formGroup]="formGroup" class="needs-validation" novalidate>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-4">
+                            <div class="position-relative form-group">
+                                <label for="center" translate>Common.SelectCenter</label>
+                                <ng-multiselect-dropdown formControlName="Center" name="center" id="center"
+                                    [(ngModel)]="item.centerUsers" [data]="centerData" [settings]="dropdownSettings">
+                                </ng-multiselect-dropdown>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <label for="group" translate>Common.Country</label>
+                                <ng-select [ngModelOptions]="{standalone: true}" [items]="countryData"
+                                    [addTag]="addCountry" class="mb-0" bindLabel="name" [(ngModel)]="item.country"
+                                    name="item_country" bindValue="name">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <label for="group" translate>Common.State</label>
+                                <ng-select [ngModelOptions]="{standalone: true}" [items]="stateData"
+                                    [addTag]="addState" class="mb-0" bindLabel="name" [(ngModel)]="item.state"
+                                    name="item_state" bindValue="name">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xl-2">
+                            <div class="position-relative form-group">
+                                <label for="group" translate>Common.City</label>
+                                <ng-select [ngModelOptions]="{standalone: true}" [items]="cityData"
+                                    [addTag]="addCity" class="mb-0" bindLabel="name" [(ngModel)]="item.city"
+                                    name="item_city" bindValue="name">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

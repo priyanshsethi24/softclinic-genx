@@ -1,0 +1,202 @@
+<div class="form-row">
+  <div class="col-md-12">
+    <div class="position-relative form-group">
+      <h4 class="mb-4">Complaint Management Dashboard</h4>
+
+      <!-- Filters -->
+      <form>
+        <div class="row pl-2">
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label translate>complaint.complaintcategory</label>
+              <select class="form-control" [(ngModel)]="selectedCategory" name="category" (change)="applyFilters()">
+                <option value="">All</option>
+                <option *ngFor="let category of categoryList" [value]="category.id">{{category.displayName}}</option>
+              </select>
+            </div>
+          </div>
+          <!-- <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label>Status</label>
+              <select class="form-control" [(ngModel)]="selectedStatus" name="status" (change)="applyFilters()">
+                <option value="">All Status</option>
+                <option *ngFor="let status of statusList" [value]="status.id">{{status.displayName}}</option>
+              </select>
+            </div>
+          </div> -->
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label>Priority</label>
+              <select class="form-control" [(ngModel)]="selectedPriority" name="priority" (change)="applyFilters()">
+                <option value="">All Priority</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label>Form Date</label>
+              <input type="date" class="form-control" [(ngModel)]="formDate" name="formDate" (change)="applyFilters()">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="position-relative form-group">
+              <label>To Date</label>
+              <input type="date" class="form-control" [(ngModel)]="toDate" name="toDate" (change)="applyFilters()">
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onRefresh()">
+          <mat-icon class="btn-icon">refresh</mat-icon>
+          <span>Refresh</span>
+        </button>
+        <button type="button" class="btn btn-add professional-btn mr-2" (click)="onClearClick()">
+          <mat-icon class="btn-icon">clear</mat-icon>
+          <span>Clear</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="col-md-12">
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card dashboard-card">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.totalToday}}</h5>
+          <p class="card-label">Today</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card dashboard-card">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.totalWeek}}</h5>
+          <p class="card-label">This Week</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card dashboard-card">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.totalMonth}}</h5>
+          <p class="card-label">This Month</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card dashboard-card">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.totalOverall}}</h5>
+          <p class="card-label">Overall</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-2">
+      <div class="card dashboard-card" (click)="openStatusModal('', 'All Complaints')" style="cursor: pointer;">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.totalOverall}}</h5>
+          <p class="card-label">All</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card dashboard-card warning" (click)="openStatusModal('OPEN', 'Open Complaints')" style="cursor: pointer;">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.openComplaints}}</h5>
+          <p class="card-label">Open</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card dashboard-card primary" (click)="openStatusModal('ASSIGNED', 'Assigned Complaints')" style="cursor: pointer;">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.assignedComplaints}}</h5>
+          <p class="card-label">Assigned</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card dashboard-card info" (click)="openStatusModal('INPROGRESS', 'In Progress Complaints')" style="cursor: pointer;">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.inProgressComplaints}}</h5>
+          <p class="card-label">In Progress</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card dashboard-card success" (click)="openStatusModal('CLOSED', 'Closed Complaints')" style="cursor: pointer;">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.closedComplaints}}</h5>
+          <p class="card-label">Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card dashboard-card success" (click)="openStatusModal('RESOLVED', 'Resolved Complaints')" style="cursor: pointer;">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{dashboardData.resolvedComplaints}}</h5>
+          <p class="card-label">Resolved</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Priority Summary -->
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <h5 class="mb-3">Priority-wise Summary</h5>
+    </div>
+    <div class="col-md-3" *ngFor="let priority of dashboardData.priorityWise">
+      <div class="card dashboard-card">
+        <div class="card-body text-center">
+          <h5 class="card-number">{{priority.count}}</h5>
+          <p class="card-label">{{priority.name}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Department & User Summary -->
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6>Category-wise Complaints</h6>
+        </div>
+        <div class="card-body">
+          <div *ngFor="let dept of dashboardData.departmentWise"
+            class="d-flex justify-content-between align-items-center mb-2">
+            <span>{{dept.name}}</span>
+            <span class="badge badge-primary">{{dept.count}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6>User-wise Assigned</h6>
+        </div>
+        <div class="card-body">
+          <div *ngFor="let user of dashboardData.userWise"
+            class="d-flex justify-content-between align-items-center mb-2">
+            <span>{{user.name}}</span>
+            <span class="badge badge-info">{{user.count}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

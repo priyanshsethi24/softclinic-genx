@@ -1,0 +1,60 @@
+<div class="row" style="margin-top: 15px;">
+  <div class="col-md-12">
+    <div class="mat-elevation-z8">
+
+      <div class="tablecontainer" [style.max-height]="tableMaxHeight">
+        <table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+
+          <ng-container *ngFor="let column of columns" [matColumnDef]="column.fieldName">
+            <th class="font-weight-bold" mat-header-cell *matHeaderCellDef>
+              {{ column.displayName }}
+            </th>
+            <td mat-cell *matCellDef="let row">
+              <div class="ellipsis" [style.padding-right]="'5px'" [style.width]="'180px'"
+                matTooltip={{row[column.fieldName]}}>
+                {{row[column.fieldName]}}</div>
+            </td>
+          </ng-container>
+
+
+
+
+
+
+
+
+
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns" class="example-element-row"
+            [ngClass]="row['rowColor'] ? row.rowColor : 'default'"></tr>
+          <!--<tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                  <tr mat-footer-row *matFooterRowDef="item.fields; sticky: true"
+                      [style.display]="!showFooterRow || totalCount===0 ?'none':''"
+                      [style.background-color]="footerBgColor"></tr>-->
+        </table>
+
+        <div class="no-record-found" *ngIf="totalCount === 0">No records found
+        </div>
+      </div>
+
+      <mat-paginator #paginator *ngIf="showPagination" [length]="totalCount" [pageSize]="10"
+        [pageSizeOptions]="[10, 20, 50, 100, 200]" [showFirstLastButtons]="true" (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+  </div>
+</div>
+
+
+
+<!--<mat-table #table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+  <ng-container *ngFor="let column of columns" [matColumnDef]="column.fieldName">
+    <mat-header-cell mat-header-cell *matHeaderCellDef>{{ column.displayName }}</mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let row">{{ row[column.fieldName] }}</mat-cell>
+  </ng-container>
+
+  
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+</mat-table>
+<mat-paginator [pageSizeOptions]="[10, 20]" showFirstLastButtons></mat-paginator>-->

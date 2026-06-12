@@ -1,0 +1,27 @@
+<div class="metabase-dashboard-wrapper">
+  <div class="dashboard-header">
+    <button class="back-btn" routerLink="../..">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Back to Modules</span>
+    </button>
+    <h2>{{ dashboardTitle }}</h2>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <mat-icon>hourglass_empty</mat-icon>
+    <span>Loading {{ dashboardTitle }}...</span>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <iframe
+    *ngIf="dashboardUrl && !loading"
+    [src]="dashboardUrl"
+    frameborder="0"
+    allowtransparency="true"
+    class="metabase-iframe">
+  </iframe>
+</div>

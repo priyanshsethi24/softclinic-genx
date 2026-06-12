@@ -1,0 +1,520 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="main-card mb-3 mt-4 card patien-chife-complaient">
+            <perfect-scrollbar class="h-328 h-55vh">
+                <div class="card-body ">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th height="36" scope="col">&nbsp;</th>
+                                <th colspan="4" scope="col" class="tbhead" translate>RefractionCorrectionDetail.RightEye
+                                </th>
+                                <th colspan="4" scope="col" class="tbhead" translate>RefractionCorrectionDetail.LeftEye
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th align="left" valign="middle" scope="row"></th>
+                                <td translate>RefractionCorrectionDetail.Sph</td>
+                                <td translate>RefractionCorrectionDetail.Cyl</td>
+                                <td translate>RefractionCorrectionDetail.Axis</td>
+                                <td translate>RefractionCorrectionDetail.ColorVision</td>
+                                <td translate>RefractionCorrectionDetail.Sph</td>
+                                <td translate>RefractionCorrectionDetail.Cyl</td>
+                                <td translate>RefractionCorrectionDetail.Axis</td>
+                                <td translate>RefractionCorrectionDetail.ColorVision</td>
+                            </tr>
+                            <tr *ngFor="let eyeall of item; let i = index">
+                                <th align="left" valign="middle" scope="row" *ngIf="i<=3"
+                                    [ngClass]="eyeall.eyeType == 'Vision' ? 'new' : 'old'" translate>
+                                    {{eyeall.eyeType}}{{eyeall.key}}</th>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.Unaided</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_rightSph{{i}}" class="form-control"
+                                            id="rightSph_{{i}}" (change)="onTextValueChange($event,i,'rightSph')"
+                                            [(ngModel)]="eyeall.rightSph">
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.OldGlass</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_rightCyl{{i}}" class="form-control"
+                                            id="rightCyl_{{i}}" (change)="onTextValueChange($event,i,'rightCyl')"
+                                            [(ngModel)]="eyeall.rightCyl">
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.NewGlass</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_rightAxis{{i}}" class="form-control"
+                                            id="rightAxis_{{i}}" (change)="onTextValueChange($event,i,'rightAxis')"
+                                            [(ngModel)]="eyeall.rightAxis">
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.VisualFields</label>
+                                    <div style="width:120px; float:left;">
+                                        <input *ngIf="eyeall.eyeType !== 'Vision'" type="text"
+                                            name="row_rightVision{{i}}" class="form-control" id="rightVision_{{i}}"
+                                            (change)="onTextValueChange($event,i,'rightVision')"
+                                            [(ngModel)]="eyeall.rightVision">
+                                        <select class="form-control" *ngIf="eyeall.eyeType == 'Vision'"
+                                            (change)="onSelectValueChange($event,i,'rightVision')"
+                                            [(ngModel)]="eyeall.rightVision">
+                                            <option></option>
+                                            <option *ngFor="let item of dropdownData2; let i = index"
+                                                value="{{item.id}}">
+                                                {{item.displayName}}</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.Unaided</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_leftSph{{i}}" class="form-control"
+                                            id="leftSph_{{i}}" (change)="onTextValueChange($event,i,'leftSph')"
+                                            [(ngModel)]="eyeall.leftSph">
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.OldGlass</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_leftCyl{{i}}" class="form-control"
+                                            id="leftCyl_{{i}}" (change)="onTextValueChange($event,i,'leftCyl')"
+                                            [(ngModel)]="eyeall.leftCyl">
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.NewGlass</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_leftAxis{{i}}" class="form-control"
+                                            id="leftAxis_{{i}}" (change)="onTextValueChange($event,i,'leftAxis')"
+                                            [(ngModel)]="eyeall.leftAxis">
+                                    </div>
+                                </td>
+                                <td *ngIf="i<=3">
+                                    <label *ngIf="eyeall.eyeType == 'Vision'"
+                                        translate>RefractionCorrectionDetail.VisualFields</label>
+                                    <div style="width:120px; float:left;">
+                                        <input *ngIf="eyeall.eyeType !== 'Vision'" type="text"
+                                            name="row_leftVision{{i}}" class="form-control" id="leftVision_{{i}}"
+                                            (change)="onTextValueChange($event,i,'leftVision')"
+                                            [(ngModel)]="eyeall.leftVision">
+                                        <select class="form-control" *ngIf="eyeall.eyeType === 'Vision'"
+                                            (change)="onSelectValueChange($event,i,'leftVision')"
+                                            [(ngModel)]="eyeall.leftVision">
+                                            <option></option>
+                                            <option *ngFor="let item of dropdownData2; let i = index"
+                                                value="{{item.id}}">
+                                                {{item.displayName}}</option>
+                                        </select>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!--<tr>
+                                <th align="left" valign="middle" scope="row">Distance</th>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceRightSph']"
+                                            [fieldText]="'distanceRightSph'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceRightSph" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceRightCyl']"
+                                            [fieldText]="'distanceRightCyl'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceRightCyl" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+
+
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceRightAxis']"
+                                            [fieldText]="'distanceRightAxis'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceRightAxis" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceRightVision']"
+                                            [fieldText]="'distanceRightVision'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceRightVision" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceLeftSph']"
+                                            [fieldText]="'distanceLeftSph'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceLeftSph" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceLeftCyl']"
+                                            [fieldText]="'distanceLeftCyl'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceLeftCyl" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceLeftAxis']"
+                                            [fieldText]="'distanceLeftAxis'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceLeftAxis" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['distanceLeftVision']"
+                                            [fieldText]="'distanceLeftVision'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_distanceLeftVision" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th align="left" valign="middle" scope="row">Near</th>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearRightSph']"
+                                            [fieldText]="'nearRightSph'" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="" name="DiagnosisDetail_nearRightSph" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearRightCyl']"
+                                            [fieldText]="'nearRightCyl'" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="" name="DiagnosisDetail_nearRightCyl" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearRightAxis']"
+                                            [fieldText]="'nearRightAxis'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_nearRightAxis" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearRightVision']"
+                                            [fieldText]="'nearRightVision'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_nearRightVision" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearLeftSph']"
+                                            [fieldText]="'nearLeftSph'" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="" name="DiagnosisDetail_nearLeftSph" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearLeftCyl']"
+                                            [fieldText]="'nearLeftCyl'" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="" name="DiagnosisDetail_nearLeftCyl" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearLeftAxis']"
+                                            [fieldText]="'nearLeftAxis'" (onTextValueChange)="onTextValueChange($event)"
+                                            [lableinputmask]="" name="DiagnosisDetail_nearLeftAxis" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['nearLeftVision']"
+                                            [fieldText]="'nearLeftVision'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_nearLeftVision" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th align="left" valign="middle" scope="row">Vision</th>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionRightSph']"
+                                            [fieldText]="'visionRightSph'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionRightSph" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionRightCyl']"
+                                            [fieldText]="'visionRightCyl'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionRightCyln" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionRightAxis']"
+                                            [fieldText]="'visionRightAxis'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionRightAxis" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionRightVision']"
+                                            [fieldText]="'visionRightVision'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionRightVision" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionLeftSph']"
+                                            [fieldText]="'visionLeftSph'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionLeftSph" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionLeftCyl']"
+                                            [fieldText]="'visionLeftCyl'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionLeftCyl" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionLeftAxis']"
+                                            [fieldText]="'visionLeftAxis'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionLeftAxis" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <gc-mat-textbox [fControl]="refractionDataForm.controls['visionLeftVision']"
+                                            [fieldText]="'visionLeftVision'"
+                                            (onTextValueChange)="onTextValueChange($event)" [lableinputmask]=""
+                                            name="DiagnosisDetail_visionLeftVision" [inputType]="'text'"
+                                            [isRequired]="false">
+                                        </gc-mat-textbox>
+                                    </div>
+                                </td>
+                            </tr>-->
+                            <tr>
+                                <th rowspan="3" align="left" valign="middle" scope="row"
+                                    style="position:relative;top:40px" translate>RefractionCorrectionDetail.Keratometry
+                                </th>
+                                <!-- <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td> -->
+                            </tr>
+                            <tr>
+                                <td translate>RefractionCorrectionDetail.K1</td>
+                                <td translate>RefractionCorrectionDetail.K2</td>
+                                <td translate>RefractionCorrectionDetail.Tension</td>
+                                <td>&nbsp;</td>
+                                <td translate>RefractionCorrectionDetail.K1</td>
+                                <td translate>RefractionCorrectionDetail.K2</td>
+                                <td translate>RefractionCorrectionDetail.Tension</td>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_keratometryrightSph" class="form-control"
+                                            id="keratometryrightSph" (change)="onTextValueChange($event,4,'rightSph')"
+                                            [(ngModel)]="item[4].rightSph">
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision"> -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_keratometryrightCyl" class="form-control"
+                                            id="keratometryrightCyl" (change)="onTextValueChange($event,4,'rightCyl')"
+                                            [(ngModel)]="item[4].rightCyl">
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision"> -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_keratometryrightAxis" class="form-control"
+                                            id="keratometryrightAxis" (change)="onTextValueChange($event,4,'rightAxis')"
+                                            [(ngModel)]="item[4].rightAxis">
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision"> -->
+                                    </div>
+                                </td>
+                                <td>&nbsp;</td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_keratometryleftSph" class="form-control"
+                                            id="keratometryrleftSph" (change)="onTextValueChange($event,4,'leftSph')"
+                                            [(ngModel)]="item[4].leftSph">
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision"> -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_keratometryleftCyl" class="form-control"
+                                            id="keratometryleftCyl" (change)="onTextValueChange($event,4,'leftCyl')"
+                                            [(ngModel)]="item[4].leftCyl">
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision"> -->
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_keratometryleftAxis" class="form-control"
+                                            id="keratometryleftAxis" (change)="onTextValueChange($event,4,'leftAxis')"
+                                            [(ngModel)]="item[4].leftAxis">
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision"> -->
+                                    </div>
+                                </td>
+                                <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <th rowspan="3" align="left" valign="middle" scope="row">&nbsp;</th>
+                                <td>
+                                    <label translate>RefractionCorrectionDetail.IOLPower</label>
+                                    <div style="width:120px; float:left;">
+                                        <input type="text" name="row_iolpower" class="form-control" id="iolpower"
+                                            (change)="onTextValueChange($event,5,'IolPower')"
+                                            [(ngModel)]="item[5].iolPower">
+                                    </div>
+                                </td>
+                                <td>
+                                    <label translate>RefractionCorrectionDetail.Ishihara</label>
+                                    <div style="width:120px; float:left;">
+                                        <select class="form-control" (change)="onTextValueChange($event,5,'Ishihara')"
+                                            [(ngModel)]="item[5].ishihara">
+                                            <option></option>
+                                            <option *ngFor="let item of dropdownData2; let i = index"
+                                                value="{{item.id}}">
+                                                {{item.displayName}}</option>
+                                            <!-- <option>A</option> -->
+                                        </select>
+                                        <!-- <mat-form-field>
+                                            <mat-select name="row_organisationId">
+                                                <mat-option value="A">
+                                                    A</mat-option>
+                                            </mat-select>
+                                        </mat-form-field> -->
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision_"> -->
+                                    </div>
+                                </td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td colspan="2">
+                                    <label translate>RefractionCorrectionDetail.Remarks</label><br />
+                                    <div>
+                                        <textarea class="form-control" name="row_remarks" id="remarks"
+                                            (change)="onTextValueChange($event,5,'Remarks')"
+                                            [(ngModel)]="item[5].remarks"></textarea>
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision_"> -->
+                                    </div>
+                                </td>
+                                <!-- <td>&nbsp;</td> -->
+                                <td colspan="2">
+                                    <label translate>RefractionCorrectionDetail.Others</label><br />
+                                    <div>
+                                        <textarea class="form-control" name="row_others" id="others"
+                                            (change)="onTextValueChange($event,5,'Others')"
+                                            [(ngModel)]="item[5].others"></textarea>
+                                        <!-- <input type="text" name="row_leftVision" class="form-control"
+                                            (keypress)="valid_number($event)" id="leftVision_"> -->
+                                    </div>
+                                </td>
+                                <!-- <td>&nbsp;</td> -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </perfect-scrollbar>
+            <div class="col-md-12">
+                <gc-footer-button (saveCloseClick)="save($event,true,false)" [saveButtonLbl]=false [saveCloseLbl]=true
+                    [saveCloseButton]=true [saveAddButton]=false [saveAndNextButton]=false
+                    (saveAndNextClick)="save($event,false,true)" (saveAddClick)="save($event)"
+                    (cancelClick)="onBackClick('refractioncorrection')" [cancelBtnCss]="'btn btn-secondary'"
+                    [formGroup]="refractionDataForm">
+                </gc-footer-button>
+            </div>
+        </div>
+    </div>
+</div>
